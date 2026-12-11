@@ -730,97 +730,101 @@ Three mistakes cause most QR payment trouble. The first is a code printed too sm
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-payments-in-new-zealand',
     'QR Payments in New Zealand: How They Work and How to Accept Them',
     'qr payments in new zealand',
     'What a merchant in New Zealand needs to accept QR payments: provider choice, printed codes, confirmations, and common pitfalls.',
     'Business & Regional',
-    '7 min read',
+    '13 min read',
     '2027-01-13',
     `
-A QR payment in New Zealand is a scan-to-pay flow: the merchant presents a code, the customer scans it with a bank or wallet app, and the payment is confirmed in the app. You do not need a card terminal for this to work, which is why it suits cafes, market stalls, shops, and service providers. A code on a small counter stand keeps the till area tidy and easy to scan. Before you print anything, it helps to understand the exact steps, what the customer sees, and how you will confirm each payment.
+A visitor who has paid by QR code overseas may ask why your New Zealand shop cannot simply print a code and accept money the same way. The honest answer is that New Zealand has no single dominant consumer QR payment scheme comparable to India's UPI, where one code works across banks and apps. QR payment here runs through individual banks, payment providers, and card-linked wallets, and a merchant code is issued by the provider behind it. A generic generator cannot create a bank-settled payment code from nothing. This guide explains what options realistically exist, what to ask a provider, how to display and confirm payments, and where a free browser tool helps with links and information codes instead.
 
-### How a QR payment works in New Zealand
+### 1. The New Zealand landscape in plain terms
 
-The flow has the same four steps in almost every setting:
+Most everyday electronic payment in New Zealand happens by card, contactless tap, or bank transfer, rather than by scanning a merchant QR code. That does not mean QR payment is impossible; it means it is fragmented. A code issued through one provider may only work for customers using that provider app, a participating bank app, or a wallet linked to a card. Before investing in signage, ask who your customers are and what they already use. Tourists may expect QR payment because it is normal at home, while local regulars may prefer to tap a card. The right question is not whether QR codes work in general, but which provider your customers can actually pay through, what it costs you, and how you will confirm each payment. Treat QR as one option alongside existing methods, not a replacement for them.
 
-1. **The merchant shows a code.** This can be a printed code fixed to the counter, a code on a small stand, or a code generated for one specific sale with the amount already filled in.
-2. **The customer scans it.** The customer opens their bank or wallet app, points the camera at the code, and the app reads the payment details.
-3. **The customer checks and confirms.** The app shows the payee name and the amount. The customer confirms the payment, often with a PIN, fingerprint, or face check.
-4. **Both sides see a confirmation.** The customer sees a success screen, and the merchant checks their own confirmation before handing over the goods.
+### 2. Why the provider must issue your merchant code
 
-Two details make the difference between a smooth till and a disputed sale. First, a code with the amount already filled in removes the most common error, which is the customer typing the wrong amount. Second, the merchant should confirm the payment in their own app or on their own receipt record, not only by glancing at the customer phone screen. A customer screen can be faked or can show an older payment, so your own confirmation is the one that counts.
+A payment code that settles into your account is tied to a merchant record: your business name, settlement account, fee arrangement, and the provider rules for refunds and disputes. Only the bank or provider holding that record can issue a code that points to it. A generic QR generator encodes text or a web address; it cannot verify your identity, open a merchant account, or make funds settle to you. If you print a code containing your bank account number as plain text, customers would have to copy details manually, errors become likely, and you have published account details more widely than necessary. Start with your own bank and ask what merchant QR or payment-link options it offers, then compare independent providers. Our [payment QR overview](/payment-qr) explains the difference between provider-issued codes and codes you generate yourself.
 
-Connectivity matters too. If the shop connection drops, a payment can look sent on the customer side while the merchant side has not updated yet. Agree on a routine in advance: wait for your own confirmation, keep a written note of the reference if one is shown, and have a fallback ready, such as asking the customer to wait a moment or to try again.
+### 3. Questions to ask before choosing a provider
 
-### Setting up QR payments in New Zealand
+Ask every provider the same questions and keep the answers in writing. Which customer apps or wallets can scan your code, and must customers hold an account with that provider? How will you be notified of payment, and when does money reach your bank account, including weekends? What are the transaction fees, monthly fees, setup costs, and refund charges? What identification and business documents are needed to open the merchant account? How are wrong amounts, duplicate payments, and refund requests handled? Can payments carry an order or invoice reference so you can reconcile them? What support exists outside office hours? Fees and product names change, so rely on current written quotes rather than old articles or overseas comparisons. Compare total cost against your typical transaction size and the share of customers likely to use the option.
 
-Follow these steps in order, and test with a small real payment before you rely on the code for a full day of trade:
+Match the option to your trading pattern. A cafe with a queue needs confirmation that is instant and visible to the person on the till, not a report checked later. A market stall needs a code that survives weather and works when mobile coverage is patchy. A tradesperson or consultant sending invoices may get more value from a provider payment link on the invoice than from a counter sticker nobody sees. A charity or community group collecting donations must check whether the provider allows that use and how donor receipts are handled. Write down where the code will live, who checks payments, who can issue refunds, and what happens when the usual person is away. Those answers expose weak options quickly and stop you paying monthly fees for a method your customers never use.
 
-1. **Choose your provider.** This is usually your bank, a wallet app, or a payment provider that serves your customers. Ask which QR options it supports, what the customer sees, and how merchant confirmations arrive.
-2. **Complete verification.** Most providers ask for business or identity details before issuing a merchant code. Gather the documents first so the application is not left half finished.
-3. **Get your merchant code.** Ask for a code that shows your business name as the payee. A code that shows a bare account number or an unfamiliar name will make customers hesitate.
-4. **Decide between a fixed code and per-sale codes.** A fixed printed code suits a counter where customers enter the amount. A per-sale code with the amount filled in suits invoices, deliveries, and higher-value sales where a typo would be costly.
-5. **Print and place it.** Print at a size that scans comfortably from a normal standing distance, keep the code flat and glare-free, and place it where the customer naturally stands to pay.
-6. **Run a live test.** Pay yourself a small amount with a different phone, check that the merchant confirmation arrives, and confirm the money lands in the expected account.
-7. **Train anyone who takes payments.** Everyone at the till should know the confirmation routine, the fallback when a confirmation is slow, and how to handle a customer who says the payment went through but your side shows nothing.
-8. **Reconcile daily.** Compare the day QR receipts against your provider statement. A short daily check catches a missing or duplicated payment while the details are still fresh.
+### 4. Printed codes, dynamic codes, and payment links
 
-### Where QR payments fit best in New Zealand
+A printed static code identifies your business and usually lets the customer enter the amount. It suits a market stall, a honesty-box style setup with staff present, or variable amounts such as donations, provided the provider supports that use. Its weakness is typing error, so confirmation matters. A dynamic code is generated per transaction, on a screen or receipt, with the amount prefilled, which reduces mistakes and helps match payments to orders. A payment link is a third route: the provider gives you a link for an invoice, email, or web page, and the customer pays through the provider checkout. If a provider issues such a link, you can turn it into a printable code with our [URL QR code generator](/url-qr-code-generator), but the link must come from the provider. Never invent a payment link format yourself.
 
-QR payments suit sales where the customer is standing in front of you and the amount is clear. Counter sales, market stalls, cafes, and small service counters are the natural fit, because the customer can scan, confirm, and collect in one short sequence. They also suit invoices and deliveries: a code on the invoice lets the customer pay from their phone without a return visit, and a code on a delivery note covers payment on handover.
+### 5. Card-linked wallets and what customers experience
 
-They suit less well where the amount is not known until late, where several people share one till, or where the customer needs a formal receipt from a separate system. In those cases, keep QR as one option alongside your existing method, and decide in advance which method is the default for each sale type. A mixed setup works when staff know the rule; it fails when every sale becomes a negotiation about how to pay.
+Some QR payment experiences are really card payments in disguise: the customer scans, then confirms using a wallet or app that charges their stored card. For the customer it feels like QR payment; for you, the fees and dispute rules may follow card payment rather than bank transfer. That distinction matters, so ask the provider how the transaction is classified, what fees apply, and what happens if the customer disputes the charge with their card issuer. Also ask what the customer sees on screen before confirming. Your trading name should appear clearly and match your signage, because that name check is the customer main defence against paying the wrong business. If the name shown is a parent company or an unfamiliar abbreviation, ask whether it can be changed, and warn customers on your sign what name to expect.
 
-If you serve both local customers and visitors, label the code clearly. A short line such as the business name plus the words scan to pay, in the languages your customers actually read, prevents the most common confusion: a customer scanning a code that belongs to the neighbouring stall.
+### 6. Displaying the code so it scans first time
 
-### Putting this into practice
+Place the code where customers naturally pause, at a comfortable height, away from window glare and not behind scratched or reflective plastic. Print it generously sized for the scanning distance; a counter code read from half a metre should be several centimetres across, and larger helps older phone cameras. Use dark modules on a plain white background, keep the blank quiet zone around all four sides intact, and never stretch the square or crop its margin to fit a design. Matte lamination reduces reflections from ceiling lights. Do not place a logo over the centre unless the provider issued the code that way, because covering modules can break scanning. Test the actual printed copy, in real shop lighting, with more than one phone. Our [QR size calculator](/qr-size-calculator) and [printed QR tester](/printed-qr-tester) help check size and readability before a print run.
 
-Before you print a full batch, test one code end to end. Generate it, print it at the real size, scan it with two different phones in the real lighting, and confirm the payee name and amount look right. Then run one genuine small payment and reconcile it against your statement. A twenty-minute test now saves a day of untangling payments later.
+Think about the customer side of the counter as well. Clear signage should say which apps or wallets are accepted, what name will appear on the payment screen, and the three steps to pay. If customers must download a new app and create an account before paying, many will simply choose card or cash instead, so be realistic about uptake. Staff should be able to explain the option in one sentence and offer the fallback without making the customer feel awkward. Accessibility matters too: some customers cannot easily hold a phone steady, read small text, or use a banking app under time pressure. Keeping card and cash available is not a failure of the QR rollout; it is good service. Review usage after a few weeks and keep the method only if real customers choose it.
 
-### Common mistakes to avoid
+### 7. Confirming payment without trusting screenshots
 
-Watch out for a code that has been swapped or covered. In a public space, check the code at the start of each day and compare it with a spare copy you keep behind the counter. Also watch for amount errors: when customers type the amount by hand, a missing digit is easy. Where your provider supports it, generate per-sale codes with the amount filled in for anything above a trivial sum. And keep the code away from the edge of a sign where it can be trimmed or folded.
+Decide in advance what counts as paid, and train every staff member on the same routine. The customer shows their confirmation, staff check the merchant name, amount, and time, and then staff verify the payment in your own provider app, terminal, or bank record before releasing goods. Never trust a customer screenshot alone: screenshots can be old, edited, or from a payment to a different business. If notifications arrive on a phone or tablet, keep that device charged, audible, and signed in during trading. For larger amounts, wait for the provider record rather than relying on the customer screen. Agree what staff should say when a customer insists money has left their account but nothing appears on yours, and how long to wait before suggesting they contact their bank or provider. A calm script prevents conflict. One more practical check is worth doing before launch: run a small real payment through the whole journey yourself, from scanning the printed code to seeing the money in your settlement record, and time how long each step takes. Note what the customer screen shows, what notification you receive, and how the reference appears. That single test reveals confusing names, slow notifications, and reconciliation gaps while the stakes are tiny, rather than during a busy Saturday queue with a line of customers watching and waiting behind the person paying.
 
-### Quick checklist
+### 8. Sticker-swap fraud and everyday security
 
-- Your merchant code shows your business name as the payee.
-- The code is printed large enough to scan from a normal standing distance.
-- The code sits flat, glare-free, and clear of folds or stickers.
-- You have tested a live payment and confirmed it in your own account.
-- Staff know the confirmation routine and the slow-confirmation fallback.
-- Per-sale codes with the amount filled in are used for higher-value sales.
-- QR receipts are reconciled against your provider statement every day.
+A fraudster can stick their own code over yours so customers pay them instead, and the fake sticker may copy your branding. Reduce the risk by mounting the code in a frame or under a fixed clear cover rather than as a loose sticker, especially outdoors. Check it at opening time: feel for a raised edge, compare it with a photo of the genuine code, and scan it yourself to confirm the payee name shown is yours. If the name is wrong, remove the code, stop using it, and contact your provider. Print a short instruction beside the code asking customers to check your business name on their screen before confirming. Use our [QR safety checker](/qr-safety-checker) when you want to inspect what a code contains, and test codes with a [QR scanner](/qr-scanner) before customers rely on them.
 
-### Related tools and guides
+### 9. Fees, settlement, records, and reconciliation
 
-- [ticket QR code generator](/ticket-qr-code-generator)
-- [hotel QR suite](/hotel-qr-suite)
-- [QR checksum generator](/qr-checksum-generator)
-- [regional payment QR guide](/regional-payment-qr)
-- [bulk generator](/bulk-generator)
-- [UTM builder](/utm-builder)
-- [QR safety checker](/qr-safety-checker)
+Do not budget from invented figures. Ask the provider to confirm in writing the per-transaction fee, any minimum or monthly charge, settlement timing, refund costs, and whether fees are deducted before settlement or billed separately. Ask how transaction records export for your accountant, how references appear on your bank statement, and how long records are retained. Use order or invoice numbers as references where the provider allows, and reconcile the provider report against your till or order book daily while details are fresh. If you trade at markets or events, ask what happens with poor mobile coverage and whether there is any offline option, or whether you should fall back to card and cash. Clear answers on settlement and records usually matter more than a small difference in headline fee.
+
+Keep a simple fallback and review routine. QR payment depends on the customer phone, battery, data connection, and provider systems all working at once, so staff should know how to switch to card or cash smoothly. At the end of each day, match the provider report to your sales records, note any payment that arrived without a matching order, and follow up while details are fresh. Keep provider references for refunds and disputes, because support teams will ask for them. If several staff share access, ask about separate user roles so you can see who confirmed or refunded a payment. Finally, recheck the displayed code whenever you change bank accounts, trading names, or providers, and destroy old signage the same day. Small routines like these prevent the most common losses.
+
+### 10. Where a free generator helps, mistakes to avoid, and conclusion
+
+A browser-based generator is genuinely useful for codes you control: menus, price lists, booking pages, guest Wi-Fi, review links, and event information. Those static codes never expire and carry no scan tracking, because the information lives inside the code. Our generators run in your browser with no uploads and no account, so what you type stays on your device. What a generator cannot do is issue a bank-settled merchant payment code, and printing your account number as text is not a safe substitute. Common mistakes include printing a code before the merchant account is active, shrinking it to fit a flyer, accepting screenshots as proof, and leaving an old provider code on display after switching services. For regional formats generally, see our [regional payment QR guide](/regional-payment-qr). QR payment in New Zealand can be a useful extra option when the provider, customer base, and confirmation routine line up. Choose carefully, ask the fee and settlement questions in writing, display the code well, and verify every payment in your own record.
 `,
     [
       {
-        question: 'Should the amount be filled in, or should the customer type it?',
+        question: 'Does New Zealand have one universal QR payment scheme?',
         answer:
-          'A filled-in amount is safer for anything above a trivial sum, because it removes typing errors. A blank-amount code suits a counter where the customer pays the same small price each time, but it relies on the customer entering the amount correctly. Where your provider supports per-sale codes, use them for invoices, deliveries, and higher-value sales.',
+          'No. Unlike India\'s UPI, New Zealand has no single dominant consumer QR payment scheme that works across all banks and apps. Options run through individual banks, payment providers, and card-linked wallets. Ask each provider which customer apps can scan its merchant code before committing to signage or fees.',
       },
       {
-        question: 'What if the internet connection drops during a payment?',
+        question: 'Can I make a merchant payment code with a free generator?',
         answer:
-          'Wait for your own merchant confirmation before treating the sale as complete, and keep a written note of any reference the customer can show. A payment can look sent on the customer side while the merchant side has not updated yet. Agree a fallback in advance, such as asking the customer to wait a moment, retrying, or using another payment method.',
+          'No. A generator encodes a link or text, but it cannot open a merchant account or settle money into your bank account. Your bank or payment provider must issue the code. If the provider gives you a payment link, a generator can turn that link into a printable QR code.',
       },
       {
-        question: 'Do QR payments work for deliveries?',
+        question: 'Why might a QR payment really be a card payment?',
         answer:
-          'Yes, a code on the delivery note or invoice lets the customer pay on handover. A per-sale code with the amount filled in works best here, because the courier does not need to handle cash or a terminal. Make sure the courier knows to check the merchant confirmation before leaving, not only the customer screen.',
+          'Some apps charge a stored card after the customer scans, so the experience looks like QR payment while fees and dispute rules follow card payment. Ask the provider how transactions are classified, what fees apply, and what happens if a customer disputes the charge with their card issuer.',
+      },
+      {
+        question: 'How do I confirm a customer has actually paid?',
+        answer:
+          'Verify the payment in your own provider app, terminal, or bank record, matching the amount, time, and reference. Use the customer confirmation screen as a prompt only, and never trust a screenshot alone, since it may be old or edited. Release goods after your own record shows payment.',
+      },
+      {
+        question: 'What should I ask about fees and settlement?',
+        answer:
+          'Ask for per-transaction fees, minimum and monthly charges, refund costs, and settlement timing including weekends, all in writing. Fees vary by provider and change over time, so avoid budgeting from old articles. Compare total cost against your typical transaction size and likely customer usage.',
+      },
+      {
+        question: 'How do I protect my counter code from sticker swapping?',
+        answer:
+          'Mount the code in a frame or under a fixed clear cover, check it at opening time, and scan it yourself to confirm the payee name is yours. Feel for a raised sticker edge, and ask customers to verify your business name on their screen before they confirm payment.',
+      },
+      {
+        question: 'Do static QR codes expire or track who scans them?',
+        answer:
+          'A static code you generate yourself never expires and includes no scan tracking, because the information is stored inside the code itself. Provider payment codes follow the provider account rules, so they may stop working if the account closes. Remove old provider codes promptly when switching services.',
       },
     ]
-  ),
+  ), updatedAt: '2026-12-11' },
   art(
     'qr-payments-in-egypt',
     'QR Payments in Egypt: How They Work and How to Accept Them',

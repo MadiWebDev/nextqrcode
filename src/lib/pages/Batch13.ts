@@ -309,78 +309,95 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-code-for-sports-memorabilia',
     'QR Codes on Sports Memorabilia: Authentication Certificates and Chain of Custody',
     'qr code sports memorabilia authentication',
     'Use QR codes to link signed sports memorabilia to digital authentication certificates and ownership history.',
     'Business & Regional',
-    '5 min read',
+    '14 min read',
     '2026-11-15',
     `
-### 1. The Forgery Problem
+A signed shirt, a match-worn boot, or a ball from a famous game is only worth what a buyer believes about its history. That belief rests on paperwork: a certificate of authenticity, a hologram sticker, a serial number, and a record of who has owned the item. Paper gets lost, stickers get copied, and stories get embellished as items change hands. A QR code placed on the certificate, the display case, or a tamper-evident label can help by linking anyone who scans it to a registry record for that exact item. Used honestly, that makes checking faster and the chain of custody easier to follow. Used carelessly, it creates false confidence, because a printed code can be photocopied as easily as the certificate itself. This guide explains what a code can genuinely do for memorabilia, how to set up certificate and registry links step by step, and the safeguards that matter if you sell, collect, or authenticate signed and match-used items.
 
-Signed jerseys, balls, and photographs are frequently forged. A QR code on the certificate of authenticity links to a registry showing provenance, the authenticating company, and the chain of ownership.
+### 1. What a QR code can and cannot prove
 
-### 2. Holographic Certificate plus QR
+Start with the honest limit, because everything else follows from it. A QR code is a printed pattern that stores text or a web address. Anyone can copy it, photograph it, or print an identical one. Scanning a code therefore proves only that the code contains that address or text. It does not prove that the shirt is genuine, that the signature is real, or that the item in front of you is the one described. What a code can do is connect the physical item to a record held somewhere else: a registry page showing the serial number, photographs, a description, the date of signing, and the custody history. The strength of that system comes from the registry and the checking process, not from the code. If the registry is trustworthy, the serial number on the item matches the record, and the photographs match the item's details, a buyer has good evidence. If any of those links is weak, the code adds decoration rather than proof. Sellers who explain this clearly build more trust than sellers who claim a code guarantees authenticity.
 
-Many authentication companies pair a holographic sticker with a QR. The hologram provides visual tamper evidence; the QR links to the digital record. Both must be present for full confidence.
+### 2. How authentication certificates and registries work
 
-### 3. Blockchain Registry
+A typical setup has four parts. First, the item receives a unique serial number, ideally printed or engraved in a way that is hard to move, such as a numbered hologram label placed so removing it damages it. Second, the authenticator creates a registry record under that serial number, with photographs from several angles, close-ups of the signature and any distinctive marks, a description of the item, and notes on how it was obtained or witnessed. Third, the paper certificate carries the same serial number and a QR code linking to the registry record. Fourth, a buyer scans the code, checks that the serial number on the item matches the record, and compares the photographs with the item in hand. The code's job is speed and accuracy: it avoids typing a long address or serial number, which reduces mistakes and makes checking likely to happen at all. The registry's job is to be the source of truth. That means access to edit records must be restricted, changes should be logged, and the registry should still exist in ten years, which is a real consideration when choosing who runs it.
 
-Some platforms record each ownership transfer on a blockchain, creating an immutable history. The QR links to the public transaction record. The value is only as strong as the initial authentication.
+### 3. Step by step: create certificate codes with our tool
 
-### 4. Buyer Guidance
+Decide first what each code will contain. The most useful option is a link to the individual registry record for that item, so every certificate gets its own unique address. If you issue certificates in batches, our [bulk certificate QR generator](/bulk-certificate-qr-generator) is designed for making many certificate codes, and the certificate generator helps produce the certificates themselves. For a single item, paste the registry address into the [URL QR code generator](/url-qr-code-generator), check it carefully, and download a high quality file for print. For labelled collections or stock control, the [bulk asset tag QR generator](/bulk-asset-tag-qr-generator) suits numbered labels across many items. Our generators run in your browser, with no uploads and no account needed, so registry addresses and item details are not sent to us. The codes are static: they carry the address themselves, never expire, and include no scan tracking. That also means a printed code cannot be edited, so if a registry address changes, certificates must be reissued or the old address must keep redirecting to the new record. Test every code by scanning it and confirming it opens the correct item's record, not a similar one, before the certificate leaves your hands.
 
-Before purchasing, scan the QR to confirm the certificate is genuine, the player details match, and the ownership history is consistent. Any gap or mismatch is a red flag.
-    
+### 4. Serial numbers, photographs, and matching the item
 
-### Putting this into practice
+The checking process only works if the buyer can match three things: the serial number, the record, and the physical item. Print the serial number in human-readable form next to the code, so it can be checked even without a phone, and place the same number on the item's label. Registry photographs should show details that are hard to fake and easy to compare: the exact placement and shape of the signature, stitching, labels, wear, stains, or damage that make this item unique. A generic stock photo of a similar shirt is worse than useless, because it matches every copy. Record measurements, sizes, and any inscriptions word for word. When ownership changes, update the custody record with the date and, with permission, the new owner's name or a note that it was sold through a named auction or dealer. A visible, continuous chain of custody, from signing or match use through each sale, is what serious collectors pay for. Gaps do not automatically mean an item is fake, but they should be explained honestly rather than hidden. Encourage buyers to scan and compare before paying, and make that check free and public, because a registry that only members can view cannot reassure a new buyer.
 
-Start with the smallest real test you can run. Generate the code, print it at the exact size you plan to use, and scan it with two different phones in the lighting where it will live. Check that the destination page loads quickly on a mobile connection and that the call to action next to the code tells people what they will get. If anything feels slow or unclear, fix it before you print a full batch, because reprints cost more than a short test. Keep a note of the size, material, and placement that worked so the next batch starts from a proven setup.
+### 5. Tamper evidence and placement on the item
 
-### Common mistakes to avoid
+Where the code sits matters. A code only on a loose paper certificate can be paired with any item. Stronger setups put a numbered, tamper-evident label on the item itself, positioned so that removing it tears the label, leaves a mark, or damages the surface beneath, and place the matching code on both label and certificate. For framed shirts and display cases, a label across the seal of the case shows whether the case has been opened since framing. For balls, bats, and boots, choose a spot that does not harm value or obscure the signature, and record the label position in the registry photographs. Materials need to survive handling, light, and time. Use fade-resistant inks and durable label stock, avoid glossy finishes that reflect camera flashes, and keep strong contrast with a clear blank quiet zone around the code. Small labels are a trade-off: the smaller the code, the harder it scans, and the more any wear matters. Keep the encoded address as short as your registry allows, because shorter content makes a simpler pattern that scans at smaller sizes. Test labels after printing, after applying, and again after framing, since glass and lamination can add glare that prevents scanning.
 
-The most common mistakes are easy to avoid once you know them. Long payloads make modules tiny, low contrast makes edges hard to read, and text placed too close to the border eats the quiet zone the scanner needs. Covering a corner finder pattern with a logo or a sticker breaks detection entirely, and a code placed behind glare or on a curved surface fails even when the print is perfect. Review each of these points on a proof copy, and treat any failure as a reason to adjust the design rather than a reason to blame the scanner.
+### 6. Sizes, contrast, and print quality
 
-### Quick checklist
+Certificate codes are usually scanned at close range, so a code around 2 to 3 centimetres square on paper is comfortable, provided contrast is strong and print is sharp. Labels on items may need to be smaller, which makes short addresses, simple patterns, and high quality printing essential. Use black on white where possible. Team colours, gold foil, and codes printed over photographs all reduce reliability, however good they look. Leave the quiet zone, the empty margin of at least four modules, completely clear on all sides. Choose a higher error correction level for labels that may be scratched or handled, accepting a denser pattern in exchange for surviving minor damage. If you are unsure about size for a display case or exhibition panel that visitors scan from further away, our [QR size calculator](/qr-size-calculator) helps, and the printed QR tester lets you check the finished print. Keep master files and a record of which code belongs to which serial number, stored separately from the items, so a damaged certificate can be reissued accurately. Reissue should be noted in the registry, because two live certificates for one item is exactly the kind of duplication that enables fraud.
 
-- Keep the payload as short as practical so modules stay large.
-- Keep dark modules on a light background with strong contrast.
-- Leave a clear quiet zone on all four sides of the symbol.
-- Test the printed code at the real viewing distance and lighting.
-- Confirm the destination page loads fast on a phone.
-- Recheck the code after any change to the link, design, or placement.
+### 7. Concrete use cases: dealers, auctions, and collectors
 
-Codes that stay in circulation need occasional attention. Links change, pages move, and printed materials fade, so review each live code on a regular schedule and confirm it still opens the right destination. When a destination changes, update a dynamic code or reprint a static one on the same day, and remove old codes from circulation so nobody scans a dead link. Keep a simple register of where each code appears, what it points to, and when it was last tested, because a code nobody owns is a code nobody fixes.
+A dealer selling signed shirts can place a tamper-evident numbered label inside the frame seal, link the certificate code to the registry record with signing-session photographs, and invite buyers to scan and compare before purchase. An auction house can print a code in the catalogue and on the lot label so bidders open the full provenance record, condition report, and custody history on their phones during viewing, rather than relying on a short printed description. A private collector can use codes on storage boxes and display labels to link to their own inventory records, including purchase receipts, insurance valuations, and photographs, which helps enormously after a theft, a house move, or an insurance claim. Clubs and charities auctioning signed items for fundraising can link codes to a page explaining how the item was obtained, who witnessed the signing, and where the money goes, which reassures bidders who cannot inspect the item in person. In each case the code is doing the same modest job: getting the right record in front of the right person quickly. The trust comes from the quality and honesty of the record behind it.
 
-### Related tools and guides
+### 8. Common mistakes and how to fix them
 
-- For local payments, the [Pakistan payment QR](/pakistan-payment-qr) page explains the regional flow and what customers see.
-- The [regional payment QR](/regional-payment-qr) guide covers payment codes used across different markets.
-- The [pet tag QR](/pet-tag-qr) page covers codes that help a finder reach the owner.
-- The [bulk generator](/bulk-generator) builds many codes from a table when one-off generation would take too long.
-- Test every code with the [QR scanner](/qr-scanner) on more than one phone before you publish or print it.
-- The [UTM builder](/utm-builder) adds campaign parameters so scans show up separately in your analytics.
+The most damaging mistake is claiming the code itself authenticates the item. It does not, and buyers who discover that feel misled even if the item is genuine. Describe the system accurately: the code links to the registry record, and the buyer should match serial numbers and photographs. Second, using one generic code for every item, linking to a homepage or a general authenticity page. That proves nothing about the specific item and is easy to copy onto fakes. Each item needs its own record and its own code. Third, letting the registry lapse. If the website closes, every printed code points to a dead page and the certificates lose most of their value. Choose a registry with a long-term commitment, keep your own export of records, and use addresses you control where possible so they can be redirected. Fourth, poor photographs that do not show unique details. Fix that with close-ups taken before framing. Fifth, printing codes too small, in pale colours, or without a quiet zone, so buyers cannot scan them and stop trying. Sixth, failing to update custody when items are sold, which breaks the chain the system exists to show. Finally, ignoring duplicate scans or duplicate serial numbers appearing for sale. If the same serial number shows up in two places, investigate and note it in the record, because copied codes are a known route for selling fakes.
+
+### 9. Privacy, security, and buyer safety
+
+A registry record is public to anyone who scans the code, so decide carefully what it shows. Item details, photographs, and custody history help buyers, but owners' home addresses, full contact details, and storage locations should never appear. Names in the custody chain should be included only with permission, and many collectors prefer initials or a note that the item is in a private collection. On the security side, protect registry editing access with strong passwords and limited accounts, because whoever can edit records can manufacture provenance. A static QR code carries no scan tracking and collects nothing itself, but the registry website may log visits like any website, which sellers should not misrepresent as proof of anything. Buyers should also verify they have landed on the genuine registry domain, since a copied or replaced code could point to a look-alike site showing a fake record. Our [QR safety checker](/qr-safety-checker) helps inspect where a code leads before trusting it, and the [QR scanner](/qr-scanner) can read a code without immediately opening the link. If a deal depends on authenticity, independent expert opinion on the signature itself still matters, because no registry can rescue an item that was never genuine.
+
+### 10. Conclusion: a useful link, not a guarantee
+
+QR codes earn their place in memorabilia when they make honest checking effortless. A unique code on a tamper-evident label and certificate, linking to a well-kept registry record with a matching serial number, detailed photographs, and a continuous chain of custody, gives buyers real evidence to examine. The same code copied onto a fake proves nothing, which is why the record, the matching process, and the reputation of whoever maintains them carry the weight. If you issue certificates, start by creating accurate records and unique codes with the bulk certificate QR generator or the URL QR code generator, print them large and clear, and test every one. If you buy, scan, match the serial number, compare the photographs, and ask about any gaps before you pay. Treated that way, the code is a helpful bridge between an item and its history, and the history is what you are really buying. More guides on practical code use are in our [blog](/blog).
 `,
     [
       {
-        question: 'Does a QR on a certificate make it impossible to forge?',
+        question: 'Does a QR code prove sports memorabilia is authentic?',
         answer:
-          'No. A forger can create a fake QR linking to a fake website. Verify the domain matches the authentication company you trust.',
+          'No. A QR code only stores text or a web address and can be copied or reprinted by anyone. It can link to a registry record, but authenticity depends on that record, a matching serial number, detailed photographs, tamper evidence, and the reputation of whoever authenticated the item. Always compare the item with the record.',
       },
       {
-        question: 'Can I check ownership history via the QR?',
+        question: 'What should the registry record for an item contain?',
         answer:
-          'Yes, if the authenticator records transfers. A legitimate registry shows each recorded sale.',
+          'It should show the unique serial number, clear photographs including close-ups of the signature and distinctive marks, a full description with sizes and inscriptions, how the item was obtained or witnessed, and the chain of custody with dates. That detail lets a buyer match the physical item to the record before paying.',
       },
       {
-        question: 'How do I test a QR code before sharing it?',
+        question: 'Can a fake item use a copied QR code and certificate?',
         answer:
-          'Scan it with at least two different phones, in the lighting where it will be used, and confirm the destination opens correctly. Test the printed size too, since a code that works on screen can fail once printed small.',
+          'Yes, which is why the code alone proves nothing. A copied code opens the genuine item\'s record, so the defence is matching: the serial number on the item, the tamper-evident label, and the registry photographs must all agree with the item in hand. Duplicate serial numbers for sale are a warning sign.',
+      },
+      {
+        question: 'Where should the code be placed on memorabilia?',
+        answer:
+          'Put a numbered tamper-evident label on the item or across the display case seal, so removal leaves visible damage, and print the matching code and serial number on the certificate. Record the label position in registry photographs. Avoid covering the signature, and test scanning after framing because glass glare can block codes.',
+      },
+      {
+        question: 'What happens if the registry website closes down?',
+        answer:
+          'Printed codes would point to a dead page and certificates would lose much of their checking value, although a static code itself never expires. Reduce the risk by choosing a registry with long-term commitment, keeping your own export of records, and using web addresses you control so they can be redirected if needed.',
+      },
+      {
+        question: 'Should owners\' names appear in the chain of custody?',
+        answer:
+          'Only with permission. A custody history with dates, dealers, and auction sales helps buyers, but home addresses, contact details, and storage locations should never be public. Many collectors use initials or a private collection note. Anyone who scans the code can see whatever the registry page chooses to show.',
+      },
+      {
+        question: 'How big should a certificate QR code be?',
+        answer:
+          'Around 2 to 3 centimetres square on paper scans comfortably at close range, with black on white contrast and a clear blank quiet zone. Labels on items may be smaller, so keep the encoded address short for a simpler pattern, use durable matte materials, and test every printed code before it is issued.',
       },
     ]
-  ),
+  ), updatedAt: '2026-12-11' },
   art(
     'qr-code-for-music-releases',
     'QR Codes for Music Releases: Pre-Save Links, Merch Bundles, and Album Extras',
@@ -453,81 +470,95 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-code-for-government-services',
     'QR Codes for Government Services: Forms, Permits, and Public Information',
     'qr code government services forms',
     'How local and national government agencies use QR codes to simplify citizen access to services.',
     'Business & Regional',
-    '6 min read',
+    '14 min read',
     '2026-11-17',
     `
-### 1. Common Government Uses
+Public services fail people when the right form is hard to find. A resident stands in a council office, a clinic waiting room, or at a roadworks notice, needs a permit application, a benefits form, or clear information about a service change, and faces a long web address to type on a phone or a queue at a desk that is about to close. A well-placed QR code can take that person straight to the correct page on the official website. Done badly, though, public sector codes cause real harm: they exclude people without smartphones, they train residents to scan codes without checking where they lead, and they can be copied or replaced by fraudsters directing people to fake payment pages. This guide explains how government teams can use codes for forms, permits, and public information responsibly, how residents can verify a code leads to a genuine official site, and why every code needs an accessible offline alternative alongside it.
 
-* Permit and licence application forms linked from signage.
-* Tax payment QR codes on demand notices.
-* Public information at parks, heritage sites, and transport.
-* Feedback on public consultations.
+### 1. Where QR codes genuinely help public services
 
-### 2. Accessibility Requirements
+The strongest uses share one feature: a person is physically somewhere, and the next step is online. Posters in libraries, clinics, and community centres can link to the exact form for a service rather than a general homepage. Letters about permits, licences, inspections, or appointments can carry a code to the relevant renewal or booking page, saving residents from typing long reference addresses. Signs at roadworks, planning applications, park improvements, and building sites can link to the official notice, the consultation page, or the reporting form for problems. Recycling bins, bus stops, and public buildings can link to collection calendars, timetables, and opening hours. In each case the code shortens the journey from seeing a notice to acting on it. The code is not the service, and it should never be the only route. It is a signpost. Keeping that distinction clear protects both residents and the authority, because a signpost that is wrong, broken, or exclusive undermines trust in the service behind it. Start with services where residents already struggle to find the right page, and measure whether the code actually reduces calls and failed applications.
 
-Government digital services must meet accessibility standards. QR campaigns must include an accessible URL in text, and linked pages must meet WCAG 2.1 AA.
+### 2. Step by step: create an official service code
 
-### 3. Privacy and Data Minimisation
+Begin with the destination page, not the code. The page should be the specific form or information page on the official domain, readable on a phone, and stable enough that its address will not change next month. If the address is very long, use a short official address that redirects within the same government domain rather than a third-party shortening service, because residents need to see a domain they recognise. Then open our [URL QR code generator](/url-qr-code-generator), paste the full official address, and check it character by character with a second person, since a single wrong letter on a printed poster is expensive to fix. Download a high quality file, keep contrast strong, and print a proof at final size. Scan the proof with several phones, on mobile data, and confirm it opens the correct page without needing an app or a login for public information. Our generators run in the visitor's browser, with no uploads and no account needed, so internal addresses and draft links are not sent to us. The resulting static code never expires and carries no scan tracking, but it also cannot be edited. If the page moves, the old address must redirect, or every printed code must be replaced, so choose stable addresses from the start and record where each code is displayed.
 
-Government services handle sensitive citizen data. Linked forms must only collect data the agency is legally authorised to collect, store it securely, and comply with applicable data protection law.
+### 3. Forms and permits: design the whole journey
 
-### 4. Multi-Language
+A code that opens a form is only useful if the form can be completed on a phone, saved partway through, and understood by someone under stress. Many residents scan a code because they are away from a computer, so a form that demands long typed answers, large document uploads, or a desktop-only payment step will fail them. Test the full journey on a mid-range phone with a slow connection: scan, read the guidance, complete the form, upload evidence if required, pay if there is a fee, and receive confirmation. State clearly, on the poster and at the top of the page, what the form is for, who should use it, what documents are needed, any fee, and how long it takes. For permits and licences, show eligibility and deadlines before asking for personal details, so people do not hand over information for a service they cannot use. Give a reference number and a way to check progress that does not depend on keeping the original letter. If a service legally requires identity checks or sensitive documents, explain why, on the official page itself, and offer the in-person or postal route for people who cannot or will not submit them online. Convenience must never quietly become compulsion.
 
-Citizens may not speak the primary national language. Offer language selection prominently on landing pages and at minimum in the most spoken local languages.
-    
+### 4. Accessibility and offline alternatives are not optional
 
-### Putting this into practice
+Not everyone has a smartphone, mobile data, steady hands, or the vision to aim a camera at a small code. Some residents share a phone, some have older devices, and some simply do not trust codes. Public services have a duty to remain reachable for all of them. Every printed code should sit alongside a short, readable web address that can be typed, a phone number with opening hours, and a note on where to get the paper form or in-person help. Large print versions of key notices should be available, and staff in libraries and service centres should be able to help someone complete the form on a public computer. Placement matters for accessibility too: codes should be at a reachable height, not behind glass at head height or near the floor, with enough space for a wheelchair user to approach and scan. The destination page must work with screen readers, keyboard navigation, and text enlargement, and it should be written in plain language, with translations where the local population needs them. Test with real residents, including older people and people with disabilities, before rolling a code out across a whole district. A code that only works for confident smartphone users is not a public service improvement, it is a filter.
 
-Start with the smallest real test you can run. Generate the code, print it at the exact size you plan to use, and scan it with two different phones in the lighting where it will live. Check that the destination page loads quickly on a mobile connection and that the call to action next to the code tells people what they will get. If anything feels slow or unclear, fix it before you print a full batch, because reprints cost more than a short test. Keep a note of the size, material, and placement that worked so the next batch starts from a proven setup.
+### 5. Official-domain verification: teaching residents to check
 
-### Common mistakes to avoid
+Fraudsters exploit trust in official-looking notices. A fake sticker placed over a genuine code on a parking sign, a benefits poster, or a permit notice can send residents to a look-alike page that asks for card details or personal information. Government teams should design against this and teach residents a simple check. Print the official domain in plain text next to every code, for example with wording such as: This code goes to our official website. Check the address matches before entering any details. Use one consistent official domain for services so residents learn to recognise it, and avoid third-party short links that hide the destination. Inspect public codes regularly for stickers placed over them, especially on payment-related signs, and make reporting a suspicious code easy. Residents, for your part: after scanning, read the address in the browser before typing anything. Be wary of domains that add extra words, swap letters, or use a different ending from the official site you know. If a page asks for payment or sensitive details in a way that feels rushed or unusual, stop, close it, and reach the service through the address or phone number on official letters you already trust. Our [QR safety checker](/qr-safety-checker) can help inspect where a code leads, and the [QR scanner](/qr-scanner) can read a code so you can see the address before opening it.
 
-The most common mistakes are easy to avoid once you know them. Long payloads make modules tiny, low contrast makes edges hard to read, and text placed too close to the border eats the quiet zone the scanner needs. Covering a corner finder pattern with a logo or a sticker breaks detection entirely, and a code placed behind glare or on a curved surface fails even when the print is perfect. Review each of these points on a proof copy, and treat any failure as a reason to adjust the design rather than a reason to blame the scanner.
+### 6. Never collect sensitive data through unofficial codes
 
-### Quick checklist
+A clear rule protects everyone: sensitive personal data, identity documents, bank details, and payments should only ever be entered on the official website reached through a verified address, or given through established official channels. No resident should be asked to enter such information on a page reached from a code on an unofficial poster, a social media post, a text message from an unknown number, or a sticker that looks added later. Government teams should never distribute codes through channels they do not control, and should say publicly which channels they do use, so residents can spot imitations. Avoid codes that open messaging apps for official transactions. A code linking to a chat service may be fine for general enquiries in some contexts, but permits, payments, and personal cases belong in systems with proper records, access controls, and audit trails. If a service genuinely offers a messaging route, publish that fact on the official website so residents can verify it. Staff should also be trained never to ask residents to scan a personal phone code to make a payment. Clear boundaries, repeated consistently, are what make the genuine codes trustworthy enough to use.
 
-- Keep the payload as short as practical so modules stay large.
-- Keep dark modules on a light background with strong contrast.
-- Leave a clear quiet zone on all four sides of the symbol.
-- Test the printed code at the real viewing distance and lighting.
-- Confirm the destination page loads fast on a phone.
-- Recheck the code after any change to the link, design, or placement.
+### 7. Sizes, contrast, materials, and placement
 
-Codes that stay in circulation need occasional attention. Links change, pages move, and printed materials fade, so review each live code on a regular schedule and confirm it still opens the right destination. When a destination changes, update a dynamic code or reprint a static one on the same day, and remove old codes from circulation so nobody scans a dead link. Keep a simple register of where each code appears, what it points to, and when it was last tested, because a code nobody owns is a code nobody fixes.
+Public notices live hard lives: rain, sunlight, fading, vandalism, and months on a wall. Print codes large enough for the scanning distance. A poster read at arm's length needs a code of at least 3 centimetres square, while a sign across a pavement or in a bus shelter needs to be far bigger, roughly one tenth of the distance from which people will scan. Use black on white, matte finishes to cut glare, and a clear quiet zone, the empty margin of at least four modules, on all sides. Never print a code over a photograph, a coloured background, or a curved surface. Choose a higher error correction level for outdoor signs so minor scratches and dirt do not make the code unreadable, accepting a denser pattern in return. Weatherproof materials, lamination with a matte finish, or printed metal and plastic signs last longer than paper in a plastic sleeve, which traps condensation and reflections. Our [QR size calculator](/qr-size-calculator) helps with sizing, the [QR placement guide](/qr-placement-guide) covers positioning, and the [printed QR tester](/printed-qr-tester) checks the finished sign. Re-scan installed signs after fitting and at intervals afterwards, because a code that worked in the office may fail behind scratched Perspex in bright sun.
 
-### Related tools and guides
+### 8. Concrete use cases that work well
 
-- For local payments, the [Pakistan payment QR](/pakistan-payment-qr) page explains the regional flow and what customers see.
-- The [regional payment QR](/regional-payment-qr) guide covers payment codes used across different markets.
-- The [bulk generator](/bulk-generator) builds many codes from a table when one-off generation would take too long.
-- Test every code with the [QR scanner](/qr-scanner) on more than one phone before you publish or print it.
-- The [UTM builder](/utm-builder) adds campaign parameters so scans show up separately in your analytics.
-- The [blog](/blog) collects more guides on sizing, printing, security, and payments for QR codes.
+A planning notice fixed to a lamppost can link directly to the application details and comment form, with the reference number printed beside the code for people who prefer to type it. A library poster for a new benefits advice service can link to booking for an appointment, with the phone number in large print underneath. A roadworks sign can link to the official page showing dates, diversions, and a form to report problems, updated as work progresses, while the printed sign itself stays unchanged because the page behind it is maintained. Letters about permit renewals can carry a code to the renewal page, with the deadline and fee stated in the letter so residents know what to expect before scanning. Recycling and waste calendars on bins or in communal areas can link to collection dates for that street. Public health clinics can link waiting-room posters to vaccination information and booking, in the languages the community uses. In every case, success looks the same: the resident reaches the correct official page in one scan, understands the next step, and still has a phone or paper route if scanning is not possible for them.
+
+### 9. Common mistakes and how to fix them
+
+The most common mistake is linking to a homepage and expecting residents to find the form themselves. Link to the exact page. Second, using a third-party link shortener, which hides the official domain and teaches residents to trust opaque addresses, the opposite of the safety habit they need. Use short addresses on the official domain instead. Third, printing codes too small, in pale colours, behind reflective covers, or too high to reach. Test at final size, in place, with real phones. Fourth, launching codes without an offline alternative, which excludes residents and can breach accessibility duties. Always print the address, phone number, and paper route. Fifth, letting destination pages move without redirects, so printed codes lead to error pages and residents conclude the service itself is broken. Keep a register of codes, locations, and destinations, and check them when websites change. Sixth, collecting more personal data than the service needs, or asking for it before explaining eligibility. Collect the minimum, explain why, and state how it will be used. Seventh, forgetting maintenance: faded, damaged, or sticker-covered codes left in place damage trust. Inspect, clean, and replace them on a schedule, and remove codes for services that have ended rather than leaving dead signposts around the community.
+
+### 10. Privacy, measurement, and honest limits
+
+Be precise about what a code does. A static QR code contains an address, never expires, and carries no scan tracking of its own. When a resident scans it and opens the official page, that website may log the visit, and any form collects the information the resident enters, under the authority's normal privacy notice. Do not claim codes are anonymous if the destination page uses analytics or requires an account, and do not claim a code proves a notice is genuine, because codes can be copied. Measurement needs the same honesty. Since static codes have no built-in tracking, teams sometimes add campaign parameters to the address to count arrivals from a poster. That can be legitimate for understanding whether a notice works, but it should be disclosed in privacy information, kept to aggregate counts, and never used to profile individuals seeking essential services. Judge success by completed applications, reduced failed journeys, and resident feedback, not by raw scan counts, which say nothing about whether anyone got the help they needed. Used with stable official addresses, accessible alternatives, regular inspection, and clear safety guidance, codes are a modest, useful signpost. Create them carefully with the [URL QR code generator](/url-qr-code-generator), test them in place, and keep the human routes open. More practical guidance is in our blog.
 `,
     [
       {
-        question: 'Can a government fine be paid via QR?',
+        question: 'How can I check a government QR code is genuine?',
         answer:
-          'Yes. Many tax authorities and traffic enforcement agencies provide a QR on the notice linking to the online payment portal.',
+          'Scan it, then read the web address in your browser before entering anything. It should match the official domain printed beside the code and used on official letters. Be wary of extra words, swapped letters, or a different domain ending. If unsure, stop and reach the service through a trusted address or phone number instead.',
       },
       {
-        question: 'Are government QR campaigns required to meet accessibility standards?',
+        question: 'Should I enter personal or payment details after scanning a code?',
         answer:
-          'Yes. In most jurisdictions, government digital services are subject to accessibility legislation and must not exclude any citizen group.',
+          'Only on the verified official website, reached through an address you have checked, and only when the service genuinely requires it. Never enter sensitive details or pay through a code on an unofficial poster, an unknown text message, or a sticker that looks added over an original sign. Use official channels you already trust.',
       },
       {
-        question: 'How do I test a QR code before sharing it?',
+        question: 'What if I do not have a smartphone or cannot scan codes?',
         answer:
-          'Scan it with at least two different phones, in the lighting where it will be used, and confirm the destination opens correctly. Test the printed size too, since a code that works on screen can fail once printed small.',
+          'You should still be able to use the service. Notices should print a short web address, a phone number, and where to get paper forms or in-person help, such as a library or service centre. A QR code must be an extra signpost, never the only route to a public service.',
+      },
+      {
+        question: 'Can a printed government QR code be updated later?',
+        answer:
+          'No. A static code contains the address itself, never expires, and cannot be edited after printing. Authorities should choose stable official addresses and redirect old addresses if pages move. If a destination changes without a redirect, every printed poster, letter, and sign carrying that code must be replaced and tested again.',
+      },
+      {
+        question: 'Does scanning a government QR code track me?',
+        answer:
+          'The static code itself carries no scan tracking and collects nothing. Opening the official page is a normal website visit, which the site may log, and a form collects what you enter under its privacy notice. Authorities should explain any analytics honestly rather than claiming scanning is completely anonymous.',
+      },
+      {
+        question: 'How big should QR codes be on public signs?',
+        answer:
+          'At least 3 centimetres square for a poster scanned at arm\'s length, and much larger for signs scanned from further away, roughly one tenth of the scanning distance. Use black on white, a matte finish, a clear blank quiet zone, weatherproof materials outdoors, and test the installed sign with real phones in daylight.',
+      },
+      {
+        question: 'Why do official codes avoid link shorteners?',
+        answer:
+          'Shortened third-party links hide the destination, so residents cannot check they are on the official domain, and they teach people to trust opaque addresses that fraudsters also use. A short address on the official government domain keeps the destination recognisable while still making the code simple enough to scan reliably.',
       },
     ]
-  ),
+  ), updatedAt: '2026-12-11' },
   art(
     'qr-code-best-practices-summary',
     'QR Code Best Practices: The Complete Checklist for Any Deployment',
