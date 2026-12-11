@@ -7,14 +7,16 @@ import type { ArticleMeta } from './articles';
 export const ARTICLE_META: ArticleMeta[] = [
  {
   "slug": "how-qr-codes-work",
-  "title": "How QR Codes Work: The Complete Technical & Mathematical Guide",
+  "title": "How QR Codes Work: The Complete Guide to Encoding, Scanning, Design and Security",
   "primaryKeyword": "how do qr codes work",
-  "description": "An in-depth technical analysis of QR code architecture: Reed-Solomon error correction, finder patterns, timing tracks, and data masking algorithms.",
-  "author": "CodexEngr, QR Systems Engineer",
+  "description": "How QR codes work: modules, encoding, error correction, scanning, design, security and testing — a complete practical guide with worked examples.",
+  "author": "QR Studio Editorial Team",
   "publishedAt": "2026-03-15",
-  "updatedAt": "2026-10-01",
-  "readTime": "9 min read",
-  "category": "Fundamentals"
+  "updatedAt": "2026-12-11",
+  "readTime": "52 min read",
+  "category": "Fundamentals",
+  "metaTitle": "How QR Codes Work: Encoding, Scanning and Design",
+  "metaDescription": "How QR codes work: modules, encoding, error correction, scanning, design, security and testing — a complete practical guide with worked examples."
  },
  {
   "slug": "qr-code-sizes-for-printing",
