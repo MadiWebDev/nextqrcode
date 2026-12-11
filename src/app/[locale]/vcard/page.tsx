@@ -7,8 +7,7 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import VcardLandingPage from '@/app/vcard-qr-code-generator/page';
-import { localizedLanguages } from '@/i18n/metadata';
-import { siteConfig } from '@/config/site';
+import { localizedRouteMetadata } from '@/i18n/metadata';
 import { AdSlot } from '@/components/AdSlot';
 
 export async function generateMetadata({
@@ -22,10 +21,7 @@ export async function generateMetadata({
     title: 'Free vCard QR Code Generator — Digital Business Card',
     description:
       "Create a vCard QR code that saves your full contact details directly into the scanner's address book. Replace paper business cards with a stylish, sustainable digital alternative.",
-    alternates: {
-      canonical: `${siteConfig.url}/${locale}/vcard`,
-      languages: localizedLanguages('/vcard-qr-code-generator', '/vcard'),
-    },
+    ...localizedRouteMetadata(locale, 'vcard'),
   };
 }
 

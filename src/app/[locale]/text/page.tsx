@@ -9,8 +9,7 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { LandingGenerator } from '@/components/LandingGenerator';
-import { localizedLanguages } from '@/i18n/metadata';
-import { siteConfig } from '@/config/site';
+import { localizedRouteMetadata } from '@/i18n/metadata';
 import { AdSlot } from '@/components/AdSlot';
 
 export async function generateMetadata({
@@ -24,10 +23,7 @@ export async function generateMetadata({
     title: 'Free Text QR Code Generator — Encode Any Text Instantly',
     description:
       'Turn plain text, notes, or messages into a scannable QR code in seconds. 100% client-side, no sign-up. Download in PNG, SVG, or PDF format for free.',
-    alternates: {
-      canonical: `${siteConfig.url}/${locale}/text`,
-      languages: localizedLanguages('/', '/text'),
-    },
+    ...localizedRouteMetadata(locale, 'text'),
   };
 }
 

@@ -8,9 +8,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { HomePageContent } from '@/components/home/HomePage';
-import { localizedLanguages } from '@/i18n/metadata';
-import { defaultLocale } from '@/i18n/routing';
-import { siteConfig } from '@/config/site';
+import { localizedRouteMetadata } from '@/i18n/metadata';
 import { AdSlot } from '@/components/AdSlot';
 
 export async function generateMetadata({
@@ -24,10 +22,7 @@ export async function generateMetadata({
   return {
     title: t('title'),
     description: t('description'),
-    alternates: {
-      canonical: locale === defaultLocale ? siteConfig.url : `${siteConfig.url}/${locale}`,
-      languages: localizedLanguages('/', '/'),
-    },
+    ...localizedRouteMetadata(locale, 'home'),
   };
 }
 
