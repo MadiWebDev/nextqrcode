@@ -179,9 +179,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "description": "Ensure digital business cards import seamlessly into Apple Contacts and Google Contacts without field truncation or encoding errors.",
   "author": "CodexEngr, QR Systems Engineer",
   "publishedAt": "2026-06-12",
-  "updatedAt": "2026-10-01",
-  "readTime": "8 min read",
-  "category": "Fundamentals"
+  "updatedAt": "2026-12-11",
+  "readTime": "15 min read",
+  "category": "Fundamentals",
+  "metaTitle": "vCard QR Codes: 3.0 vs 4.0 on iOS and Android",
+  "metaDescription": "Why vCard QR codes break on iPhone or Android, how versions 3.0 and 4.0 differ, and how to test a contact card that imports cleanly everywhere."
  },
  {
   "slug": "choosing-dpi-for-large-format-qr-banners",
@@ -1278,9 +1280,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "description": "Use QR codes on cosmetic packaging for EU Product Information File links, how-to videos, and end-of-life guidance.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2026-10-17",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
-  "category": "Business & Regional"
+  "updatedAt": "2026-12-11",
+  "readTime": "15 min read",
+  "category": "Business & Regional",
+  "metaTitle": "QR Codes on Cosmetics and Beauty Products",
+  "metaDescription": "Use QR codes on cosmetics for ingredients, tutorials, shade help and recycling guidance, while keeping required label information on the pack."
  },
  {
   "slug": "qr-code-for-retail-price-tags",
@@ -1599,9 +1603,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "description": "Use QR codes to link signed sports memorabilia to digital authentication certificates and ownership history.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2026-11-15",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
-  "category": "Business & Regional"
+  "updatedAt": "2026-12-11",
+  "readTime": "14 min read",
+  "category": "Business & Regional",
+  "metaTitle": "QR Codes on Sports Memorabilia | Authentication",
+  "metaDescription": "Link memorabilia to authentication certificates and chain-of-custody records with QR codes, and understand what a code can and cannot prove."
  },
  {
   "slug": "qr-code-for-music-releases",
@@ -1621,9 +1627,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "description": "How local and national government agencies use QR codes to simplify citizen access to services.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2026-11-17",
-  "updatedAt": "2026-10-05",
-  "readTime": "6 min read",
-  "category": "Business & Regional"
+  "updatedAt": "2026-12-11",
+  "readTime": "14 min read",
+  "category": "Business & Regional",
+  "metaTitle": "QR Codes for Government Services | Forms Guide",
+  "metaDescription": "Use QR codes for government forms, permits, and public information safely, with official-domain checks, accessibility, and offline alternatives."
  },
  {
   "slug": "qr-code-best-practices-summary",
@@ -2498,9 +2506,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "description": "Use QR codes in grooming salons for appointment management, style reference images, and post-groom care.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-02-04",
-  "updatedAt": "2026-10-05",
-  "readTime": "4 min read",
-  "category": "Business & Regional"
+  "updatedAt": "2026-12-11",
+  "readTime": "14 min read",
+  "category": "Business & Regional",
+  "metaTitle": "QR Codes for Pet Grooming Salons | Booking Guide",
+  "metaDescription": "Use QR codes in your grooming salon for appointment booking, style photos, and aftercare advice. Sizes, placement, and mistakes to avoid."
  },
  {
   "slug": "qr-code-for-cycling-routes",
@@ -2564,9 +2574,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "description": "Label fabric rolls with QR codes for quality records, buyer allocation, and fibre traceability.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-02-10",
-  "updatedAt": "2026-10-05",
-  "readTime": "6 min read",
-  "category": "Business & Regional"
+  "updatedAt": "2026-12-11",
+  "readTime": "14 min read",
+  "category": "Business & Regional",
+  "metaTitle": "QR Codes in Textile Mills: Rolls and Traceability",
+  "metaDescription": "How textile mills use QR codes on fabric rolls for quality control, stock tracking and buyer traceability, with label, size and testing guidance."
  },
  {
   "slug": "qr-code-for-cycle-hire-schemes",
@@ -3206,9 +3218,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "description": "Use QR codes in bowling centres for cashless booking, equipment hire, and live scorecard access.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-04-09",
-  "updatedAt": "2026-10-05",
-  "readTime": "4 min read",
-  "category": "Business & Regional"
+  "updatedAt": "2026-12-11",
+  "readTime": "14 min read",
+  "category": "Business & Regional",
+  "metaTitle": "QR Codes in Bowling Alleys: Booking and Scorecards",
+  "metaDescription": "How bowling alleys use QR codes for lane booking, shoe hire, food ordering and digital scorecards, with placement, size and privacy guidance."
  },
  {
   "slug": "qr-code-for-community-health-screening",
@@ -3701,9 +3715,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "description": "Use QR codes in corporate training materials for direct course access, compliance tracking, and manager reporting.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-05-24",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
-  "category": "Business & Regional"
+  "updatedAt": "2026-12-11",
+  "readTime": "14 min read",
+  "category": "Business & Regional",
+  "metaTitle": "QR Codes for Corporate Training and Compliance",
+  "metaDescription": "Use QR codes to enrol staff in training, reach compliance courses and support manager follow-up, with records kept safely in your LMS."
  },
  {
   "slug": "qr-code-for-construction-permits",
@@ -5183,9 +5199,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "description": "Use QR codes to supercharge nonprofit fundraising campaigns, donation drives, and volunteer recruitment with real-world placement strategies.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-02-01",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
-  "category": "Business & Regional"
+  "updatedAt": "2026-12-11",
+  "readTime": "14 min read",
+  "category": "Business & Regional",
+  "metaTitle": "QR Codes for Nonprofit Fundraising and Donations",
+  "metaDescription": "Use QR codes for nonprofit donations, fundraising drives and volunteer sign-ups, with secure payment pages and checks against sticker fraud."
  },
  {
   "slug": "qr-code-for-trade-shows-exhibitions",
@@ -6857,9 +6875,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "description": "What a merchant in New Zealand needs to accept QR payments: provider choice, printed codes, confirmations, and common pitfalls.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-01-13",
-  "updatedAt": "2026-10-05",
-  "readTime": "7 min read",
-  "category": "Business & Regional"
+  "updatedAt": "2026-12-11",
+  "readTime": "13 min read",
+  "category": "Business & Regional",
+  "metaTitle": "QR Payments in New Zealand: Merchant Guide",
+  "metaDescription": "How QR payments in New Zealand work without a single national scheme, why providers issue merchant codes, and how to confirm payments safely."
  },
  {
   "slug": "qr-payments-in-egypt",
@@ -6912,9 +6932,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "description": "Set up QR payments in South Africa with confidence, from your first merchant code to a reliable daily confirmation routine.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-01-15",
-  "updatedAt": "2026-10-05",
-  "readTime": "6 min read",
-  "category": "Business & Regional"
+  "updatedAt": "2026-12-11",
+  "readTime": "13 min read",
+  "category": "Business & Regional",
+  "metaTitle": "QR Payments in South Africa: Merchant Guide",
+  "metaDescription": "How QR payments in South Africa work, why your bank or provider issues the merchant code, and how to display, confirm, and protect payments safely."
  },
  {
   "slug": "qr-payments-in-ethiopia",
