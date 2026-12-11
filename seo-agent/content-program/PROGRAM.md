@@ -236,3 +236,37 @@ page weight, and whether the guide earns engagement/links. Scale only to a
 small number of broad pillar topics with enough unique material; do not apply
 10,000 words to every page or let length replace the 2,200–2,425-word batch
 standard without evidence.
+
+## 7. Batch 3 — next 12 IMPROVE rewrites (DONE, gated, staged 2026-12-11)
+
+11 blog articles + 1 glossary entry rewritten to the standard (2,467–2,839
+words, FAQs 3–4 → 7, meta title <60 / description <155 via `META_OVERRIDES`;
+glossary meta derived from shortened shortDefinition, 130 chars). Slug,
+category and publishedAt preserved; `updatedAt` set to 2026-12-11 per article
+(batch-file entries use an `{ ...art(...), updatedAt }` override so the
+corpus-wide helper constant is not falsely advanced for untouched articles).
+Boilerplate tail dropped from all 11 articles. Payment articles (South
+Africa, New Zealand, UPI intent) keep the honest framing: merchant codes are
+provider-issued, verify on the payer screen and in your own settlement
+record, sticker-swap fraud covered, no invented fees or statistics.
+
+| Slug | Before | After | FAQs |
+|---|---:|---:|---:|
+| vcard-standard-compatibility-ios-android | 752 | 2,839 | 3→7 |
+| qr-code-for-textile-mills | 716 | 2,605 | 3→7 |
+| qr-code-for-bowling-alleys | 718 | 2,715 | 3→7 |
+| glossary/upi-intent | 615 | 2,547 | 4→7 |
+| qr-code-for-cosmetics-and-beauty-products | 710 | 2,826 | 3→7 |
+| qr-code-for-corporate-training | 712 | 2,614 | 3→7 |
+| qr-payments-in-south-africa | 1,366 | 2,467 | 3→7 |
+| qr-code-for-nonprofit-fundraising | 786 | 2,716 | 3→7 |
+| qr-code-for-pet-grooming | 734 | 2,639 | 3→7 |
+| qr-code-for-sports-memorabilia | 722 | 2,623 | 3→7 |
+| qr-code-for-government-services | 711 | 2,734 | 3→7 |
+| qr-payments-in-new-zealand | 1,365 | 2,496 | 3→7 |
+
+Programme state: 34 of 144 IMPROVE rewrites landed-or-staged (Batches 1–3);
+QUEUE.csv now 2,024 rows (batches 4–172). Entire-application tier map:
+`~/workspace/seo-push/entire-app-content-map.md`. Staged at
+`~/workspace/seo-push/content-batch3/`; not pushed (owner tap required),
+not live until owner deploys.

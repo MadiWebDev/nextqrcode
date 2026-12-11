@@ -81,7 +81,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "vcard-standard-compatibility-ios-android",
   "publishedAt": "2026-06-12",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "choosing-dpi-for-large-format-qr-banners",
@@ -576,7 +576,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-cosmetics-and-beauty-products",
   "publishedAt": "2026-10-17",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-for-retail-price-tags",
@@ -721,7 +721,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-sports-memorabilia",
   "publishedAt": "2026-11-15",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-for-music-releases",
@@ -731,7 +731,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-government-services",
   "publishedAt": "2026-11-17",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-best-practices-summary",
@@ -1126,7 +1126,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-pet-grooming",
   "publishedAt": "2027-02-04",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-for-cycling-routes",
@@ -1156,7 +1156,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-textile-mills",
   "publishedAt": "2027-02-10",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-for-cycle-hire-schemes",
@@ -1446,7 +1446,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-bowling-alleys",
   "publishedAt": "2027-04-09",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-for-community-health-screening",
@@ -1671,7 +1671,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-corporate-training",
   "publishedAt": "2027-05-24",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-for-construction-permits",
@@ -2341,7 +2341,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-nonprofit-fundraising",
   "publishedAt": "2027-02-01",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-for-trade-shows-exhibitions",
@@ -3101,7 +3101,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-payments-in-new-zealand",
   "publishedAt": "2027-01-13",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-payments-in-egypt",
@@ -3126,7 +3126,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-payments-in-south-africa",
   "publishedAt": "2027-01-15",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-payments-in-ethiopia",
