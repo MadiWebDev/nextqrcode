@@ -197,3 +197,42 @@ production build — see §5 · serve spot-check — see §5.
 6. Stage each batch under `~/workspace/seo-push/content-batch<N>/` with a
    NUL-delimited manifest (trailing NUL). **Never push** — pushes are the
    parent agent's step, on the owner's tap.
+
+## 7. One-page 10,000-word pilot — /blog/how-qr-codes-work (2026-12-11, staged, not pushed)
+
+Owner-approved pilot instead of applying very long content site-wide. The
+existing KEEP-INDEX-READY article was upgraded in place (slug, category,
+primary keyword, and publishedAt preserved; updatedAt 2026-12-11): **1,049 →
+10,335 visible words** (9,491 body + 844 FAQ words; conservative count on the
+loaded `content + faqs`, Markdown syntax/link destinations stripped), 16
+sections, 9 tables, 12 FAQs, meta title 48 chars, meta description 145 chars,
+read time 52 minutes. Its QUEUE.csv verify-and-strengthen row was removed;
+Batch 3 and all other queued rows were not altered.
+
+Architecture: metadata stays in `articles-seed.ts`; the 69,440-byte body/FAQ
+module is lazy-loaded only for this article (seed shrank by 6,913 bytes;
+generated metadata grew by 252 bytes). The blog renderer is now a safe general
+Markdown renderer for the whole article corpus, not a pilot special case:
+corpus audit rendered all 1,591 articles with 11,015 source Markdown links →
+11,015 rendered links and **0 literal Markdown links**, plus 166 tables → 166
+rendered tables and 0 literal separators. Long articles get an accessible
+table of contents; tables/code use mobile overflow wrappers.
+
+Gates: focused renderer/long-form tests 14/14; `tsc --noEmit` clean; full
+vitest 614/614; production build exit 0 at 2,359/2,359 pages; corpus remains
+1,591 articles / 1,591 unique slugs / order unchanged / only pilot metadata
+changed. Production serve check: pilot HTTP 200, 16/16 TOC anchors resolve,
+9 tables, 0 literal Markdown links/separators, TechArticle + 12-question
+FAQPage schema, correct canonical/meta; Batch 1, Batch 2, and seed-article
+samples also returned 200 with 0 literal links. Staged under
+`~/workspace/seo-push/content-pilot-10000/` (12 files, 2 NUL manifests = 2 push
+taps if approved). **Not pushed and not live.**
+
+Decision criteria before scaling: after owner-approved push/deploy, compare
+indexing, impressions, clicks, and average position against the queued
+baseline (0 clicks, 27 impressions, position 31.22 in the 2026-11-23 export)
+over a sufficient Search Console window; check Worker startup/deploy health,
+page weight, and whether the guide earns engagement/links. Scale only to a
+small number of broad pillar topics with enough unique material; do not apply
+10,000 words to every page or let length replace the 2,200–2,425-word batch
+standard without evidence.

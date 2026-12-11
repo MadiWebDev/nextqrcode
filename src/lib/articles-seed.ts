@@ -13,92 +13,21 @@ import type { Article } from './articles';
 export const ARTICLES: Article[] = [
   {
     slug: 'how-qr-codes-work',
-    title: 'How QR Codes Work: The Complete Technical & Mathematical Guide',
+    title: 'How QR Codes Work: The Complete Guide to Encoding, Scanning, Design and Security',
     primaryKeyword: 'how do qr codes work',
     description:
-      'An in-depth technical analysis of QR code architecture: Reed-Solomon error correction, finder patterns, timing tracks, and data masking algorithms.',
-    author: 'CodexEngr, QR Systems Engineer',
+      'How QR codes work: modules, encoding, error correction, scanning, design, security and testing — a complete practical guide with worked examples.',
+    author: 'QR Studio Editorial Team',
     publishedAt: '2026-03-15',
-    updatedAt: '2026-10-01',
-    readTime: '9 min read',
+    updatedAt: '2026-12-11',
+    readTime: '52 min read',
     category: 'Fundamentals',
-    content: `
-### 1. The Anatomy of a Two-Dimensional Matrix Symbol
-
-Quick Response (QR) codes, invented in 1994 by Masahiro Hara at Denso Wave, are two-dimensional matrix symbologies standardized under ISO/IEC 18004. Unlike traditional one-dimensional barcodes that represent data through variable-width parallel lines along a single horizontal axis, QR codes encode information across both horizontal and vertical axes. This orthogonal architecture expands data density exponentially: a standard Version 40 QR code can store up to 7,089 numeric characters, 4,296 alphanumeric characters, or 2,953 binary bytes within a 177x177 module grid.
-
-The physical structure of every standard Model 2 QR code is governed by five mandatory functional regions:
-
-* **Finder Patterns (Position Detection Markers):** Three identical concentric square structures situated at the top-left, top-right, and bottom-left corners. Each finder pattern adheres to a strict 1:1:3:1:1 module ratio (1 dark module, 1 light module, 3 dark modules, 1 light module, 1 dark module). Optical scanners identify these geometric anchors in 360-degree space to calculate the symbol's orientation, scale, and affine transform distortion without requiring a level scanning angle.
-* **Separators:** Single-module-wide white margins immediately surrounding each finder pattern. These isolate the finder patterns from adjacent data modules, preventing optical decoders from misinterpreting arbitrary bit arrangements as additional orientation markers.
-* **Timing Patterns:** Alternating dark and light module tracks connecting the inner boundaries of the finder patterns along row 6 and column 6. The timing tracks establish the precise physical pitch and grid coordinate system of the matrix, enabling software algorithms to determine the symbol's version (from Version 1 at 21x21 modules up to Version 40 at 177x177 modules).
-* **Alignment Patterns:** Nested square markers (5x5 modules with a central 1x1 black dot) integrated into all symbols of Version 2 (25x25) and above. As QR codes increase in physical dimensions or surface curvature, alignment patterns allow decoders to correct for non-linear perspective warping, barrel distortion, and substrate flex.
-* **Quiet Zone:** An unprinted, high-contrast margin measuring at least 4 modules in width on all four external borders. The quiet zone guarantees that ambient textures, typography, and packaging graphics do not corrupt the edge binarization process.
-
-### 2. Encoding Modes and Bit Optimization
-
-Before data is placed into the matrix, the raw input string is parsed into one of four fundamental encoding modes to optimize storage capacity:
-
-1. **Numeric Mode (10 bits per 3 digits):** Encodes digits 0 through 9. Each group of three consecutive digits is packed into a 10-bit binary integer ($2^{10} = 1024 > 999$). Remaining 2 digits use 7 bits; 1 digit uses 4 bits.
-2. **Alphanumeric Mode (11 bits per 2 characters):** Encodes 45 characters (0-9, A-Z, space, $, %, *, +, -, ., /, :). Pairs of characters are converted using the formula $45 \times C_1 + C_2$ into an 11-bit representation ($2^{11} = 2048 > 45 \times 44 + 44 = 2024$).
-3. **Byte Mode (8 bits per character):** Standard ISO-8859-1 or UTF-8 binary stream. Each byte is placed directly into an 8-bit codeword.
-4. **Kanji Mode (13 bits per character):** Compresses Shift JIS double-byte characters into 13 bits.
-
-### 3. Reed-Solomon Error Correction Mathematics
-
-The resilience of QR codes stems from Galois Field arithmetic using non-binary BCH codes, specifically Reed-Solomon error correction over the finite field $GF(2^8)$ with the prime generator polynomial $p(x) = x^8 + x^4 + x^3 + x^2 + 1$ (decimal 285).
-
-Data codewords $D(x)$ are divided by a generator polynomial $g(x) = \prod_{i=0}^{2t-1} (x - \alpha^i)$ to produce remainder polynomials representing parity codewords. This gives QR codes the ability to recover from both erasure errors (known locations of damage) and random bit corruption up to $t$ codewords:
-$$\text{Max Recoverable Codewords} = \left\lfloor \frac{R}{2} \right\rfloor$$
-where $R$ is the number of error correction parity codewords appended.
-
-The four standardized levels provide distinct recovery ceilings:
-* **Level L (Low):** ~7% data restoration headroom. Produces the least dense module count; ideal for clean digital displays or short URLs.
-* **Level M (Medium):** ~15% data restoration headroom. The industry standard default for general marketing collateral.
-* **Level Q (Quartile):** ~25% restoration headroom. Recommended for industrial environments and transport logistics prone to abrasion.
-* **Level H (High):** ~30% data recovery headroom. Mandatory whenever custom logos or iconography are embedded in the center of the QR matrix.
-
-### 4. Data Masking and Scanner Binarization
-
-Once data and parity codewords are interleaved, the raw bit stream may create large clusters of identical modules or unintended false finder patterns. To prevent scanner desynchronization, the matrix is evaluated against 8 standardized mathematical masking patterns:
-* **Pattern 0:** $(row + col) \pmod 2 = 0$
-* **Pattern 1:** $row \pmod 2 = 0$
-* **Pattern 2:** $col \pmod 3 = 0$
-* **Pattern 3:** $(row + col) \pmod 3 = 0$
-* **Pattern 4:** $(\lfloor row / 2 \rfloor + \lfloor col / 3 \rfloor) \pmod 2 = 0$
-* **Pattern 5:** $((row \times col) \pmod 2) + ((row \times col) \pmod 3) = 0$
-* **Pattern 6:** $(((row \times col) \pmod 2) + ((row \times col) \pmod 3)) \pmod 2 = 0$
-* **Pattern 7:** $(((row + col) \pmod 2) + ((row \times col) \pmod 3)) \pmod 2 = 0$
-
-Each mask is applied via bitwise XOR. A penalty score algorithm computes penalties for consecutive modules of the same color, 2x2 identical blocks, and finder-like sequences. The mask producing the lowest penalty score is written into the format information area alongside the selected error correction level.
-    
-
-### Related tools and guides
-
-- Use the [QR size calculator](/qr-size-calculator) to match the printed size to the expected scan distance before you commit to a print run.
-- The [error correction simulator](/error-correction-simulator) shows how damage tolerance changes the density of the symbol at each level.
-- Test every code with the [QR scanner](/qr-scanner) on more than one phone before you publish or print it.
-- Create a fresh code with the [URL QR code generator](/url-qr-code-generator) when the destination is a web page.
-- Run unfamiliar destinations through the [QR safety checker](/qr-safety-checker) before you share a code widely.
-- The [blog](/blog) collects more guides on sizing, printing, security, and payments for QR codes.
-`,
-    faqs: [
-      {
-        question: 'What is the maximum data capacity of a QR code?',
-        answer:
-          'A Version 40 QR code can store up to 7,089 numeric characters, 4,296 alphanumeric characters, or 2,953 binary bytes at Error Correction Level L.',
-      },
-      {
-        question: 'Why are there three square boxes on a QR code?',
-        answer:
-          'Those are finder patterns with a 1:1:3:1:1 geometric ratio. They allow camera sensors to detect the orientation, tilt, and boundaries of the code in 360-degree space.',
-      },
-      {
-        question: 'How does a QR code work if it is partially torn or dirty?',
-        answer:
-          'QR codes use Reed-Solomon error correction over GF(2^8). Redundant parity codewords allow decoders to mathematically recalculate and reconstruct missing or corrupted bits.',
-      },
-    ],
+    // Long-form pilot: the full body and FAQs are lazy-loaded from
+    // src/lib/articles/how-qr-codes-work.ts by long-form-articles.ts.
+    // Keeping only metadata here preserves corpus order without adding
+    // the guide to the eagerly imported seed module.
+    content: '',
+    faqs: [],
   },
   {
     slug: 'qr-code-sizes-for-printing',
@@ -1541,6 +1470,11 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
  * affected; titles/descriptions remain the fallback everywhere else.
  */
 const META_OVERRIDES: Record<string, { metaTitle: string; metaDescription: string }> = {
+  'how-qr-codes-work': {
+    metaTitle: 'How QR Codes Work: Encoding, Scanning and Design',
+    metaDescription:
+      'How QR codes work: modules, encoding, error correction, scanning, design, security and testing — a complete practical guide with worked examples.',
+  },
   'why-your-qr-code-shows-a-404-error': {
     metaTitle: 'Why Your QR Code Shows a 404 Error (and How to Fix It)',
     metaDescription:

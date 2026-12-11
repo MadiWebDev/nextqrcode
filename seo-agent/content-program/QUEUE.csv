@@ -143,7 +143,6 @@ queue_order,planned_batch,url,type,class,treatment,content_location,gsc_clicks,g
 154,14,https://freeqrcode.tools/blog/qr-code-error-correction,blog article,KEEP-INDEX-READY,verify-and-strengthen,src/lib/articles-seed.ts,0,38,59.71
 155,14,https://freeqrcode.tools/blog/qr-code-hotel-checkin,blog article,KEEP-INDEX-READY,verify-and-strengthen,src/lib/pages/Batch56.ts,0,35,73.14
 156,14,https://freeqrcode.tools/scan-guide/scan-qr-code-from-screen,scan-guide,KEEP-INDEX-READY,verify-and-strengthen,src/content/families/scan-guide.ts (slug: scan-qr-code-from-screen),0,27,20.85
-157,15,https://freeqrcode.tools/blog/how-qr-codes-work,blog article,KEEP-INDEX-READY,verify-and-strengthen,src/lib/articles-seed.ts,0,27,31.22
 158,15,https://freeqrcode.tools/industries/retail-product-authentication,industry page,KEEP-INDEX-READY,verify-and-strengthen,src/content/families/industries.ts (slug: retail-product-authentication),0,26,84.62
 159,15,https://freeqrcode.tools/blog/why-your-qr-code-asks-for-a-login,blog article,KEEP-INDEX-READY,verify-and-strengthen,src/lib/pages/Batch133.ts,0,24,20.54
 160,15,https://freeqrcode.tools/sitemap-page,core page,KEEP-INDEX-READY,verify-and-strengthen,src/app/sitemap-page/page.tsx,0,23,7

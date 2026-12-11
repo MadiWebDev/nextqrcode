@@ -2,11 +2,13 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllArticleMeta, getArticleMetaBySlug, getArticleBySlugAsync } from '@/lib/articles';
+import { renderBlogMarkdown } from '@/lib/blog-markdown';
+import { hydrateLongFormArticle } from '@/lib/long-form-articles';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { AdInContent } from '@/components/ads/AdInContent';
 import { siteConfig } from '@/config/site';
-import { Calendar, Clock, UserCheck, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Calendar, Clock, UserCheck, ArrowRight } from 'lucide-react';
 import { auditVerdict } from '@/content/audit';
 
 interface Props {
@@ -59,21 +61,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
-  const article = await getArticleBySlugAsync(slug);
+  const baseArticle = await getArticleBySlugAsync(slug);
 
-  if (!article) {
+  if (!baseArticle) {
     notFound();
   }
+
+  const article = await hydrateLongFormArticle(baseArticle);
+  const renderedContent = renderBlogMarkdown(article.content);
+  const showTableOfContents =
+    article.content.length >= 20000 || renderedContent.headings.length >= 10;
+  const authorIsEditorialTeam = /editorial team$/i.test(article.author.trim());
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
     headline: article.title,
     description: article.description,
-    author: {
-      '@type': 'Person',
-      name: article.author,
-    },
+    author: authorIsEditorialTeam
+      ? {
+          '@type': 'Organization',
+          name: article.author,
+          url: siteConfig.url,
+        }
+      : {
+          '@type': 'Person',
+          name: article.author,
+        },
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     publisher: {
@@ -100,12 +114,18 @@ export default async function ArticlePage({ params }: Props) {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleJsonLd).replace(/</g, '\\u003c'),
+        }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      {article.faqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
 
       <Breadcrumbs
         items={[
@@ -144,39 +164,39 @@ export default async function ArticlePage({ params }: Props) {
             <Clock className="w-3.5 h-3.5" />
             <span>{article.readTime}</span>
           </div>
-          <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Peer Reviewed & Fact Checked</span>
-          </div>
         </div>
       </header>
 
+      {showTableOfContents && (
+        <nav
+          aria-label="Table of contents"
+          className="mb-10 rounded-2xl border border-border/70 bg-muted/30 p-5 sm:p-6"
+        >
+          <h2 className="mb-4 text-base font-bold tracking-tight text-foreground">
+            Table of contents
+          </h2>
+          <ol className="space-y-2 text-sm leading-6">
+            {renderedContent.headings
+              .filter((heading) => heading.level === 2)
+              .map((heading) => (
+              <li key={heading.id}>
+                <a
+                  href={`#${heading.id}`}
+                  className="text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+                >
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+
       {/* Main Editorial Content */}
-      <article className="prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+      <article className="max-w-none text-slate-700 dark:text-slate-300">
         <div
-          className="markdown-content"
-          dangerouslySetInnerHTML={{
-            __html: article.content
-              .replace(
-                /### (.*?)\n/g,
-                '<h2 class="text-xl sm:text-2xl font-bold text-foreground mt-8 mb-4">$1</h2>'
-              )
-              .replace(
-                /#### (.*?)\n/g,
-                '<h3 class="text-lg font-semibold text-foreground mt-6 mb-2">$1</h3>'
-              )
-              .replace(
-                /\*\*(.*?)\*\*/g,
-                '<strong class="text-foreground font-semibold">$1</strong>'
-              )
-              .replace(/\*(.*?)\*/g, '<em class="italic">$1</em>')
-              .replace(
-                /```text([\s\S]*?)```/g,
-                '<pre class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs overflow-x-auto my-4 font-mono">$1</pre>'
-              )
-              .replace(/\n\n/g, '</p><p class="text-base leading-7">')
-              .replace(/^\s*[\r\n]/gm, ''),
-          }}
+          className="markdown-content min-w-0 [overflow-wrap:anywhere]"
+          dangerouslySetInnerHTML={{ __html: renderedContent.html }}
         />
       </article>
 

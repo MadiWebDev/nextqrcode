@@ -6,7 +6,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "how-qr-codes-work",
   "publishedAt": "2026-03-15",
-  "updatedAt": "2026-10-01"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-sizes-for-printing",
