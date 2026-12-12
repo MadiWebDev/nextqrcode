@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllArticleMeta, getArticleMetaBySlug, getArticleBySlugAsync } from '@/lib/articles';
 import { renderBlogMarkdown } from '@/lib/blog-markdown';
+import { visiblePublishedAt } from '@/lib/article-dates';
 import { hydrateLongFormArticle } from '@/lib/long-form-articles';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/ads/AdSlot';
@@ -46,7 +47,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: article.metaTitle ?? article.title,
       description: article.metaDescription ?? article.description,
       type: 'article',
-      publishedTime: article.publishedAt,
+      // Suppress future Published dates (owner decision 2026-12-12):
+      // omit article:published_time rather than emit a future date.
+      ...(visiblePublishedAt(article.publishedAt)
+        ? { publishedTime: visiblePublishedAt(article.publishedAt) }
+        : {}),
       modifiedTime: article.updatedAt,
       authors: [article.author],
       url,
@@ -88,7 +93,10 @@ export default async function ArticlePage({ params }: Props) {
           '@type': 'Person',
           name: article.author,
         },
-    datePublished: article.publishedAt,
+    // Suppress future Published dates: omit datePublished, keep dateModified.
+    ...(visiblePublishedAt(article.publishedAt)
+      ? { datePublished: visiblePublishedAt(article.publishedAt) }
+      : {}),
     dateModified: article.updatedAt,
     publisher: {
       '@type': 'Organization',
@@ -157,7 +165,9 @@ export default async function ArticlePage({ params }: Props) {
           <div className="flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5" />
             <span>
-              Published {article.publishedAt} (Updated {article.updatedAt})
+              {visiblePublishedAt(article.publishedAt)
+                ? `Published ${visiblePublishedAt(article.publishedAt)} (Updated ${article.updatedAt})`
+                : `Updated ${article.updatedAt}`}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
