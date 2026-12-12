@@ -426,73 +426,129 @@ Run through the basics: clean the lens, improve the light, hold the phone 15 to 
       'Pixel phones run QR detection on-device, so basic scanning works without an internet connection — connectivity is only needed to load the resulting URL or use Lens search features. The Camera app shows a floating action card with a contextual button (open, call, join, save), and Google Lens adds richer handling such as translating text or identifying products. The dedicated Quick Settings tile is the leanest path when you want to scan without opening the full Camera app.',
     title: 'How to Scan QR Codes on Google Pixel Phones: Guide & Troubleshooting',
     metaDescription:
-      'Scan QR codes on Google Pixel with the Camera app, Google Lens, or the Quick Settings tile. Step-by-step instructions and fixes for common failures.',
+      'Scan QR codes on a Google Pixel with Camera, Lens or the Quick Settings tile, handle WiFi and payment codes safely, and fix difficult scans.',
     content: `
-### Scanning QR Codes on Google Pixel Phones
+You are standing in front of a menu, a parking sign, a WiFi card, or a parcel label, Pixel in hand, and the QR code simply will not cooperate. Maybe the camera shows the code but offers no link, maybe the light is poor, or maybe the code is printed so small that focusing feels impossible. Most Pixel scanning problems have a simple cause and an even simpler fix once you know the three built-in methods and what each one is good for.
 
-Pixel phones offer three independent ways to scan a QR code, which is useful when one path misbehaves. All of them decode on-device, so scanning itself does not require an internet connection.
+Google Pixel phones can scan QR codes without installing a separate scanner app. The Camera app recognises codes and shows an action card, Google Lens can read codes from the camera view or from saved images, and a Quick Settings tile can open a dedicated scanner in one tap. This guide explains each method step by step, how to scan from photos and screenshots, what happens with WiFi, contact, and payment codes, and how to stay safe when a code asks you to act. For a broader overview across devices, our [scan guide](/scan-guide) collects the general principles in one place.
 
-**Method 1: Camera app action card**
+### Scanning with the Camera app action card
 
-1. Open the Camera app in Photo mode.
-2. Point it at the QR code.
-3. After a short moment, an action card appears at the bottom of the viewfinder showing the decoded content.
-4. Tap the contextual button — Open, Call, Join Network, Add Contact — to run the action.
+The Camera method is the one most people should try first because it needs no setup. Open the Camera app, point the rear camera at the QR code, and hold the phone steady so the whole code, including its blank margin, sits inside the frame. You do not need to press the shutter. When the Pixel recognises the code, an action card or link appears on screen; tap it to open the website, join the network, or view the content.
 
-This is the fastest method for everyday scans.
+Give recognition a moment, especially in dim light. Move slowly closer until the code is large in the frame but still fully visible, and tap the code on screen to focus if the image looks soft. If nothing appears, check that you are in the standard photo mode rather than a specialised mode, clean the lens with a soft cloth, and make sure the code is not cut off by the edge of the frame.
 
-**Method 2: Google Lens**
+### Scanning with Google Lens
 
-1. Open the Google app and tap the Lens icon in the search bar, or long-press the home button and tap Lens where available.
-2. Point Lens at the code.
-3. Tap the decoded link in the results panel.
+Google Lens is the flexible option. Open Lens from the Camera app, the Google app, or the search bar, depending on how your Pixel is set up, then point it at the code. Lens highlights what it recognises and offers the relevant action, such as opening a link or copying text. This is useful when the Camera action card does not appear, when a code sits inside a busy poster, or when you want to read other text around the code at the same time.
 
-Lens is the better choice when the code sits inside a larger image or document, because it can isolate the code from surrounding content. It also adds extras like text translation and product identification.
+Lens also shines when the code is not in front of you physically. Because it can analyse saved images, it handles screenshots, photos sent by friends, and codes inside documents. The trade-off is privacy and connectivity: Lens processing may involve sending image data to Google services, whereas basic Camera recognition is more local. That difference is covered in the privacy section below, and it is worth understanding before scanning codes that contain personal details.
 
-**Method 3: Quick Settings QR tile**
+### Scanning with the Quick Settings tile
 
-1. Swipe down twice from the top of the screen.
-2. Tap the **QR Code Scanner** tile.
-3. A lightweight scanner opens immediately.
+The Quick Settings tile is the fastest route once it is set up, and it is ideal if you scan codes often for work, travel, or payments. Swipe down from the top of the screen to open Quick Settings, look for the QR code scanner tile, and tap it to open a dedicated scanning view. Point the camera at the code and follow the on-screen guidance; the result appears as an action you can tap.
 
-This opens a dedicated scanner without the full Camera app — ideal for quick, lock-screen-adjacent scanning.
+If the tile is not visible, swipe down again to expand Quick Settings and use the edit option to add the QR scanner tile to your active set. Placing it on the first page of tiles makes it reachable in two swipes and a tap. Availability and exact naming can vary by Android version and device settings, so if you cannot find the tile, the Camera and Lens methods remain fully capable alternatives.
 
-**On-device decoding and privacy**
+A dedicated scanner view has a practical advantage: it is designed only for codes, so it tends to guide framing clearly and avoid the distractions of photo modes. For a queue at a ticket gate or a parking meter, that focus saves fumbling.
 
-The QR detection and decoding pipeline runs on the phone itself. No image of the code needs to leave the device for a basic scan, and the content is only sent anywhere if you tap through to a URL. Lens search features, by contrast, do use the network by design.
+### Scanning QR codes from photos and screenshots
 
-**Dealing with Safe Browsing warnings**
+Sometimes the code is already on your phone: a screenshot of an event ticket, a photo of a poster, or an image a friend sent you. You cannot point your camera at your own screen, so use Lens on the saved image instead. Open the image in Google Photos, tap the Lens option, and Lens will analyse the picture and surface the code's action. You can also open Lens and choose an existing image from your library.
 
-If the Pixel warns that the destination looks unsafe, take it seriously — the warning means the URL appears on a threat list. If you trust the physical source (for example, a code printed on a device you own), you can proceed, but decoding the URL with the QR Safety Checker first gives you an independent look at where it leads.
+Crop can help. If the code is small inside a large photo, crop a copy of the image so the code fills more of the frame, then run Lens again. Keep the original untouched if it is a ticket or receipt. If the image is blurry, screenshot text is tiny, or the code is partly covered, Lens may not recover it, and asking the sender for the original link is faster than repeated attempts.
 
-**Tips for difficult codes**
+### What happens with WiFi, contact, and payment codes
 
-Small packaging codes, codes under plastic film, and codes on curved cans all scan better with the phone closer than you think — 5 to 15 cm — and with the lens freshly cleaned. If the Camera card keeps misfiring, the Quick Settings tile gives you a cleaner, single-purpose scanner.
+Not every code opens a website. A WiFi QR code carries a network name and password, and your Pixel will offer to join that network when you scan it. Check the network name matches the place you are in before accepting, especially in public spaces where a lookalike network could be running. Joining is convenient, but it is still a decision to connect your phone to someone else's network.
+
+A contact or vCard code offers to add a person to your contacts. Review the name, number, and email before saving, because the code simply carries whatever its creator entered. Our [vCard QR code generator](/vcard-qr-code-generator) and [WiFi QR code generator](/wifi-qr-code-generator) show how these payloads are structured, which helps you recognise what a legitimate one should contain.
+
+Payment codes deserve the slowest reading. Confirm the recipient name, the amount if one is shown, and the app that will complete the payment before approving anything. A sticker placed over a genuine payment code is a known trick in some settings, so if a code looks pasted over another, or the recipient name is unexpected, stop and ask staff. Scanning never obliges you to pay; the approval step is yours.
+
+### Staying safe and checking links before you tap
+
+A QR code hides its destination until you scan it, so the moment after scanning is your safety check. Read the address shown on the action card before tapping. Does the domain match the business, venue, or service you expect? Be wary of shortened links, misspelled brand names, and addresses that have nothing to do with the poster in front of you.
+
+Chrome and Google Safe Browsing can warn about known dangerous sites, but no warning system catches everything, and a clean result is not a guarantee. If a page reached by QR code asks for passwords, payment details, or downloads an app from outside the Play Store, pause and navigate to the service directly through its official app or a typed address instead. Our [QR safety checker](/qr-safety-checker) helps you inspect a destination.
+
+Context matters as much as the address. A code on an official sign inside a venue is different from a loose sticker on a parking meter or a flyer handed to you in the street. When in doubt, ask staff, use the printed web address instead, or skip the scan entirely. No menu or discount is worth handing over account credentials.
+
+### Fixing difficult codes: small, curved, and glaring
+
+Small codes need proximity and focus. Move closer slowly until the code fills a good part of the frame, tap to focus, and brace your elbows or rest the phone hand against something stable to reduce shake. If the code is tiny on a label, Lens on a close-up photo can sometimes succeed where live scanning struggles, because you can crop and enlarge the image first.
+
+Curved surfaces, such as bottles, cans, and cylindrical packaging, distort the pattern. Rotate the object so the code faces the camera as flatly as possible, scan the flattest section, and try slight angle changes rather than pressing the phone ever closer. Damaged, faded, or partly torn codes rely on error correction; our [error correction simulator](/error-correction-simulator) shows how much damage a code can tolerate before it stops reading.
+
+Screen glare and lamination cause washed-out scans. Tilt the phone or the printed piece to change the reflection, shade the code with your hand or body, and avoid using the flash at close range on glossy surfaces because it can blow out the contrast. For codes on another screen, lower that screen's brightness if you control it, hold your Pixel square-on, and step back slightly to reduce moire patterns.
+
+### Settings to check when scanning will not work
+
+If no method recognises any code, work through the basics. Confirm the Camera app has permission to use the camera, update the Camera and Google apps through the Play Store, and restart the phone if recognition has stopped suddenly. Check that the lens is clean and undamaged, and test with a code you know is valid, such as one you generate yourself with our [URL QR code generator](/url-qr-code-generator), to separate a phone problem from a bad printed code.
+
+Look at camera settings that might interfere. If a QR or Lens suggestion feature has been turned off in Camera settings, re-enable it. Make sure you are not in a mode that ignores codes, and try the Quick Settings scanner or Lens to see whether the problem affects every method or only one. That comparison tells you whether to troubleshoot an app or the phone as a whole.
+
+Lighting and distance remain the most common culprits even when settings are perfect. A code scanned from across a room, in near darkness, or through a dirty window is an unfair test. Move closer, add light, and try again before assuming the phone is faulty. Our general [QR scanner](/qr-scanner) page is another way to test recognition in the browser if you suspect an app issue.
+
+### Privacy: on-device decoding versus Lens
+
+Scanning raises a fair privacy question: where does the image go? Basic QR recognition in the Camera app and the Quick Settings scanner is designed to decode the code on the device and show you the result, so the act of scanning a menu code does not need to upload a photograph of your surroundings. What happens next depends on the destination: opening a website naturally connects you to that site, with the usual visibility any web visit has.
+
+Lens is different because it analyses images to identify objects, text, and codes, and that analysis can involve Google services over the network. That is reasonable for reading a poster, but think twice before using Lens on images containing private documents, personal contact codes, or tickets. Prefer the Camera or Quick Settings method for sensitive codes, and reserve Lens for saved images and difficult cases where its extra power is needed.
+
+### Accessibility tips for easier scanning
+
+Scanning can be physically awkward: holding a phone steady, aiming at a small target, and reading a small action card all at once. A few habits help. Rest your elbows on a table or against your body to steady the phone, use the Quick Settings tile to avoid hunting through camera modes, and increase display size or font size in accessibility settings if action cards are hard to read.
+
+Voice and magnification features can assist too. Screen magnification helps read the destination address before tapping, and TalkBack users can have on-screen results spoken, though the aiming step may still benefit from a companion's guidance or a venue's alternative. Businesses should offer a printed short address or staff help alongside any code, and as a customer you are entitled to ask for that alternative without apology.
+
+If scanning repeatedly fails because of tremor, vision, or reach, the non-QR route is not a lesser option; it is the accessible design working as intended. Ask for the web address, a paper menu, or staff assistance, and judge the venue by how gracefully it provides them.
+
+### A calm routine for every scan
+
+Pulling it together, a reliable routine takes seconds. Choose Camera for everyday codes, the Quick Settings tile when speed matters, and Lens for saved images or stubborn posters. Frame the whole code, wait for the action card, read the destination before tapping, and slow down for WiFi, contact, and especially payment codes. If recognition fails, change one variable at a time: distance, angle, light, then method.
+
+The code is only a signpost; your tap is the decision, and it should always be an informed one.
     `,
     faqs: [
       {
-        question: 'Does Pixel QR scanning work without internet?',
+        question: 'Do I need a separate app to scan QR codes on a Google Pixel?',
         answer:
-          'Yes. Detection and decoding run entirely on the device. You only need connectivity when the decoded payload itself needs it, such as loading a web page, or when you use Google Lens visual-search features.',
+          'No. Pixel phones scan codes with the built-in Camera app, Google Lens, and a Quick Settings scanner tile. Point the Camera at a code and tap the action card that appears, without pressing the shutter.',
       },
       {
-        question: 'Which is better on Pixel: Camera app or Google Lens?',
+        question: 'Why does my Pixel camera show the code but no link appears?',
         answer:
-          'For a plain QR code, the Camera app is faster. Use Google Lens when the code is embedded in a photo, document, or cluttered scene, or when you want extras like translation alongside the decode.',
+          'The code may be too far away, out of focus, cut off at the frame edge, or washed out by glare. Move closer slowly, tap to focus, keep the whole code and its margin in frame, and check you are in standard photo mode.',
       },
       {
-        question: 'How do I scan a QR code inside another app on Pixel?',
+        question: 'How do I scan a QR code from a screenshot or photo?',
         answer:
-          'Most apps with their own scanners (banking, messaging, social) handle it internally. If an app does not offer a scanner, decode the code with the system Camera or Lens first, then paste the result into the app.',
+          'Open the image in Google Photos and use Lens, or open Lens and choose the saved image. Lens analyses the picture and surfaces the code\'s action. Cropping a copy so the code fills more of the frame can help with small codes.',
       },
       {
-        question: 'Why does my Pixel warn about the site a QR code points to?',
+        question: 'How do I add the QR scanner tile to Quick Settings?',
         answer:
-          'The warning comes from Safe Browsing, which checks the URL against known threat lists. Treat unknown or unexpected destinations with suspicion, and verify the URL with the QR Safety Checker before proceeding.',
+          'Swipe down twice to expand Quick Settings, open the edit option, and add the QR code scanner tile to your active tiles. Availability and naming can vary by Android version, and Camera or Lens scanning works regardless.',
+      },
+      {
+        question: 'Is it safe to scan a WiFi or payment QR code?',
+        answer:
+          'Check before you approve. For WiFi, confirm the network name matches the venue. For payment, verify the recipient and amount, and be suspicious of a sticker pasted over another code. Scanning never obliges you to join or pay.',
+      },
+      {
+        question: 'Does scanning a QR code send my photo to Google?',
+        answer:
+          'Camera and Quick Settings decoding happens on the device to show the result. Google Lens analysis can involve Google services over the network, so prefer Camera scanning for sensitive codes and use Lens for saved images when needed.',
+      },
+      {
+        question: 'What should I do if a code is small, curved, or glaring?',
+        answer:
+          'Move closer and tap to focus for small codes, rotate curved packaging so the code faces you flatly, and tilt the phone or shade the code to cut glare. Trying Lens on a close-up photo is a good fallback.',
       },
     ],
     publishedAt: '2026-10-19',
-    updatedAt: '2026-10-19',
+    updatedAt: '2026-12-11',
     author: 'Codexengr, QR Systems Engineer',
     status: 'approved',
     batchNumber: 1,

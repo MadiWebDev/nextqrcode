@@ -270,3 +270,30 @@ QUEUE.csv now 2,024 rows (batches 4–172). Entire-application tier map:
 `~/workspace/seo-push/entire-app-content-map.md`. Staged at
 `~/workspace/seo-push/content-batch3/`; not pushed (owner tap required),
 not live until owner deploys.
+
+## 8. Batch 4 + scoped date fix (DONE, gated, staged 2026-12-11)
+
+11 blog articles + 1 scan-guide entry rewritten to the standard
+(2,589–2,836 words; scan guide 2,497 content+FAQ words plus generated
+sections; FAQs 3–4 → 7; meta title <60 / description <155 via
+`META_OVERRIDES`, scan-guide meta in `src/data/devices.ts`). Slug, category
+and publishedAt preserved; `updatedAt` 2026-12-11. The two static-vs-dynamic
+articles were differentiated: `static-vs-dynamic-qr-codes` is the deep
+decision guide, `static-qr-vs-dynamic-qr` the quick-choosing/cost guide;
+they cross-link. Nepal payments keep provider-issued honest framing.
+
+Scoped date fix (no blanket bump): Batch 1 (10) and Batch 2 (12) articles
+still carried the corpus helper date 2026-10-05; each now carries its real
+rewrite date 2026-11-25 via the `{ ...art(...), updatedAt }` override.
+Pilot and Batch 3 (incl. UPI glossary) already carried 2026-12-11 and were
+verified unchanged. Sitemap blog lastmod already derives from stored
+updatedAt; family adapters (scan-guide, glossary) now derive lastReviewed
+from each entry's stored updatedAt instead of a pinned family date (glossary:
+8 entries move 2026-10-19 → their stored 2026-10-20, UPI intent →
+2026-12-11; scan guides unchanged except Pixel → 2026-12-11). Corpus date
+diff verified: exactly 33 articles changed (22 date-fix + 11 Batch 4).
+
+Programme state: 46 of 144 IMPROVE rewrites landed-or-staged (Batches 1–4);
+QUEUE.csv now 2,012 rows (batches 5–172). Staged at
+`~/workspace/seo-push/content-batch4/`; not pushed (owner taps required),
+not live until owner deploys.

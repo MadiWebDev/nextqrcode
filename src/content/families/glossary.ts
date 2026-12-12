@@ -8,7 +8,7 @@ import { GLOSSARY_ENTRIES, type GlossaryEntry } from '../../data/glossary';
  * - slug / title / metaDescription / h1 derived from the term
  * - content = shortDefinition + fullExplanation (+ diagram description)
  * - internalLinks = related terms (/glossary/<slug>) + verified tool paths
- * - lastReviewed pinned to the family review date, status 'published'
+ * - lastReviewed from each entry's stored updatedAt, status 'published'
  */
 
 /** Static tool/generator routes verified to exist as page.tsx files under src/app. */
@@ -45,8 +45,6 @@ const KNOWN_STATIC_ROUTES = new Set([
   '/about',
   '/contact',
 ]);
-
-const LAST_REVIEWED = '2026-10-19';
 
 /** Truncate to maxLen at a word boundary, appending an ellipsis. */
 function truncateWords(s: string, maxLen: number): string {
@@ -93,7 +91,7 @@ function toContentEntry(entry: GlossaryEntry): ContentEntry {
     faqs: entry.faqs.map((f) => ({ question: f.question, answer: f.answer })),
     internalLinks: buildInternalLinks(entry),
     author: entry.author,
-    lastReviewed: LAST_REVIEWED,
+    lastReviewed: entry.updatedAt,
     sources: (entry.sources ?? []).map((s) => ({ label: s.label, url: s.url })),
     status: 'published' as const,
     // Read by scripts/content-audit.ts: factual-claim entries must list sources.
