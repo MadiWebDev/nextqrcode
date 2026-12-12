@@ -89,7 +89,7 @@ Start with the smallest version that still feels real. Create a QR code for one 
       },
     ]
   ),
-  art(
+  { ...art(
     'how-to-print-a-qr-code-on-a-business-card',
     'How to Print a QR Code on a Business Card',
     'how to print a qr code on a business card',
@@ -233,7 +233,7 @@ A link code points at a page you control; keep that page free of anything you wo
           'It cannot be edited — a static code is permanent. That is why the details are checked character by character before printing. If details change often, use a link code pointing at a page you control, and update the page instead of the card.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'how-to-print-a-qr-code-on-a-flyer',
     'How to Print a QR code on a flyer',

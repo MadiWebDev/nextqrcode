@@ -2,7 +2,7 @@ import type { Article } from '../articles';
 import { art } from './helper';
 
 export const batch13: Article[] = [
-  art(
+  { ...art(
     'qr-code-for-healthcare-prescription-labels',
     'QR Codes on Prescription Labels: Medication Info, Adherence, and Interactions',
     'qr code prescription medication label',
@@ -164,7 +164,7 @@ Finally, a leaflet page should not demand extra personal details just to read ge
           'Print on real stock, apply labels to real filled vials and boxes, and scan with several phones in bright and dim light. Follow the link fully, test a lightly scuffed label, and record the medicine, version, destination, size, and error correction level for every approved code.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'qr-code-for-supermarket-pricing',
     'QR Codes on Supermarket Shelves: Dynamic Pricing and Extended Product Info',

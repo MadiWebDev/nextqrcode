@@ -16,7 +16,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "static-vs-dynamic-qr-codes",
   "publishedAt": "2026-03-25",
-  "updatedAt": "2026-10-03"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-error-correction",
@@ -116,7 +116,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-vs-data-matrix",
   "publishedAt": "2026-07-17",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-model-1-vs-model-2",
@@ -201,7 +201,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-size-for-product-packaging",
   "publishedAt": "2026-08-03",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-size-for-trade-show-banners",
@@ -371,7 +371,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-on-receipts-and-invoices",
   "publishedAt": "2026-09-06",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-for-digital-business-cards",
@@ -431,7 +431,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "kenya-mpesa-qr-code",
   "publishedAt": "2026-09-18",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "saudi-arabia-stc-pay-qr-code",
@@ -476,7 +476,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-food-labelling",
   "publishedAt": "2026-09-27",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-for-pharmaceutical-packaging",
@@ -526,7 +526,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-access-control",
   "publishedAt": "2026-10-07",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-outdoor-signage-durability",
@@ -706,7 +706,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-healthcare-prescription-labels",
   "publishedAt": "2026-11-12",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-for-supermarket-pricing",
@@ -776,7 +776,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-supply-chain-visibility",
   "publishedAt": "2026-11-26",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-for-digital-business-directories",
@@ -801,7 +801,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-university-campus",
   "publishedAt": "2026-12-01",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-for-street-art-and-murals",
@@ -891,7 +891,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-pharmacies",
   "publishedAt": "2026-12-19",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-for-children-books",
@@ -941,7 +941,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-cemetery-headstones",
   "publishedAt": "2026-12-29",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-for-legal-notices",
@@ -956,7 +956,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-trade-show-exhibitors",
   "publishedAt": "2027-01-01",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-for-product-manuals",
@@ -976,7 +976,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-outdoor-billboards",
   "publishedAt": "2027-01-05",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-for-school-report-cards",
@@ -1071,7 +1071,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-travel-agencies",
   "publishedAt": "2027-01-24",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-for-plumbing-and-heating",
@@ -1266,7 +1266,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-airport-luggage",
   "publishedAt": "2027-03-04",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-for-boat-safety-equipment",
@@ -1361,7 +1361,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-car-dealerships",
   "publishedAt": "2027-03-23",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-for-school-canteens",
@@ -1426,7 +1426,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-military-and-defence",
   "publishedAt": "2027-04-05",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-code-for-podcast-transcripts",
@@ -1786,7 +1786,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-professional-development",
   "publishedAt": "2027-06-16",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-for-outdoor-furniture",
@@ -1816,7 +1816,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-workplace-wellness",
   "publishedAt": "2027-06-22",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-for-ferry-and-marine-transport",
@@ -1956,7 +1956,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-hotels-and-hospitality",
   "publishedAt": "2026-10-21",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-for-museums-and-heritage-sites",
@@ -2201,7 +2201,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-for-healthcare-prescription",
   "publishedAt": "2026-12-21",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-for-concerts-and-live-music",
@@ -2481,7 +2481,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-school-attendance-system",
   "publishedAt": "2027-03-05",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-code-student-assignment-submission",
@@ -3066,7 +3066,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-payments-in-nepal",
   "publishedAt": "2027-01-11",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "qr-payments-in-sri-lanka",
@@ -3321,7 +3321,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-payments-with-mobilepay",
   "publishedAt": "2027-01-28",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "qr-payments-with-bizum",
@@ -4961,7 +4961,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "how-to-make-a-qr-code-for-an-instagram-profile",
   "publishedAt": "2027-05-17",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "how-to-make-a-qr-code-for-a-tiktok-profile",
@@ -4976,7 +4976,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "how-to-make-a-qr-code-for-a-spotify-playlist",
   "publishedAt": "2027-05-18",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "how-to-make-a-qr-code-for-a-podcast-episode",
@@ -5091,7 +5091,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "how-to-make-a-qr-code-for-a-warranty-registration",
   "publishedAt": "2027-05-26",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "how-to-make-a-qr-code-for-a-feedback-survey",
@@ -5101,7 +5101,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "how-to-make-a-qr-code-for-a-job-application",
   "publishedAt": "2027-05-27",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "how-to-make-a-qr-code-for-a-training-certificate",
@@ -5166,7 +5166,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "how-to-print-a-qr-code-on-a-business-card",
   "publishedAt": "2027-05-31",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "how-to-print-a-qr-code-on-a-flyer",
@@ -5391,7 +5391,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "how-to-create-a-qr-code-for-a-luggage-tag",
   "publishedAt": "2027-06-15",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "how-to-create-a-qr-code-for-a-plant-label",
@@ -5421,7 +5421,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "static-qr-vs-dynamic-qr",
   "publishedAt": "2027-06-17",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-11"
  },
  {
   "slug": "when-to-choose-static-qr-over-dynamic-qr",
@@ -7376,7 +7376,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "printing-bulk-shipping-labels-qr-codes",
   "publishedAt": "2027-10-25",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-11-25"
  },
  {
   "slug": "cost-of-bulk-shipping-labels-qr-codes",

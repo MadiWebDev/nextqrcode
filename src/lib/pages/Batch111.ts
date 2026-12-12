@@ -2,7 +2,7 @@ import type { Article } from '../articles';
 import { art } from './helper';
 
 export const batch111: Article[] = [
-  art(
+  { ...art(
     'how-to-make-a-qr-code-for-an-instagram-profile',
     'How to Make a QR code for an Instagram profile',
     'how to make a qr code for an instagram profile',
@@ -180,7 +180,7 @@ Finally, never give your Instagram password to a code service. Making or scannin
           'No. A code only makes following easier by removing typing, spelling, and searching at the moment someone is interested. Whether they follow still depends on your profile and posts. Our generators run in your browser with no sign-up, we do not track scans, and static codes never expire once printed.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'how-to-make-a-qr-code-for-a-tiktok-profile',
     'How to Make a QR code for a TikTok profile',
@@ -355,93 +355,145 @@ Put this into practice with a single real example before you scale it. Build a Y
       },
     ]
   ),
-  art(
+  { ...art(
     'how-to-make-a-qr-code-for-a-spotify-playlist',
-    'How to Make a QR code for a Spotify playlist',
+    'How to Make a QR Code for a Spotify Playlist',
     'how to make a qr code for a spotify playlist',
     'Learn how to set up a Spotify playlist as a QR code that people can actually use, from preparing the playlist link to testing the finished code before you share it.',
     'Fundamentals',
-    '7 min read',
+    '14 min read',
     '2027-05-18',
     `
-### Why this guide exists
+You have built the perfect playlist for a party, a cafe corner, a wedding drinks reception, or a gift card, and now you need other people to reach it without spelling out a long, random-looking link. That is exactly the small, practical problem behind learning how to make a QR code for a Spotify playlist. A guest scans, the playlist opens in Spotify, and the music starts without anyone searching for a title that ten other playlists also use.
 
-A QR code is only useful if the person scanning it reaches the right thing without friction. When you create a Spotify playlist, the code itself is the easy part. The work that matters is preparing the playlist link, writing a clear call to action, and testing the result on real phones before anyone else sees it. This guide walks through that whole process in order, so you finish with a Spotify playlist that works in the places it will actually be used.
+The process is simple, but three details decide whether it works for everyone who scans. First, you need the correct share link from Spotify rather than a copied address from somewhere else. Second, the playlist must be visible to the people scanning, which means understanding the difference between public and private. Third, you should know the difference between Spotify's own scannable codes and a standard QR code that links to the playlist address, because they look different, print differently, and suit different settings. This guide walks through each step and the mistakes that quietly break an otherwise lovely idea.
 
-Start by thinking about the moment of scanning. Someone will be standing in front of posters, packaging, and event signs, holding a phone, possibly in a hurry. They need to understand in a second what scanning gives them, and the page that opens needs to make sense on a small screen. If the destination is slow, confusing, or unrelated to what the sign promised, most people will not try again. Every step below is designed to prevent that outcome.
+### 1. Understand what the QR code actually does
 
-### Step-by-step: Make a QR code for a Spotify playlist
+A standard QR code for a playlist does one job: it carries the web address of that playlist. When someone scans it, their phone opens the address, which either launches the Spotify app or shows the playlist in a browser, depending on the device and whether the app is installed. The code does not contain the songs, does not grant anyone a subscription, and does not change who can see or edit the playlist.
 
-1. **Prepare the playlist link first.** Open the destination on your own phone and use it exactly as a visitor would. Fix broken links, outdated information, and anything that is hard to read on a small screen before you generate a code.
+That distinction matters for expectations. If a track is unavailable in a listener's country, or their account type limits how they can play it, the code cannot override Spotify's own rules. What the code removes is the finding problem: no typing, no searching, no guessing which playlist with the same name is yours. Framed that way, it is a reliable little signpost, and signposts are exactly what parties, gifts, and printed cards need.
 
-2. **Keep the encoded content short and clean.** Remove tracking clutter and unnecessary parameters where you can. Shorter content produces a less dense symbol, which scans faster and tolerates imperfect printing and lighting.
+It also helps to know that the address identifies the playlist itself, not a frozen copy of its songs. If you add tracks later, people scanning an old printed code will see the updated playlist, which is usually a benefit. If you remove tracks, rename it, or change its cover, those changes appear too, so a printed card can stay current while the playlist evolves.
 
-3. **Generate the code from the final destination.** Do not generate a code from a draft link and plan to fix it later. Create the code only when the destination is finished, so the code you test is the code people will scan.
+### 2. Get the share link from the Spotify app
 
-4. **Use strong contrast and a clear quiet zone.** Dark modules on a light background with an empty margin on all four sides give scanners the clean edges they need. Decorative backgrounds, thin outlines, and text crowded against the border all make scanning harder.
+Open Spotify on your phone and go to the playlist you want to share. Tap the menu for that playlist, usually shown as three dots near the title, and look for the share option. Choose the option that copies the link rather than sending it to a specific person or posting it to another app. The exact wording and position can vary as the app updates, so look for wording such as copy link within the share menu.
 
-5. **Add a short call to action beside the code.** Tell people what they will get, such as opening the menu, joining the group, or viewing the listing. A code with no explanation gets fewer scans, and a vague explanation gets scans from people who then feel misled.
+Once copied, paste the link somewhere you can inspect it, such as a notes app or the generator field itself, and confirm it looks like a Spotify playlist address rather than a link to a single song, album, or artist. A quick check is to open the pasted link yourself and confirm the playlist title and cover are the ones you expect. This ten-second check prevents the most embarrassing error: printing fifty cards that open the wrong playlist.
 
-6. **Test on two different phones.** Open the playlist after scanning and confirm it plays. Test on an iPhone and an Android phone if you can, and test in the lighting where the code will live rather than only under bright office light.
+If you collaborate on the playlist with friends, decide who owns the final version before printing. A code pointing to a playlist that a collaborator later deletes or makes private will disappoint every guest, so agree the playlist is staying put for the event or gift it supports.
 
-7. **Place the code where it can be reached and seen.** Put it at a comfortable height, away from glare, reflections, and curved surfaces. After placement, scan it once more in position, because a code that worked on your desk can fail on a wall, a window, or a moving surface.
+### 3. Get the share link on desktop
 
-### Tips that make it work
+On a computer, open Spotify in the desktop app or web player and navigate to the playlist. Use the playlist menu, again usually three dots, and choose the share option that copies the playlist link. In a browser you can also copy the address from the address bar while the playlist page is open, but the share option is safer because it gives you the clean link intended for sharing.
 
-- **Name the benefit, not the technology.** People scan for the menu, the ticket, or the form, not for the novelty of a QR code. Lead with the outcome.
-- **Match the size to the distance.** A code read from across a room must be much larger than one handed to someone at a counter. When in doubt, print a proof and test it at the real distance.
-- **Keep one code per job.** A single code that tries to serve several purposes confuses visitors and makes testing harder. If you need two destinations, use two clearly labelled codes.
-- **Save the source file.** Keep the exported code and a note of the destination, so you can reprint or update the placement without rebuilding everything from scratch.
+Check what you copied before going further. Links copied from a browser can sometimes include extra tracking or session details after the main address, while the share link is meant for other people. If in doubt, paste the link into a private or incognito browser window where you are not signed in to Spotify. If the playlist page loads and shows the title and tracks, you have the right kind of link and the playlist is visible to others.
 
-### Putting this into practice
+Keep that copied link in a note with the playlist name if you are making several codes, for example one per table at a wedding or one per room in a cafe. Labelling links as you collect them prevents mix-ups when every address looks like a string of random characters.
 
-The fastest way to learn this is to run one complete pass end to end. Set up a Spotify playlist, place it in posters, packaging, and event signs, and open the playlist after scanning and confirm it plays. Note the size, material, and wording that worked, and keep that note with the exported code file. The next time you need the same kind of code, you will start from a setup you have already proven instead of guessing again.
+### 4. Check whether the playlist is public or private
 
-### Common mistakes to avoid
+This is the step people skip, and it is the one that breaks printed codes. A private playlist is visible only to you and invited collaborators. A code linking to it will work perfectly when you test it signed in as yourself, then fail or appear empty for every guest. Before generating anything, check the playlist's privacy setting in its menu and make it public if strangers, guests, or customers are meant to open it.
 
-- **Pointing at an unfinished destination.** A code that opens a draft, a broken page, or the wrong page wastes the scan and the trust that came with it. Finish the destination first.
-- **Skipping the real-world test.** A code that scans on a monitor can fail on paper, on a wall, or in glare. Always test the finished piece in the place it will be used.
-- **Crowding the quiet zone.** Text, borders, and artwork that touch the symbol make scanning slower and less reliable. Keep the margin around the code clear.
-- **Forgetting the code after launch.** Links move, pages change, and materials fade. A code with no owner and no recheck schedule quietly goes stale.
+Making a playlist public means anyone with the link can view its title, cover, description, and track list, so read the description and check the cover image with fresh eyes. Remove private notes, in-jokes you would not print, or personal details from the description before sharing widely. Also consider the playlist name itself: a name that was funny in your library may read oddly on a wedding table or cafe wall.
 
-### Quick checklist
+Test the result as an outsider. Open the link in a private browser window, or ask a friend who does not follow the playlist to open it. If they can see the tracks without signing in as you, the playlist is ready. If they hit a wall, fix the privacy setting before printing, not after.
 
-- Destination finished and checked on a phone.
-- Code generated from the final destination.
-- Strong contrast with a clear quiet zone on all sides.
-- Call to action beside the code explains the benefit.
-- Tested on two phones in the real lighting and placement.
-- Owner and recheck reminder recorded.
+### 5. Spotify scannable codes versus standard QR codes
 
-### Related tools and guides
+Spotify also offers its own scannable codes, a distinctive design with vertical bars of different heights and the album or playlist artwork in the middle. Inside the Spotify app, the search area includes a camera option for scanning these codes, and sharing screens can display one for a playlist. They are recognisable to regular Spotify users and can look stylish on a card or poster.
 
-- Build it with the [Playlist QR Code Generator](/playlist-qr-code-generator) tool, which handles the setup described above.
-- Build it with the [QR Call to Action Builder](/qr-call-to-action-builder) tool, which handles the setup described above.
-- Check the result with the [QR Scanner](/qr-scanner) before you print or publish.
-- Check the result with the [QR Safety Checker](/qr-safety-checker) before you print or publish.
-- Check the result with the [QR Size Calculator](/qr-size-calculator) before you print or publish.
-- Check the result with the [Printed QR Tester](/printed-qr-tester) before you print or publish.
-- Check the result with the [QR Placement Guide](/qr-placement-guide) before you print or publish.
-- Explore more in the [Blog](/blog) guide for related setups and examples.
+A standard QR code is different: it is the familiar square pattern that any phone camera can read without opening Spotify first. That universality is its strength. A guest who does not know Spotify's scanning feature, or who uses a phone camera out of habit, can still scan a standard code and land on the playlist. Standard codes also print predictably at small sizes and sit comfortably beside other text and design elements.
+
+Choose based on your audience. For a gift between committed Spotify users, the native scannable design may feel personal. For a party, cafe, wedding, or any mixed audience, a standard QR code linking to the playlist address is usually the safer, more accessible choice. Either way, label it in words, such as scan for the party playlist, so nobody has to guess. This guide, and this site, are not affiliated with Spotify; the code simply links to the address you provide.
+
+### 6. Create the QR code step by step
+
+With a public playlist and a copied share link, creation is quick. Paste the link into a [URL QR code generator](/url-qr-code-generator) instead of typing it, because playlist addresses are long and one wrong character breaks them. Preview the code, then scan the preview with your phone camera and confirm your playlist opens. Only then download the image at a size suitable for your final print.
+
+Static QR codes on this site are created in your browser, never expire, and need no tracking or account. The code will keep carrying the same playlist address for as long as the printed copy lasts. That permanence is ideal for a gift card or a framed print, but it also means the code cannot be edited later if you point it at the wrong playlist, so the preview scan matters.
+
+If you want a deeper understanding of what the pattern encodes and why contrast and margins matter, [how QR codes work](/blog/how-qr-codes-work) is a useful companion. For most playlist cards, though, the essentials are a correct link, a dark code on a light background, and a clear blank margin around it.
+
+### 7. Design and size for cards, posters, and gifts
+
+Match the size to the scanning distance. A code on a gift card, table card, or keyring scanned from arm's length can be modest, roughly two to three centimetres square as a starting point. A poster on a cafe wall or a sign across a dance floor needs to be larger, because guests will scan from further away and often in dim light. Use the [QR size calculator](/qr-size-calculator) to sanity-check your choice, and test from the real distance.
+
+Design restraint helps scanning. Keep the code dark on a light background, keep its square shape without stretching, and leave the quiet zone margin intact rather than cropping tightly or placing text against the pattern. Decorative colours can work if contrast stays strong, but pale gold on cream, however elegant on a wedding card, is a classic scanning failure. Print one proof and scan it in lighting similar to the event.
+
+Add a human label and, where space allows, the playlist name in words. Guests who cannot scan can search for the exact name, and everyone else understands what the code promises. On a gift, a line explaining why you chose these songs turns a technical square into part of the present.
+
+### 8. Use cases: parties, cafes, weddings, and gifts
+
+At a party, place the code where people gather rather than beside the speaker where one person controls the music. A card on the drinks table lets guests open the playlist, see what is coming, and feel involved without crowding the host. Decide in advance whether guests may add songs through a collaborative playlist or simply listen, and say so on the card to avoid confusion.
+
+In a cafe or small shop, a playlist code on the counter or wall shares the atmosphere you have curated and gives customers a small takeaway. Keep the playlist appropriate for a public space, review it occasionally, and remember that a public playlist with your business name attached is part of your presentation.
+
+At weddings, table cards linking to the reception playlist, a first-dance song list, or a guest-request playlist are a gentle modern touch. Test the code under venue lighting, and consider that older guests may prefer a printed note of key songs as well. For gifts, a framed code, a card in a bouquet, or a tag on a bottle linking to songs chosen for the recipient is personal in a way a generic card is not, provided the playlist stays public and available.
+
+### 9. What happens if the playlist changes or disappears
+
+Because the code carries the playlist address, later changes flow through automatically. Adding tracks updates what scanners see, which is handy for a cafe playlist you refresh monthly or a party list you finalise on the day. Renaming the playlist or changing its cover also updates, so check that any printed name still matches.
+
+The failures come from bigger changes. If you delete the playlist, the address leads nowhere useful and every printed code becomes a dead end. If you make it private again, guests lose access even though the code itself is unchanged. If you replace the playlist with a new one, old codes still point to the old address, because a static code cannot be redirected after printing.
+
+Protect printed pieces by treating the linked playlist as published. Keep it public, avoid deleting it, and if you must retire it, accept that old cards will stop working and print new ones. Our [static versus dynamic QR codes guide](/blog/static-vs-dynamic-qr-codes) explains why a printed static code behaves this way and when that permanence is a feature rather than a flaw.
+
+### 10. Common mistakes and how to fix them
+
+The most common mistake is printing a code for a private playlist. The fix is to make the playlist public and test the link signed out before printing. The second is copying the wrong link, such as a single track or an album instead of the playlist. Paste the link, open it, and confirm the title before generating the code.
+
+Design mistakes follow: codes printed too small, stretched into rectangles, placed over busy artwork, or rendered in low-contrast colours. Enlarge the code, keep it square, give it a plain light background and margin, and proof it on paper. Placement mistakes include putting the only copy in a dark corner or behind reflective lamination that glares under party lights. Move it, tilt it, or add a second copy where people actually stand.
+
+A subtler mistake is assuming everyone has Spotify and wants to install it. Some guests will open the link in a browser and see the playlist without the app, which is fine, while others may not use the service at all. A printed playlist name and a few highlighted tracks keep those guests included rather than excluded by a square they cannot use.
+
+### 11. Test logged out, then share with confidence
+
+Final testing should imitate a guest, not the owner. Scan the printed proof with your phone camera, confirm the correct playlist opens, then repeat the test in a way that does not rely on your signed-in account, such as opening the link in a private browser window or asking a friend to scan the card. Check the playlist name, cover, and first tracks are the ones you intend to share.
+
+If the code will live in a venue, test it there if you can, or at least in similar light and at the real distance. The [printed QR tester](/printed-qr-tester) and [QR placement guide](/qr-placement-guide) help catch size and glare problems before an event rather than during it. For guests who struggle to scan, our [scan guide](/scan-guide) explains camera scanning in plain steps you can point them to.
+
+Done well, a playlist QR code disappears into the occasion. Guests scan, music opens, and nobody types a link or hunts through search results. Get the share link right, keep the playlist public, choose the code style your audience will actually use, and test as an outsider. The songs do the rest.
 `,
     [
       {
-        question: 'Can I change where a Spotify playlist points after I have shared it?',
+        question: 'How do I get the link for my Spotify playlist?',
         answer:
-          'It depends on how the code was created. A code that encodes the playlist link directly cannot be changed without generating a new code, so check the destination carefully before you share it. If you need the flexibility to change the destination later, use a redirect you control and point the code at that redirect. Either way, test the code after any change and confirm it opens the intended destination.',
+          'Open the playlist in the Spotify app or desktop player, open its menu, choose share, and copy the link. Paste it somewhere and open it to confirm it shows the correct playlist title and tracks before you generate a code.',
       },
       {
-        question: 'What should I check before sharing a Spotify playlist widely?',
+        question: 'Why does my playlist QR code work for me but not for guests?',
         answer:
-          'Open the destination on a phone and confirm it loads quickly and makes sense on a small screen. Then open the playlist after scanning and confirm it plays. Also confirm the call to action beside the code matches the page it opens, and check the code in the real lighting and placement. A short pre-launch check catches most problems while they are still cheap to fix.',
+          'The playlist is probably private. It opens for you because you are signed in as the owner, but guests cannot see it. Make the playlist public, then test the link in a private browser window or ask a friend to open it.',
       },
       {
-        question: 'Why does a Spotify playlist scan on one phone but not another?',
+        question: 'What is the difference between a Spotify scannable code and a QR code?',
         answer:
-          'Different phones have different cameras, focus behaviour, and lighting tolerance, so a code that is borderline can pass on one and fail on another. Low contrast, a small size, a crowded quiet zone, or glare are the usual causes. Test on more than one phone, improve contrast and size, and retest in the real placement before you treat the code as finished.',
+          'Spotify scannable codes use a distinctive bar design and are scanned inside the Spotify app. A standard QR code is read by any phone camera and links to the playlist address, which usually suits mixed audiences at parties, cafes, and weddings.',
+      },
+      {
+        question: 'Will the QR code update if I add songs to the playlist?',
+        answer:
+          'Yes. The code points to the playlist address, not a frozen copy of the tracks. Added or removed songs, a new name, and a new cover will all appear when someone scans an older printed code.',
+      },
+      {
+        question: 'What happens if I delete the playlist or make it private?',
+        answer:
+          'The printed code still carries the old address, but guests will reach a dead end or lose access. Keep a printed playlist public and undeleted for as long as cards or posters using it are in circulation.',
+      },
+      {
+        question: 'How big should a playlist QR code be on a card or poster?',
+        answer:
+          'A gift or table card scanned from arm\'s length can be about two to three centimetres square. A wall poster scanned from further away needs to be larger. Print a proof and test it at the real distance and in similar lighting.',
+      },
+      {
+        question: 'Do guests need Spotify to scan the code?',
+        answer:
+          'No. Anyone can scan a standard QR code with a phone camera. The link opens in the Spotify app if installed, or shows the playlist in a browser. Playback itself still follows Spotify\'s own account and availability rules.',
       },
     ]
-  ),
+  ), updatedAt: '2026-12-11' },
   art(
     'how-to-make-a-qr-code-for-a-podcast-episode',
     'How to Make a QR code for a podcast episode',

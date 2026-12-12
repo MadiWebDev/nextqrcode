@@ -126,7 +126,7 @@ The most common mistakes are easy to avoid once you know them. Long payloads mak
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-code-vs-data-matrix',
     'QR Code vs Data Matrix: Which 2D Code Should You Use?',
     'qr code vs data matrix',
@@ -275,7 +275,7 @@ Standards work is quietly pushing both symbols into new territory. GS1 — the o
           'Often, yes, and it is not indecision: a Data Matrix serves the supply chain and professional scanners, while a QR serves consumers with phones. Regulated products that also run consumer engagement commonly carry both.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'qr-code-model-1-vs-model-2',
     'QR Code Model 1 vs Model 2: What Changed in the Original Standard',

@@ -527,7 +527,7 @@ Start with the smallest version that still feels real. Create a QR code for a pe
       },
     ]
   ),
-  art(
+  { ...art(
     'how-to-create-a-qr-code-for-a-luggage-tag',
     'How to Create a QR code for a luggage tag',
     'how to create a qr code for a luggage tag',
@@ -680,7 +680,7 @@ After the trip, blank the link page; that ends the disclosure. A printed vCard k
           'No. The code is static, it is created locally in your browser, and the site does not track scans, so you get no scan alerts and no location record. Anyone who physically scans the tag sees only the contact details you chose to encode, which is why keeping them minimal matters.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'how-to-create-a-qr-code-for-a-plant-label',
     'How to Create a QR code for a plant label',
