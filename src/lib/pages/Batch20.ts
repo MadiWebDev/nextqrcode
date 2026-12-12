@@ -218,7 +218,7 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-code-for-travel-agencies',
     'QR Codes for Travel Agencies: Itineraries, Visa Info and Emergency Contacts',
     'qr code travel agency itinerary',
@@ -364,7 +364,7 @@ Clients should also be told, briefly, to treat their itinerary code like their d
           'Codes pointing at addresses on the old system will break unless redirects are put in place. Treat itinerary addresses as permanent, add redirects during any migration, and test the oldest printed code you can find before switching the old system off.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'qr-code-for-plumbing-and-heating',
     'QR Codes for Plumbing and Heating Engineers: Boiler Manuals, Gas Safety Records, and Service Reminders',

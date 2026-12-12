@@ -2,7 +2,7 @@ import type { Article } from '../articles';
 import { art } from './helper';
 
 export const batch38: Article[] = [
-  art(
+  { ...art(
     'qr-code-for-hotels-and-hospitality',
     'QR Codes for Hotels: Check-In, Menus and Guest Services',
     'qr code hotel digital check-in room service',
@@ -130,7 +130,7 @@ A six-room B&B does not need a suite of codes, and should not imitate a resort's
           'The pages can change daily — that is the point of linking instead of printing details. Review the printed layer itself quarterly: check every code still opens the right page, the designs are current, and cards for retired pages have been removed from rooms.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'qr-code-for-museums-and-heritage-sites',
     'QR Codes at Museums and Heritage Sites: Self-Guided Tours, Accessibility, and Donor Recognition',

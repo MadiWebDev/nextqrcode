@@ -74,7 +74,7 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-code-for-car-dealerships',
     'QR Codes for Car Dealerships: Specs, Finance and Test Drives',
     'qr code car dealership vehicle specs',
@@ -213,7 +213,7 @@ The codes themselves are static and created in your browser with our tools: they
           'Out-of-hours shoppers can still get the full specification, history, video and finance illustration, and can book a test drive or start a part-exchange valuation. The enquiry arrives attached to the right vehicle, ready for the team in the morning.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'qr-code-for-school-canteens',
     'QR Codes in School Canteens: Weekly Menus, Allergens, and Cashless Payment',

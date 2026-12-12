@@ -434,7 +434,7 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-code-for-professional-development',
     'QR Codes for CPD and Professional Development: Course Logs, Certificates, and Verifiable Records',
     'qr code cpd continuing professional development certificate',
@@ -576,7 +576,7 @@ Be honest in learner information about what the code does. It makes a genuine ce
           'Yes. A code on a printed CV or business card can open an online CPD log, portfolio, or badge page, so a recruiter or appraiser reaches the full record in one scan. The professional updates that page while the printed document stays unchanged. Check sharing settings first.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'qr-code-for-outdoor-furniture',
     'QR Codes on Outdoor Furniture: Assembly Guides, Cover Ordering, and Warranty Registration',

@@ -155,7 +155,7 @@ The most common mistakes are easy to avoid once you know them. Long payloads mak
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-code-for-healthcare-prescription',
     'QR Codes on Prescriptions and Medication Packaging: Patient Safety and Adherence',
     'qr code prescription medication patient safety adherence',
@@ -313,7 +313,7 @@ For side effect reporting, link only to the verified official route, describe it
           'For as long as packs remain in homes, which can be many months. Use a stable official address, check it before printing, monitor it while packs circulate, and keep the old address working if a page moves, because printed codes cannot be updated afterwards.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'qr-code-for-concerts-and-live-music',
     'QR Codes at Concerts and Live Music Events: Ticketing, Merch, and Fan Experiences',

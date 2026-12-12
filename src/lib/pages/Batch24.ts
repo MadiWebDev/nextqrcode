@@ -150,7 +150,7 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-code-for-airport-luggage',
     'QR Codes on Luggage Tags: Lost Bag Contact, Tracing and Privacy',
     'qr code airline luggage tag baggage',
@@ -291,7 +291,7 @@ A luggage tag is read by strangers, in public, by design. That sets the rules:
           'Yes. Codes our generators create are static — they hold the contact details or the link itself — and they are generated in your browser. Nothing is uploaded, stored, or tracked, and there is no account. The code works until you replace it or take the linked page down.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'qr-code-for-boat-safety-equipment',
     'QR Codes on Marine Safety Equipment: Life Ring Stations, Fire Extinguishers, and EPIRB',

@@ -207,7 +207,7 @@ The most common mistakes in bulk shipping labels are easy to avoid once they are
       },
     ]
   ),
-  art(
+  { ...art(
     'printing-bulk-shipping-labels-qr-codes',
     'Printing Bulk Shipping Labels with QR Codes',
     'printing bulk shipping labels qr codes',
@@ -349,7 +349,7 @@ The codes our bulk tools create are static and generated in your browser from th
           'No. Codes are generated in your browser from the data you paste in; nothing is uploaded, stored or tracked, and there is no account. Keep the source spreadsheet safe — it is the master copy of everything the labels say.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'cost-of-bulk-shipping-labels-qr-codes',
     'Cost of Bulk Shipping Labels QR Codes',
