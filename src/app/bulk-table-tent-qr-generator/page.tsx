@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -52,14 +53,6 @@ const faqs = [
       'At least 3 to 4 cm wide for a guest seated at the table, printed on both faces of the card, with a clear white margin around the code.',
   },
 ];
-
-function kindOf(name: string): string {
-  const n = name.toLowerCase();
-  if (n.includes('url')) return 'url';
-  if (n.includes('email')) return 'email';
-  if (n.includes('phone')) return 'phone';
-  return 'text';
-}
 
 function splitLine(line: string): string[] {
   const delim = line.includes('|')
@@ -123,12 +116,9 @@ export default function BulkTableTentQrGeneratorPage() {
         errs.push(`Line ${i + 1}: ${bad}. Expected columns: Table / Room, Menu or Info URL.`);
         continue;
       }
-      const serial = `TBL-${String(i + 1).padStart(3, '0')}`;
-      const payload = ((f, i, serial) =>
-        `${f[1]}${f[1].includes('?') ? '&' : '?'}table=${encodeURIComponent(f[0])}`)(f, i, serial);
-      const label = ((f, i, serial) => `${f[0]} - ${f[1]}`)(f, i, serial);
-      const fileName = ((f, i, serial) =>
-        `table-${f[0].toLowerCase().replace(/[^a-z0-9]+/g, '-')}`)(f, i, serial);
+      const payload = `${f[1]}${f[1].includes('?') ? '&' : '?'}table=${encodeURIComponent(f[0])}`;
+      const label = `${f[0]} - ${f[1]}`;
+      const fileName = `table-${f[0].toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
       try {
         const dataUrl = await QRCodeLib.toDataURL(payload, {
           width: size,
@@ -347,10 +337,12 @@ export default function BulkTableTentQrGeneratorPage() {
                   key={item.fileName}
                   className="rounded-xl border border-border/70 bg-card p-3 text-center"
                 >
-                  <img
+                  <Image
                     src={item.dataUrl}
                     alt={`QR code for ${item.label}`}
                     className="w-full h-auto rounded-md bg-white p-1"
+                    width={500}
+                    height={500}
                   />
                   <p className="text-xs font-medium mt-2 break-words">{item.label}</p>
                   <p className="text-[11px] text-muted-foreground break-all mt-1">{item.payload}</p>

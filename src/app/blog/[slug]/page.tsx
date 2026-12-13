@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllArticleMeta, getArticleMetaBySlug, getArticleBySlugAsync } from '@/lib/articles';
 import { renderBlogMarkdown } from '@/lib/blog-markdown';
-import { visiblePublishedAt } from '@/lib/article-dates';
 import { hydrateLongFormArticle } from '@/lib/long-form-articles';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/ads/AdSlot';
@@ -47,11 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: article.metaTitle ?? article.title,
       description: article.metaDescription ?? article.description,
       type: 'article',
-      // Suppress future Published dates (owner decision 2026-12-12):
-      // omit article:published_time rather than emit a future date.
-      ...(visiblePublishedAt(article.publishedAt)
-        ? { publishedTime: visiblePublishedAt(article.publishedAt) }
-        : {}),
+      publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt,
       authors: [article.author],
       url,
@@ -93,10 +88,7 @@ export default async function ArticlePage({ params }: Props) {
           '@type': 'Person',
           name: article.author,
         },
-    // Suppress future Published dates: omit datePublished, keep dateModified.
-    ...(visiblePublishedAt(article.publishedAt)
-      ? { datePublished: visiblePublishedAt(article.publishedAt) }
-      : {}),
+    datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     publisher: {
       '@type': 'Organization',
@@ -165,9 +157,7 @@ export default async function ArticlePage({ params }: Props) {
           <div className="flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5" />
             <span>
-              {visiblePublishedAt(article.publishedAt)
-                ? `Published ${visiblePublishedAt(article.publishedAt)} (Updated ${article.updatedAt})`
-                : `Updated ${article.updatedAt}`}
+              Published {article.publishedAt} (Updated {article.updatedAt})
             </span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -189,15 +179,15 @@ export default async function ArticlePage({ params }: Props) {
             {renderedContent.headings
               .filter((heading) => heading.level === 2)
               .map((heading) => (
-              <li key={heading.id}>
-                <a
-                  href={`#${heading.id}`}
-                  className="text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
-                >
-                  {heading.text}
-                </a>
-              </li>
-            ))}
+                <li key={heading.id}>
+                  <a
+                    href={`#${heading.id}`}
+                    className="text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
           </ol>
         </nav>
       )}

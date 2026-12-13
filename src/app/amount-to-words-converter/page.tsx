@@ -39,18 +39,7 @@ const SMALL = [
   'Nineteen',
 ];
 
-const TENS = [
-  '',
-  '',
-  'Twenty',
-  'Thirty',
-  'Forty',
-  'Fifty',
-  'Sixty',
-  'Seventy',
-  'Eighty',
-  'Ninety',
-];
+const TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
 
 function wordsUnder100(n: number): string {
   if (n < 20) return SMALL[n];
@@ -229,8 +218,7 @@ export default function AmountToWordsConverterPage() {
     system === 'international' ? intlWords(n) : southAsianWords(n);
 
   const baseWords = parsed.valid && !parsed.tooLarge ? wordsFor(parsed.whole) : '';
-  const wholeWords =
-    baseWords && parsed.negative ? `Minus ${baseWords}` : baseWords;
+  const wholeWords = baseWords && parsed.negative ? `Minus ${baseWords}` : baseWords;
 
   const groupedDigits = parsed.valid
     ? system === 'international'
@@ -290,13 +278,13 @@ export default function AmountToWordsConverterPage() {
           Free Amount to Words Converter (Number to Words)
         </h1>
         <p className="text-muted-foreground leading-relaxed">
-          Writing a cheque, an invoice or a receipt and stuck on how to spell the amount?
-          Type the figure once and this converter writes it out in full, correctly
-          hyphenated and ready to copy: One Lakh Fifty Thousand in the South Asian system,
-          or One Hundred Fifty Thousand in the international system, with the currency
-          name and the small change included. Switch systems with one tap, check how the
-          digits group in each style, and paste the finished cheque line straight onto
-          your document — no counting zeros on your fingers, no spelling doubts.
+          Writing a cheque, an invoice or a receipt and stuck on how to spell the amount? Type the
+          figure once and this converter writes it out in full, correctly hyphenated and ready to
+          copy: One Lakh Fifty Thousand in the South Asian system, or One Hundred Fifty Thousand in
+          the international system, with the currency name and the small change included. Switch
+          systems with one tap, check how the digits group in each style, and paste the finished
+          cheque line straight onto your document — no counting zeros on your fingers, no spelling
+          doubts.
         </p>
       </header>
 
@@ -383,14 +371,14 @@ export default function AmountToWordsConverterPage() {
             <div className="border rounded-lg bg-white text-slate-900 p-5 sm:p-6 shadow-sm space-y-4">
               {!parsed.valid ? (
                 <p className="text-slate-600">
-                  Type an amount above to see it written out in words. Letters and symbols
-                  other than digits, one decimal point and an optional leading minus sign
-                  are not accepted.
+                  Type an amount above to see it written out in words. Letters and symbols other
+                  than digits, one decimal point and an optional leading minus sign are not
+                  accepted.
                 </p>
               ) : parsed.tooLarge ? (
                 <p className="text-slate-600">
-                  That amount is above the supported maximum of 999,999,999,999,999. Try a
-                  smaller amount — every real cheque and invoice fits comfortably below it.
+                  That amount is above the supported maximum of 999,999,999,999,999. Try a smaller
+                  amount — every real cheque and invoice fits comfortably below it.
                 </p>
               ) : (
                 <>
@@ -401,9 +389,8 @@ export default function AmountToWordsConverterPage() {
                     <p className="text-lg font-semibold leading-relaxed">{wholeWords}</p>
                     {parsed.minor > 0 ? (
                       <p className="text-sm text-slate-600">
-                        Plus {parsed.minor} hundredths ({wordsFor(parsed.minor)} in words)
-                        — included in full in the cheque line below when a currency is
-                        selected.
+                        Plus {parsed.minor} hundredths ({wordsFor(parsed.minor)} in words) —
+                        included in full in the cheque line below when a currency is selected.
                       </p>
                     ) : null}
                   </div>
@@ -424,8 +411,7 @@ export default function AmountToWordsConverterPage() {
                   )}
                   {groupedDisplay ? (
                     <p className="text-sm text-slate-600 border-t pt-3">
-                      Figures with{' '}
-                      {system === 'international' ? 'international' : 'South Asian'}{' '}
+                      Figures with {system === 'international' ? 'international' : 'South Asian'}{' '}
                       grouping: <span className="font-medium">{groupedDisplay}</span>
                     </p>
                   ) : null}
@@ -434,11 +420,7 @@ export default function AmountToWordsConverterPage() {
             </div>
             <Button type="button" onClick={copyResult} disabled={!copyText}>
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-              {copied
-                ? 'Copied'
-                : info
-                  ? 'Copy cheque line'
-                  : 'Copy words'}
+              {copied ? 'Copied' : info ? 'Copy cheque line' : 'Copy words'}
             </Button>
           </section>
         </div>
@@ -449,68 +431,63 @@ export default function AmountToWordsConverterPage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Where amount in words is used — and why it matters</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Amounts in words appear wherever money changes hands on paper: on cheques and
-          demand drafts, on invoices and receipts, in sale agreements and rental
-          contracts, on salary slips, prize bonds and court documents. In each case the
-          words sit next to the digits and do a job the digits cannot do alone. A figure
-          is frighteningly easy to alter: a 1 becomes a 7, a 3 becomes an 8, and a spare
-          zero slips onto the end, and 15,000 quietly becomes 150,000. Words resist that
-          kind of editing. Changing Fifteen Thousand into One Hundred Fifty Thousand means
-          rewriting a whole line in matching ink and handwriting, which is exactly the
-          sort of tampering that gets spotted.
+          Amounts in words appear wherever money changes hands on paper: on cheques and demand
+          drafts, on invoices and receipts, in sale agreements and rental contracts, on salary
+          slips, prize bonds and court documents. In each case the words sit next to the digits and
+          do a job the digits cannot do alone. A figure is frighteningly easy to alter: a 1 becomes
+          a 7, a 3 becomes an 8, and a spare zero slips onto the end, and 15,000 quietly becomes
+          150,000. Words resist that kind of editing. Changing Fifteen Thousand into One Hundred
+          Fifty Thousand means rewriting a whole line in matching ink and handwriting, which is
+          exactly the sort of tampering that gets spotted.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          That resistance is why document practice treats the two versions differently
-          when they disagree. On cheques, the amount in words is generally treated as the
-          authoritative one, on the logic that words are written slowly and read twice,
-          while figures are scribbled in a hurry. The same caution runs through contract
-          drafting, where sums that decide payments, deposits and penalties are spelled
-          out in full so that no later argument can hinge on a smudged digit. Writing the
-          words correctly is therefore not decoration. It is the part of the document most
-          likely to be believed, and a converter removes the two usual sources of error:
-          miscounted zeros and uncertain spelling.
+          That resistance is why document practice treats the two versions differently when they
+          disagree. On cheques, the amount in words is generally treated as the authoritative one,
+          on the logic that words are written slowly and read twice, while figures are scribbled in
+          a hurry. The same caution runs through contract drafting, where sums that decide payments,
+          deposits and penalties are spelled out in full so that no later argument can hinge on a
+          smudged digit. Writing the words correctly is therefore not decoration. It is the part of
+          the document most likely to be believed, and a converter removes the two usual sources of
+          error: miscounted zeros and uncertain spelling.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">How to write a cheque amount correctly</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Start right after the printed words label on the cheque and write in one
-          unbroken line, leaving no gap at the beginning where an extra word could be
-          inserted. Keep your normal handwriting size from the first word to the last —
-          shrinking or stretching partway through is a classic sign of later alteration.
-          When the amount ends, write the word Only immediately after the currency name,
-          as this converter does: Rupees Five Thousand Only. Only is a full stop for
-          money; it announces that nothing more can be added, because anything after it
-          plainly does not belong to the amount.
+          Start right after the printed words label on the cheque and write in one unbroken line,
+          leaving no gap at the beginning where an extra word could be inserted. Keep your normal
+          handwriting size from the first word to the last — shrinking or stretching partway through
+          is a classic sign of later alteration. When the amount ends, write the word Only
+          immediately after the currency name, as this converter does: Rupees Five Thousand Only.
+          Only is a full stop for money; it announces that nothing more can be added, because
+          anything after it plainly does not belong to the amount.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Then protect the empty space. Draw a firm line from the end of the wording
-          through to the edge of the amount box so no one can extend the line, and do the
-          same in the figures box by writing the amount tight against the currency symbol
-          and ending it with a clear marker such as /- where that is local custom. Never
-          sign a cheque with the amount left blank, never use pencil or an erasable pen,
-          and never correct a mistake by overwriting — a corrected cheque invites queries
-          and may be refused, so tear it up and write a fresh one. Finally, match the
-          words against the figures digit by digit before signing. The most common cheque
-          error in the world is not fraud; it is a tired writer spelling one number and
-          figuring another.
+          Then protect the empty space. Draw a firm line from the end of the wording through to the
+          edge of the amount box so no one can extend the line, and do the same in the figures box
+          by writing the amount tight against the currency symbol and ending it with a clear marker
+          such as /- where that is local custom. Never sign a cheque with the amount left blank,
+          never use pencil or an erasable pen, and never correct a mistake by overwriting — a
+          corrected cheque invites queries and may be refused, so tear it up and write a fresh one.
+          Finally, match the words against the figures digit by digit before signing. The most
+          common cheque error in the world is not fraud; it is a tired writer spelling one number
+          and figuring another.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">International vs South Asian numbering, explained</h2>
         <p className="text-muted-foreground leading-relaxed">
-          The two systems count the same numbers with different landmarks. The
-          international system adds a new name every three zeros: thousand at three,
-          million at six, billion at nine, trillion at twelve, and its commas follow the
-          same rhythm — groups of three, as in 1,234,567. The South Asian system used in
-          Pakistan, India, Bangladesh, Nepal and Sri Lanka keeps thousand at three zeros
-          but then switches to two-digit groups: a lakh is 100,000 with five zeros, and a
-          crore is 10,000,000 with seven zeros, equal to one hundred lakh. Its commas
-          follow that rhythm too — the last three digits together, then pairs — so the
-          same value is written 12,34,567 and read as Twelve Lakh Thirty-Four Thousand
-          Five Hundred Sixty-Seven.
+          The two systems count the same numbers with different landmarks. The international system
+          adds a new name every three zeros: thousand at three, million at six, billion at nine,
+          trillion at twelve, and its commas follow the same rhythm — groups of three, as in
+          1,234,567. The South Asian system used in Pakistan, India, Bangladesh, Nepal and Sri Lanka
+          keeps thousand at three zeros but then switches to two-digit groups: a lakh is 100,000
+          with five zeros, and a crore is 10,000,000 with seven zeros, equal to one hundred lakh.
+          Its commas follow that rhythm too — the last three digits together, then pairs — so the
+          same value is written 12,34,567 and read as Twelve Lakh Thirty-Four Thousand Five Hundred
+          Sixty-Seven.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm border rounded-lg overflow-hidden">
@@ -557,41 +534,38 @@ export default function AmountToWordsConverterPage() {
           </table>
         </div>
         <p className="text-muted-foreground leading-relaxed">
-          Neither system is more correct; they are local conventions, like driving on
-          different sides of the road. Problems start when a document mixes them — a
-          Pakistani property price quoted as two crore read by a foreign buyer as two
-          million, a factor-of-ten misunderstanding with real money attached. When a
-          document will cross borders, write the figures with unambiguous grouping, spell
-          the words in the system the receiving bank uses, and where there is any doubt,
-          add the figure in plain digits with no commas at all in brackets. The toggle
-          above exists for exactly this situation: enter the amount once, read it both
-          ways, and choose deliberately.
+          Neither system is more correct; they are local conventions, like driving on different
+          sides of the road. Problems start when a document mixes them — a Pakistani property price
+          quoted as two crore read by a foreign buyer as two million, a factor-of-ten
+          misunderstanding with real money attached. When a document will cross borders, write the
+          figures with unambiguous grouping, spell the words in the system the receiving bank uses,
+          and where there is any doubt, add the figure in plain digits with no commas at all in
+          brackets. The toggle above exists for exactly this situation: enter the amount once, read
+          it both ways, and choose deliberately.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Common mistakes when writing amounts in words</h2>
         <p className="text-muted-foreground leading-relaxed">
-          The most frequent mistake is importing the wrong vocabulary for the system in
-          use. One Hundred Thousand is perfectly good international English, but on a
-          cheque written in the lakh system the same value belongs as One Lakh — and a
-          writer who starts with One Hundred and then continues in lakh style can produce
-          hybrids that confuse everyone. Pick one system for the whole line and stay in
-          it. Close behind is the mismatched pair: words saying Fifty Thousand while the
-          figures say 5,000, usually because a zero was dropped while copying. Read the
-          finished cheque backwards, figures first and words second, and the mismatch
-          jumps out.
+          The most frequent mistake is importing the wrong vocabulary for the system in use. One
+          Hundred Thousand is perfectly good international English, but on a cheque written in the
+          lakh system the same value belongs as One Lakh — and a writer who starts with One Hundred
+          and then continues in lakh style can produce hybrids that confuse everyone. Pick one
+          system for the whole line and stay in it. Close behind is the mismatched pair: words
+          saying Fifty Thousand while the figures say 5,000, usually because a zero was dropped
+          while copying. Read the finished cheque backwards, figures first and words second, and the
+          mismatch jumps out.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Smaller slips matter too. Forgetting the hyphen in Forty-Two or Eighty-Seven
-          looks untidy and, in strict document checking, can raise questions about whether
-          a word was added later. Dropping the minor units is another regular error: an
-          invoice for 2,499.99 written as Two Thousand Four Hundred Ninety-Nine Only
-          underpays by 99 paise or cents and creates a petty but real accounting
-          difference. And the oldest trap of all is leaving space — before the first word,
-          between words, or after Only — because every gap on a financial document is an
-          invitation. Write tightly, finish with Only, rule a line through the rest, and
-          let the generated wording above be your spelling check before the pen comes out.
+          Smaller slips matter too. Forgetting the hyphen in Forty-Two or Eighty-Seven looks untidy
+          and, in strict document checking, can raise questions about whether a word was added
+          later. Dropping the minor units is another regular error: an invoice for 2,499.99 written
+          as Two Thousand Four Hundred Ninety-Nine Only underpays by 99 paise or cents and creates a
+          petty but real accounting difference. And the oldest trap of all is leaving space — before
+          the first word, between words, or after Only — because every gap on a financial document
+          is an invitation. Write tightly, finish with Only, rule a line through the rest, and let
+          the generated wording above be your spelling check before the pen comes out.
         </p>
       </section>
 

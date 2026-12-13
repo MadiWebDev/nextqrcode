@@ -34,7 +34,6 @@ const BULK_FAQS = [
   },
 ];
 
-
 export const metadata: Metadata = {
   title: 'Bulk QR Code Generator — CSV to ZIP',
   description:
@@ -270,4 +269,3 @@ Just a plain text payload`}</pre>
     </div>
   );
 }
-
