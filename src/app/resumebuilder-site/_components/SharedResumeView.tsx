@@ -50,7 +50,9 @@ export function SharedResumeView() {
           .
         </p>
       </div>
-      {state === 'loading' ? <p className="text-muted-foreground">Opening the shared resume…</p> : null}
+      {state === 'loading' ? (
+        <p className="text-muted-foreground">Opening the shared resume…</p>
+      ) : null}
       {state === 'invalid' ? (
         <p role="alert" className="text-destructive">
           This link does not contain a readable resume. It may have been copied incompletely — ask

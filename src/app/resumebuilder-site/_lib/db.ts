@@ -59,7 +59,7 @@ export const MAX_AUTO_SNAPSHOTS = 20;
 async function pruneAutoSnapshots(
   list: () => Promise<Snapshot[]>,
   remove: (id: string) => Promise<void>,
-  resumeId: string,
+  resumeId: string
 ): Promise<void> {
   const snaps = (await list()).filter((s) => s.resumeId === resumeId && s.kind === 'auto');
   snaps.sort((a, b) => b.createdAt - a.createdAt);
@@ -107,11 +107,17 @@ class DexieStore implements ResumeStore {
     await this.db.resumes.put(doc);
   }
   async deleteResume(id: string): Promise<void> {
-    await this.db.transaction('rw', this.db.resumes, this.db.snapshots, this.db.photos, async () => {
-      await this.db.resumes.delete(id);
-      await this.db.snapshots.where('resumeId').equals(id).delete();
-      await this.db.photos.where('resumeId').equals(id).delete();
-    });
+    await this.db.transaction(
+      'rw',
+      this.db.resumes,
+      this.db.snapshots,
+      this.db.photos,
+      async () => {
+        await this.db.resumes.delete(id);
+        await this.db.snapshots.where('resumeId').equals(id).delete();
+        await this.db.photos.where('resumeId').equals(id).delete();
+      }
+    );
   }
   async listSnapshots(resumeId: string): Promise<Snapshot[]> {
     const rows = await this.db.snapshots.where('resumeId').equals(resumeId).toArray();
@@ -123,7 +129,7 @@ class DexieStore implements ResumeStore {
       await pruneAutoSnapshots(
         () => this.listSnapshots(snap.resumeId),
         (id) => this.deleteSnapshot(id),
-        snap.resumeId,
+        snap.resumeId
       );
     }
   }
@@ -174,7 +180,10 @@ class DexieStore implements ResumeStore {
       const est = await navigator.storage?.estimate?.().catch(() => undefined);
       return { persistent: true, usage: est?.usage, quota: est?.quota };
     } catch (err) {
-      return { persistent: false, error: err instanceof Error ? err.message : 'IndexedDB unavailable' };
+      return {
+        persistent: false,
+        error: err instanceof Error ? err.message : 'IndexedDB unavailable',
+      };
     }
   }
 }
@@ -216,7 +225,7 @@ export class MemoryStore implements ResumeStore {
       await pruneAutoSnapshots(
         () => this.listSnapshots(snap.resumeId),
         async (id) => this.deleteSnapshot(id),
-        snap.resumeId,
+        snap.resumeId
       );
     }
   }
@@ -265,7 +274,10 @@ export class MemoryStore implements ResumeStore {
     this.settings.clear();
   }
   async health(): Promise<StorageHealth> {
-    return { persistent: false, error: 'IndexedDB is unavailable, so data is kept in memory only for this tab.' };
+    return {
+      persistent: false,
+      error: 'IndexedDB is unavailable, so data is kept in memory only for this tab.',
+    };
   }
 }
 

@@ -132,7 +132,7 @@ describe('backup', () => {
   it('fails authentication with the friendly message on a wrong password', async () => {
     const encrypted = await encryptBackup('secret', 'right password');
     await expect(decryptBackup(encrypted, 'wrong password')).rejects.toThrow(
-      /did not unlock this backup/,
+      /did not unlock this backup/
     );
   });
 
@@ -157,16 +157,28 @@ describe('autosave helpers', () => {
   it('detects a multi-tab conflict only for a newer copy from another tab', () => {
     const local = { id: 'r1', updatedAt: 100 };
     expect(
-      isConflict(local, { type: 'resume-saved', resumeId: 'r1', updatedAt: 200, tabId: 'other' }, 'me'),
+      isConflict(
+        local,
+        { type: 'resume-saved', resumeId: 'r1', updatedAt: 200, tabId: 'other' },
+        'me'
+      )
     ).toBe(true);
     expect(
-      isConflict(local, { type: 'resume-saved', resumeId: 'r1', updatedAt: 200, tabId: 'me' }, 'me'),
+      isConflict(local, { type: 'resume-saved', resumeId: 'r1', updatedAt: 200, tabId: 'me' }, 'me')
     ).toBe(false);
     expect(
-      isConflict(local, { type: 'resume-saved', resumeId: 'r1', updatedAt: 50, tabId: 'other' }, 'me'),
+      isConflict(
+        local,
+        { type: 'resume-saved', resumeId: 'r1', updatedAt: 50, tabId: 'other' },
+        'me'
+      )
     ).toBe(false);
     expect(
-      isConflict(local, { type: 'resume-saved', resumeId: 'r2', updatedAt: 200, tabId: 'other' }, 'me'),
+      isConflict(
+        local,
+        { type: 'resume-saved', resumeId: 'r2', updatedAt: 200, tabId: 'other' },
+        'me'
+      )
     ).toBe(false);
   });
 });

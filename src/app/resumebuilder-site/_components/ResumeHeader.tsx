@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
@@ -19,14 +20,25 @@ export function ResumeHeader() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center gap-4">
           <Link href="/" className="flex shrink-0 items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element -- SVG brand mark served from /public */}
-            <img src="/resumebuilder-logo.svg" alt="" width={40} height={40} className="h-10 w-10" />
+            {}
+            <Image
+              src="/resumebuilder-logo.svg"
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10"
+            />
             <span className="leading-tight">
               <span className="block text-base font-bold sm:text-lg">Resume Builder</span>
-              <span className="block text-[11px] text-muted-foreground">Free CV maker — private by design</span>
+              <span className="block text-[11px] text-muted-foreground">
+                Free CV maker — private by design
+              </span>
             </span>
           </Link>
-          <nav aria-label="Resume Builder site" className="ml-6 hidden items-center gap-6 text-sm lg:flex">
+          <nav
+            aria-label="Resume Builder site"
+            className="ml-6 hidden items-center gap-6 text-sm lg:flex"
+          >
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href + link.label}
@@ -51,12 +63,19 @@ export function ResumeHeader() {
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               onClick={() => setMenuOpen((v) => !v)}
             >
-              {menuOpen ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
+              {menuOpen ? (
+                <X className="h-5 w-5" aria-hidden />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden />
+              )}
             </button>
           </div>
         </div>
         {menuOpen && (
-          <nav aria-label="Resume Builder site mobile" className="border-t border-border py-3 lg:hidden">
+          <nav
+            aria-label="Resume Builder site mobile"
+            className="border-t border-border py-3 lg:hidden"
+          >
             <ul className="space-y-1">
               {NAV_LINKS.map((link) => (
                 <li key={link.href + link.label}>

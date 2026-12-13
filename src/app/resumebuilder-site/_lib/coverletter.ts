@@ -26,7 +26,9 @@ export function newCoverLetter(resumeId: string): CoverLetter {
 export function letterPlainText(letter: CoverLetter, doc: ResumeDoc): string {
   const lines: string[] = [];
   lines.push(doc.basics.name);
-  const contact = [doc.basics.email, doc.basics.phone, doc.basics.location].filter(Boolean).join(' · ');
+  const contact = [doc.basics.email, doc.basics.phone, doc.basics.location]
+    .filter(Boolean)
+    .join(' · ');
   if (contact) lines.push(contact);
   lines.push('');
   if (letter.recipient) lines.push(letter.recipient);
@@ -43,7 +45,7 @@ export function letterPlainText(letter: CoverLetter, doc: ResumeDoc): string {
  */
 export function starterLetter(
   doc: ResumeDoc,
-  opts: { company: string; role: string; hiringManager?: string; tone: LetterTone },
+  opts: { company: string; role: string; hiringManager?: string; tone: LetterTone }
 ): CoverLetter {
   const letter = newCoverLetter(doc.id);
   letter.recipient = opts.hiringManager?.trim() || 'Hiring Manager';
@@ -67,7 +69,14 @@ export function starterLetter(
         ? `I was glad to see the ${opts.role} opening${opts.company ? ` at ${opts.company}` : ''} — it describes the work I most enjoy. ${doc.basics.headline ? `I am ${doc.basics.headline.toLowerCase().startsWith('a ') ? doc.basics.headline : `a ${doc.basics.headline}`},` : ''} and I would love to bring that experience to your team.`
         : `I am applying for the ${opts.role} role${opts.company ? ` at ${opts.company}` : ''} because it sits exactly where my strongest work has been: ${skills.length ? skills.join(', ') : '[your two or three strongest, most relevant skills]'}.`;
   const evidence = exp
-    ? `In my current role as ${exp.role} at ${exp.organization}, ${rt.plain(exp.bullets).split('\n')[0]?.replace(/^- /, '').replace(/^./, (c) => c.toLowerCase()) ?? '[add your strongest recent achievement, with a number if you can]'}. [Add one more sentence here about a result that matters for this specific employer — something you can back up in an interview.]`
+    ? `In my current role as ${exp.role} at ${exp.organization}, ${
+        rt
+          .plain(exp.bullets)
+          .split('\n')[0]
+          ?.replace(/^- /, '')
+          .replace(/^./, (c) => c.toLowerCase()) ??
+        '[add your strongest recent achievement, with a number if you can]'
+      }. [Add one more sentence here about a result that matters for this specific employer — something you can back up in an interview.]`
     : '[Write 3–4 sentences here about your most relevant experience. Pick the achievement closest to this job, say what you did, and give the result with a number where you honestly can.]';
   const fit =
     opts.tone === 'formal'
@@ -81,7 +90,12 @@ export function starterLetter(
       : opts.tone === 'warm'
         ? 'Thank you for reading this far — I would be delighted to talk through how I could contribute.'
         : 'I am confident I can deliver [the specific outcome this role exists for] and would welcome the chance to show you how.';
-  const signoff = opts.tone === 'formal' ? 'Yours faithfully,' : opts.tone === 'warm' ? 'Warm regards,' : 'Best regards,';
+  const signoff =
+    opts.tone === 'formal'
+      ? 'Yours faithfully,'
+      : opts.tone === 'warm'
+        ? 'Warm regards,'
+        : 'Best regards,';
   letter.body = [
     rt.p(greeting),
     rt.p(opener),
@@ -102,7 +116,7 @@ export async function buildLetterDocx(letter: CoverLetter, doc: ResumeDoc): Prom
         ? new Paragraph({ children: [] })
         : new Paragraph({
             children: [new TextRun({ text: line, bold: i === 0, size: i === 0 ? 28 : 22 })],
-          }),
+          })
     );
   const document = new Document({
     creator: doc.basics.name,

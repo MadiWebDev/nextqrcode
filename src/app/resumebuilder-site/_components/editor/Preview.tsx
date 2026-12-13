@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import type { ResumeDoc, RichText, Section } from '../../_lib/schema';
 import { rt } from '../../_lib/schema';
 import { formatDateRange } from '../../_lib/dates';
@@ -18,7 +19,11 @@ function Rich({ blocks }: { blocks: RichText }) {
         b.type === 'paragraph' ? (
           <p key={i} className="whitespace-pre-wrap">
             {b.spans.map((s, j) => (
-              <span key={j} className={s.marks?.bold ? 'font-semibold' : undefined} style={s.marks?.italic ? { fontStyle: 'italic' } : undefined}>
+              <span
+                key={j}
+                className={s.marks?.bold ? 'font-semibold' : undefined}
+                style={s.marks?.italic ? { fontStyle: 'italic' } : undefined}
+              >
                 {s.text}
               </span>
             ))}
@@ -29,7 +34,7 @@ function Rich({ blocks }: { blocks: RichText }) {
               <li key={j}>{item.map((s) => s.text).join('')}</li>
             ))}
           </ul>
-        ),
+        )
       )}
     </>
   );
@@ -70,7 +75,9 @@ function SectionPreview({ section, doc }: { section: Section; doc: ResumeDoc }) 
                 {e.role}
                 {e.organization ? <span className="font-normal"> — {e.organization}</span> : null}
               </h3>
-              <span className="text-xs text-neutral-500">{formatDateRange(e.start, e.end, e.current, fmt)}</span>
+              <span className="text-xs text-neutral-500">
+                {formatDateRange(e.start, e.end, e.current, fmt)}
+              </span>
             </div>
             {e.location ? <p className="text-xs text-neutral-500">{e.location}</p> : null}
             <Rich blocks={e.bullets} />
@@ -83,7 +90,9 @@ function SectionPreview({ section, doc }: { section: Section; doc: ResumeDoc }) 
                 {[e.studyType, e.area].filter(Boolean).join(', ')}
                 {e.institution ? <span className="font-normal"> — {e.institution}</span> : null}
               </h3>
-              <span className="text-xs text-neutral-500">{formatDateRange(e.start, e.end, e.current, fmt)}</span>
+              <span className="text-xs text-neutral-500">
+                {formatDateRange(e.start, e.end, e.current, fmt)}
+              </span>
             </div>
             {e.score ? <p className="text-xs">Result: {e.score}</p> : null}
             <Rich blocks={e.bullets} />
@@ -98,7 +107,9 @@ function SectionPreview({ section, doc }: { section: Section; doc: ResumeDoc }) 
         {section.projects?.map((p) => (
           <article key={p.id}>
             <h3 className="font-semibold">{p.name}</h3>
-            {p.stack.length > 0 ? <p className="text-xs text-neutral-500">{p.stack.join(' · ')}</p> : null}
+            {p.stack.length > 0 ? (
+              <p className="text-xs text-neutral-500">{p.stack.join(' · ')}</p>
+            ) : null}
             <Rich blocks={p.description} />
           </article>
         ))}
@@ -135,7 +146,9 @@ function SectionPreview({ section, doc }: { section: Section; doc: ResumeDoc }) 
                 {e.title}
                 {e.organization ? <span className="font-normal"> — {e.organization}</span> : null}
               </h3>
-              <span className="text-xs text-neutral-500">{formatDateRange(e.start, e.end, e.current, fmt)}</span>
+              <span className="text-xs text-neutral-500">
+                {formatDateRange(e.start, e.end, e.current, fmt)}
+              </span>
             </div>
             <Rich blocks={e.bullets} />
           </article>
@@ -197,7 +210,11 @@ export function ResumePreview(props: { doc: ResumeDoc; photoUrl?: string }) {
       <header className="flex items-start gap-4">
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-bold leading-tight">{doc.basics.name || 'Your Name'}</h1>
-          {doc.basics.headline ? <p className="mt-0.5 font-medium" style={{ color: doc.theme.accent }}>{doc.basics.headline}</p> : null}
+          {doc.basics.headline ? (
+            <p className="mt-0.5 font-medium" style={{ color: doc.theme.accent }}>
+              {doc.basics.headline}
+            </p>
+          ) : null}
           <p className="mt-1.5 text-xs text-neutral-600">
             {[doc.basics.email, doc.basics.phone, doc.basics.location, doc.basics.website]
               .filter(Boolean)
@@ -215,8 +232,7 @@ export function ResumePreview(props: { doc: ResumeDoc; photoUrl?: string }) {
           ) : null}
         </div>
         {doc.photo.show && props.photoUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element -- local object URL of the user's own photo
-          <img
+          <Image
             src={props.photoUrl}
             alt="Profile"
             className={
@@ -226,6 +242,8 @@ export function ResumePreview(props: { doc: ResumeDoc; photoUrl?: string }) {
                   ? 'h-28 w-24 shrink-0 rounded object-cover'
                   : 'h-24 w-24 shrink-0 rounded-lg object-cover'
             }
+            width={500}
+            height={500}
           />
         ) : null}
       </header>
@@ -235,8 +253,8 @@ export function ResumePreview(props: { doc: ResumeDoc; photoUrl?: string }) {
           <SectionPreview key={s.id} section={s} doc={doc} />
         ))}
       <p className="mt-6 border-t border-dashed border-neutral-200 pt-2 text-[10px] text-neutral-400">
-        Preview — {doc.theme.pageSize === 'a4' ? 'A4' : 'US Letter'} · {region.label} defaults · final
-        pagination and template design apply in the exported file.
+        Preview — {doc.theme.pageSize === 'a4' ? 'A4' : 'US Letter'} · {region.label} defaults ·
+        final pagination and template design apply in the exported file.
       </p>
       <span className="sr-only">{rt.plain([])}</span>
     </div>

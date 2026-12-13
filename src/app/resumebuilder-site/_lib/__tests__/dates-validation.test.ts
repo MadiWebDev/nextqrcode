@@ -5,9 +5,13 @@ import { rt } from '../schema';
 
 describe('dates', () => {
   it('formats ranges with Present for current roles', () => {
-    expect(formatDateRange({ y: 2021, m: 9 }, undefined, true, 'mmm-yyyy')).toBe('Sep 2021 – Present');
+    expect(formatDateRange({ y: 2021, m: 9 }, undefined, true, 'mmm-yyyy')).toBe(
+      'Sep 2021 – Present'
+    );
     expect(formatDateRange({ y: 2019 }, { y: 2021 }, false, 'yyyy')).toBe('2019 – 2021');
-    expect(formatDateRange({ y: 2020, m: 3 }, { y: 2022, m: 6 }, false, 'mm-yyyy')).toBe('03/2020 – 06/2022');
+    expect(formatDateRange({ y: 2020, m: 3 }, { y: 2022, m: 6 }, false, 'mm-yyyy')).toBe(
+      '03/2020 – 06/2022'
+    );
   });
 
   it('detects a gap longer than 3 months', () => {
@@ -16,7 +20,7 @@ describe('dates', () => {
         { id: 'a', label: 'Job A', start: { y: 2018, m: 1 }, end: { y: 2019, m: 12 } },
         { id: 'b', label: 'Job B', start: { y: 2020, m: 8 }, end: { y: 2021, m: 1 } },
       ],
-      2025 * 12,
+      2025 * 12
     );
     expect(findings).toHaveLength(1);
     expect(findings[0].type).toBe('gap');
@@ -29,7 +33,7 @@ describe('dates', () => {
         { id: 'a', label: 'Job A', start: { y: 2020, m: 1 }, end: { y: 2021, m: 6 } },
         { id: 'b', label: 'Job B', start: { y: 2021, m: 3 }, end: { y: 2022, m: 1 } },
       ],
-      2025 * 12,
+      2025 * 12
     );
     expect(findings[0].type).toBe('overlap');
   });
@@ -40,7 +44,7 @@ describe('dates', () => {
         { id: 'a', label: 'A', start: { y: 2020, m: 1 }, end: { y: 2020, m: 12 } },
         { id: 'b', label: 'B', start: { y: 2020, m: 7 }, end: { y: 2021, m: 6 } },
       ],
-      2025 * 12,
+      2025 * 12
     );
     expect(months).toBe(18);
   });

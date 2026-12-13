@@ -8,7 +8,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 export function formatResumeDate(
   d: ResumeDate | undefined,
   format: string,
-  current = false,
+  current = false
 ): string {
   if (current) return 'Present';
   if (!d) return '';
@@ -28,7 +28,7 @@ export function formatDateRange(
   start: ResumeDate | undefined,
   end: ResumeDate | undefined,
   current: boolean | undefined,
-  format: string,
+  format: string
 ): string {
   const s = formatResumeDate(start, format);
   const e = formatResumeDate(end, format, !!current);

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useMemo } from 'react';
 import type { ResumeDoc, RichText } from '../_lib/schema';
 import type { Block, TemplateDef } from '../_lib/templates/types';
@@ -28,14 +29,26 @@ function Rich({ blocks, bullet }: { blocks: RichText; bullet: string }) {
           <p key={i} className="whitespace-pre-wrap">
             {b.spans.map((s, j) =>
               s.marks?.link && isSafeLink(s.marks.link) ? (
-                <a key={j} href={s.marks.link} className="underline" target="_blank" rel="noreferrer">
+                <a
+                  key={j}
+                  href={s.marks.link}
+                  className="underline"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {s.text}
                 </a>
               ) : (
-                <span key={j} style={{ fontWeight: s.marks?.bold ? 600 : undefined, fontStyle: s.marks?.italic ? 'italic' : undefined }}>
+                <span
+                  key={j}
+                  style={{
+                    fontWeight: s.marks?.bold ? 600 : undefined,
+                    fontStyle: s.marks?.italic ? 'italic' : undefined,
+                  }}
+                >
                   {s.text}
                 </span>
-              ),
+              )
             )}
           </p>
         ) : (
@@ -48,43 +61,81 @@ function Rich({ blocks, bullet }: { blocks: RichText; bullet: string }) {
                   </span>
                 )}
                 {item.map((s, k) => (
-                  <span key={k} style={{ fontWeight: s.marks?.bold ? 600 : undefined, fontStyle: s.marks?.italic ? 'italic' : undefined }}>
+                  <span
+                    key={k}
+                    style={{
+                      fontWeight: s.marks?.bold ? 600 : undefined,
+                      fontStyle: s.marks?.italic ? 'italic' : undefined,
+                    }}
+                  >
                     {s.text}
                   </span>
                 ))}
               </li>
             ))}
           </ul>
-        ),
+        )
       )}
     </>
   );
 }
 
-function HeaderBlock({ payload, template, photoUrl, qrUrl, doc }: { payload: HeaderPayload; template: TemplateDef; photoUrl?: string; qrUrl?: string; doc: ResumeDoc }) {
+function HeaderBlock({
+  payload,
+  template,
+  photoUrl,
+  qrUrl,
+  doc,
+}: {
+  payload: HeaderPayload;
+  template: TemplateDef;
+  photoUrl?: string;
+  qrUrl?: string;
+  doc: ResumeDoc;
+}) {
   const t = template.tokens;
   const accent = doc.theme.accent || t.accent;
-  const initials = payload.name.split(/\s+/).map((w) => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
-  const photo = payload.showPhoto && photoUrl ? (
-    // eslint-disable-next-line @next/next/no-img-element -- local object URL of the user's own photo
-    <img
-      src={photoUrl}
-      alt="Profile"
-      style={{
-        width: 92,
-        height: doc.photo.shape === 'portrait' ? 116 : 92,
-        objectFit: 'cover',
-        borderRadius: doc.photo.shape === 'circle' ? '50%' : doc.photo.shape === 'square' ? 4 : 12,
-        clipPath: doc.photo.shape === 'hexagon' ? 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)' : undefined,
-      }}
-    />
-  ) : null;
-  const qr = payload.qrEnabled && qrUrl ? (
-    // eslint-disable-next-line @next/next/no-img-element -- locally generated QR data URL
-    <img src={qrUrl} alt="QR code" style={{ width: doc.qr.sizeMm * 3.78, height: doc.qr.sizeMm * 3.78 }} />
-  ) : null;
+  const initials = payload.name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+  const photo =
+    payload.showPhoto && photoUrl ? (
+      <Image
+        src={photoUrl}
+        alt="Profile"
+        style={{
+          width: 92,
+          height: doc.photo.shape === 'portrait' ? 116 : 92,
+          objectFit: 'cover',
+          borderRadius:
+            doc.photo.shape === 'circle' ? '50%' : doc.photo.shape === 'square' ? 4 : 12,
+          clipPath:
+            doc.photo.shape === 'hexagon'
+              ? 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)'
+              : undefined,
+        }}
+        width={500}
+        height={500}
+      />
+    ) : null;
+  const qr =
+    payload.qrEnabled && qrUrl ? (
+      <Image
+        src={qrUrl}
+        alt="QR code"
+        style={{ width: doc.qr.sizeMm * 3.78, height: doc.qr.sizeMm * 3.78 }}
+        width={500}
+        height={500}
+      />
+    ) : null;
   const nameEl = (
-    <h1 style={{ fontFamily: t.headingFont, fontSize: t.nameSize, lineHeight: 1.1, fontWeight: 700 }}>
+    <h1
+      style={{ fontFamily: t.headingFont, fontSize: t.nameSize, lineHeight: 1.1, fontWeight: 700 }}
+    >
       {payload.name || 'Your Name'}
     </h1>
   );
@@ -93,32 +144,68 @@ function HeaderBlock({ payload, template, photoUrl, qrUrl, doc }: { payload: Hea
       {payload.headline ? (
         <p style={{ color: accent, fontWeight: 600, marginTop: 2 }}>{payload.headline}</p>
       ) : null}
-      {payload.contactLine ? <p style={{ color: t.muted, fontSize: t.baseSize - 1.5, marginTop: 3 }}>{payload.contactLine}</p> : null}
-      {payload.linksLine ? <p style={{ color: t.muted, fontSize: t.baseSize - 1.5 }}>{payload.linksLine}</p> : null}
-      {payload.sensitiveLine ? <p style={{ color: t.muted, fontSize: t.baseSize - 1.5 }}>{payload.sensitiveLine}</p> : null}
+      {payload.contactLine ? (
+        <p style={{ color: t.muted, fontSize: t.baseSize - 1.5, marginTop: 3 }}>
+          {payload.contactLine}
+        </p>
+      ) : null}
+      {payload.linksLine ? (
+        <p style={{ color: t.muted, fontSize: t.baseSize - 1.5 }}>{payload.linksLine}</p>
+      ) : null}
+      {payload.sensitiveLine ? (
+        <p style={{ color: t.muted, fontSize: t.baseSize - 1.5 }}>{payload.sensitiveLine}</p>
+      ) : null}
     </>
   );
 
   switch (template.header) {
     case 'centered':
       return (
-        <header style={{ textAlign: 'center', borderBottom: `2px solid ${accent}`, paddingBottom: 12 }}>
-          {photo ? <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 8 }}>{photo}</div> : null}
+        <header
+          style={{ textAlign: 'center', borderBottom: `2px solid ${accent}`, paddingBottom: 12 }}
+        >
+          {photo ? (
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 8 }}>
+              {photo}
+            </div>
+          ) : null}
           {nameEl}
           {metaEl}
-          {qr ? <div style={{ display: 'flex', justifyContent: 'center', marginTop: 6 }}>{qr}</div> : null}
+          {qr ? (
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 6 }}>{qr}</div>
+          ) : null}
         </header>
       );
     case 'band':
       return (
-        <header style={{ background: accent, color: '#fff', margin: '-8px -8px 4px', padding: '16px 20px', borderRadius: 4 }}>
+        <header
+          style={{
+            background: accent,
+            color: '#fff',
+            margin: '-8px -8px 4px',
+            padding: '16px 20px',
+            borderRadius: 4,
+          }}
+        >
           <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
             {photo}
             <div style={{ flex: 1, minWidth: 0 }}>
               {nameEl}
-              {payload.headline ? <p style={{ fontWeight: 600, marginTop: 2, color: '#fff' }}>{payload.headline}</p> : null}
-              {payload.contactLine ? <p style={{ fontSize: t.baseSize - 1.5, marginTop: 3, color: '#fff', opacity: 0.92 }}>{payload.contactLine}</p> : null}
-              {payload.linksLine ? <p style={{ fontSize: t.baseSize - 1.5, color: '#fff', opacity: 0.92 }}>{payload.linksLine}</p> : null}
+              {payload.headline ? (
+                <p style={{ fontWeight: 600, marginTop: 2, color: '#fff' }}>{payload.headline}</p>
+              ) : null}
+              {payload.contactLine ? (
+                <p
+                  style={{ fontSize: t.baseSize - 1.5, marginTop: 3, color: '#fff', opacity: 0.92 }}
+                >
+                  {payload.contactLine}
+                </p>
+              ) : null}
+              {payload.linksLine ? (
+                <p style={{ fontSize: t.baseSize - 1.5, color: '#fff', opacity: 0.92 }}>
+                  {payload.linksLine}
+                </p>
+              ) : null}
             </div>
             {qr}
           </div>
@@ -126,8 +213,32 @@ function HeaderBlock({ payload, template, photoUrl, qrUrl, doc }: { payload: Hea
       );
     case 'monogram':
       return (
-        <header style={{ display: 'flex', gap: 16, alignItems: 'center', borderBottom: `1px solid ${t.muted}44`, paddingBottom: 12 }}>
-          <div aria-hidden style={{ width: 64, height: 64, background: accent, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: t.headingFont, fontSize: 24, fontWeight: 700, borderRadius: 8, flexShrink: 0 }}>
+        <header
+          style={{
+            display: 'flex',
+            gap: 16,
+            alignItems: 'center',
+            borderBottom: `1px solid ${t.muted}44`,
+            paddingBottom: 12,
+          }}
+        >
+          <div
+            aria-hidden
+            style={{
+              width: 64,
+              height: 64,
+              background: accent,
+              color: '#fff',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontFamily: t.headingFont,
+              fontSize: 24,
+              fontWeight: 700,
+              borderRadius: 8,
+              flexShrink: 0,
+            }}
+          >
             {initials || '—'}
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -153,10 +264,20 @@ function HeaderBlock({ payload, template, photoUrl, qrUrl, doc }: { payload: Hea
       );
     case 'split':
       return (
-        <header style={{ display: 'flex', gap: 16, alignItems: 'flex-start', borderBottom: `1px solid ${t.muted}44`, paddingBottom: 12 }}>
+        <header
+          style={{
+            display: 'flex',
+            gap: 16,
+            alignItems: 'flex-start',
+            borderBottom: `1px solid ${t.muted}44`,
+            paddingBottom: 12,
+          }}
+        >
           <div style={{ flex: 1.4, minWidth: 0 }}>
             {nameEl}
-            {payload.headline ? <p style={{ color: accent, fontWeight: 600, marginTop: 2 }}>{payload.headline}</p> : null}
+            {payload.headline ? (
+              <p style={{ color: accent, fontWeight: 600, marginTop: 2 }}>{payload.headline}</p>
+            ) : null}
           </div>
           <div style={{ flex: 1, textAlign: 'end', color: t.muted, fontSize: t.baseSize - 1.5 }}>
             {payload.contactLine ? <p>{payload.contactLine}</p> : null}
@@ -178,7 +299,10 @@ function HeaderBlock({ payload, template, photoUrl, qrUrl, doc }: { payload: Hea
             gap: 16,
             alignItems: 'flex-start',
             paddingBottom: 12,
-            borderBottom: template.header === 'underline-accent' ? `3px solid ${accent}` : `1px solid ${t.muted}44`,
+            borderBottom:
+              template.header === 'underline-accent'
+                ? `3px solid ${accent}`
+                : `1px solid ${t.muted}44`,
           }}
         >
           {photo}
@@ -192,10 +316,25 @@ function HeaderBlock({ payload, template, photoUrl, qrUrl, doc }: { payload: Hea
   }
 }
 
-function SectionTitle({ title, template, index, doc }: { title: string; template: TemplateDef; index: number; doc: ResumeDoc }) {
+function SectionTitle({
+  title,
+  template,
+  index,
+  doc,
+}: {
+  title: string;
+  template: TemplateDef;
+  index: number;
+  doc: ResumeDoc;
+}) {
   const t = template.tokens;
   const accent = doc.theme.accent || t.accent;
-  const text = doc.theme.headingCase === 'upper' ? title.toUpperCase() : doc.theme.headingCase === 'title' ? title.replace(/\w\S*/g, (w) => w[0].toUpperCase() + w.slice(1)) : title;
+  const text =
+    doc.theme.headingCase === 'upper'
+      ? title.toUpperCase()
+      : doc.theme.headingCase === 'title'
+        ? title.replace(/\w\S*/g, (w) => w[0].toUpperCase() + w.slice(1))
+        : title;
   const base: React.CSSProperties = {
     fontFamily: t.headingFont,
     fontSize: t.headingSize,
@@ -207,16 +346,21 @@ function SectionTitle({ title, template, index, doc }: { title: string; template
   switch (template.heading) {
     case 'band-chip':
       return (
-        <h2 style={{ ...base, background: accent, color: '#fff', display: 'inline-block', padding: '2px 10px', borderRadius: 3 }}>
+        <h2
+          style={{
+            ...base,
+            background: accent,
+            color: '#fff',
+            display: 'inline-block',
+            padding: '2px 10px',
+            borderRadius: 3,
+          }}
+        >
           {text}
         </h2>
       );
     case 'overline':
-      return (
-        <h2 style={{ ...base, borderTop: `2px solid ${accent}`, paddingTop: 6 }}>
-          {text}
-        </h2>
-      );
+      return <h2 style={{ ...base, borderTop: `2px solid ${accent}`, paddingTop: 6 }}>{text}</h2>;
     case 'numbered':
       return (
         <h2 style={{ ...base, borderBottom: `1px solid ${accent}`, paddingBottom: 3 }}>
@@ -225,7 +369,14 @@ function SectionTitle({ title, template, index, doc }: { title: string; template
       );
     case 'boxed':
       return (
-        <h2 style={{ ...base, border: `1.5px solid ${accent}`, display: 'inline-block', padding: '2px 10px' }}>
+        <h2
+          style={{
+            ...base,
+            border: `1.5px solid ${accent}`,
+            display: 'inline-block',
+            padding: '2px 10px',
+          }}
+        >
           {text}
         </h2>
       );
@@ -247,14 +398,22 @@ function SectionTitle({ title, template, index, doc }: { title: string; template
     case 'rule-under':
     default:
       return (
-        <h2 style={{ ...base, borderBottom: `1.5px solid ${accent}`, paddingBottom: 3 }}>
-          {text}
-        </h2>
+        <h2 style={{ ...base, borderBottom: `1.5px solid ${accent}`, paddingBottom: 3 }}>{text}</h2>
       );
   }
 }
 
-function BlockView({ block, template, doc, sectionIndex }: { block: Block; template: TemplateDef; doc: ResumeDoc; sectionIndex: number }) {
+function BlockView({
+  block,
+  template,
+  doc,
+  sectionIndex,
+}: {
+  block: Block;
+  template: TemplateDef;
+  doc: ResumeDoc;
+  sectionIndex: number;
+}) {
   const t = template.tokens;
   switch (block.kind) {
     case 'header':
@@ -262,23 +421,39 @@ function BlockView({ block, template, doc, sectionIndex }: { block: Block; templ
     case 'section-title':
       return (
         <div style={{ marginTop: t.sectionGap, marginBottom: 6, breakAfter: 'avoid' }}>
-          <SectionTitle title={(block.payload as { title: string }).title} template={template} index={sectionIndex} doc={doc} />
+          <SectionTitle
+            title={(block.payload as { title: string }).title}
+            template={template}
+            index={sectionIndex}
+            doc={doc}
+          />
         </div>
       );
     case 'entry-head': {
       const p = block.payload as EntryPayload;
       const inner = (
         <>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'baseline' }}>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              gap: 12,
+              alignItems: 'baseline',
+            }}
+          >
             <h3 style={{ fontWeight: 700, fontSize: t.baseSize + 0.5, margin: 0 }}>
               {p.title}
               {p.subtitle ? <span style={{ fontWeight: 400 }}> — {p.subtitle}</span> : null}
             </h3>
             {p.dateLine ? (
-              <span style={{ color: t.muted, fontSize: t.baseSize - 1.5, whiteSpace: 'nowrap' }}>{p.dateLine}</span>
+              <span style={{ color: t.muted, fontSize: t.baseSize - 1.5, whiteSpace: 'nowrap' }}>
+                {p.dateLine}
+              </span>
             ) : null}
           </div>
-          {p.location ? <p style={{ color: t.muted, fontSize: t.baseSize - 1.5 }}>{p.location}</p> : null}
+          {p.location ? (
+            <p style={{ color: t.muted, fontSize: t.baseSize - 1.5 }}>{p.location}</p>
+          ) : null}
           {p.meta?.map((m, i) => (
             <p key={i} style={{ color: t.muted, fontSize: t.baseSize - 1 }}>
               {m}
@@ -289,9 +464,37 @@ function BlockView({ block, template, doc, sectionIndex }: { block: Block; templ
       );
       if (template.layout === 'timeline') {
         return (
-          <div style={{ position: 'relative', paddingInlineStart: 18, paddingBottom: t.entryGap, breakInside: 'avoid' }}>
-            <span aria-hidden style={{ position: 'absolute', insetInlineStart: 3, top: 5, width: 8, height: 8, borderRadius: '50%', background: doc.theme.accent || t.accent }} />
-            <span aria-hidden style={{ position: 'absolute', insetInlineStart: 6.5, top: 16, bottom: 0, width: 1.5, background: `${t.muted}55` }} />
+          <div
+            style={{
+              position: 'relative',
+              paddingInlineStart: 18,
+              paddingBottom: t.entryGap,
+              breakInside: 'avoid',
+            }}
+          >
+            <span
+              aria-hidden
+              style={{
+                position: 'absolute',
+                insetInlineStart: 3,
+                top: 5,
+                width: 8,
+                height: 8,
+                borderRadius: '50%',
+                background: doc.theme.accent || t.accent,
+              }}
+            />
+            <span
+              aria-hidden
+              style={{
+                position: 'absolute',
+                insetInlineStart: 6.5,
+                top: 16,
+                bottom: 0,
+                width: 1.5,
+                background: `${t.muted}55`,
+              }}
+            />
             {inner}
           </div>
         );
@@ -301,7 +504,10 @@ function BlockView({ block, template, doc, sectionIndex }: { block: Block; templ
     case 'rich':
       return (
         <div style={{ marginBottom: t.entryGap }}>
-          <Rich blocks={(block.payload as { blocks: RichText }).blocks} bullet={doc.theme.bulletStyle} />
+          <Rich
+            blocks={(block.payload as { blocks: RichText }).blocks}
+            bullet={doc.theme.bulletStyle}
+          />
         </div>
       );
     case 'skills': {
@@ -311,9 +517,7 @@ function BlockView({ block, template, doc, sectionIndex }: { block: Block; templ
           {p.groups.map((g) => (
             <p key={g.name} style={{ marginBottom: 3 }}>
               {g.name ? <strong>{g.name}: </strong> : null}
-              {g.skills
-                .map((s) => (s.level ? `${s.name} (${s.level}/5)` : s.name))
-                .join(' · ')}
+              {g.skills.map((s) => (s.level ? `${s.name} (${s.level}/5)` : s.name)).join(' · ')}
             </p>
           ))}
         </div>
@@ -328,7 +532,14 @@ function BlockView({ block, template, doc, sectionIndex }: { block: Block; templ
     case 'table': {
       const rows = (block.payload as { rows: string[][] }).rows;
       return (
-        <table style={{ borderCollapse: 'collapse', width: '100%', marginBottom: t.entryGap, fontSize: t.baseSize - 1 }}>
+        <table
+          style={{
+            borderCollapse: 'collapse',
+            width: '100%',
+            marginBottom: t.entryGap,
+            fontSize: t.baseSize - 1,
+          }}
+        >
           <tbody>
             {rows.map((row, i) => (
               <tr key={i}>
@@ -348,8 +559,16 @@ function BlockView({ block, template, doc, sectionIndex }: { block: Block; templ
       return (
         <p style={{ marginBottom: t.entryGap / 2 }}>
           {p.strong ? <strong>{p.strong}</strong> : null}
-          {p.strong && p.text.length > p.strong.length ? <span>{p.text.slice(p.strong.length)}</span> : !p.strong ? p.text : null}
-          {p.sub ? <span style={{ display: 'block', color: t.muted, fontSize: t.baseSize - 1 }}>{p.sub}</span> : null}
+          {p.strong && p.text.length > p.strong.length ? (
+            <span>{p.text.slice(p.strong.length)}</span>
+          ) : !p.strong ? (
+            p.text
+          ) : null}
+          {p.sub ? (
+            <span style={{ display: 'block', color: t.muted, fontSize: t.baseSize - 1 }}>
+              {p.sub}
+            </span>
+          ) : null}
         </p>
       );
     }
@@ -369,8 +588,11 @@ export function TemplateView(props: {
   // stacks (spec §7); everything else about the tokens stays.
   const pair = fontPair(doc.theme.fontPair);
   const effTemplate = useMemo<TemplateDef>(
-    () => ({ ...template, tokens: { ...template.tokens, headingFont: pair.heading, bodyFont: pair.body } }),
-    [template, pair],
+    () => ({
+      ...template,
+      tokens: { ...template.tokens, headingFont: pair.heading, bodyFont: pair.body },
+    }),
+    [template, pair]
   );
   const t = effTemplate.tokens;
   const blocks = useMemo(() => buildBlocks(doc, effTemplate), [doc, effTemplate]);
@@ -382,14 +604,23 @@ export function TemplateView(props: {
   const mainBlocks = content.filter((b) => b.column === 'main');
   const sideBlocks = content.filter((b) => b.column === 'side');
   const mainPages = paginate(mainBlocks, usable - (header?.height ?? 90));
-  const sidePages = template.columns === 2 ? paginate(sideBlocks, usable - (header?.height ?? 90)) : [];
+  const sidePages =
+    template.columns === 2 ? paginate(sideBlocks, usable - (header?.height ?? 90)) : [];
   const pageCount = Math.max(mainPages.length, sidePages.length, 1);
 
   let sectionCounter = -1;
   const renderBlocks = (list: Block[], keyPrefix: string) =>
     list.map((b) => {
       if (b.kind === 'section-title') sectionCounter += 1;
-      return <BlockView key={`${keyPrefix}-${b.id}`} block={b} template={effTemplate} doc={doc} sectionIndex={sectionCounter} />;
+      return (
+        <BlockView
+          key={`${keyPrefix}-${b.id}`}
+          block={b}
+          template={effTemplate}
+          doc={doc}
+          sectionIndex={sectionCounter}
+        />
+      );
     });
 
   const isLabelColumn = template.layout === 'label-column';
@@ -420,7 +651,13 @@ export function TemplateView(props: {
             }}
           >
             {pageIdx === 0 && header ? (
-              <HeaderBlock payload={header.payload as HeaderPayload} template={effTemplate} photoUrl={props.photoUrl} qrUrl={props.qrUrl} doc={doc} />
+              <HeaderBlock
+                payload={header.payload as HeaderPayload}
+                template={effTemplate}
+                photoUrl={props.photoUrl}
+                qrUrl={props.qrUrl}
+                doc={doc}
+              />
             ) : null}
             {template.columns === 2 ? (
               <div
@@ -452,11 +689,22 @@ export function TemplateView(props: {
                 {renderBlocks(main, `p${pageIdx}-main`)}
               </div>
             )}
-            {doc.qr.enabled && doc.qr.placement === 'footer' && props.qrUrl && pageIdx === pageCount - 1 ? (
+            {doc.qr.enabled &&
+            doc.qr.placement === 'footer' &&
+            props.qrUrl &&
+            pageIdx === pageCount - 1 ? (
               <div style={{ marginTop: 16, display: 'flex', alignItems: 'center', gap: 10 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- locally generated QR data URL */}
-                <img src={props.qrUrl} alt="QR code" style={{ width: doc.qr.sizeMm * 3.78, height: doc.qr.sizeMm * 3.78 }} />
-                {doc.qr.label ? <span style={{ fontSize: t.baseSize - 1.5, color: t.muted }}>{doc.qr.label}</span> : null}
+                {}
+                <Image
+                  src={props.qrUrl}
+                  alt="QR code"
+                  style={{ width: doc.qr.sizeMm * 3.78, height: doc.qr.sizeMm * 3.78 }}
+                  width={500}
+                  height={500}
+                />
+                {doc.qr.label ? (
+                  <span style={{ fontSize: t.baseSize - 1.5, color: t.muted }}>{doc.qr.label}</span>
+                ) : null}
               </div>
             ) : null}
           </div>

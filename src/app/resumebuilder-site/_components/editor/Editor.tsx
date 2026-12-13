@@ -39,7 +39,12 @@ import { REGIONS } from '../../_lib/regions';
 import { PROFESSION_PACKS, getPack } from '../../_lib/packs';
 import { isValidEmail } from '../../_lib/validation';
 import type { ResumeStore } from '../../_lib/db';
-import { createDebouncedSaver, openTabChannel, isConflict, type SaveStatus } from '../../_lib/autosave';
+import {
+  createDebouncedSaver,
+  openTabChannel,
+  isConflict,
+  type SaveStatus,
+} from '../../_lib/autosave';
 import { TextField } from './fields';
 import { SectionEditor } from './SectionEditor';
 import { PhotoStudio } from './PhotoStudio';
@@ -143,12 +148,18 @@ function SortableSection(props: {
             title="Rename section"
           >
             {props.section.title}
-            {!props.section.visible ? <span className="ml-2 text-xs font-normal text-muted-foreground">(hidden)</span> : null}
+            {!props.section.visible ? (
+              <span className="ml-2 text-xs font-normal text-muted-foreground">(hidden)</span>
+            ) : null}
           </button>
         )}
         <button
           type="button"
-          aria-label={props.section.pageBreakBefore ? `Remove page break before ${props.section.title}` : `Start ${props.section.title} on a new page`}
+          aria-label={
+            props.section.pageBreakBefore
+              ? `Remove page break before ${props.section.title}`
+              : `Start ${props.section.title} on a new page`
+          }
           aria-pressed={props.section.pageBreakBefore === true}
           title="Start this section on a new page"
           className={`flex h-11 w-11 items-center justify-center rounded border ${props.section.pageBreakBefore ? 'border-primary bg-primary/10' : 'border-input'}`}
@@ -158,11 +169,17 @@ function SortableSection(props: {
         </button>
         <button
           type="button"
-          aria-label={props.section.visible ? `Hide ${props.section.title}` : `Show ${props.section.title}`}
+          aria-label={
+            props.section.visible ? `Hide ${props.section.title}` : `Show ${props.section.title}`
+          }
           className="flex h-11 w-11 items-center justify-center rounded border border-input"
           onClick={props.onToggleVisible}
         >
-          {props.section.visible ? <Eye className="h-4 w-4" aria-hidden /> : <EyeOff className="h-4 w-4" aria-hidden />}
+          {props.section.visible ? (
+            <Eye className="h-4 w-4" aria-hidden />
+          ) : (
+            <EyeOff className="h-4 w-4" aria-hidden />
+          )}
         </button>
         <button
           type="button"
@@ -186,7 +203,10 @@ function FitToPage(props: {
   const [note, setNote] = useState<string | null>(null);
   const { doc, template } = props;
   if (!template) return null;
-  const pages = paginate(buildBlocks(doc, template), usableHeight(doc.theme.pageSize, doc.theme.margin)).length;
+  const pages = paginate(
+    buildBlocks(doc, template),
+    usableHeight(doc.theme.pageSize, doc.theme.margin)
+  ).length;
   const fit = () => {
     // Shrink the font scale until the estimate fits one page, never
     // below a ~9px effective body size (spec §7 readability floor).
@@ -196,21 +216,31 @@ function FitToPage(props: {
     while (count > 1 && scale > floor) {
       scale = Math.max(floor, Math.round((scale - 0.03) * 100) / 100);
       const scaled = { ...doc, theme: { ...doc.theme, fontScale: scale } };
-      count = paginate(buildBlocks(scaled, template), usableHeight(doc.theme.pageSize, doc.theme.margin)).length;
+      count = paginate(
+        buildBlocks(scaled, template),
+        usableHeight(doc.theme.pageSize, doc.theme.margin)
+      ).length;
     }
     props.onScale(scale);
     setNote(
       count > 1
         ? `Even at the smallest readable size this resume needs ${count} pages. Shortening the oldest or least relevant entries is better than shrinking further.`
-        : `Adjusted the text size to ${Math.round(scale * 100)}% so everything fits on one page.`,
+        : `Adjusted the text size to ${Math.round(scale * 100)}% so everything fits on one page.`
     );
   };
   return (
     <div className="space-y-1">
       <p className="text-sm">
-        Length: <strong>{pages} {pages === 1 ? 'page' : 'pages'}</strong>
+        Length:{' '}
+        <strong>
+          {pages} {pages === 1 ? 'page' : 'pages'}
+        </strong>
         {pages > 1 ? (
-          <button type="button" className="ml-2 min-h-11 rounded-md border border-input px-3 text-sm font-medium" onClick={fit}>
+          <button
+            type="button"
+            className="ml-2 min-h-11 rounded-md border border-input px-3 text-sm font-medium"
+            onClick={fit}
+          >
             Fit to one page
           </button>
         ) : null}
@@ -261,7 +291,7 @@ export function Editor(props: {
         await store.putResume(d);
         props.onDocSaved(d);
       }, 700),
-    [store, props],
+    [store, props]
   );
   useEffect(() => {
     saver.onStatus(setSaveStatus);
@@ -270,7 +300,9 @@ export function Editor(props: {
   useEffect(() => {
     const channel = openTabChannel(tabId);
     const off = channel.onMessage(async (msg) => {
-      if (isConflict({ id: docRef.current.id, updatedAt: docRef.current.meta.updatedAt }, msg, tabId)) {
+      if (
+        isConflict({ id: docRef.current.id, updatedAt: docRef.current.meta.updatedAt }, msg, tabId)
+      ) {
         const fresh = await store.getResume(msg.resumeId);
         if (fresh) setConflict(fresh);
       }
@@ -330,7 +362,7 @@ export function Editor(props: {
       setDoc(stamped);
       saver.schedule(stamped);
     },
-    [saver, store],
+    [saver, store]
   );
 
   const undo = useCallback(() => {
@@ -361,7 +393,10 @@ export function Editor(props: {
       if (mod && e.key.toLowerCase() === 'z' && !e.shiftKey) {
         e.preventDefault();
         undo();
-      } else if (mod && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))) {
+      } else if (
+        mod &&
+        (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))
+      ) {
         e.preventDefault();
         redo();
       } else if (mod && e.key.toLowerCase() === 's') {
@@ -375,7 +410,7 @@ export function Editor(props: {
 
   const patch = useCallback(
     (fn: (d: ResumeDoc) => ResumeDoc) => update(fn(docRef.current)),
-    [update],
+    [update]
   );
 
   const patchSection = useCallback(
@@ -384,12 +419,12 @@ export function Editor(props: {
         ...d,
         sections: d.sections.map((s) => (s.id === section.id ? section : s)),
       })),
-    [patch],
+    [patch]
   );
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   );
 
   const onDragEnd = (event: DragEndEvent) => {
@@ -405,7 +440,9 @@ export function Editor(props: {
   const region = REGIONS[doc.meta.region];
   const packHintsFor = (kind: SectionKind) =>
     PROFESSION_PACKS.flatMap((p) =>
-      p.fieldHints.filter((h) => h.appliesTo === kind).map((h) => ({ key: h.key, label: h.label, hint: h.hint })),
+      p.fieldHints
+        .filter((h) => h.appliesTo === kind)
+        .map((h) => ({ key: h.key, label: h.label, hint: h.hint }))
     );
 
   const applyRegionDefaults = () => {
@@ -443,15 +480,30 @@ export function Editor(props: {
     <div className="space-y-3 rounded-lg border border-border bg-card p-3">
       <h2 className="text-sm font-semibold">Contact & headline</h2>
       <div className="grid gap-3 sm:grid-cols-2">
-        <TextField label="Full name" value={doc.basics.name} onChange={(v) => patch((d) => ({ ...d, basics: { ...d.basics, name: v } }))} maxLength={80} />
-        <TextField label="Headline / target title" value={doc.basics.headline} onChange={(v) => patch((d) => ({ ...d, basics: { ...d.basics, headline: v } }))} placeholder="e.g. Secondary School Mathematics Teacher" maxLength={120} />
+        <TextField
+          label="Full name"
+          value={doc.basics.name}
+          onChange={(v) => patch((d) => ({ ...d, basics: { ...d.basics, name: v } }))}
+          maxLength={80}
+        />
+        <TextField
+          label="Headline / target title"
+          value={doc.basics.headline}
+          onChange={(v) => patch((d) => ({ ...d, basics: { ...d.basics, headline: v } }))}
+          placeholder="e.g. Secondary School Mathematics Teacher"
+          maxLength={120}
+        />
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <TextField
           label="Email"
           type="email"
           value={doc.basics.email}
-          error={doc.basics.email && !isValidEmail(doc.basics.email) ? 'This does not look like a complete email address.' : undefined}
+          error={
+            doc.basics.email && !isValidEmail(doc.basics.email)
+              ? 'This does not look like a complete email address.'
+              : undefined
+          }
           onChange={(v) => patch((d) => ({ ...d, basics: { ...d.basics, email: v } }))}
         />
         <TextField
@@ -482,7 +534,12 @@ export function Editor(props: {
         />
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <TextField label="Location" value={doc.basics.location} onChange={(v) => patch((d) => ({ ...d, basics: { ...d.basics, location: v } }))} placeholder="City, Country" />
+        <TextField
+          label="Location"
+          value={doc.basics.location}
+          onChange={(v) => patch((d) => ({ ...d, basics: { ...d.basics, location: v } }))}
+          placeholder="City, Country"
+        />
         <TextField
           label="Website"
           value={doc.basics.website}
@@ -500,7 +557,12 @@ export function Editor(props: {
               onChange={(e) =>
                 patch((d) => ({
                   ...d,
-                  basics: { ...d.basics, links: d.basics.links.map((l) => (l.id === link.id ? { ...l, label: e.target.value } : l)) },
+                  basics: {
+                    ...d.basics,
+                    links: d.basics.links.map((l) =>
+                      l.id === link.id ? { ...l, label: e.target.value } : l
+                    ),
+                  },
                 }))
               }
               className="min-h-11 w-32 rounded-md border border-input bg-background px-2 py-1.5 text-sm"
@@ -512,7 +574,12 @@ export function Editor(props: {
               onChange={(e) =>
                 patch((d) => ({
                   ...d,
-                  basics: { ...d.basics, links: d.basics.links.map((l) => (l.id === link.id ? { ...l, url: e.target.value } : l)) },
+                  basics: {
+                    ...d.basics,
+                    links: d.basics.links.map((l) =>
+                      l.id === link.id ? { ...l, url: e.target.value } : l
+                    ),
+                  },
                 }))
               }
               className="min-h-11 flex-1 rounded-md border border-input bg-background px-2 py-1.5 text-sm"
@@ -521,7 +588,12 @@ export function Editor(props: {
               type="button"
               aria-label="Remove link"
               className="flex h-11 w-11 items-center justify-center rounded border border-input text-destructive"
-              onClick={() => patch((d) => ({ ...d, basics: { ...d.basics, links: d.basics.links.filter((l) => l.id !== link.id) } }))}
+              onClick={() =>
+                patch((d) => ({
+                  ...d,
+                  basics: { ...d.basics, links: d.basics.links.filter((l) => l.id !== link.id) },
+                }))
+              }
             >
               <Trash2 className="h-4 w-4" aria-hidden />
             </button>
@@ -530,7 +602,15 @@ export function Editor(props: {
         <button
           type="button"
           className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium"
-          onClick={() => patch((d) => ({ ...d, basics: { ...d.basics, links: [...d.basics.links, { id: uid('link'), label: '', url: '' }] } }))}
+          onClick={() =>
+            patch((d) => ({
+              ...d,
+              basics: {
+                ...d.basics,
+                links: [...d.basics.links, { id: uid('link'), label: '', url: '' }],
+              },
+            }))
+          }
         >
           <Plus className="h-4 w-4" aria-hidden /> Add link
         </button>
@@ -543,8 +623,10 @@ export function Editor(props: {
       <h2 className="text-sm font-semibold">Personal details (optional)</h2>
       <p className="text-xs text-muted-foreground">
         These are off by default. Your region ({region.label}) customarily offers:{' '}
-        {region.sensitiveOffered.length ? region.sensitiveOffered.map((k) => SENSITIVE_LABELS[k].label).join(', ') : 'none of these fields'}.
-        Add only what a specific employer asks for.
+        {region.sensitiveOffered.length
+          ? region.sensitiveOffered.map((k) => SENSITIVE_LABELS[k].label).join(', ')
+          : 'none of these fields'}
+        . Add only what a specific employer asks for.
       </p>
       {region.sensitiveOffered.map((key) => {
         const field = doc.sensitive[key];
@@ -558,7 +640,10 @@ export function Editor(props: {
               onChange={(v) =>
                 patch((d) => ({
                   ...d,
-                  sensitive: { ...d.sensitive, [key]: { value: v, include: field?.include ?? false } },
+                  sensitive: {
+                    ...d.sensitive,
+                    [key]: { value: v, include: field?.include ?? false },
+                  },
                 }))
               }
             />
@@ -571,7 +656,10 @@ export function Editor(props: {
                   onChange={(e) =>
                     patch((d) => ({
                       ...d,
-                      sensitive: { ...d.sensitive, [key]: { value: field?.value ?? '', include: e.target.checked } },
+                      sensitive: {
+                        ...d.sensitive,
+                        [key]: { value: field?.value ?? '', include: e.target.checked },
+                      },
                     }))
                   }
                   className="h-4 w-4"
@@ -619,7 +707,7 @@ export function Editor(props: {
                   accent: def.tokens.accent,
                   ...(def.fontPair ? { fontPair: def.fontPair } : {}),
                 },
-              })),
+              }))
             );
           }}
           className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
@@ -633,7 +721,9 @@ export function Editor(props: {
       </label>
       {template ? (
         <p className="text-xs text-muted-foreground">
-          {template.atsSafe ? 'ATS-safe template. ' : 'Designed template (best for human readers). '}
+          {template.atsSafe
+            ? 'ATS-safe template. '
+            : 'Designed template (best for human readers). '}
           {template.why}
         </p>
       ) : null}
@@ -642,7 +732,12 @@ export function Editor(props: {
           <span className="text-sm font-medium">Regional mode</span>
           <select
             value={doc.meta.region}
-            onChange={(e) => patch((d) => ({ ...d, meta: { ...d.meta, region: e.target.value as ResumeDoc['meta']['region'] } }))}
+            onChange={(e) =>
+              patch((d) => ({
+                ...d,
+                meta: { ...d.meta, region: e.target.value as ResumeDoc['meta']['region'] },
+              }))
+            }
             className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
           >
             {Object.values(REGIONS).map((r) => (
@@ -656,7 +751,12 @@ export function Editor(props: {
           <span className="text-sm font-medium">Page size</span>
           <select
             value={doc.theme.pageSize}
-            onChange={(e) => patch((d) => ({ ...d, theme: { ...d.theme, pageSize: e.target.value as 'a4' | 'letter' } }))}
+            onChange={(e) =>
+              patch((d) => ({
+                ...d,
+                theme: { ...d.theme, pageSize: e.target.value as 'a4' | 'letter' },
+              }))
+            }
             className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
           >
             <option value="a4">A4</option>
@@ -667,7 +767,11 @@ export function Editor(props: {
       <p className="text-xs text-muted-foreground">{region.pageGuidance}</p>
       <p className="text-xs text-muted-foreground">Photo: {region.photoNote}</p>
       <div className="flex flex-wrap gap-2">
-        <button type="button" className="min-h-11 rounded-md border border-input px-3 text-sm font-medium" onClick={applyRegionDefaults}>
+        <button
+          type="button"
+          className="min-h-11 rounded-md border border-input px-3 text-sm font-medium"
+          onClick={applyRegionDefaults}
+        >
           Apply {region.label} default sections
         </button>
         <label className="flex min-h-11 items-center gap-2 text-sm">
@@ -675,7 +779,9 @@ export function Editor(props: {
           <input
             type="color"
             value={doc.theme.accent}
-            onChange={(e) => patch((d) => ({ ...d, theme: { ...d.theme, accent: e.target.value } }))}
+            onChange={(e) =>
+              patch((d) => ({ ...d, theme: { ...d.theme, accent: e.target.value } }))
+            }
             className="h-11 w-14 rounded border border-input bg-background"
             aria-label="Accent colour"
           />
@@ -693,7 +799,10 @@ export function Editor(props: {
                 aria-pressed={doc.theme.accent === hex}
                 onClick={() => patch((d) => ({ ...d, theme: { ...d.theme, accent: hex } }))}
                 className="h-9 w-9 rounded-full border border-input"
-                style={{ background: hex, outline: doc.theme.accent === hex ? '2px solid currentColor' : undefined }}
+                style={{
+                  background: hex,
+                  outline: doc.theme.accent === hex ? '2px solid currentColor' : undefined,
+                }}
               />
             ))}
           </div>
@@ -705,7 +814,9 @@ export function Editor(props: {
           <select
             aria-label="Font pair"
             value={doc.theme.fontPair}
-            onChange={(e) => patch((d) => ({ ...d, theme: { ...d.theme, fontPair: e.target.value } }))}
+            onChange={(e) =>
+              patch((d) => ({ ...d, theme: { ...d.theme, fontPair: e.target.value } }))
+            }
             className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
           >
             {FONT_PAIRS.map((p) => (
@@ -720,7 +831,15 @@ export function Editor(props: {
           <select
             aria-label="Section spacing"
             value={doc.theme.sectionSpacing}
-            onChange={(e) => patch((d) => ({ ...d, theme: { ...d.theme, sectionSpacing: e.target.value as ResumeDoc['theme']['sectionSpacing'] } }))}
+            onChange={(e) =>
+              patch((d) => ({
+                ...d,
+                theme: {
+                  ...d.theme,
+                  sectionSpacing: e.target.value as ResumeDoc['theme']['sectionSpacing'],
+                },
+              }))
+            }
             className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
           >
             <option value="compact">Compact</option>
@@ -729,9 +848,16 @@ export function Editor(props: {
           </select>
         </label>
       </div>
-      <FitToPage doc={doc} template={template} onScale={(fontScale) => patch((d) => ({ ...d, theme: { ...d.theme, fontScale } }))} />
+      <FitToPage
+        doc={doc}
+        template={template}
+        onScale={(fontScale) => patch((d) => ({ ...d, theme: { ...d.theme, fontScale } }))}
+      />
       {template && !template.supportsPhoto && doc.photo.show ? (
-        <p role="note" className="rounded-md bg-amber-50 p-2 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-100">
+        <p
+          role="note"
+          className="rounded-md bg-amber-50 p-2 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-100"
+        >
           This template does not show a photo (single-column ATS-safe designs skip photos so
           applicant tracking systems read every word). Your photo is kept and will appear if you
           switch to a photo template.
@@ -740,7 +866,11 @@ export function Editor(props: {
       <label className="block space-y-1">
         <span className="text-sm font-medium">Add a profession pack (sections & fields)</span>
         <span className="flex gap-2">
-          <select id="pack-select" className="min-h-11 flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm" defaultValue="">
+          <select
+            id="pack-select"
+            className="min-h-11 flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm"
+            defaultValue=""
+          >
             <option value="" disabled>
               Choose a profession…
             </option>
@@ -774,11 +904,19 @@ export function Editor(props: {
               key={section.id}
               section={section}
               onToggleVisible={() => patchSection({ ...section, visible: !section.visible })}
-              onTogglePageBreak={() => patchSection({ ...section, pageBreakBefore: !section.pageBreakBefore })}
+              onTogglePageBreak={() =>
+                patchSection({ ...section, pageBreakBefore: !section.pageBreakBefore })
+              }
               onRename={(title) => patchSection({ ...section, title })}
-              onDelete={() => patch((d) => ({ ...d, sections: d.sections.filter((s) => s.id !== section.id) }))}
+              onDelete={() =>
+                patch((d) => ({ ...d, sections: d.sections.filter((s) => s.id !== section.id) }))
+              }
             >
-              <SectionEditor section={section} onChange={patchSection} packHints={packHintsFor(section.kind)} />
+              <SectionEditor
+                section={section}
+                onChange={patchSection}
+                packHints={packHintsFor(section.kind)}
+              />
             </SortableSection>
           ))}
         </div>
@@ -809,7 +947,10 @@ export function Editor(props: {
         onClick={() => {
           const sel = document.getElementById('add-section-select') as HTMLSelectElement | null;
           if (sel?.value) {
-            patch((d) => ({ ...d, sections: [...d.sections, makeSection(sel.value as SectionKind)] }));
+            patch((d) => ({
+              ...d,
+              sections: [...d.sections, makeSection(sel.value as SectionKind)],
+            }));
             sel.value = '';
           }
         }}
@@ -824,8 +965,18 @@ export function Editor(props: {
       case 'Target role':
         return (
           <div className="space-y-3">
-            <TextField label="What job are you applying for?" value={doc.meta.targetRole ?? ''} onChange={(v) => patch((d) => ({ ...d, meta: { ...d.meta, targetRole: v } }))} placeholder="e.g. Staff Nurse, ICU" hint="Used for the headline suggestion and the job-match tools. Stored only in this browser." />
-            <TextField label="Resume name (only you see this)" value={doc.meta.title} onChange={(v) => patch((d) => ({ ...d, meta: { ...d.meta, title: v } }))} />
+            <TextField
+              label="What job are you applying for?"
+              value={doc.meta.targetRole ?? ''}
+              onChange={(v) => patch((d) => ({ ...d, meta: { ...d.meta, targetRole: v } }))}
+              placeholder="e.g. Staff Nurse, ICU"
+              hint="Used for the headline suggestion and the job-match tools. Stored only in this browser."
+            />
+            <TextField
+              label="Resume name (only you see this)"
+              value={doc.meta.title}
+              onChange={(v) => patch((d) => ({ ...d, meta: { ...d.meta, title: v } }))}
+            />
             {designPanel}
           </div>
         );
@@ -833,11 +984,21 @@ export function Editor(props: {
         return basicsForm;
       case 'Summary': {
         const s = doc.sections.find((x) => x.kind === 'summary');
-        return s ? <SectionEditor section={s} onChange={patchSection} packHints={[]} /> : <p>Add a Summary section from the Extras step.</p>;
+        return s ? (
+          <SectionEditor section={s} onChange={patchSection} packHints={[]} />
+        ) : (
+          <p>Add a Summary section from the Extras step.</p>
+        );
       }
       case 'Experience': {
         const s = doc.sections.find((x) => x.kind === 'experience');
-        return s ? <SectionEditor section={s} onChange={patchSection} packHints={packHintsFor('experience')} /> : null;
+        return s ? (
+          <SectionEditor
+            section={s}
+            onChange={patchSection}
+            packHints={packHintsFor('experience')}
+          />
+        ) : null;
       }
       case 'Education': {
         const s = doc.sections.find((x) => x.kind === 'education');
@@ -862,7 +1023,11 @@ export function Editor(props: {
               applicant tracking systems read most reliably. You can change this any time — your
               words stay the same.
             </p>
-            <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Choose a template">
+            <div
+              className="grid gap-2 sm:grid-cols-2"
+              role="radiogroup"
+              aria-label="Choose a template"
+            >
               {TEMPLATE_META.map((t) => (
                 <button
                   key={t.id}
@@ -879,7 +1044,7 @@ export function Editor(props: {
                           accent: def.tokens.accent,
                           ...(def.fontPair ? { fontPair: def.fontPair } : {}),
                         },
-                      })),
+                      }))
                     );
                   }}
                   className={`rounded-md border p-3 text-left text-sm ${doc.meta.templateId === t.id ? 'border-primary bg-primary/5' : 'border-input'}`}
@@ -902,7 +1067,11 @@ export function Editor(props: {
   return (
     <div className="resume-editor-shell mx-auto max-w-[1600px] px-3 py-4 sm:px-5">
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <button type="button" className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium" onClick={props.onBack}>
+        <button
+          type="button"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium"
+          onClick={props.onBack}
+        >
           <ArrowLeft className="h-4 w-4" aria-hidden /> All resumes
         </button>
         <input
@@ -921,30 +1090,68 @@ export function Editor(props: {
                 : ''}
         </span>
         <div className="ml-auto flex gap-1.5">
-          <button type="button" aria-label="Undo (Ctrl+Z)" className="flex h-11 w-11 items-center justify-center rounded border border-input disabled:opacity-40" disabled={past.length === 0} onClick={undo}>
+          <button
+            type="button"
+            aria-label="Undo (Ctrl+Z)"
+            className="flex h-11 w-11 items-center justify-center rounded border border-input disabled:opacity-40"
+            disabled={past.length === 0}
+            onClick={undo}
+          >
             <Undo2 className="h-4 w-4" aria-hidden />
           </button>
-          <button type="button" aria-label="Redo (Ctrl+Y)" className="flex h-11 w-11 items-center justify-center rounded border border-input disabled:opacity-40" disabled={future.length === 0} onClick={redo}>
+          <button
+            type="button"
+            aria-label="Redo (Ctrl+Y)"
+            className="flex h-11 w-11 items-center justify-center rounded border border-input disabled:opacity-40"
+            disabled={future.length === 0}
+            onClick={redo}
+          >
             <Redo2 className="h-4 w-4" aria-hidden />
           </button>
-          <button type="button" className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium" onClick={() => setWizardStep(0)}>
+          <button
+            type="button"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium"
+            onClick={() => setWizardStep(0)}
+          >
             <Wand2 className="h-4 w-4" aria-hidden /> Guided mode
           </button>
-          <button type="button" aria-label="Keyboard shortcuts" className="flex h-11 w-11 items-center justify-center rounded border border-input" onClick={() => setShowShortcuts(true)}>
+          <button
+            type="button"
+            aria-label="Keyboard shortcuts"
+            className="flex h-11 w-11 items-center justify-center rounded border border-input"
+            onClick={() => setShowShortcuts(true)}
+          >
             <Keyboard className="h-4 w-4" aria-hidden />
           </button>
         </div>
       </div>
 
       {conflict && (
-        <div role="alert" className="mb-3 rounded-lg border border-amber-500 bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">
+        <div
+          role="alert"
+          className="mb-3 rounded-lg border border-amber-500 bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100"
+        >
           <p className="font-medium">This resume was changed in another tab.</p>
-          <p className="mt-1">The other tab saved a newer copy. You can switch to that copy, or keep editing this one (saving will overwrite). Nothing has been merged silently.</p>
+          <p className="mt-1">
+            The other tab saved a newer copy. You can switch to that copy, or keep editing this one
+            (saving will overwrite). Nothing has been merged silently.
+          </p>
           <div className="mt-2 flex gap-2">
-            <button type="button" className="min-h-11 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground" onClick={() => { setDoc(conflict); setConflict(null); }}>
+            <button
+              type="button"
+              className="min-h-11 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground"
+              onClick={() => {
+                setDoc(conflict);
+                setConflict(null);
+              }}
+            >
               Use the newer copy
             </button>
-            <button type="button" className="min-h-11 rounded-md border border-input bg-background px-3 text-sm font-medium" onClick={() => setConflict(null)}>
+            <button
+              type="button"
+              className="min-h-11 rounded-md border border-input bg-background px-3 text-sm font-medium"
+              onClick={() => setConflict(null)}
+            >
               Keep editing mine
             </button>
           </div>
@@ -952,18 +1159,37 @@ export function Editor(props: {
       )}
 
       {showShortcuts && (
-        <div role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" className="mb-3 rounded-lg border border-border bg-card p-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Keyboard shortcuts"
+          className="mb-3 rounded-lg border border-border bg-card p-4"
+        >
           <div className="flex items-center justify-between">
             <h2 className="font-semibold">Keyboard shortcuts</h2>
-            <button type="button" aria-label="Close shortcuts" className="flex h-11 w-11 items-center justify-center rounded border border-input" onClick={() => setShowShortcuts(false)}>
+            <button
+              type="button"
+              aria-label="Close shortcuts"
+              className="flex h-11 w-11 items-center justify-center rounded border border-input"
+              onClick={() => setShowShortcuts(false)}
+            >
               <X className="h-4 w-4" aria-hidden />
             </button>
           </div>
           <ul className="mt-2 space-y-1 text-sm">
-            <li><kbd>Ctrl/⌘ + Z</kbd> — Undo</li>
-            <li><kbd>Ctrl/⌘ + Shift + Z</kbd> or <kbd>Ctrl/⌘ + Y</kbd> — Redo</li>
-            <li><kbd>Ctrl/⌘ + S</kbd> — Save now</li>
-            <li>Sections and bullets can be reordered with the arrow buttons next to them — no dragging required.</li>
+            <li>
+              <kbd>Ctrl/⌘ + Z</kbd> — Undo
+            </li>
+            <li>
+              <kbd>Ctrl/⌘ + Shift + Z</kbd> or <kbd>Ctrl/⌘ + Y</kbd> — Redo
+            </li>
+            <li>
+              <kbd>Ctrl/⌘ + S</kbd> — Save now
+            </li>
+            <li>
+              Sections and bullets can be reordered with the arrow buttons next to them — no
+              dragging required.
+            </li>
           </ul>
         </div>
       )}
@@ -972,41 +1198,77 @@ export function Editor(props: {
         <div className="rounded-lg border border-border bg-card p-4">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="font-semibold">
-              Guided mode — step {wizardStep + 1} of {WIZARD_STEPS.length}: {WIZARD_STEPS[wizardStep]}
+              Guided mode — step {wizardStep + 1} of {WIZARD_STEPS.length}:{' '}
+              {WIZARD_STEPS[wizardStep]}
             </h2>
             <div className="ml-auto flex gap-2">
-              <button type="button" className="min-h-11 rounded-md border border-input px-3 text-sm font-medium" disabled={wizardStep === 0} onClick={() => setWizardStep((s) => (s !== null && s > 0 ? s - 1 : s))}>
+              <button
+                type="button"
+                className="min-h-11 rounded-md border border-input px-3 text-sm font-medium"
+                disabled={wizardStep === 0}
+                onClick={() => setWizardStep((s) => (s !== null && s > 0 ? s - 1 : s))}
+              >
                 Back
               </button>
               <button
                 type="button"
                 className="min-h-11 rounded-md border border-input px-3 text-sm font-medium"
-                onClick={() => setWizardStep((s) => (s !== null && s < WIZARD_STEPS.length - 1 ? s + 1 : null))}
+                onClick={() =>
+                  setWizardStep((s) => (s !== null && s < WIZARD_STEPS.length - 1 ? s + 1 : null))
+                }
               >
                 {wizardStep < WIZARD_STEPS.length - 1 ? 'Skip / Next' : 'Finish'}
               </button>
-              <button type="button" className="min-h-11 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground" onClick={() => setWizardStep(null)}>
+              <button
+                type="button"
+                className="min-h-11 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground"
+                onClick={() => setWizardStep(null)}
+              >
                 Exit guided mode
               </button>
             </div>
           </div>
-          <div className="mt-2 h-1.5 rounded bg-muted" role="progressbar" aria-valuenow={wizardStep + 1} aria-valuemin={1} aria-valuemax={WIZARD_STEPS.length} aria-label="Guided mode progress">
-            <div className="h-full rounded bg-primary" style={{ width: `${((wizardStep + 1) / WIZARD_STEPS.length) * 100}%` }} />
+          <div
+            className="mt-2 h-1.5 rounded bg-muted"
+            role="progressbar"
+            aria-valuenow={wizardStep + 1}
+            aria-valuemin={1}
+            aria-valuemax={WIZARD_STEPS.length}
+            aria-label="Guided mode progress"
+          >
+            <div
+              className="h-full rounded bg-primary"
+              style={{ width: `${((wizardStep + 1) / WIZARD_STEPS.length) * 100}%` }}
+            />
           </div>
           <div className="mt-4">{wizardBody(wizardStep)}</div>
         </div>
       ) : (
         <>
           <div className="mb-3 flex gap-2 lg:hidden" role="tablist" aria-label="Editor or preview">
-            <button type="button" role="tab" aria-selected={mobileTab === 'edit'} className={`min-h-11 flex-1 rounded-md border px-3 text-sm font-medium ${mobileTab === 'edit' ? 'border-primary bg-primary/10' : 'border-input'}`} onClick={() => setMobileTab('edit')}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileTab === 'edit'}
+              className={`min-h-11 flex-1 rounded-md border px-3 text-sm font-medium ${mobileTab === 'edit' ? 'border-primary bg-primary/10' : 'border-input'}`}
+              onClick={() => setMobileTab('edit')}
+            >
               Edit
             </button>
-            <button type="button" role="tab" aria-selected={mobileTab === 'preview'} className={`min-h-11 flex-1 rounded-md border px-3 text-sm font-medium ${mobileTab === 'preview' ? 'border-primary bg-primary/10' : 'border-input'}`} onClick={() => setMobileTab('preview')}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileTab === 'preview'}
+              className={`min-h-11 flex-1 rounded-md border px-3 text-sm font-medium ${mobileTab === 'preview' ? 'border-primary bg-primary/10' : 'border-input'}`}
+              onClick={() => setMobileTab('preview')}
+            >
               Preview
             </button>
           </div>
           <div className="resume-editor-grid grid gap-4 lg:grid-cols-2">
-            <div className={`resume-editor-col space-y-3 ${mobileTab === 'preview' ? 'hidden lg:block' : ''}`}>
+            <div
+              className={`resume-editor-col space-y-3 ${mobileTab === 'preview' ? 'hidden lg:block' : ''}`}
+            >
               {basicsForm}
               <PhotoStudio
                 store={store}
@@ -1024,13 +1286,24 @@ export function Editor(props: {
               {designPanel}
               <div className="rounded-lg border bg-card p-3">
                 <h3 className="mb-2 text-sm font-semibold">Download &amp; export</h3>
-                <ExportBar doc={doc} template={template} store={store} previewRootId="resume-preview-root" qrDataUrl={qrUrl || undefined} />
+                <ExportBar
+                  doc={doc}
+                  template={template}
+                  store={store}
+                  previewRootId="resume-preview-root"
+                  qrDataUrl={qrUrl || undefined}
+                />
               </div>
             </div>
             <div className={`resume-preview-col ${mobileTab === 'edit' ? 'hidden lg:block' : ''}`}>
               <div id="resume-preview-root" className="resume-print-root lg:sticky lg:top-20">
                 {template ? (
-                  <TemplateView doc={doc} template={template} photoUrl={photoUrl} qrUrl={qrUrl || undefined} />
+                  <TemplateView
+                    doc={doc}
+                    template={template}
+                    photoUrl={photoUrl}
+                    qrUrl={qrUrl || undefined}
+                  />
                 ) : (
                   <ResumePreview doc={doc} photoUrl={photoUrl} />
                 )}

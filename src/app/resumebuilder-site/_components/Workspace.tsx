@@ -28,7 +28,8 @@ import {
 import { Editor } from './editor/Editor';
 
 function download(filename: string, content: Blob | string) {
-  const blob = typeof content === 'string' ? new Blob([content], { type: 'application/json' }) : content;
+  const blob =
+    typeof content === 'string' ? new Blob([content], { type: 'application/json' }) : content;
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -39,14 +40,23 @@ function download(filename: string, content: Blob | string) {
 
 /** Plain-text dump of a document for the snapshot compare view. */
 function docToText(doc: ResumeDoc): string {
-  const lines: string[] = [doc.basics.name, doc.basics.headline, doc.basics.email, doc.basics.phone, doc.basics.location, ''];
+  const lines: string[] = [
+    doc.basics.name,
+    doc.basics.headline,
+    doc.basics.email,
+    doc.basics.phone,
+    doc.basics.location,
+    '',
+  ];
   for (const s of doc.sections) {
     if (!s.visible) continue;
     lines.push(`## ${s.title}`);
     if (s.text) lines.push(rt.plain(s.text));
-    for (const e of s.experience ?? []) lines.push(`${e.role} — ${e.organization}`, rt.plain(e.bullets));
+    for (const e of s.experience ?? [])
+      lines.push(`${e.role} — ${e.organization}`, rt.plain(e.bullets));
     for (const e of s.education ?? []) lines.push(`${e.area} — ${e.institution}`);
-    for (const g of s.skillGroups ?? []) lines.push(`${g.name}: ${g.skills.map((x) => x.name).join(', ')}`);
+    for (const g of s.skillGroups ?? [])
+      lines.push(`${g.name}: ${g.skills.map((x) => x.name).join(', ')}`);
     for (const e of s.entries ?? []) lines.push(e.title, rt.plain(e.bullets));
     lines.push('');
   }
@@ -151,23 +161,31 @@ export function Workspace() {
     const text = JSON.stringify(backup, null, 2);
     if (!encrypted) {
       download('resumebuilder-backup.json', text);
-      setMessage('Backup downloaded. Keep it somewhere safe — it contains your resumes and photos.');
+      setMessage(
+        'Backup downloaded. Keep it somewhere safe — it contains your resumes and photos.'
+      );
       return;
     }
     if (backupPassword.length < 8) {
-      setMessage('Set a backup password of at least 8 characters first. A forgotten password cannot be recovered — there is no reset.');
+      setMessage(
+        'Set a backup password of at least 8 characters first. A forgotten password cannot be recovered — there is no reset.'
+      );
       return;
     }
     const enc = await encryptBackup(text, backupPassword);
     download('resumebuilder-backup-encrypted.json', JSON.stringify(enc, null, 2));
-    setMessage('Encrypted backup downloaded. If you forget the password, the backup cannot be opened — by design.');
+    setMessage(
+      'Encrypted backup downloaded. If you forget the password, the backup cannot be opened — by design.'
+    );
   };
 
   const doImportFile = async (file: File) => {
     const text = await file.text();
     if (isEncryptedBackup(text)) {
       setPendingImport(text);
-      setMessage('This backup is password-protected. Enter its password below, then choose Import again.');
+      setMessage(
+        'This backup is password-protected. Enter its password below, then choose Import again.'
+      );
       return;
     }
     const result = await importBackup(store, parseBackup(text));
@@ -228,19 +246,28 @@ export function Workspace() {
               void importFile(file)
                 .then((result) => setImportReview(result))
                 .catch(() =>
-                  setImportError('That file could not be read as a resume. Supported files: PDF, DOCX, JSON (JSON Resume) and LinkedIn export ZIPs.'),
+                  setImportError(
+                    'That file could not be read as a resume. Supported files: PDF, DOCX, JSON (JSON Resume) and LinkedIn export ZIPs.'
+                  )
                 );
             }}
           />
         </label>
       </div>
       {importError ? (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive p-3 text-sm text-destructive">
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive p-3 text-sm text-destructive"
+        >
           {importError}
         </p>
       ) : null}
       {importReview ? (
-        <div className="mt-4 rounded-lg border border-border bg-card p-4" role="dialog" aria-label="Review imported resume">
+        <div
+          className="mt-4 rounded-lg border border-border bg-card p-4"
+          role="dialog"
+          aria-label="Review imported resume"
+        >
           <h2 className="font-semibold">Review your import ({importReview.source})</h2>
           <p className="mt-1 text-sm">
             Name found: <strong>{importReview.doc.basics.name || '—'}</strong>
@@ -250,13 +277,17 @@ export function Workspace() {
             {importReview.doc.sections.map((sec) => (
               <li key={sec.id}>
                 {sec.title}: {(sec.experience?.length ?? 0) + (sec.education?.length ?? 0)} entries
-                {sec.skillGroups?.length ? `, ${sec.skillGroups.reduce((n, g) => n + g.skills.length, 0)} skills` : ''}
+                {sec.skillGroups?.length
+                  ? `, ${sec.skillGroups.reduce((n, g) => n + g.skills.length, 0)} skills`
+                  : ''}
                 {sec.text?.length ? ', text' : ''}
               </li>
             ))}
           </ul>
           {importReview.warnings.map((w) => (
-            <p key={w} className="mt-2 text-sm text-amber-700 dark:text-amber-300">{w}</p>
+            <p key={w} className="mt-2 text-sm text-amber-700 dark:text-amber-300">
+              {w}
+            </p>
           ))}
           <p className="mt-2 text-sm text-muted-foreground">
             Saving creates a NEW resume — your existing resumes are never overwritten by an import.
@@ -287,7 +318,10 @@ export function Workspace() {
       ) : null}
 
       {health && !health.persistent && (
-        <div role="alert" className="mt-4 flex gap-2 rounded-lg border border-amber-500 bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">
+        <div
+          role="alert"
+          className="mt-4 flex gap-2 rounded-lg border border-amber-500 bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100"
+        >
           <AlertTriangle className="h-5 w-5 shrink-0" aria-hidden />
           <p>
             This browser is blocking local database storage (common in private windows), so resumes
@@ -330,7 +364,11 @@ export function Workspace() {
                 Last edited {new Date(r.meta.updatedAt).toLocaleString()}
               </p>
               <div className="mt-3 flex flex-wrap gap-1.5">
-                <button type="button" className="min-h-11 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground" onClick={() => void openResume(r)}>
+                <button
+                  type="button"
+                  className="min-h-11 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground"
+                  onClick={() => void openResume(r)}
+                >
                   Open
                 </button>
                 <button
@@ -341,8 +379,18 @@ export function Workspace() {
                     const copy: ResumeDoc = {
                       ...JSON.parse(JSON.stringify(r)),
                       id: uid('resume'),
-                      meta: { ...r.meta, title: `${r.meta.title} (copy)`, createdAt: Date.now(), updatedAt: Date.now() },
-                      photo: { ...r.photo, originalId: undefined, croppedId: undefined, show: false },
+                      meta: {
+                        ...r.meta,
+                        title: `${r.meta.title} (copy)`,
+                        createdAt: Date.now(),
+                        updatedAt: Date.now(),
+                      },
+                      photo: {
+                        ...r.photo,
+                        originalId: undefined,
+                        croppedId: undefined,
+                        show: false,
+                      },
                     };
                     await store.putResume(copy);
                     await refresh(store);
@@ -394,7 +442,10 @@ export function Workspace() {
                     </button>
                   </div>
                   {snapshots.length === 0 ? (
-                    <p className="mt-1 text-xs text-muted-foreground">No snapshots yet. One is taken automatically when you open the resume after a break.</p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      No snapshots yet. One is taken automatically when you open the resume after a
+                      break.
+                    </p>
                   ) : (
                     <ul className="mt-2 space-y-1.5">
                       {snapshots.map((s) => (
@@ -407,9 +458,14 @@ export function Workspace() {
                             type="button"
                             className="min-h-9 rounded border border-input px-2 py-1"
                             onClick={async () => {
-                              await store.putResume({ ...s.doc, meta: { ...s.doc.meta, updatedAt: Date.now() } });
+                              await store.putResume({
+                                ...s.doc,
+                                meta: { ...s.doc.meta, updatedAt: Date.now() },
+                              });
                               await refresh(store);
-                              setMessage('Snapshot restored. The previous version was kept as the latest auto-snapshot if one existed.');
+                              setMessage(
+                                'Snapshot restored. The previous version was kept as the latest auto-snapshot if one existed.'
+                              );
                             }}
                           >
                             Restore
@@ -432,8 +488,12 @@ export function Workspace() {
                     <div className="mt-3 grid gap-3 sm:grid-cols-2">
                       {[compare[0], compare[1]].map((s) => (
                         <div key={s.id} className="rounded border border-border p-2">
-                          <p className="mb-1 text-xs font-semibold">{new Date(s.createdAt).toLocaleString()}</p>
-                          <pre className="max-h-64 overflow-auto whitespace-pre-wrap text-[11px]">{docToText(s.doc)}</pre>
+                          <p className="mb-1 text-xs font-semibold">
+                            {new Date(s.createdAt).toLocaleString()}
+                          </p>
+                          <pre className="max-h-64 overflow-auto whitespace-pre-wrap text-[11px]">
+                            {docToText(s.doc)}
+                          </pre>
                         </div>
                       ))}
                     </div>
@@ -452,7 +512,11 @@ export function Workspace() {
         <p className="mt-1 text-sm text-muted-foreground">
           Everything is stored in this browser
           {health?.usage !== undefined && health?.quota ? (
-            <> — about {Math.max(1, Math.round((health.usage / 1024 / 1024) * 10) / 10)} MB used of {Math.round(health.quota / 1024 / 1024)} MB available</>
+            <>
+              {' '}
+              — about {Math.max(1, Math.round((health.usage / 1024 / 1024) * 10) / 10)} MB used of{' '}
+              {Math.round(health.quota / 1024 / 1024)} MB available
+            </>
           ) : null}
           . Ask the browser to protect this data from automatic cleanup (useful if you keep resumes
           here long-term):
@@ -463,7 +527,11 @@ export function Workspace() {
             className="min-h-11 rounded-md border border-input px-3 text-sm font-medium"
             onClick={async () => {
               const ok = await navigator.storage?.persist?.().catch(() => false);
-              setMessage(ok ? 'This browser will now protect your saved resumes from automatic cleanup.' : 'The browser did not grant persistent storage — it decides this itself based on how you use the site. Your data is still saved normally.');
+              setMessage(
+                ok
+                  ? 'This browser will now protect your saved resumes from automatic cleanup.'
+                  : 'The browser did not grant persistent storage — it decides this itself based on how you use the site. Your data is still saved normally.'
+              );
             }}
           >
             Protect my saved data
@@ -478,7 +546,11 @@ export function Workspace() {
               One file with all resumes, cover letters, tracker items and photos.
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
-              <button type="button" className="min-h-11 rounded-md border border-input px-3 text-sm font-medium" onClick={() => void doExportBackup(false)}>
+              <button
+                type="button"
+                className="min-h-11 rounded-md border border-input px-3 text-sm font-medium"
+                onClick={() => void doExportBackup(false)}
+              >
                 Download backup
               </button>
             </div>
@@ -499,7 +571,11 @@ export function Workspace() {
               Encrypted with AES-256-GCM (PBKDF2, 600,000 rounds). If you forget this password the
               backup cannot be opened — there is no recovery.
             </p>
-            <button type="button" className="mt-2 min-h-11 rounded-md border border-input px-3 text-sm font-medium" onClick={() => void doExportBackup(true)}>
+            <button
+              type="button"
+              className="mt-2 min-h-11 rounded-md border border-input px-3 text-sm font-medium"
+              onClick={() => void doExportBackup(true)}
+            >
               Download encrypted backup
             </button>
           </div>
@@ -523,7 +599,11 @@ export function Workspace() {
                 e.target.value = '';
               }}
             />
-            <button type="button" className="mt-2 min-h-11 rounded-md border border-input px-3 text-sm font-medium" onClick={() => fileRef.current?.click()}>
+            <button
+              type="button"
+              className="mt-2 min-h-11 rounded-md border border-input px-3 text-sm font-medium"
+              onClick={() => fileRef.current?.click()}
+            >
               Choose backup file
             </button>
             {pendingImport && (
@@ -536,7 +616,11 @@ export function Workspace() {
                   className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                   autoComplete="current-password"
                 />
-                <button type="button" className="min-h-11 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground" onClick={() => void doImportEncrypted()}>
+                <button
+                  type="button"
+                  className="min-h-11 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground"
+                  onClick={() => void doImportEncrypted()}
+                >
                   Unlock &amp; import
                 </button>
               </div>
@@ -552,15 +636,27 @@ export function Workspace() {
           </p>
           {confirmingWipe ? (
             <div className="mt-2 flex flex-wrap gap-2">
-              <button type="button" className="min-h-11 rounded-md bg-destructive px-3 text-sm font-medium text-destructive-foreground" onClick={() => void wipeAll()}>
+              <button
+                type="button"
+                className="min-h-11 rounded-md bg-destructive px-3 text-sm font-medium text-destructive-foreground"
+                onClick={() => void wipeAll()}
+              >
                 Yes, delete everything
               </button>
-              <button type="button" className="min-h-11 rounded-md border border-input px-3 text-sm font-medium" onClick={() => setConfirmingWipe(false)}>
+              <button
+                type="button"
+                className="min-h-11 rounded-md border border-input px-3 text-sm font-medium"
+                onClick={() => setConfirmingWipe(false)}
+              >
                 Cancel
               </button>
             </div>
           ) : (
-            <button type="button" className="mt-2 min-h-11 rounded-md border border-destructive px-3 text-sm font-medium text-destructive" onClick={() => setConfirmingWipe(true)}>
+            <button
+              type="button"
+              className="mt-2 min-h-11 rounded-md border border-destructive px-3 text-sm font-medium text-destructive"
+              onClick={() => setConfirmingWipe(true)}
+            >
               Delete all my data
             </button>
           )}

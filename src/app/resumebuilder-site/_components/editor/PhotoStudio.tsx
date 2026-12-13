@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Camera, ImagePlus, RotateCw, FlipHorizontal2, Trash2 } from 'lucide-react';
 import type { PhotoRef } from '../../_lib/schema';
@@ -22,21 +23,49 @@ const MAX_PIXELS = 40_000_000;
 const FRAME = 264;
 
 function sniffMime(bytes: Uint8Array): string | null {
-  if (bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg';
-  if (bytes.length > 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return 'image/png';
-  if (bytes.length > 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) return 'image/webp';
-  if (bytes.length > 6 && bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46) return 'image/gif';
+  if (bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff)
+    return 'image/jpeg';
+  if (
+    bytes.length > 8 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47
+  )
+    return 'image/png';
+  if (
+    bytes.length > 12 &&
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x45 &&
+    bytes[10] === 0x42 &&
+    bytes[11] === 0x50
+  )
+    return 'image/webp';
+  if (bytes.length > 6 && bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46)
+    return 'image/gif';
   return null;
 }
 
 async function canvasBlob(canvas: HTMLCanvasElement, type: string, quality: number): Promise<Blob> {
   return new Promise((resolve, reject) =>
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not encode the image.'))), type, quality),
+    canvas.toBlob(
+      (b) => (b ? resolve(b) : reject(new Error('Could not encode the image.'))),
+      type,
+      quality
+    )
   );
 }
 
 /** Encode under a byte budget by stepping quality down. */
-async function encodeBudget(canvas: HTMLCanvasElement, type: string, budget: number): Promise<Blob> {
+async function encodeBudget(
+  canvas: HTMLCanvasElement,
+  type: string,
+  budget: number
+): Promise<Blob> {
   let q = 0.88;
   let blob = await canvasBlob(canvas, type, q);
   while (blob.size > budget && q > 0.5) {
@@ -96,7 +125,6 @@ export function PhotoStudio(props: {
   const frameW = FRAME;
   const frameH = Math.round(FRAME / aspect);
 
-
   const rebuildWorking = useCallback((bmp: ImageBitmap, c: CropState) => {
     const rad = (c.rotation * Math.PI) / 180;
     const cos = Math.abs(Math.cos(rad));
@@ -127,7 +155,9 @@ export function PhotoStudio(props: {
       if (!photo.originalId) return;
       const rec = await store.getPhoto(photo.originalId);
       if (!rec || cancelled) return;
-      const bmp = await createImageBitmap(rec.blob, { imageOrientation: 'from-image' }).catch(() => null);
+      const bmp = await createImageBitmap(rec.blob, { imageOrientation: 'from-image' }).catch(
+        () => null
+      );
       if (!bmp || cancelled) return;
       originalBitmap.current = bmp;
       rebuildWorking(bmp, DEFAULT_CROP);
@@ -153,7 +183,9 @@ export function PhotoStudio(props: {
       const head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
       const mime = sniffMime(head);
       if (!mime) {
-        throw new Error('That file is not a JPEG, PNG, WebP or GIF image (checked by content, not by name).');
+        throw new Error(
+          'That file is not a JPEG, PNG, WebP or GIF image (checked by content, not by name).'
+        );
       }
       const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
       if (bmp.width * bmp.height > MAX_PIXELS) {
@@ -169,7 +201,14 @@ export function PhotoStudio(props: {
       oc.getContext('2d')?.drawImage(bmp, 0, 0, oc.width, oc.height);
       const storedOriginal = await encodeBudget(oc, 'image/jpeg', 600 * 1024);
       const originalId = uid('photo');
-      await store.putPhoto({ id: originalId, resumeId, kind: 'original', blob: storedOriginal, mime: 'image/jpeg', createdAt: Date.now() });
+      await store.putPhoto({
+        id: originalId,
+        resumeId,
+        kind: 'original',
+        blob: storedOriginal,
+        mime: 'image/jpeg',
+        createdAt: Date.now(),
+      });
       if (photo.originalId && photo.originalId !== originalId) {
         // Old blobs are left for the store's resume cascade; remove refs now.
       }
@@ -177,9 +216,13 @@ export function PhotoStudio(props: {
       setCrop(nextCrop);
       rebuildWorking(bmp, nextCrop);
       onChange({ ...photo, originalId, croppedId: undefined, show: true });
-      setNotice('Photo added. Adjust the crop, then choose "Save crop" — both versions stay on this device only.');
+      setNotice(
+        'Photo added. Adjust the crop, then choose "Save crop" — both versions stay on this device only.'
+      );
       // Face-centred assist availability.
-      setFaceAssist(typeof (window as unknown as { FaceDetector?: unknown }).FaceDetector === 'function');
+      setFaceAssist(
+        typeof (window as unknown as { FaceDetector?: unknown }).FaceDetector === 'function'
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : 'That image could not be read.');
     }
@@ -216,13 +259,32 @@ export function PhotoStudio(props: {
     const supportsWebp = out.toDataURL('image/webp').startsWith('data:image/webp');
     const blob = await encodeBudget(out, supportsWebp ? 'image/webp' : 'image/jpeg', 250 * 1024);
     const croppedId = uid('photo');
-    await store.putPhoto({ id: croppedId, resumeId, kind: 'cropped', blob, mime: blob.type, createdAt: Date.now() });
+    await store.putPhoto({
+      id: croppedId,
+      resumeId,
+      kind: 'cropped',
+      blob,
+      mime: blob.type,
+      createdAt: Date.now(),
+    });
     onChange({ ...photo, croppedId, show: true });
-    setNotice('Crop saved. The preview and exports now use the cropped photo; the original is kept too.');
+    setNotice(
+      'Crop saved. The preview and exports now use the cropped photo; the original is kept too.'
+    );
   };
 
   const centreOnFace = async () => {
-    const FaceDetectorCtor = (window as unknown as { FaceDetector?: new () => { detect: (src: ImageBitmap) => Promise<Array<{ boundingBox: { x: number; y: number; width: number; height: number } }>> } }).FaceDetector;
+    const FaceDetectorCtor = (
+      window as unknown as {
+        FaceDetector?: new () => {
+          detect: (
+            src: ImageBitmap
+          ) => Promise<
+            Array<{ boundingBox: { x: number; y: number; width: number; height: number } }>
+          >;
+        };
+      }
+    ).FaceDetector;
     const bmp = originalBitmap.current;
     if (!FaceDetectorCtor || !bmp) return;
     try {
@@ -250,7 +312,10 @@ export function PhotoStudio(props: {
   const startCamera = async () => {
     setError(null);
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user' },
+        audio: false,
+      });
       streamRef.current = stream;
       setCameraOn(true);
       requestAnimationFrame(() => {
@@ -342,7 +407,10 @@ export function PhotoStudio(props: {
             width: frameW,
             height: frameH,
             borderRadius: photo.shape === 'circle' ? '50%' : photo.shape === 'rounded' ? 16 : 4,
-            clipPath: photo.shape === 'hexagon' ? 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)' : undefined,
+            clipPath:
+              photo.shape === 'hexagon'
+                ? 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)'
+                : undefined,
             cursor: previewUrl ? 'grab' : 'default',
           }}
           onPointerDown={(e) => {
@@ -359,8 +427,7 @@ export function PhotoStudio(props: {
           }}
         >
           {previewUrl && srcDims ? (
-            // eslint-disable-next-line @next/next/no-img-element -- local object URL of the user's own photo
-            <img
+            <Image
               src={previewUrl}
               alt=""
               draggable={false}
@@ -372,6 +439,8 @@ export function PhotoStudio(props: {
                 top: frameH / 2 - imgH / 2 + crop.y,
                 maxWidth: 'none',
               }}
+              width={500}
+              height={500}
             />
           ) : (
             <span className="flex h-full items-center justify-center px-4 text-center text-xs text-muted-foreground">
@@ -394,11 +463,19 @@ export function PhotoStudio(props: {
             }}
           />
           <div className="flex flex-wrap gap-2">
-            <button type="button" className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium" onClick={() => fileRef.current?.click()}>
+            <button
+              type="button"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium"
+              onClick={() => fileRef.current?.click()}
+            >
               <ImagePlus className="h-4 w-4" aria-hidden /> Upload photo
             </button>
             {!cameraOn ? (
-              <button type="button" className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium" onClick={() => void startCamera()}>
+              <button
+                type="button"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium"
+                onClick={() => void startCamera()}
+              >
                 <Camera className="h-4 w-4" aria-hidden /> Use camera
               </button>
             ) : null}
@@ -422,14 +499,28 @@ export function PhotoStudio(props: {
           {cameraOn && (
             <div className="space-y-2">
               <p className="text-xs text-muted-foreground">
-                The camera is used only to capture this one photo; the stream stops as soon as you capture.
+                The camera is used only to capture this one photo; the stream stops as soon as you
+                capture.
               </p>
-              <video ref={videoRef} className="w-full max-w-xs rounded-md border border-border" playsInline muted />
+              <video
+                ref={videoRef}
+                className="w-full max-w-xs rounded-md border border-border"
+                playsInline
+                muted
+              />
               <div className="flex gap-2">
-                <button type="button" className="min-h-11 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground" onClick={() => void capture()}>
+                <button
+                  type="button"
+                  className="min-h-11 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground"
+                  onClick={() => void capture()}
+                >
                   Capture photo
                 </button>
-                <button type="button" className="min-h-11 rounded-md border border-input px-3 text-sm font-medium" onClick={stopCamera}>
+                <button
+                  type="button"
+                  className="min-h-11 rounded-md border border-input px-3 text-sm font-medium"
+                  onClick={stopCamera}
+                >
                   Cancel camera
                 </button>
               </div>
@@ -439,28 +530,72 @@ export function PhotoStudio(props: {
             <>
               <label className="block text-sm">
                 Zoom
-                <input type="range" min={1} max={3} step={0.01} value={crop.zoom} onChange={(e) => setCrop((c) => ({ ...c, zoom: Number(e.target.value) }))} className="w-full" aria-label="Photo zoom" />
+                <input
+                  type="range"
+                  min={1}
+                  max={3}
+                  step={0.01}
+                  value={crop.zoom}
+                  onChange={(e) => setCrop((c) => ({ ...c, zoom: Number(e.target.value) }))}
+                  className="w-full"
+                  aria-label="Photo zoom"
+                />
               </label>
               <div className="grid grid-cols-2 gap-2">
                 <label className="block text-sm">
                   Brightness
-                  <input type="range" min={60} max={140} value={crop.brightness} onChange={(e) => applyCropParams({ ...crop, brightness: Number(e.target.value) })} className="w-full" aria-label="Brightness" />
+                  <input
+                    type="range"
+                    min={60}
+                    max={140}
+                    value={crop.brightness}
+                    onChange={(e) =>
+                      applyCropParams({ ...crop, brightness: Number(e.target.value) })
+                    }
+                    className="w-full"
+                    aria-label="Brightness"
+                  />
                 </label>
                 <label className="block text-sm">
                   Contrast
-                  <input type="range" min={60} max={140} value={crop.contrast} onChange={(e) => applyCropParams({ ...crop, contrast: Number(e.target.value) })} className="w-full" aria-label="Contrast" />
+                  <input
+                    type="range"
+                    min={60}
+                    max={140}
+                    value={crop.contrast}
+                    onChange={(e) => applyCropParams({ ...crop, contrast: Number(e.target.value) })}
+                    className="w-full"
+                    aria-label="Contrast"
+                  />
                 </label>
               </div>
               <div className="flex flex-wrap gap-2">
-                <button type="button" className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-input px-3 text-sm" onClick={() => applyCropParams({ ...crop, rotation: (crop.rotation + 90) % 360 })}>
+                <button
+                  type="button"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-input px-3 text-sm"
+                  onClick={() => applyCropParams({ ...crop, rotation: (crop.rotation + 90) % 360 })}
+                >
                   <RotateCw className="h-4 w-4" aria-hidden /> Rotate 90°
                 </button>
-                <button type="button" className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-input px-3 text-sm" onClick={() => applyCropParams({ ...crop, flipH: !crop.flipH })}>
+                <button
+                  type="button"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-input px-3 text-sm"
+                  onClick={() => applyCropParams({ ...crop, flipH: !crop.flipH })}
+                >
                   <FlipHorizontal2 className="h-4 w-4" aria-hidden /> Flip
                 </button>
                 <label className="flex items-center gap-2 text-sm">
                   Background
-                  <select value={crop.background} onChange={(e) => setCrop((c) => ({ ...c, background: e.target.value as CropState['background'] }))} className="min-h-11 rounded-md border border-input bg-background px-2 py-1.5 text-sm">
+                  <select
+                    value={crop.background}
+                    onChange={(e) =>
+                      setCrop((c) => ({
+                        ...c,
+                        background: e.target.value as CropState['background'],
+                      }))
+                    }
+                    className="min-h-11 rounded-md border border-input bg-background px-2 py-1.5 text-sm"
+                  >
                     <option value="none">Keep original</option>
                     <option value="white">Plain white</option>
                     <option value="accent">Accent colour</option>
@@ -468,12 +603,20 @@ export function PhotoStudio(props: {
                   </select>
                 </label>
                 {faceAssist && (
-                  <button type="button" className="min-h-11 rounded-md border border-input px-3 text-sm" onClick={() => void centreOnFace()}>
+                  <button
+                    type="button"
+                    className="min-h-11 rounded-md border border-input px-3 text-sm"
+                    onClick={() => void centreOnFace()}
+                  >
                     Centre on face
                   </button>
                 )}
               </div>
-              <button type="button" className="min-h-11 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground" onClick={() => void saveCrop()}>
+              <button
+                type="button"
+                className="min-h-11 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
+                onClick={() => void saveCrop()}
+              >
                 Save crop
               </button>
             </>

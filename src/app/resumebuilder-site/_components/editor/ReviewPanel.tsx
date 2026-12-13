@@ -46,11 +46,12 @@ export function ReviewPanel({
       sections: d.sections.map((s) => {
         if (s.kind !== 'skills') return s;
         const existing = s.skillGroups ?? [];
-        const groups = existing.length > 0 ? existing : [{ id: uid('grp'), name: 'Skills', skills: [] }];
+        const groups =
+          existing.length > 0 ? existing : [{ id: uid('grp'), name: 'Skills', skills: [] }];
         return {
           ...s,
           skillGroups: groups.map((g, i) =>
-            i === 0 ? { ...g, skills: [...g.skills, { id: uid('sk'), name: term }] } : g,
+            i === 0 ? { ...g, skills: [...g.skills, { id: uid('sk'), name: term }] } : g
           ),
         };
       }),
@@ -59,11 +60,13 @@ export function ReviewPanel({
 
   const addStarterBullet = (text: string) => {
     patch((d) => {
-      const idx = d.sections.findIndex((s) => s.kind === 'experience' && (s.experience?.length ?? 0) > 0);
+      const idx = d.sections.findIndex(
+        (s) => s.kind === 'experience' && (s.experience?.length ?? 0) > 0
+      );
       if (idx === -1) return d;
       const section = d.sections[idx];
       const experience = (section.experience ?? []).map((e, i) =>
-        i === 0 ? { ...e, bullets: [...e.bullets, rt.bullets([text])] } : e,
+        i === 0 ? { ...e, bullets: [...e.bullets, rt.bullets([text])] } : e
       );
       const sections = d.sections.map((s, i) => (i === idx ? { ...s, experience } : s));
       return { ...d, sections };
@@ -105,9 +108,15 @@ export function ReviewPanel({
               {issues.slice(0, 30).map((issue, i) => (
                 <li key={i} className="rounded-md bg-muted/60 p-2 text-sm">
                   <p className="font-medium">
-                    {issue.entryTitle} <span className="font-normal text-muted-foreground">· {issue.sectionTitle}</span>
+                    {issue.entryTitle}{' '}
+                    <span className="font-normal text-muted-foreground">
+                      · {issue.sectionTitle}
+                    </span>
                   </p>
-                  <p className="italic text-muted-foreground">&ldquo;{issue.bullet.slice(0, 140)}{issue.bullet.length > 140 ? '…' : ''}&rdquo;</p>
+                  <p className="italic text-muted-foreground">
+                    &ldquo;{issue.bullet.slice(0, 140)}
+                    {issue.bullet.length > 140 ? '…' : ''}&rdquo;
+                  </p>
                   <p>{issue.message}</p>
                 </li>
               ))}
@@ -134,7 +143,10 @@ export function ReviewPanel({
             </label>
             <ul className="space-y-1">
               {BULLET_LIBRARY[libraryKey].map((starter) => (
-                <li key={starter} className="flex items-start justify-between gap-2 rounded-md bg-muted/60 p-2 text-sm">
+                <li
+                  key={starter}
+                  className="flex items-start justify-between gap-2 rounded-md bg-muted/60 p-2 text-sm"
+                >
                   <span>{starter}</span>
                   <button
                     type="button"
@@ -193,7 +205,10 @@ export function ReviewPanel({
                   <p className="text-sm font-medium">In the posting but not your resume:</p>
                   <div className="mt-1 flex flex-wrap gap-1.5">
                     {match.missing.map((m) => (
-                      <span key={m.term} className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-1 text-xs">
+                      <span
+                        key={m.term}
+                        className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-1 text-xs"
+                      >
                         {m.term} ×{m.jdCount}
                         <button
                           type="button"
@@ -220,9 +235,10 @@ export function ReviewPanel({
       {tab === 'ats' ? (
         <div className="space-y-3">
           <p className="rounded-md bg-amber-50 p-2 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-100">
-            This is a checklist-based estimate, not a real employer&apos;s ATS. Every employer&apos;s
-            system differs and none publish their rules; what follows are the widely documented
-            parsing basics, checked against your actual resume, with the reason for each result.
+            This is a checklist-based estimate, not a real employer&apos;s ATS. Every
+            employer&apos;s system differs and none publish their rules; what follows are the widely
+            documented parsing basics, checked against your actual resume, with the reason for each
+            result.
           </p>
           <ul className="space-y-2">
             {checks.map((c) => (

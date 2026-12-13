@@ -52,8 +52,8 @@ export function ResumeFooter() {
           </nav>
         </div>
         <p className="mt-8 border-t border-border pt-4 text-xs text-muted-foreground">
-          Your resumes, photos and personal details are stored only in this browser. Clearing
-          your browser data deletes them — export a backup from the builder if you need a copy.
+          Your resumes, photos and personal details are stored only in this browser. Clearing your
+          browser data deletes them — export a backup from the builder if you need a copy.
         </p>
       </div>
     </footer>

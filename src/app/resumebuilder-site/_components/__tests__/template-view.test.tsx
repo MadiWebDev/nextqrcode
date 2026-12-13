@@ -28,7 +28,10 @@ describe('TemplateView', () => {
 
   it('renders RTL documents with dir=rtl', async () => {
     const template = await loadTemplate('one-page-compact');
-    const doc = { ...template.sample(), meta: { ...template.sample().meta, direction: 'rtl' as const, language: 'ur' } };
+    const doc = {
+      ...template.sample(),
+      meta: { ...template.sample().meta, direction: 'rtl' as const, language: 'ur' },
+    };
     render(<TemplateView doc={doc} template={template} />);
     expect(screen.getByTestId('template-view').getAttribute('dir')).toBe('rtl');
   });

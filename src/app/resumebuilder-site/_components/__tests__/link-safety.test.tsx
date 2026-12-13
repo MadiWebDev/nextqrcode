@@ -33,7 +33,11 @@ describe('TemplateView link safety', () => {
     const view = screen.getByTestId('template-view');
     expect(view).toHaveTextContent('unsafe link');
     const anchors = [...view.querySelectorAll('a')];
-    expect(anchors.some((a) => (a.getAttribute('href') || '').startsWith('javascript:'))).toBe(false);
-    expect(anchors.some((a) => a.getAttribute('href') === 'https://example.com/portfolio')).toBe(true);
+    expect(anchors.some((a) => (a.getAttribute('href') || '').startsWith('javascript:'))).toBe(
+      false
+    );
+    expect(anchors.some((a) => a.getAttribute('href') === 'https://example.com/portfolio')).toBe(
+      true
+    );
   });
 });

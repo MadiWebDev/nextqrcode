@@ -9,7 +9,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { TRACKER_STATUSES, type ResumeDoc, type TrackerItem, type TrackerStatus } from '../_lib/schema';
+import {
+  TRACKER_STATUSES,
+  type ResumeDoc,
+  type TrackerItem,
+  type TrackerStatus,
+} from '../_lib/schema';
 import { getStore, type ResumeStore } from '../_lib/db';
 import { isSafeLink } from '../_lib/validation';
 import { uid } from '../_lib/defaults';
@@ -101,7 +106,12 @@ export function Tracker() {
         </label>
         <label className="block flex-1 space-y-1" style={{ minWidth: 160 }}>
           <span className="text-sm font-medium">Posting link (optional)</span>
-          <Input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" inputMode="url" />
+          <Input
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder="https://…"
+            inputMode="url"
+          />
         </label>
         <label className="block space-y-1">
           <span className="text-sm font-medium">Resume used</span>
@@ -123,7 +133,11 @@ export function Tracker() {
 
       <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-5">
         {TRACKER_STATUSES.map((status) => (
-          <section key={status} aria-label={STATUS_LABELS[status]} className="rounded-lg bg-muted/50 p-2">
+          <section
+            key={status}
+            aria-label={STATUS_LABELS[status]}
+            className="rounded-lg bg-muted/50 p-2"
+          >
             <h2 className="px-1 py-1 text-sm font-semibold">
               {STATUS_LABELS[status]} ({items.filter((i) => i.status === status).length})
             </h2>
@@ -131,17 +145,27 @@ export function Tracker() {
               {items
                 .filter((i) => i.status === status)
                 .map((item) => (
-                  <article key={item.id} className="space-y-2 rounded-md border bg-card p-3 text-sm">
+                  <article
+                    key={item.id}
+                    className="space-y-2 rounded-md border bg-card p-3 text-sm"
+                  >
                     <p className="font-semibold">{item.role}</p>
                     <p className="text-muted-foreground">{item.company}</p>
                     {item.url && isSafeLink(item.url) ? (
-                      <a href={item.url} target="_blank" rel="noreferrer" className="text-primary underline">
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-primary underline"
+                      >
                         Job posting
                       </a>
                     ) : null}
                     {item.resumeId ? (
                       <p className="text-xs text-muted-foreground">
-                        Resume: {resumes.find((r) => r.id === item.resumeId)?.meta.title ?? 'deleted resume'}
+                        Resume:{' '}
+                        {resumes.find((r) => r.id === item.resumeId)?.meta.title ??
+                          'deleted resume'}
                       </p>
                     ) : null}
                     <label className="block space-y-1">
@@ -149,7 +173,9 @@ export function Tracker() {
                       <input
                         type="date"
                         value={item.appliedDate ?? ''}
-                        onChange={(e) => void update(item, { appliedDate: e.target.value || undefined })}
+                        onChange={(e) =>
+                          void update(item, { appliedDate: e.target.value || undefined })
+                        }
                         className="min-h-11 w-full rounded-md border border-input bg-background px-2 py-1 text-sm"
                       />
                     </label>
@@ -158,7 +184,9 @@ export function Tracker() {
                       <input
                         type="date"
                         value={item.followUpDate ?? ''}
-                        onChange={(e) => void update(item, { followUpDate: e.target.value || undefined })}
+                        onChange={(e) =>
+                          void update(item, { followUpDate: e.target.value || undefined })
+                        }
                         className="min-h-11 w-full rounded-md border border-input bg-background px-2 py-1 text-sm"
                       />
                     </label>
@@ -178,7 +206,9 @@ export function Tracker() {
                       <select
                         id={`status-${item.id}`}
                         value={item.status}
-                        onChange={(e) => void update(item, { status: e.target.value as TrackerStatus })}
+                        onChange={(e) =>
+                          void update(item, { status: e.target.value as TrackerStatus })
+                        }
                         className="min-h-11 flex-1 rounded-md border border-input bg-background px-2 py-1 text-sm"
                       >
                         {TRACKER_STATUSES.map((s) => (

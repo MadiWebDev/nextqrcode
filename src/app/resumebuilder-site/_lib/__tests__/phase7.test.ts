@@ -82,7 +82,7 @@ describe('writing + ATS review', () => {
     const doc = template.sample();
     const result = matchJobDescription(
       doc,
-      'We need SQL, Python and Tableau. Knowledge of Rust and COBOL is a plus. SQL daily.',
+      'We need SQL, Python and Tableau. Knowledge of Rust and COBOL is a plus. SQL daily.'
     );
     const matched = result.matched.map((m) => m.term);
     const missing = result.missing.map((m) => m.term);
@@ -131,13 +131,29 @@ describe('importers', () => {
 
   it('maps JSON Resume work and skills', () => {
     const result = importJsonResume({
-      basics: { name: 'Sam Reyes', label: 'Designer', email: 'sam@example.com', summary: 'Designer.' },
-      work: [{ name: 'Studio', position: 'Designer', startDate: '2020-01-01', highlights: ['Did things'] }],
+      basics: {
+        name: 'Sam Reyes',
+        label: 'Designer',
+        email: 'sam@example.com',
+        summary: 'Designer.',
+      },
+      work: [
+        {
+          name: 'Studio',
+          position: 'Designer',
+          startDate: '2020-01-01',
+          highlights: ['Did things'],
+        },
+      ],
       skills: [{ name: 'Design', keywords: ['Figma', 'CSS'] }],
     });
     expect(result.doc.basics.name).toBe('Sam Reyes');
-    expect(result.doc.sections.find((s) => s.kind === 'experience')?.experience?.[0].role).toBe('Designer');
-    expect(result.doc.sections.find((s) => s.kind === 'skills')?.skillGroups?.[0].skills[0].name).toBe('Figma');
+    expect(result.doc.sections.find((s) => s.kind === 'experience')?.experience?.[0].role).toBe(
+      'Designer'
+    );
+    expect(
+      result.doc.sections.find((s) => s.kind === 'skills')?.skillGroups?.[0].skills[0].name
+    ).toBe('Figma');
   });
 });
 

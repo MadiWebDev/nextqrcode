@@ -1,9 +1,4 @@
-import {
-  CURRENT_SCHEMA_VERSION,
-  ResumeDocSchema,
-  type ResumeDoc,
-  type Section,
-} from './schema';
+import { CURRENT_SCHEMA_VERSION, ResumeDocSchema, type ResumeDoc, type Section } from './schema';
 
 /**
  * Schema migrations — pure functions, one per version step, each with
@@ -80,7 +75,8 @@ export function migrateToCurrent(raw: unknown): ResumeDoc {
     // Written by a newer version: parse leniently — known fields load,
     // the rest are preserved by the caller's storage of the raw value.
     const parsed = ResumeDocSchema.safeParse({ ...doc, schemaVersion: CURRENT_SCHEMA_VERSION });
-    if (!parsed.success) throw new Error('This resume was made by a newer version and could not be read.');
+    if (!parsed.success)
+      throw new Error('This resume was made by a newer version and could not be read.');
     return parsed.data;
   }
   while (version < CURRENT_SCHEMA_VERSION) {

@@ -28,7 +28,11 @@ function Thumb({ meta }: { meta: TemplateMeta }) {
     };
   }, [meta.id]);
   if (!def) {
-    return <div className="flex h-64 items-center justify-center text-xs text-muted-foreground">Loading preview…</div>;
+    return (
+      <div className="flex h-64 items-center justify-center text-xs text-muted-foreground">
+        Loading preview…
+      </div>
+    );
   }
   const doc = def.sample();
   return (
@@ -62,13 +66,14 @@ export function Gallery() {
 
   const categories = useMemo(
     () => Array.from(new Set(TEMPLATE_META.map((m) => m.category))).sort(),
-    [],
+    []
   );
 
   const filtered = TEMPLATE_META.filter((m) => {
     const def = defs[m.id];
     if (category !== 'all' && m.category !== category) return false;
-    if (query && !`${m.name} ${m.profession}`.toLowerCase().includes(query.toLowerCase())) return false;
+    if (query && !`${m.name} ${m.profession}`.toLowerCase().includes(query.toLowerCase()))
+      return false;
     if (atsOnly && def && !def.atsSafe) return false;
     if (photoOnly && def && !def.supportsPhoto) return false;
     return true;
@@ -94,7 +99,11 @@ export function Gallery() {
       <div className="flex flex-wrap items-end gap-3">
         <label className="block flex-1 space-y-1" style={{ minWidth: 220 }}>
           <span className="text-sm font-medium">Search by profession</span>
-          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="e.g. nurse, accountant, driver" />
+          <Input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="e.g. nurse, accountant, driver"
+          />
         </label>
         <label className="block space-y-1">
           <span className="text-sm font-medium">Category</span>
@@ -112,11 +121,21 @@ export function Gallery() {
           </select>
         </label>
         <label className="flex min-h-11 items-center gap-2 text-sm">
-          <input type="checkbox" checked={atsOnly} onChange={(e) => setAtsOnly(e.target.checked)} className="h-5 w-5" />
+          <input
+            type="checkbox"
+            checked={atsOnly}
+            onChange={(e) => setAtsOnly(e.target.checked)}
+            className="h-5 w-5"
+          />
           ATS-safe only
         </label>
         <label className="flex min-h-11 items-center gap-2 text-sm">
-          <input type="checkbox" checked={photoOnly} onChange={(e) => setPhotoOnly(e.target.checked)} className="h-5 w-5" />
+          <input
+            type="checkbox"
+            checked={photoOnly}
+            onChange={(e) => setPhotoOnly(e.target.checked)}
+            className="h-5 w-5"
+          />
           With photo
         </label>
       </div>
@@ -135,7 +154,9 @@ export function Gallery() {
                   {meta.profession} · {meta.category}
                 </p>
                 <p className="flex flex-wrap gap-1.5 text-xs">
-                  <span className={`rounded-full px-2 py-0.5 ${def?.atsSafe ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900 dark:text-emerald-100' : 'bg-violet-100 text-violet-900 dark:bg-violet-900 dark:text-violet-100'}`}>
+                  <span
+                    className={`rounded-full px-2 py-0.5 ${def?.atsSafe ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900 dark:text-emerald-100' : 'bg-violet-100 text-violet-900 dark:bg-violet-900 dark:text-violet-100'}`}
+                  >
                     {def?.atsSafe ? 'ATS-safe' : 'Designed'}
                   </span>
                   {def?.supportsPhoto ? (
@@ -146,7 +167,11 @@ export function Gallery() {
                   </span>
                 </p>
                 {def ? <p className="text-sm text-muted-foreground">{def.why}</p> : null}
-                <Button type="button" disabled={busyId === meta.id} onClick={() => void applyTemplate(meta)}>
+                <Button
+                  type="button"
+                  disabled={busyId === meta.id}
+                  onClick={() => void applyTemplate(meta)}
+                >
                   {busyId === meta.id ? 'Opening…' : 'Use this template'}
                 </Button>
               </div>
@@ -155,7 +180,9 @@ export function Gallery() {
         })}
       </div>
       {filtered.length === 0 ? (
-        <p className="mt-6 text-muted-foreground">No template matches those filters — try clearing one.</p>
+        <p className="mt-6 text-muted-foreground">
+          No template matches those filters — try clearing one.
+        </p>
       ) : null}
     </div>
   );

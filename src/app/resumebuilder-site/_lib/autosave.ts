@@ -17,7 +17,7 @@ export type SaveStatus =
 
 export function createDebouncedSaver<T>(
   save: (value: T) => Promise<void>,
-  delayMs = 600,
+  delayMs = 600
 ): {
   schedule: (value: T) => void;
   flush: () => Promise<void>;
@@ -76,7 +76,7 @@ export interface TabMessage {
 export function isConflict(
   local: { id: string; updatedAt: number } | undefined,
   msg: TabMessage,
-  ownTabId: string,
+  ownTabId: string
 ): boolean {
   if (!local || msg.tabId === ownTabId) return false;
   return msg.resumeId === local.id && msg.updatedAt > local.updatedAt;

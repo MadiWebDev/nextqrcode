@@ -85,8 +85,18 @@ export function TextAreaField(props: {
 }
 
 const MONTH_NAMES = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
 
 /** Month/year date input with a "current / Present" toggle. */
@@ -129,11 +139,7 @@ export function DateField(props: {
           value={value?.y ?? ''}
           placeholder="Year"
           onChange={(e) =>
-            onChange(
-              e.target.value
-                ? { y: Number(e.target.value), m: value?.m }
-                : undefined,
-            )
+            onChange(e.target.value ? { y: Number(e.target.value), m: value?.m } : undefined)
           }
           className="min-h-11 w-24 rounded-md border border-input bg-background px-3 py-2 text-sm"
         />
@@ -176,28 +182,29 @@ export function BulletListField(props: {
   hint?: string;
 }) {
   const bulletsBlock = props.value.find((b) => b.type === 'bullets');
-  const items: string[][] = bulletsBlock?.type === 'bullets' ? bulletsBlock.items.map((i) => i.map((s) => s.text)) : [];
+  const items: string[][] =
+    bulletsBlock?.type === 'bullets' ? bulletsBlock.items.map((i) => i.map((s) => s.text)) : [];
   const marks: Array<{ bold?: boolean; italic?: boolean; link?: string }> =
     bulletsBlock?.type === 'bullets' ? bulletsBlock.items.map((i) => i[0]?.marks ?? {}) : [];
 
-  const emit = (
-    nextItems: string[][],
-    nextMarks: typeof marks,
-  ) => {
-      const others = props.value.filter((b) => b.type !== 'bullets');
-      const block =
-        nextItems.length === 0
-          ? []
-          : [
-              {
-                type: 'bullets' as const,
-                items: nextItems.map((item, idx) => [
-                  { text: item.join(''), ...(Object.keys(nextMarks[idx] ?? {}).length ? { marks: nextMarks[idx] } : {}) },
-                ]),
-              },
-            ];
-      props.onChange([...others, ...block]);
-    };
+  const emit = (nextItems: string[][], nextMarks: typeof marks) => {
+    const others = props.value.filter((b) => b.type !== 'bullets');
+    const block =
+      nextItems.length === 0
+        ? []
+        : [
+            {
+              type: 'bullets' as const,
+              items: nextItems.map((item, idx) => [
+                {
+                  text: item.join(''),
+                  ...(Object.keys(nextMarks[idx] ?? {}).length ? { marks: nextMarks[idx] } : {}),
+                },
+              ]),
+            },
+          ];
+    props.onChange([...others, ...block]);
+  };
 
   const move = (idx: number, dir: -1 | 1) => {
     const j = idx + dir;
@@ -216,10 +223,22 @@ export function BulletListField(props: {
       {items.map((item, idx) => (
         <div key={idx} className="flex items-start gap-1.5">
           <div className="flex flex-col">
-            <button type="button" aria-label={`Move bullet ${idx + 1} up`} className="flex h-6 w-8 items-center justify-center rounded border border-input disabled:opacity-40" disabled={idx === 0} onClick={() => move(idx, -1)}>
+            <button
+              type="button"
+              aria-label={`Move bullet ${idx + 1} up`}
+              className="flex h-6 w-8 items-center justify-center rounded border border-input disabled:opacity-40"
+              disabled={idx === 0}
+              onClick={() => move(idx, -1)}
+            >
               <ArrowUp className="h-3.5 w-3.5" aria-hidden />
             </button>
-            <button type="button" aria-label={`Move bullet ${idx + 1} down`} className="flex h-6 w-8 items-center justify-center rounded border border-input disabled:opacity-40" disabled={idx === items.length - 1} onClick={() => move(idx, 1)}>
+            <button
+              type="button"
+              aria-label={`Move bullet ${idx + 1} down`}
+              className="flex h-6 w-8 items-center justify-center rounded border border-input disabled:opacity-40"
+              disabled={idx === items.length - 1}
+              onClick={() => move(idx, 1)}
+            >
               <ArrowDown className="h-3.5 w-3.5" aria-hidden />
             </button>
           </div>
@@ -265,7 +284,12 @@ export function BulletListField(props: {
                 type="button"
                 aria-label={`Remove bullet ${idx + 1}`}
                 className="flex h-8 w-8 items-center justify-center rounded border border-input text-destructive"
-                onClick={() => emit(items.filter((_, i) => i !== idx), marks.filter((_, i) => i !== idx))}
+                onClick={() =>
+                  emit(
+                    items.filter((_, i) => i !== idx),
+                    marks.filter((_, i) => i !== idx)
+                  )
+                }
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden />
               </button>
@@ -342,7 +366,9 @@ export function RichTextField(props: {
   maxLength?: number;
 }) {
   const paragraphs = props.value.filter((b) => b.type === 'paragraph');
-  const text = paragraphs.map((p) => (p.type === 'paragraph' ? p.spans.map((s) => s.text).join('') : '')).join('\n\n');
+  const text = paragraphs
+    .map((p) => (p.type === 'paragraph' ? p.spans.map((s) => s.text).join('') : ''))
+    .join('\n\n');
   return (
     <TextAreaField
       label={props.label}
@@ -381,7 +407,10 @@ export function TagsField(props: {
       <span className="text-sm font-medium">{props.label}</span>
       <div className="flex flex-wrap gap-1.5">
         {props.value.map((tag) => (
-          <span key={tag} className="inline-flex items-center gap-1 rounded-full border border-border bg-muted px-2.5 py-1 text-xs">
+          <span
+            key={tag}
+            className="inline-flex items-center gap-1 rounded-full border border-border bg-muted px-2.5 py-1 text-xs"
+          >
             {tag}
             <button
               type="button"
@@ -408,7 +437,11 @@ export function TagsField(props: {
           }}
           className="min-h-11 flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm"
         />
-        <button type="button" className="min-h-11 rounded-md border border-input px-3 text-sm font-medium" onClick={add}>
+        <button
+          type="button"
+          className="min-h-11 rounded-md border border-input px-3 text-sm font-medium"
+          onClick={add}
+        >
           Add
         </button>
       </div>

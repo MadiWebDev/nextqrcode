@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * QR panel (spec §9): configure the resume's QR code, preview it,
  * run the in-browser scan self-test, and download the vCard file or
@@ -33,6 +34,7 @@ export function QrPanel({
   const [scanState, setScanState] = useState<'idle' | 'testing' | 'pass' | 'fail'>('idle');
   const cardRef = useRef<HTMLDivElement>(null);
   const qrConfig = doc.qr;
+  const vcardFieldsKey = qrConfig.vcardFields.join(',');
 
   useEffect(() => {
     let cancelled = false;
@@ -54,7 +56,19 @@ export function QrPanel({
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [qrConfig.enabled, qrConfig.target, qrConfig.url, qrConfig.vcardFields.join(','), doc.basics.name, doc.basics.email, doc.basics.phone, doc.basics.website, doc.basics.headline, doc.basics.location, doc.theme.accent]);
+  }, [
+    qrConfig.enabled,
+    qrConfig.target,
+    qrConfig.url,
+    vcardFieldsKey,
+    doc.basics.name,
+    doc.basics.email,
+    doc.basics.phone,
+    doc.basics.website,
+    doc.basics.headline,
+    doc.basics.location,
+    doc.theme.accent,
+  ]);
 
   const set = (partial: Partial<ResumeDoc['qr']>) =>
     patch((d) => ({ ...d, qr: { ...d.qr, ...partial } }));
@@ -157,30 +171,41 @@ export function QrPanel({
           </label>
           {qr?.dataUrl ? (
             <div className="flex flex-wrap items-start gap-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={qr.dataUrl} alt="QR code preview" className="h-32 w-32 rounded border bg-white p-1" />
+              <Image
+                src={qr.dataUrl}
+                alt="QR code preview"
+                className="h-32 w-32 rounded border bg-white p-1"
+                width={500}
+                height={500}
+              />
               <div className="min-w-48 flex-1 space-y-2">
                 {qr.warnings.map((w) => (
-                  <p key={w} className="text-xs text-amber-700 dark:text-amber-300">{w}</p>
+                  <p key={w} className="text-xs text-amber-700 dark:text-amber-300">
+                    {w}
+                  </p>
                 ))}
                 <button
                   type="button"
                   className="min-h-11 rounded-md border border-input px-3 text-sm font-medium"
                   onClick={() => {
                     setScanState('testing');
-                    void selfTestQr(qr.dataUrl, qr.payload).then((ok) => setScanState(ok ? 'pass' : 'fail'));
+                    void selfTestQr(qr.dataUrl, qr.payload).then((ok) =>
+                      setScanState(ok ? 'pass' : 'fail')
+                    );
                   }}
                 >
                   {scanState === 'testing' ? 'Testing…' : 'Run scan test'}
                 </button>
                 {scanState === 'pass' ? (
                   <p className="text-sm text-emerald-700 dark:text-emerald-300" role="status">
-                    Scan test passed — a phone camera can read this code and it decodes to exactly your details.
+                    Scan test passed — a phone camera can read this code and it decodes to exactly
+                    your details.
                   </p>
                 ) : null}
                 {scanState === 'fail' ? (
                   <p className="text-sm text-destructive" role="alert">
-                    The scan test could not read this code back. Try a larger printed size or fewer vCard fields.
+                    The scan test could not read this code back. Try a larger printed size or fewer
+                    vCard fields.
                   </p>
                 ) : null}
                 <div className="flex flex-wrap gap-2">
@@ -188,7 +213,9 @@ export function QrPanel({
                     <button
                       type="button"
                       className="min-h-11 rounded-md border border-input px-3 text-sm font-medium"
-                      onClick={() => saveBlob(new Blob([qr.payload], { type: 'text/vcard' }), 'contact.vcf')}
+                      onClick={() =>
+                        saveBlob(new Blob([qr.payload], { type: 'text/vcard' }), 'contact.vcf')
+                      }
                     >
                       Download contact card (.vcf)
                     </button>
@@ -198,7 +225,9 @@ export function QrPanel({
                     className="min-h-11 rounded-md border border-input px-3 text-sm font-medium"
                     onClick={() => {
                       if (!cardRef.current) return;
-                      void exportPageImage(cardRef.current, 'png').then((blob) => saveBlob(blob, 'business-card.png'));
+                      void exportPageImage(cardRef.current, 'png').then((blob) =>
+                        saveBlob(blob, 'business-card.png')
+                      );
                     }}
                   >
                     Download business card (PNG)
@@ -207,7 +236,9 @@ export function QrPanel({
               </div>
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">{qr?.warnings[0] ?? 'Preparing your QR code…'}</p>
+            <p className="text-sm text-muted-foreground">
+              {qr?.warnings[0] ?? 'Preparing your QR code…'}
+            </p>
           )}
           {/* Digital business card, rendered for the PNG download. */}
           {qr?.dataUrl ? (
@@ -226,14 +257,27 @@ export function QrPanel({
                 fontFamily: 'Arial, sans-serif',
               }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={qr.dataUrl} alt="" style={{ width: 110, height: 110 }} />
+              <Image
+                src={qr.dataUrl}
+                alt=""
+                style={{ width: 110, height: 110 }}
+                width={500}
+                height={500}
+              />
               <div>
                 <p style={{ fontSize: 20, fontWeight: 700, margin: 0 }}>{doc.basics.name}</p>
-                <p style={{ fontSize: 14, margin: '2px 0', color: '#374151' }}>{doc.basics.headline}</p>
-                <p style={{ fontSize: 13, margin: '2px 0', color: '#4b5563' }}>{doc.basics.email}</p>
-                <p style={{ fontSize: 13, margin: '2px 0', color: '#4b5563' }}>{doc.basics.phone}</p>
-                <p style={{ fontSize: 12, margin: '6px 0 0', color: '#6b7280' }}>{qrConfig.label || 'Scan to save my contact'}</p>
+                <p style={{ fontSize: 14, margin: '2px 0', color: '#374151' }}>
+                  {doc.basics.headline}
+                </p>
+                <p style={{ fontSize: 13, margin: '2px 0', color: '#4b5563' }}>
+                  {doc.basics.email}
+                </p>
+                <p style={{ fontSize: 13, margin: '2px 0', color: '#4b5563' }}>
+                  {doc.basics.phone}
+                </p>
+                <p style={{ fontSize: 12, margin: '6px 0 0', color: '#6b7280' }}>
+                  {qrConfig.label || 'Scan to save my contact'}
+                </p>
               </div>
             </div>
           ) : null}

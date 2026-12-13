@@ -46,7 +46,12 @@ function spanChildren(spans: RichSpan[]): ParagraphChild[] {
       return new ExternalHyperlink({
         link: marks.link,
         children: [
-          new TextRun({ text: span.text, bold: marks.bold, italics: marks.italic, style: 'Hyperlink' }),
+          new TextRun({
+            text: span.text,
+            bold: marks.bold,
+            italics: marks.italic,
+            style: 'Hyperlink',
+          }),
         ],
       });
     }
@@ -66,7 +71,7 @@ function richParagraphs(rich: RichText, rtl: boolean): Paragraph[] {
             bidirectional: rtl,
             numbering: { reference: 'resume-bullets', level: 0 },
             children: spanChildren(item),
-          }),
+          })
         );
       }
     }
@@ -75,13 +80,18 @@ function richParagraphs(rich: RichText, rtl: boolean): Paragraph[] {
 }
 
 function firstFamily(stack: string): string {
-  return stack.split(',')[0]?.trim().replace(/^['"]|['"]$/g, '') || 'Calibri';
+  return (
+    stack
+      .split(',')[0]
+      ?.trim()
+      .replace(/^['"]|['"]$/g, '') || 'Calibri'
+  );
 }
 
 export async function buildDocx(
   doc: ResumeDoc,
   template: TemplateDef,
-  assets: DocxAssets = {},
+  assets: DocxAssets = {}
 ): Promise<Blob> {
   const rtl = doc.meta.direction === 'rtl';
   const blocks = buildBlocks(doc, template);
@@ -96,13 +106,15 @@ export async function buildDocx(
             data: assets.photo.data,
             transformation: {
               width: 110,
-              height: Math.round((110 * assets.photo.heightPx) / Math.max(1, assets.photo.widthPx)) || 110,
+              height:
+                Math.round((110 * assets.photo.heightPx) / Math.max(1, assets.photo.widthPx)) ||
+                110,
             },
             altText: { title: 'Profile photo', description: 'Profile photo', name: 'photo' },
             type: 'jpg',
           }),
         ],
-      }),
+      })
     );
   }
 
@@ -115,12 +127,30 @@ export async function buildDocx(
             heading: HeadingLevel.TITLE,
             bidirectional: rtl,
             children: [new TextRun({ text: p.name, bold: true })],
-          }),
+          })
         );
-        if (p.headline) children.push(new Paragraph({ bidirectional: rtl, children: [new TextRun({ text: p.headline, italics: true })] }));
-        if (p.contactLine) children.push(new Paragraph({ bidirectional: rtl, children: [new TextRun({ text: p.contactLine })] }));
-        if (p.linksLine) children.push(new Paragraph({ bidirectional: rtl, children: [new TextRun({ text: p.linksLine })] }));
-        if (p.sensitiveLine) children.push(new Paragraph({ bidirectional: rtl, children: [new TextRun({ text: p.sensitiveLine })] }));
+        if (p.headline)
+          children.push(
+            new Paragraph({
+              bidirectional: rtl,
+              children: [new TextRun({ text: p.headline, italics: true })],
+            })
+          );
+        if (p.contactLine)
+          children.push(
+            new Paragraph({ bidirectional: rtl, children: [new TextRun({ text: p.contactLine })] })
+          );
+        if (p.linksLine)
+          children.push(
+            new Paragraph({ bidirectional: rtl, children: [new TextRun({ text: p.linksLine })] })
+          );
+        if (p.sensitiveLine)
+          children.push(
+            new Paragraph({
+              bidirectional: rtl,
+              children: [new TextRun({ text: p.sensitiveLine })],
+            })
+          );
         break;
       }
       case 'section-title':
@@ -128,8 +158,10 @@ export async function buildDocx(
           new Paragraph({
             heading: HeadingLevel.HEADING_1,
             bidirectional: rtl,
-            children: [new TextRun({ text: (block.payload as { title: string }).title, bold: true })],
-          }),
+            children: [
+              new TextRun({ text: (block.payload as { title: string }).title, bold: true }),
+            ],
+          })
         );
         break;
       case 'entry-head': {
@@ -141,12 +173,21 @@ export async function buildDocx(
               heading: HeadingLevel.HEADING_2,
               bidirectional: rtl,
               children: [new TextRun({ text: head, bold: true })],
-            }),
+            })
           );
         }
         const meta = [p.location, p.dateLine].filter(Boolean).join(' · ');
-        if (meta) children.push(new Paragraph({ bidirectional: rtl, children: [new TextRun({ text: meta, italics: true })] }));
-        for (const m of p.meta ?? []) children.push(new Paragraph({ bidirectional: rtl, children: [new TextRun({ text: m })] }));
+        if (meta)
+          children.push(
+            new Paragraph({
+              bidirectional: rtl,
+              children: [new TextRun({ text: meta, italics: true })],
+            })
+          );
+        for (const m of p.meta ?? [])
+          children.push(
+            new Paragraph({ bidirectional: rtl, children: [new TextRun({ text: m })] })
+          );
         children.push(...richParagraphs(p.body, rtl));
         break;
       }
@@ -163,7 +204,7 @@ export async function buildDocx(
               children: g.name
                 ? [new TextRun({ text: `${g.name}: `, bold: true }), new TextRun({ text: names })]
                 : [new TextRun({ text: names })],
-            }),
+            })
           );
         }
         break;
@@ -172,8 +213,10 @@ export async function buildDocx(
         children.push(
           new Paragraph({
             bidirectional: rtl,
-            children: [new TextRun({ text: (block.payload as { tags: string[] }).tags.join(' · ') })],
-          }),
+            children: [
+              new TextRun({ text: (block.payload as { tags: string[] }).tags.join(' · ') }),
+            ],
+          })
         );
         break;
       case 'table': {
@@ -193,11 +236,11 @@ export async function buildDocx(
                             children: [new TextRun({ text: cell, bold: i === 0 })],
                           }),
                         ],
-                      }),
+                      })
                   ),
-                }),
+                })
             ),
-          }),
+          })
         );
         break;
       }
@@ -226,11 +269,15 @@ export async function buildDocx(
           new ImageRun({
             data: assets.qrPng,
             transformation: { width: 96, height: 96 },
-            altText: { title: 'Contact QR code', description: 'QR code with contact details', name: 'qr' },
+            altText: {
+              title: 'Contact QR code',
+              description: 'QR code with contact details',
+              name: 'qr',
+            },
             type: 'png',
           }),
         ],
-      }),
+      })
     );
   }
 
@@ -255,7 +302,10 @@ export async function buildDocx(
       default: {
         document: { run: { font: firstFamily(template.tokens.bodyFont) } },
         heading1: {
-          run: { font: firstFamily(template.tokens.headingFont), color: template.tokens.accent.replace('#', '') },
+          run: {
+            font: firstFamily(template.tokens.headingFont),
+            color: template.tokens.accent.replace('#', ''),
+          },
         },
         title: { run: { font: firstFamily(template.tokens.headingFont) } },
       },

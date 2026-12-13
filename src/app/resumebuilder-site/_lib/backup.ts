@@ -21,7 +21,13 @@ export interface BackupFile {
   resumes: ResumeDoc[];
   coverLetters: CoverLetter[];
   trackerItems: TrackerItem[];
-  photos: Array<{ id: string; resumeId: string; kind: 'original' | 'cropped'; mime: string; base64: string }>;
+  photos: Array<{
+    id: string;
+    resumeId: string;
+    kind: 'original' | 'cropped';
+    mime: string;
+    base64: string;
+  }>;
 }
 
 export interface EncryptedBackupFile {
@@ -106,7 +112,10 @@ export function parseBackup(text: string): BackupFile {
 }
 
 /** Import replaces nothing silently: resumes are written by id (same id = explicit overwrite by user action). */
-export async function importBackup(store: ResumeStore, file: BackupFile): Promise<{ resumes: number }> {
+export async function importBackup(
+  store: ResumeStore,
+  file: BackupFile
+): Promise<{ resumes: number }> {
   let count = 0;
   for (const raw of file.resumes) {
     const doc = migrateToCurrent(raw);
@@ -135,24 +144,31 @@ export async function importBackup(store: ResumeStore, file: BackupFile): Promis
 
 // ── Encrypted backup ─────────────────────────────────────────────────────────
 
-async function deriveKey(password: string, salt: Uint8Array, iterations: number): Promise<CryptoKey> {
+async function deriveKey(
+  password: string,
+  salt: Uint8Array,
+  iterations: number
+): Promise<CryptoKey> {
   const material = await crypto.subtle.importKey(
     'raw',
     new TextEncoder().encode(password),
     'PBKDF2',
     false,
-    ['deriveKey'],
+    ['deriveKey']
   );
   return crypto.subtle.deriveKey(
     { name: 'PBKDF2', salt: salt.buffer as ArrayBuffer, iterations, hash: 'SHA-256' },
     material,
     { name: 'AES-GCM', length: 256 },
     false,
-    ['encrypt', 'decrypt'],
+    ['encrypt', 'decrypt']
   );
 }
 
-export async function encryptBackup(plaintext: string, password: string): Promise<EncryptedBackupFile> {
+export async function encryptBackup(
+  plaintext: string,
+  password: string
+): Promise<EncryptedBackupFile> {
   if (password.length < 8) {
     throw new Error('Use a password of at least 8 characters.');
   }
@@ -162,12 +178,17 @@ export async function encryptBackup(plaintext: string, password: string): Promis
   const cipherBuf = await crypto.subtle.encrypt(
     { name: 'AES-GCM', iv: iv.buffer as ArrayBuffer },
     key,
-    new TextEncoder().encode(plaintext),
+    new TextEncoder().encode(plaintext)
   );
   return {
     format: ENCRYPTED_FORMAT,
     version: 1,
-    kdf: { name: 'PBKDF2', hash: 'SHA-256', iterations: PBKDF2_ITERATIONS, salt: bytesToBase64(salt) },
+    kdf: {
+      name: 'PBKDF2',
+      hash: 'SHA-256',
+      iterations: PBKDF2_ITERATIONS,
+      salt: bytesToBase64(salt),
+    },
     cipher: { name: 'AES-GCM', iv: bytesToBase64(iv) },
     data: bytesToBase64(new Uint8Array(cipherBuf)),
   };
@@ -182,14 +203,14 @@ export async function decryptBackup(file: EncryptedBackupFile, password: string)
     const plainBuf = await crypto.subtle.decrypt(
       { name: 'AES-GCM', iv: base64ToBytes(file.cipher.iv).buffer as ArrayBuffer },
       key,
-      base64ToBytes(file.data).buffer as ArrayBuffer,
+      base64ToBytes(file.data).buffer as ArrayBuffer
     );
     return new TextDecoder().decode(plainBuf);
   } catch {
     // AES-GCM authentication failure: wrong password or a damaged file.
     // Deliberately one message for both — and no recovery exists.
     throw new Error(
-      'That password did not unlock this backup (or the file is damaged). Encrypted backups cannot be recovered without the password.',
+      'That password did not unlock this backup (or the file is damaged). Encrypted backups cannot be recovered without the password.'
     );
   }
 }

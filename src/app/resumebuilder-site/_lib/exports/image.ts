@@ -10,13 +10,38 @@
  */
 
 const INLINE_PROPS = [
-  'font-family', 'font-size', 'font-weight', 'font-style', 'line-height',
-  'letter-spacing', 'color', 'background-color', 'text-align',
-  'text-transform', 'text-decoration-line', 'border-top', 'border-bottom',
-  'border-left', 'border-right', 'border-radius', 'padding', 'margin',
-  'width', 'height', 'display', 'flex-direction', 'justify-content',
-  'align-items', 'gap', 'grid-template-columns', 'white-space',
-  'vertical-align', 'opacity', 'box-sizing', 'overflow', 'position',
+  'font-family',
+  'font-size',
+  'font-weight',
+  'font-style',
+  'line-height',
+  'letter-spacing',
+  'color',
+  'background-color',
+  'text-align',
+  'text-transform',
+  'text-decoration-line',
+  'border-top',
+  'border-bottom',
+  'border-left',
+  'border-right',
+  'border-radius',
+  'padding',
+  'margin',
+  'width',
+  'height',
+  'display',
+  'flex-direction',
+  'justify-content',
+  'align-items',
+  'gap',
+  'grid-template-columns',
+  'white-space',
+  'vertical-align',
+  'opacity',
+  'box-sizing',
+  'overflow',
+  'position',
 ] as const;
 
 async function blobUrlToDataUrl(url: string): Promise<string> {
@@ -48,10 +73,7 @@ async function inlineStyles(source: HTMLElement, clone: HTMLElement): Promise<vo
 }
 
 /** Render one .resume-page element to a PNG or JPEG Blob at ~300dpi. */
-export async function exportPageImage(
-  pageEl: HTMLElement,
-  format: 'png' | 'jpeg',
-): Promise<Blob> {
+export async function exportPageImage(pageEl: HTMLElement, format: 'png' | 'jpeg'): Promise<Blob> {
   const rect = pageEl.getBoundingClientRect();
   const width = Math.max(1, Math.round(rect.width));
   const height = Math.max(1, Math.round(rect.height));
@@ -82,7 +104,7 @@ export async function exportPageImage(
       canvas.toBlob(
         (blob) => (blob ? resolve(blob) : reject(new Error('image-encode-failed'))),
         format === 'png' ? 'image/png' : 'image/jpeg',
-        0.92,
+        0.92
       );
     });
   } finally {

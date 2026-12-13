@@ -15,7 +15,14 @@ import type {
   Section,
 } from '../../_lib/schema';
 import { uid } from '../../_lib/defaults';
-import { TextField, TextAreaField, DateField, BulletListField, RichTextField, TagsField } from './fields';
+import {
+  TextField,
+  TextAreaField,
+  DateField,
+  BulletListField,
+  RichTextField,
+  TagsField,
+} from './fields';
 
 /** Generic entry-list wrapper: add / duplicate / delete / move controls. */
 function EntryList<T extends { id: string }>(props: {
@@ -39,18 +46,38 @@ function EntryList<T extends { id: string }>(props: {
       {items.map((item, idx) => (
         <div key={item.id} className="rounded-md border border-border p-3">
           <div className="mb-2 flex items-center gap-1">
-            <span className="mr-auto truncate text-sm font-medium">{props.itemLabel(item, idx)}</span>
-            <button type="button" aria-label="Move entry up" className="flex h-9 w-9 items-center justify-center rounded border border-input disabled:opacity-40" disabled={idx === 0} onClick={() => move(idx, -1)}>
+            <span className="mr-auto truncate text-sm font-medium">
+              {props.itemLabel(item, idx)}
+            </span>
+            <button
+              type="button"
+              aria-label="Move entry up"
+              className="flex h-9 w-9 items-center justify-center rounded border border-input disabled:opacity-40"
+              disabled={idx === 0}
+              onClick={() => move(idx, -1)}
+            >
               <ArrowUp className="h-4 w-4" aria-hidden />
             </button>
-            <button type="button" aria-label="Move entry down" className="flex h-9 w-9 items-center justify-center rounded border border-input disabled:opacity-40" disabled={idx === items.length - 1} onClick={() => move(idx, 1)}>
+            <button
+              type="button"
+              aria-label="Move entry down"
+              className="flex h-9 w-9 items-center justify-center rounded border border-input disabled:opacity-40"
+              disabled={idx === items.length - 1}
+              onClick={() => move(idx, 1)}
+            >
               <ArrowDown className="h-4 w-4" aria-hidden />
             </button>
             <button
               type="button"
               aria-label="Duplicate entry"
               className="flex h-9 w-9 items-center justify-center rounded border border-input"
-              onClick={() => onChange([...items.slice(0, idx + 1), { ...item, id: uid('entry') }, ...items.slice(idx + 1)])}
+              onClick={() =>
+                onChange([
+                  ...items.slice(0, idx + 1),
+                  { ...item, id: uid('entry') },
+                  ...items.slice(idx + 1),
+                ])
+              }
             >
               <Copy className="h-4 w-4" aria-hidden />
             </button>
@@ -64,7 +91,7 @@ function EntryList<T extends { id: string }>(props: {
             </button>
           </div>
           {props.renderItem(item, (patch) =>
-            onChange(items.map((it, i) => (i === idx ? { ...it, ...patch } : it))),
+            onChange(items.map((it, i) => (i === idx ? { ...it, ...patch } : it)))
           )}
         </div>
       ))}
@@ -144,9 +171,17 @@ export function SectionEditor(props: {
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <TextField label="Job title" value={e.role} onChange={(v) => update({ role: v })} />
-                <TextField label="Employer" value={e.organization} onChange={(v) => update({ organization: v })} />
+                <TextField
+                  label="Employer"
+                  value={e.organization}
+                  onChange={(v) => update({ organization: v })}
+                />
               </div>
-              <TextField label="Location" value={e.location ?? ''} onChange={(v) => update({ location: v })} />
+              <TextField
+                label="Location"
+                value={e.location ?? ''}
+                onChange={(v) => update({ location: v })}
+              />
               <div className="grid gap-3 sm:grid-cols-2">
                 <DateField label="Start" value={e.start} onChange={(v) => update({ start: v })} />
                 <DateField
@@ -164,7 +199,11 @@ export function SectionEditor(props: {
                 onChange={(bullets) => update({ bullets })}
                 hint="Start with a strong verb and include a number where you honestly can."
               />
-              <ExtrasFields extras={e.extras} onChange={(extras) => update({ extras })} hints={hintsFor('experience')} />
+              <ExtrasFields
+                extras={e.extras}
+                onChange={(extras) => update({ extras })}
+                hints={hintsFor('experience')}
+              />
             </div>
           )}
         />
@@ -180,18 +219,45 @@ export function SectionEditor(props: {
           renderItem={(e, update) => (
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
-                <TextField label="Institution" value={e.institution} onChange={(v) => update({ institution: v })} />
-                <TextField label="Field of study" value={e.area} onChange={(v) => update({ area: v })} />
+                <TextField
+                  label="Institution"
+                  value={e.institution}
+                  onChange={(v) => update({ institution: v })}
+                />
+                <TextField
+                  label="Field of study"
+                  value={e.area}
+                  onChange={(v) => update({ area: v })}
+                />
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                <TextField label="Qualification (e.g. BSc, Diploma)" value={e.studyType ?? ''} onChange={(v) => update({ studyType: v })} />
-                <TextField label="Result / grade" value={e.score ?? ''} onChange={(v) => update({ score: v })} />
+                <TextField
+                  label="Qualification (e.g. BSc, Diploma)"
+                  value={e.studyType ?? ''}
+                  onChange={(v) => update({ studyType: v })}
+                />
+                <TextField
+                  label="Result / grade"
+                  value={e.score ?? ''}
+                  onChange={(v) => update({ score: v })}
+                />
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <DateField label="Start" value={e.start} onChange={(v) => update({ start: v })} />
-                <DateField label="End" value={e.end} onChange={(v) => update({ end: v })} current={e.current} onCurrentChange={(v) => update({ current: v })} allowCurrent />
+                <DateField
+                  label="End"
+                  value={e.end}
+                  onChange={(v) => update({ end: v })}
+                  current={e.current}
+                  onCurrentChange={(v) => update({ current: v })}
+                  allowCurrent
+                />
               </div>
-              <BulletListField label="Relevant coursework, honours, activities" value={e.bullets} onChange={(bullets) => update({ bullets })} />
+              <BulletListField
+                label="Relevant coursework, honours, activities"
+                value={e.bullets}
+                onChange={(bullets) => update({ bullets })}
+              />
             </div>
           )}
         />
@@ -209,7 +275,7 @@ export function SectionEditor(props: {
                   onChange={(e) =>
                     set({
                       skillGroups: (section.skillGroups ?? []).map((g, i) =>
-                        i === gi ? { ...g, name: e.target.value } : g,
+                        i === gi ? { ...g, name: e.target.value } : g
                       ),
                     })
                   }
@@ -219,7 +285,9 @@ export function SectionEditor(props: {
                   type="button"
                   aria-label="Delete skill group"
                   className="flex h-11 w-11 items-center justify-center rounded border border-input text-destructive"
-                  onClick={() => set({ skillGroups: (section.skillGroups ?? []).filter((_, i) => i !== gi) })}
+                  onClick={() =>
+                    set({ skillGroups: (section.skillGroups ?? []).filter((_, i) => i !== gi) })
+                  }
                 >
                   <Trash2 className="h-4 w-4" aria-hidden />
                 </button>
@@ -238,7 +306,7 @@ export function SectionEditor(props: {
                               return existing ?? { id: uid('skill'), name };
                             }),
                           }
-                        : g,
+                        : g
                     ),
                   })
                 }
@@ -246,7 +314,8 @@ export function SectionEditor(props: {
               {group.skills.length > 0 && (
                 <div className="mt-3 space-y-1.5">
                   <p className="text-xs text-muted-foreground">
-                    Optional levels (shown only by templates that use them, always with a text label):
+                    Optional levels (shown only by templates that use them, always with a text
+                    label):
                   </p>
                   {group.skills.map((skill) => (
                     <label key={skill.id} className="flex items-center gap-2 text-sm">
@@ -262,11 +331,16 @@ export function SectionEditor(props: {
                                     ...g,
                                     skills: g.skills.map((s) =>
                                       s.id === skill.id
-                                        ? { ...s, level: e.target.value ? Number(e.target.value) : undefined }
-                                        : s,
+                                        ? {
+                                            ...s,
+                                            level: e.target.value
+                                              ? Number(e.target.value)
+                                              : undefined,
+                                          }
+                                        : s
                                     ),
                                   }
-                                : g,
+                                : g
                             ),
                           })
                         }
@@ -289,7 +363,12 @@ export function SectionEditor(props: {
             type="button"
             className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium"
             onClick={() =>
-              set({ skillGroups: [...(section.skillGroups ?? []), { id: uid('group'), name: '', skills: [] }] })
+              set({
+                skillGroups: [
+                  ...(section.skillGroups ?? []),
+                  { id: uid('group'), name: '', skills: [] },
+                ],
+              })
             }
           >
             <Plus className="h-4 w-4" aria-hidden /> Add skill group
@@ -306,11 +385,31 @@ export function SectionEditor(props: {
           newItem={() => ({ id: uid('proj'), name: '', description: [], stack: [] })}
           renderItem={(p, update) => (
             <div className="space-y-3">
-              <TextField label="Project name" value={p.name} onChange={(v) => update({ name: v })} />
-              <TextField label="Link (optional)" value={p.url ?? ''} onChange={(v) => update({ url: v })} />
-              <TagsField label="Tools / stack used" value={p.stack} onChange={(stack) => update({ stack })} />
-              <RichTextField label="What it was and what it achieved" value={p.description} onChange={(description) => update({ description })} />
-              <ExtrasFields extras={p.extras} onChange={(extras) => update({ extras })} hints={hintsFor('projects')} />
+              <TextField
+                label="Project name"
+                value={p.name}
+                onChange={(v) => update({ name: v })}
+              />
+              <TextField
+                label="Link (optional)"
+                value={p.url ?? ''}
+                onChange={(v) => update({ url: v })}
+              />
+              <TagsField
+                label="Tools / stack used"
+                value={p.stack}
+                onChange={(stack) => update({ stack })}
+              />
+              <RichTextField
+                label="What it was and what it achieved"
+                value={p.description}
+                onChange={(description) => update({ description })}
+              />
+              <ExtrasFields
+                extras={p.extras}
+                onChange={(extras) => update({ extras })}
+                hints={hintsFor('projects')}
+              />
             </div>
           )}
         />
@@ -327,15 +426,32 @@ export function SectionEditor(props: {
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <TextField label="Name" value={c.name} onChange={(v) => update({ name: v })} />
-                <TextField label="Issuing body" value={c.issuer} onChange={(v) => update({ issuer: v })} />
+                <TextField
+                  label="Issuing body"
+                  value={c.issuer}
+                  onChange={(v) => update({ issuer: v })}
+                />
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                <TextField label="Credential / licence number" value={c.credentialId ?? ''} onChange={(v) => update({ credentialId: v })} hint="Only your own verifiable number." />
-                <TextField label="Verification link" value={c.url ?? ''} onChange={(v) => update({ url: v })} />
+                <TextField
+                  label="Credential / licence number"
+                  value={c.credentialId ?? ''}
+                  onChange={(v) => update({ credentialId: v })}
+                  hint="Only your own verifiable number."
+                />
+                <TextField
+                  label="Verification link"
+                  value={c.url ?? ''}
+                  onChange={(v) => update({ url: v })}
+                />
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <DateField label="Issued" value={c.date} onChange={(v) => update({ date: v })} />
-                <DateField label="Expires" value={c.expiry} onChange={(v) => update({ expiry: v })} />
+                <DateField
+                  label="Expires"
+                  value={c.expiry}
+                  onChange={(v) => update({ expiry: v })}
+                />
               </div>
             </div>
           )}
@@ -352,9 +468,18 @@ export function SectionEditor(props: {
           renderItem={(a, update) => (
             <div className="space-y-3">
               <TextField label="Award" value={a.title} onChange={(v) => update({ title: v })} />
-              <TextField label="Awarded by" value={a.awarder ?? ''} onChange={(v) => update({ awarder: v })} />
+              <TextField
+                label="Awarded by"
+                value={a.awarder ?? ''}
+                onChange={(v) => update({ awarder: v })}
+              />
               <DateField label="Date" value={a.date} onChange={(v) => update({ date: v })} />
-              <TextAreaField label="Why it was awarded" value={a.summary ?? ''} onChange={(v) => update({ summary: v })} rows={2} />
+              <TextAreaField
+                label="Why it was awarded"
+                value={a.summary ?? ''}
+                onChange={(v) => update({ summary: v })}
+                rows={2}
+              />
             </div>
           )}
         />
@@ -369,8 +494,16 @@ export function SectionEditor(props: {
           newItem={() => ({ id: uid('lang'), language: '' })}
           renderItem={(l, update) => (
             <div className="grid gap-3 sm:grid-cols-2">
-              <TextField label="Language" value={l.language} onChange={(v) => update({ language: v })} />
-              <TextField label="Fluency (e.g. Native, Fluent, B2)" value={l.fluency ?? ''} onChange={(v) => update({ fluency: v })} />
+              <TextField
+                label="Language"
+                value={l.language}
+                onChange={(v) => update({ language: v })}
+              />
+              <TextField
+                label="Fluency (e.g. Native, Fluent, B2)"
+                value={l.fluency ?? ''}
+                onChange={(v) => update({ fluency: v })}
+              />
             </div>
           )}
         />
@@ -387,7 +520,11 @@ export function SectionEditor(props: {
             <div className="space-y-3">
               <TextField label="Title" value={p.title} onChange={(v) => update({ title: v })} />
               <div className="grid gap-3 sm:grid-cols-2">
-                <TextField label="Publisher / journal" value={p.publisher ?? ''} onChange={(v) => update({ publisher: v })} />
+                <TextField
+                  label="Publisher / journal"
+                  value={p.publisher ?? ''}
+                  onChange={(v) => update({ publisher: v })}
+                />
                 <TextField label="Link" value={p.url ?? ''} onChange={(v) => update({ url: v })} />
               </div>
               <DateField label="Date" value={p.date} onChange={(v) => update({ date: v })} />
@@ -429,9 +566,17 @@ export function SectionEditor(props: {
                 <div className="space-y-3">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <TextField label="Name" value={r.name} onChange={(v) => update({ name: v })} />
-                    <TextField label="Role / relationship" value={r.role ?? ''} onChange={(v) => update({ role: v })} />
+                    <TextField
+                      label="Role / relationship"
+                      value={r.role ?? ''}
+                      onChange={(v) => update({ role: v })}
+                    />
                   </div>
-                  <TextField label="Contact (email or phone, with permission)" value={r.contact ?? ''} onChange={(v) => update({ contact: v })} />
+                  <TextField
+                    label="Contact (email or phone, with permission)"
+                    value={r.contact ?? ''}
+                    onChange={(v) => update({ contact: v })}
+                  />
                 </div>
               )}
             />
@@ -439,7 +584,13 @@ export function SectionEditor(props: {
         </div>
       );
     case 'interests':
-      return <TagsField label="Interests" value={section.tags ?? []} onChange={(tags) => set({ tags })} />;
+      return (
+        <TagsField
+          label="Interests"
+          value={section.tags ?? []}
+          onChange={(tags) => set({ tags })}
+        />
+      );
     case 'custom': {
       const type = section.customType ?? 'text';
       return (
@@ -459,7 +610,11 @@ export function SectionEditor(props: {
             </select>
           </label>
           {type === 'text' && (
-            <RichTextField label="Content" value={section.text ?? []} onChange={(text) => set({ text })} />
+            <RichTextField
+              label="Content"
+              value={section.text ?? []}
+              onChange={(text) => set({ text })}
+            />
           )}
           {type === 'tags' && (
             <TagsField label="Tags" value={section.tags ?? []} onChange={(tags) => set({ tags })} />
@@ -474,16 +629,39 @@ export function SectionEditor(props: {
               renderItem={(e, update) => (
                 <div className="space-y-3">
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <TextField label="Title" value={e.title} onChange={(v) => update({ title: v })} />
-                    <TextField label="Organisation / place" value={e.organization ?? ''} onChange={(v) => update({ organization: v })} />
+                    <TextField
+                      label="Title"
+                      value={e.title}
+                      onChange={(v) => update({ title: v })}
+                    />
+                    <TextField
+                      label="Organisation / place"
+                      value={e.organization ?? ''}
+                      onChange={(v) => update({ organization: v })}
+                    />
                   </div>
                   {type === 'timeline' && (
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <DateField label="Start" value={e.start} onChange={(v) => update({ start: v })} />
-                      <DateField label="End" value={e.end} onChange={(v) => update({ end: v })} current={e.current} onCurrentChange={(v) => update({ current: v })} allowCurrent />
+                      <DateField
+                        label="Start"
+                        value={e.start}
+                        onChange={(v) => update({ start: v })}
+                      />
+                      <DateField
+                        label="End"
+                        value={e.end}
+                        onChange={(v) => update({ end: v })}
+                        current={e.current}
+                        onCurrentChange={(v) => update({ current: v })}
+                        allowCurrent
+                      />
                     </div>
                   )}
-                  <BulletListField label="Details" value={e.bullets} onChange={(bullets) => update({ bullets })} />
+                  <BulletListField
+                    label="Details"
+                    value={e.bullets}
+                    onChange={(bullets) => update({ bullets })}
+                  />
                 </div>
               )}
             />
@@ -507,13 +685,28 @@ export function SectionEditor(props: {
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <TextField label="Title" value={e.title} onChange={(v) => update({ title: v })} />
-                <TextField label="Organisation" value={e.organization ?? ''} onChange={(v) => update({ organization: v })} />
+                <TextField
+                  label="Organisation"
+                  value={e.organization ?? ''}
+                  onChange={(v) => update({ organization: v })}
+                />
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <DateField label="Start" value={e.start} onChange={(v) => update({ start: v })} />
-                <DateField label="End" value={e.end} onChange={(v) => update({ end: v })} current={e.current} onCurrentChange={(v) => update({ current: v })} allowCurrent />
+                <DateField
+                  label="End"
+                  value={e.end}
+                  onChange={(v) => update({ end: v })}
+                  current={e.current}
+                  onCurrentChange={(v) => update({ current: v })}
+                  allowCurrent
+                />
               </div>
-              <BulletListField label="Details" value={e.bullets} onChange={(bullets) => update({ bullets })} />
+              <BulletListField
+                label="Details"
+                value={e.bullets}
+                onChange={(bullets) => update({ bullets })}
+              />
             </div>
           )}
         />
@@ -535,8 +728,12 @@ function TableEditor(props: { rows: string[][]; onChange: (rows: string[][]) => 
               onChange={(e) =>
                 props.onChange(
                   props.rows.map((r, i) =>
-                    i === ri ? Array.from({ length: cols }).map((_, j) => (j === ci ? e.target.value : r[j] ?? '')) : r,
-                  ),
+                    i === ri
+                      ? Array.from({ length: cols }).map((_, j) =>
+                          j === ci ? e.target.value : (r[j] ?? '')
+                        )
+                      : r
+                  )
                 )
               }
               className="min-h-11 min-w-28 flex-1 rounded-md border border-input bg-background px-2 py-1.5 text-sm"

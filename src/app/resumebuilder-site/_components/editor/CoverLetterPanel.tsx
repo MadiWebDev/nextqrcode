@@ -55,7 +55,9 @@ export function CoverLetterPanel({ doc, store }: { doc: ResumeDoc; store: Resume
       if (cancelled) return;
       const all = await store.listCoverLetters();
       if (cancelled) return;
-      const mine = all.filter((l) => l.resumeId === doc.id).sort((a, b) => b.updatedAt - a.updatedAt);
+      const mine = all
+        .filter((l) => l.resumeId === doc.id)
+        .sort((a, b) => b.updatedAt - a.updatedAt);
       setLetters(mine);
       setCurrent((prev) => prev ?? mine[0] ?? null);
     })();
@@ -79,15 +81,29 @@ export function CoverLetterPanel({ doc, store }: { doc: ResumeDoc; store: Resume
       <div className="grid gap-2 sm:grid-cols-3">
         <label className="block space-y-1">
           <span className="text-xs font-medium">Company</span>
-          <input value={company} onChange={(e) => setCompany(e.target.value)} className="min-h-11 w-full rounded-md border border-input bg-background px-2 py-1 text-sm" placeholder="Example Ltd" />
+          <input
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+            className="min-h-11 w-full rounded-md border border-input bg-background px-2 py-1 text-sm"
+            placeholder="Example Ltd"
+          />
         </label>
         <label className="block space-y-1">
           <span className="text-xs font-medium">Role</span>
-          <input value={role} onChange={(e) => setRole(e.target.value)} className="min-h-11 w-full rounded-md border border-input bg-background px-2 py-1 text-sm" placeholder="Staff Nurse" />
+          <input
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+            className="min-h-11 w-full rounded-md border border-input bg-background px-2 py-1 text-sm"
+            placeholder="Staff Nurse"
+          />
         </label>
         <label className="block space-y-1">
           <span className="text-xs font-medium">Tone</span>
-          <select value={tone} onChange={(e) => setTone(e.target.value as LetterTone)} className="min-h-11 w-full rounded-md border border-input bg-background px-2 py-1 text-sm">
+          <select
+            value={tone}
+            onChange={(e) => setTone(e.target.value as LetterTone)}
+            className="min-h-11 w-full rounded-md border border-input bg-background px-2 py-1 text-sm"
+          >
             <option value="formal">Formal</option>
             <option value="warm">Warm</option>
             <option value="confident">Confident</option>
@@ -96,7 +112,12 @@ export function CoverLetterPanel({ doc, store }: { doc: ResumeDoc; store: Resume
       </div>
       <label className="block space-y-1">
         <span className="text-xs font-medium">Hiring manager&apos;s name (optional)</span>
-        <input value={manager} onChange={(e) => setManager(e.target.value)} className="min-h-11 w-full rounded-md border border-input bg-background px-2 py-1 text-sm" placeholder="Ms A. Khan" />
+        <input
+          value={manager}
+          onChange={(e) => setManager(e.target.value)}
+          className="min-h-11 w-full rounded-md border border-input bg-background px-2 py-1 text-sm"
+          placeholder="Ms A. Khan"
+        />
       </label>
       <div className="flex flex-wrap gap-2">
         <button
@@ -154,7 +175,9 @@ export function CoverLetterPanel({ doc, store }: { doc: ResumeDoc; store: Resume
             </label>
           </div>
           <label className="block space-y-1">
-            <span className="text-xs font-medium">Letter (one paragraph per block, blank line between)</span>
+            <span className="text-xs font-medium">
+              Letter (one paragraph per block, blank line between)
+            </span>
             <textarea
               value={bodyToText(current)}
               onChange={(e) => void save({ ...current, body: textToBody(e.target.value) })}
@@ -166,14 +189,20 @@ export function CoverLetterPanel({ doc, store }: { doc: ResumeDoc; store: Resume
             className="cl-letter-page resume-page mx-auto bg-white p-8 text-neutral-900 shadow ring-1 ring-border"
             style={{ maxWidth: 794, fontFamily: pair.body, fontSize: 14.5, lineHeight: 1.6 }}
           >
-            <p style={{ fontFamily: pair.heading, fontSize: 20, fontWeight: 700, margin: 0 }}>{doc.basics.name}</p>
+            <p style={{ fontFamily: pair.heading, fontSize: 20, fontWeight: 700, margin: 0 }}>
+              {doc.basics.name}
+            </p>
             <p className="text-sm text-neutral-500">
-              {[doc.basics.email, doc.basics.phone, doc.basics.location].filter(Boolean).join(' · ')}
+              {[doc.basics.email, doc.basics.phone, doc.basics.location]
+                .filter(Boolean)
+                .join(' · ')}
             </p>
             {current.recipient ? <p className="mt-6">{current.recipient}</p> : null}
             {current.subject ? <p className="font-semibold">Re: {current.subject}</p> : null}
             {current.body.map((b, i) => (
-              <p key={i} className="mt-3 whitespace-pre-wrap">{rt.plain([b])}</p>
+              <p key={i} className="mt-3 whitespace-pre-wrap">
+                {rt.plain([b])}
+              </p>
             ))}
           </div>
           <div className="flex flex-wrap gap-2">
@@ -199,14 +228,23 @@ export function CoverLetterPanel({ doc, store }: { doc: ResumeDoc; store: Resume
             <button
               type="button"
               className="min-h-11 rounded-md border border-input px-3 text-sm font-medium"
-              onClick={() => void buildLetterDocx(current, doc).then((blob) => saveBlob(blob, 'cover-letter.docx'))}
+              onClick={() =>
+                void buildLetterDocx(current, doc).then((blob) =>
+                  saveBlob(blob, 'cover-letter.docx')
+                )
+              }
             >
               DOCX
             </button>
             <button
               type="button"
               className="min-h-11 rounded-md border border-input px-3 text-sm font-medium"
-              onClick={() => saveBlob(new Blob([letterPlainText(current, doc)], { type: 'text/plain' }), 'cover-letter.txt')}
+              onClick={() =>
+                saveBlob(
+                  new Blob([letterPlainText(current, doc)], { type: 'text/plain' }),
+                  'cover-letter.txt'
+                )
+              }
             >
               TXT
             </button>

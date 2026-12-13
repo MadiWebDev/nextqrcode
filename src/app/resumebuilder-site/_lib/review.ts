@@ -16,29 +16,106 @@ import { DEFAULT_SECTION_TITLES } from './defaults';
 // ── Writing analysis ─────────────────────────────────────────────────────────
 
 export const ACTION_VERBS = [
-  'achieved', 'built', 'cut', 'delivered', 'designed', 'developed', 'drove', 'grew',
-  'improved', 'introduced', 'launched', 'led', 'managed', 'mentored', 'negotiated',
-  'organised', 'owned', 'planned', 'produced', 'raised', 'reduced', 'ran', 'saved',
-  'served', 'shipped', 'sold', 'supervised', 'taught', 'trained', 'wrote',
+  'achieved',
+  'built',
+  'cut',
+  'delivered',
+  'designed',
+  'developed',
+  'drove',
+  'grew',
+  'improved',
+  'introduced',
+  'launched',
+  'led',
+  'managed',
+  'mentored',
+  'negotiated',
+  'organised',
+  'owned',
+  'planned',
+  'produced',
+  'raised',
+  'reduced',
+  'ran',
+  'saved',
+  'served',
+  'shipped',
+  'sold',
+  'supervised',
+  'taught',
+  'trained',
+  'wrote',
 ];
 
 const WEAK_OPENERS: Array<{ pattern: RegExp; advice: string }> = [
-  { pattern: /^responsible for/i, advice: 'Start with what you did, not the duty: try a verb like "led", "built" or "delivered", then the result.' },
-  { pattern: /^duties included/i, advice: 'Duty lists read as job descriptions. Rewrite as achievements: verb + what changed + a number.' },
-  { pattern: /^worked on/i, advice: '"Worked on" hides your part. Name your exact contribution and its outcome.' },
-  { pattern: /^helped (with|to)?/i, advice: '"Helped" undersells you. Say what you personally did.' },
-  { pattern: /^tasked with/i, advice: 'Being tasked is not the achievement — the finished result is. Lead with that.' },
-  { pattern: /^in charge of/i, advice: 'Replace with the scale you ran: team size, budget or volume, plus one outcome.' },
+  {
+    pattern: /^responsible for/i,
+    advice:
+      'Start with what you did, not the duty: try a verb like "led", "built" or "delivered", then the result.',
+  },
+  {
+    pattern: /^duties included/i,
+    advice:
+      'Duty lists read as job descriptions. Rewrite as achievements: verb + what changed + a number.',
+  },
+  {
+    pattern: /^worked on/i,
+    advice: '"Worked on" hides your part. Name your exact contribution and its outcome.',
+  },
+  {
+    pattern: /^helped (with|to)?/i,
+    advice: '"Helped" undersells you. Say what you personally did.',
+  },
+  {
+    pattern: /^tasked with/i,
+    advice: 'Being tasked is not the achievement — the finished result is. Lead with that.',
+  },
+  {
+    pattern: /^in charge of/i,
+    advice: 'Replace with the scale you ran: team size, budget or volume, plus one outcome.',
+  },
 ];
 
 const PRESENT_FORMS = new Set([
-  'manage', 'lead', 'develop', 'build', 'design', 'deliver', 'run', 'teach', 'train',
-  'supervise', 'sell', 'write', 'plan', 'own', 'drive', 'support', 'handle', 'create',
+  'manage',
+  'lead',
+  'develop',
+  'build',
+  'design',
+  'deliver',
+  'run',
+  'teach',
+  'train',
+  'supervise',
+  'sell',
+  'write',
+  'plan',
+  'own',
+  'drive',
+  'support',
+  'handle',
+  'create',
 ]);
 const PAST_FORMS = new Set([
-  'managed', 'led', 'developed', 'built', 'designed', 'delivered', 'ran', 'taught',
-  'trained', 'supervised', 'sold', 'wrote', 'planned', 'owned', 'drove', 'supported',
-  'handled', 'created',
+  'managed',
+  'led',
+  'developed',
+  'built',
+  'designed',
+  'delivered',
+  'ran',
+  'taught',
+  'trained',
+  'supervised',
+  'sold',
+  'wrote',
+  'planned',
+  'owned',
+  'drove',
+  'supported',
+  'handled',
+  'created',
 ]);
 
 export interface BulletIssue {
@@ -60,7 +137,13 @@ export function richUnits(blocks: import('./schema').RichText): string[] {
 }
 
 function wordSet(text: string): Set<string> {
-  return new Set(text.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean));
+  return new Set(
+    text
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, '')
+      .split(/\s+/)
+      .filter(Boolean)
+  );
 }
 
 function jaccard(a: Set<string>, b: Set<string>): number {
@@ -74,8 +157,16 @@ export function analyseWriting(doc: ResumeDoc): BulletIssue[] {
   const seen: Array<{ text: string; set: Set<string>; where: string }> = [];
   for (const section of doc.sections) {
     const entries = [
-      ...(section.experience ?? []).map((e) => ({ title: e.role, bullets: e.bullets, current: e.current === true })),
-      ...(section.entries ?? []).map((e) => ({ title: e.title, bullets: e.bullets, current: false })),
+      ...(section.experience ?? []).map((e) => ({
+        title: e.role,
+        bullets: e.bullets,
+        current: e.current === true,
+      })),
+      ...(section.entries ?? []).map((e) => ({
+        title: e.title,
+        bullets: e.bullets,
+        current: false,
+      })),
     ];
     for (const entry of entries) {
       for (const rawText of richUnits(entry.bullets)) {
@@ -83,39 +174,68 @@ export function analyseWriting(doc: ResumeDoc): BulletIssue[] {
         if (!text) continue;
         for (const w of WEAK_OPENERS) {
           if (w.pattern.test(text)) {
-            issues.push({ sectionTitle: section.title, entryTitle: entry.title, bullet: text, kind: 'weak-opener', message: w.advice });
+            issues.push({
+              sectionTitle: section.title,
+              entryTitle: entry.title,
+              bullet: text,
+              kind: 'weak-opener',
+              message: w.advice,
+            });
           }
         }
         if (!/\d/.test(text) && text.length > 40) {
           issues.push({
-            sectionTitle: section.title, entryTitle: entry.title, bullet: text, kind: 'no-metric',
-            message: 'No number in this bullet. Add one if you honestly can — team size, volume, money, time saved or a percentage.',
+            sectionTitle: section.title,
+            entryTitle: entry.title,
+            bullet: text,
+            kind: 'no-metric',
+            message:
+              'No number in this bullet. Add one if you honestly can — team size, volume, money, time saved or a percentage.',
           });
         }
         if (text.length > 220) {
           issues.push({
-            sectionTitle: section.title, entryTitle: entry.title, bullet: text, kind: 'too-long',
-            message: 'This bullet is long enough to be two. Split it, or cut the least important clause.',
+            sectionTitle: section.title,
+            entryTitle: entry.title,
+            bullet: text,
+            kind: 'too-long',
+            message:
+              'This bullet is long enough to be two. Split it, or cut the least important clause.',
           });
         }
-        const first = text.split(/\s+/)[0]?.toLowerCase().replace(/[^a-z]/g, '') ?? '';
+        const first =
+          text
+            .split(/\s+/)[0]
+            ?.toLowerCase()
+            .replace(/[^a-z]/g, '') ?? '';
         if (!entry.current && PRESENT_FORMS.has(first)) {
           issues.push({
-            sectionTitle: section.title, entryTitle: entry.title, bullet: text, kind: 'tense',
-            message: 'This is a past role but the bullet starts in the present tense. Use the past form for finished jobs.',
+            sectionTitle: section.title,
+            entryTitle: entry.title,
+            bullet: text,
+            kind: 'tense',
+            message:
+              'This is a past role but the bullet starts in the present tense. Use the past form for finished jobs.',
           });
         }
         if (entry.current && PAST_FORMS.has(first)) {
           issues.push({
-            sectionTitle: section.title, entryTitle: entry.title, bullet: text, kind: 'tense',
-            message: 'This is your current role but the bullet starts in the past tense. Use the present form for work you still do.',
+            sectionTitle: section.title,
+            entryTitle: entry.title,
+            bullet: text,
+            kind: 'tense',
+            message:
+              'This is your current role but the bullet starts in the past tense. Use the present form for work you still do.',
           });
         }
         const set = wordSet(text);
         for (const prev of seen) {
           if (jaccard(set, prev.set) > 0.8) {
             issues.push({
-              sectionTitle: section.title, entryTitle: entry.title, bullet: text, kind: 'duplicate',
+              sectionTitle: section.title,
+              entryTitle: entry.title,
+              bullet: text,
+              kind: 'duplicate',
               message: `This bullet is nearly the same as one under ${prev.where}. Repetition weakens both — merge or differentiate them.`,
             });
             break;
@@ -173,17 +293,74 @@ export const BULLET_LIBRARY: Record<string, string[]> = {
 // ── Job-description matching ─────────────────────────────────────────────────
 
 const SKILL_LEXICON = new Set<string>([
-  'excel', 'sql', 'python', 'javascript', 'typescript', 'react', 'node', 'aws', 'azure',
-  'kubernetes', 'docker', 'figma', 'photoshop', 'autocad', 'revit', 'sap', 'salesforce',
-  'quickbooks', 'tableau', 'power bi', 'looker', 'jira', 'confluence', 'zendesk',
-  'communication', 'leadership', 'budgeting', 'forecasting', 'recruitment', 'training',
-  'customer service', 'project management', 'agile', 'scrum', 'seo', 'google ads',
-  'meta ads', 'email marketing', 'content writing', 'copywriting', 'editing',
-  'bookkeeping', 'vat', 'payroll', 'auditing', 'risk management', 'compliance',
-  'first aid', 'food hygiene', 'haccp', 'forklift', 'driving licence', 'negotiation',
-  'data analysis', 'machine learning', 'statistics', 'reporting', 'presentation',
-  'teaching', 'lesson planning', 'assessment', 'mentoring', 'counselling',
-  'inventory', 'stock control', 'procurement', 'logistics', 'dispatch',
+  'excel',
+  'sql',
+  'python',
+  'javascript',
+  'typescript',
+  'react',
+  'node',
+  'aws',
+  'azure',
+  'kubernetes',
+  'docker',
+  'figma',
+  'photoshop',
+  'autocad',
+  'revit',
+  'sap',
+  'salesforce',
+  'quickbooks',
+  'tableau',
+  'power bi',
+  'looker',
+  'jira',
+  'confluence',
+  'zendesk',
+  'communication',
+  'leadership',
+  'budgeting',
+  'forecasting',
+  'recruitment',
+  'training',
+  'customer service',
+  'project management',
+  'agile',
+  'scrum',
+  'seo',
+  'google ads',
+  'meta ads',
+  'email marketing',
+  'content writing',
+  'copywriting',
+  'editing',
+  'bookkeeping',
+  'vat',
+  'payroll',
+  'auditing',
+  'risk management',
+  'compliance',
+  'first aid',
+  'food hygiene',
+  'haccp',
+  'forklift',
+  'driving licence',
+  'negotiation',
+  'data analysis',
+  'machine learning',
+  'statistics',
+  'reporting',
+  'presentation',
+  'teaching',
+  'lesson planning',
+  'assessment',
+  'mentoring',
+  'counselling',
+  'inventory',
+  'stock control',
+  'procurement',
+  'logistics',
+  'dispatch',
 ]);
 
 export interface JdMatchResult {
@@ -220,7 +397,53 @@ export function matchJobDescription(doc: ResumeDoc, jd: string): JdMatchResult {
   }
   // Capitalised technical-looking terms the lexicon does not know
   // (product and language names: Rust, COBOL, Kubernetes variants…).
-  const STOP = new Set(['the', 'we', 'you', 'our', 'this', 'and', 'for', 'with', 'will', 'are', 'job', 'work', 'team', 'role', 'plus', 'need', 'needs', 'using', 'use', 'day', 'new', 'all', 'who', 'has', 'have', 'from', 'your', 'their', 'about', 'into', 'over', 'per', 'etc', 'including', 'include', 'required', 'requirements', 'experience', 'knowledge', 'skills', 'ability', 'strong', 'good', 'great', 'excellent']);
+  const STOP = new Set([
+    'the',
+    'we',
+    'you',
+    'our',
+    'this',
+    'and',
+    'for',
+    'with',
+    'will',
+    'are',
+    'job',
+    'work',
+    'team',
+    'role',
+    'plus',
+    'need',
+    'needs',
+    'using',
+    'use',
+    'day',
+    'new',
+    'all',
+    'who',
+    'has',
+    'have',
+    'from',
+    'your',
+    'their',
+    'about',
+    'into',
+    'over',
+    'per',
+    'etc',
+    'including',
+    'include',
+    'required',
+    'requirements',
+    'experience',
+    'knowledge',
+    'skills',
+    'ability',
+    'strong',
+    'good',
+    'great',
+    'excellent',
+  ]);
   for (const raw of jd.split(/[^A-Za-z0-9+#.]+/)) {
     if (raw.length < 3 || !/^[A-Z]/.test(raw)) continue;
     const term = raw.toLowerCase().replace(/\.+$/, '');
@@ -274,16 +497,16 @@ export function atsHealthCheck(doc: ResumeDoc, template: TemplateDef): AtsCheckI
     'contact',
     doc.basics.name.trim() && doc.basics.email.trim() ? 'pass' : 'fail',
     'Name and email present',
-    'Screening software looks for a name and an email address first. Both must be real text (they are, in every template here).',
+    'Screening software looks for a name and an email address first. Both must be real text (they are, in every template here).'
   );
   push(
     'phone',
     doc.basics.phone.trim() ? 'pass' : 'warn',
     'Phone number included',
-    'Most application forms ask for a phone number; a resume without one can stall at the first human review.',
+    'Most application forms ask for a phone number; a resume without one can stall at the first human review.'
   );
   const nonStandard = doc.sections.filter(
-    (s) => s.visible && DEFAULT_SECTION_TITLES[s.kind] && s.title !== DEFAULT_SECTION_TITLES[s.kind],
+    (s) => s.visible && DEFAULT_SECTION_TITLES[s.kind] && s.title !== DEFAULT_SECTION_TITLES[s.kind]
   );
   push(
     'headings',
@@ -291,7 +514,7 @@ export function atsHealthCheck(doc: ResumeDoc, template: TemplateDef): AtsCheckI
     'Standard section headings',
     nonStandard.length === 0
       ? 'Your section titles use the standard words (Experience, Education, Skills) that parsers map reliably.'
-      : `Renamed sections (${nonStandard.map((s) => s.title).join(', ')}) may be mapped to the wrong category by strict parsers. Standard titles are safest for online applications.`,
+      : `Renamed sections (${nonStandard.map((s) => s.title).join(', ')}) may be mapped to the wrong category by strict parsers. Standard titles are safest for online applications.`
   );
   push(
     'template',
@@ -299,7 +522,7 @@ export function atsHealthCheck(doc: ResumeDoc, template: TemplateDef): AtsCheckI
     'Template parseability',
     template.atsSafe
       ? 'This is an ATS-safe template: single column, standard headings, no photo or graphics between the words.'
-      : 'This is a designed template. Two columns and photos look better to humans but some parsers read columns in the wrong order. For a big company portal, consider the ATS-safe version too — your words carry over when you switch.',
+      : 'This is a designed template. Two columns and photos look better to humans but some parsers read columns in the wrong order. For a big company portal, consider the ATS-safe version too — your words carry over when you switch.'
   );
   const blocks = buildBlocks(doc, template);
   const pages = paginate(blocks, usableHeight(doc.theme.pageSize, doc.theme.margin)).length;
@@ -311,10 +534,10 @@ export function atsHealthCheck(doc: ResumeDoc, template: TemplateDef): AtsCheckI
       ? 'One page — ideal for under ten years of experience.'
       : pages === 2
         ? 'Two pages — normal for experienced professionals.'
-        : `${pages} pages is long for most roles. Cut the oldest or least relevant entries first.`,
+        : `${pages} pages is long for most roles. Cut the oldest or least relevant entries first.`
   );
   const allBullets = doc.sections.flatMap((s) =>
-    (s.experience ?? []).flatMap((e) => richUnits(e.bullets)),
+    (s.experience ?? []).flatMap((e) => richUnits(e.bullets))
   );
   const withNumbers = allBullets.filter((b) => /\d/.test(b)).length;
   const ratio = allBullets.length === 0 ? 0 : withNumbers / allBullets.length;
@@ -324,37 +547,46 @@ export function atsHealthCheck(doc: ResumeDoc, template: TemplateDef): AtsCheckI
     'Bullets with numbers',
     allBullets.length === 0
       ? 'No experience bullets yet — add your roles before judging this.'
-      : `${withNumbers} of ${allBullets.length} experience bullets include a number. Recruiters and screeners both weight measurable results; aim for at least 40%.`,
+      : `${withNumbers} of ${allBullets.length} experience bullets include a number. Recruiters and screeners both weight measurable results; aim for at least 40%.`
   );
-  const hasSummary = doc.sections.some((s) => s.kind === 'summary' && s.visible && (s.text?.some((b) => rt.plain([b]).trim()) ?? false));
+  const hasSummary = doc.sections.some(
+    (s) => s.kind === 'summary' && s.visible && (s.text?.some((b) => rt.plain([b]).trim()) ?? false)
+  );
   push(
     'summary',
     hasSummary ? 'pass' : 'warn',
     'Professional summary',
     hasSummary
       ? 'A summary is present — it is the highest-value place for the job title and top skills from the posting.'
-      : 'No summary yet. Two or three lines naming the role you want and your strongest matching skills help both parsers and humans.',
+      : 'No summary yet. Two or three lines naming the role you want and your strongest matching skills help both parsers and humans.'
   );
-  const hasSkills = doc.sections.some((s) => s.kind === 'skills' && s.visible && ((s.skillGroups ?? []).some((g) => g.skills.length > 0) || (s.tags?.length ?? 0) > 0));
+  const hasSkills = doc.sections.some(
+    (s) =>
+      s.kind === 'skills' &&
+      s.visible &&
+      ((s.skillGroups ?? []).some((g) => g.skills.length > 0) || (s.tags?.length ?? 0) > 0)
+  );
   push(
     'skills',
     hasSkills ? 'pass' : 'warn',
     'Skills section',
     hasSkills
       ? 'A skills section is present and machine-readable.'
-      : 'Add a skills section listing tools and methods in plain words — it is the densest keyword area a parser reads.',
+      : 'Add a skills section listing tools and methods in plain words — it is the densest keyword area a parser reads.'
   );
-  const includedSensitive = Object.values(doc.sensitive).filter((f) => f?.include && f.value.trim());
+  const includedSensitive = Object.values(doc.sensitive).filter(
+    (f) => f?.include && f.value.trim()
+  );
   push(
     'sensitive',
     includedSensitive.length === 0 ? 'pass' : 'warn',
     'Sensitive details',
     includedSensitive.length === 0
       ? 'No sensitive fields (ID numbers, date of birth and similar) are included. That is the safe default for online applications.'
-      : 'You have chosen to include sensitive fields. Some employers (for example Gulf and government roles) ask for them; for general online applications they are safer shared later in the process.',
+      : 'You have chosen to include sensitive fields. Some employers (for example Gulf and government roles) ask for them; for general online applications they are safer shared later in the process.'
   );
   const badLinks = [doc.basics.website, ...doc.basics.links.map((l) => l.url)].filter(
-    (u) => u && u.startsWith('http://'),
+    (u) => u && u.startsWith('http://')
   );
   push(
     'links',
@@ -362,7 +594,7 @@ export function atsHealthCheck(doc: ResumeDoc, template: TemplateDef): AtsCheckI
     'Secure links',
     badLinks.length === 0
       ? 'All links use https or are plain contact details.'
-      : 'Some links use http:// — update them to https:// where the site supports it.',
+      : 'Some links use http:// — update them to https:// where the site supports it.'
   );
   return items;
 }

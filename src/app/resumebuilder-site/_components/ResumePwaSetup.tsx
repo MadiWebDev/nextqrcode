@@ -14,14 +14,22 @@ export function ResumePwaSetup() {
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return;
     if (process.env.NODE_ENV !== 'production') return;
-    if (window.location.hostname !== 'resumebuilder.freeqrcode.tools' && !window.location.hostname.startsWith('resumebuilder.')) return;
+    if (
+      window.location.hostname !== 'resumebuilder.freeqrcode.tools' &&
+      !window.location.hostname.startsWith('resumebuilder.')
+    )
+      return;
     let cancelled = false;
     void navigator.serviceWorker
       .register('/resume-sw.js')
       .then((registration) => {
         if (cancelled) return;
         const check = (worker: ServiceWorker | null) => {
-          if (worker && worker.scriptURL.endsWith('/resume-sw.js') && navigator.serviceWorker.controller) {
+          if (
+            worker &&
+            worker.scriptURL.endsWith('/resume-sw.js') &&
+            navigator.serviceWorker.controller
+          ) {
             setWaiting(worker);
           }
         };
@@ -44,7 +52,10 @@ export function ResumePwaSetup() {
 
   if (!waiting) return null;
   return (
-    <div className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-lg border bg-card p-3 shadow-xl" role="status">
+    <div
+      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-lg border bg-card p-3 shadow-xl"
+      role="status"
+    >
       <p className="text-sm">A new version of Resume Builder is ready.</p>
       <button
         type="button"

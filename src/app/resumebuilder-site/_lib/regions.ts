@@ -33,7 +33,8 @@ export const REGIONS: Record<RegionId, RegionDef> = {
     sensitiveOffered: [],
     dateFormat: 'mmm-yyyy',
     spelling: 'American English spelling (e.g. "organized") is customary.',
-    pageGuidance: 'One page is customary under ~10 years of experience; two pages maximum for most roles.',
+    pageGuidance:
+      'One page is customary under ~10 years of experience; two pages maximum for most roles.',
     reviewedAt: REGION_REVIEWED_AT,
   },
   'uk-ie': {
@@ -72,7 +73,8 @@ export const REGIONS: Record<RegionId, RegionDef> = {
     sensitiveOffered: ['nationality', 'visaStatus', 'dateOfBirth', 'maritalStatus'],
     dateFormat: 'mmm-yyyy',
     spelling: 'British English spelling is customary.',
-    pageGuidance: 'Two pages is customary; detailed project and site histories are valued in construction and engineering.',
+    pageGuidance:
+      'Two pages is customary; detailed project and site histories are valued in construction and engineering.',
     reviewedAt: REGION_REVIEWED_AT,
   },
   'south-asia': {
@@ -80,12 +82,19 @@ export const REGIONS: Record<RegionId, RegionDef> = {
     label: 'South Asia (Pakistan, India & neighbours)',
     photo: 'expected',
     photoNote:
-      'A photo is commonly expected, and many local employers still ask for date of birth, nationality and sometimes a parent\'s name. Add only what a specific employer asks for — each field below is off until you turn it on.',
+      "A photo is commonly expected, and many local employers still ask for date of birth, nationality and sometimes a parent's name. Add only what a specific employer asks for — each field below is off until you turn it on.",
     defaultSections: ['summary', 'experience', 'education', 'skills', 'languages', 'declaration'],
-    sensitiveOffered: ['dateOfBirth', 'nationality', 'maritalStatus', 'parentName', 'drivingLicence'],
+    sensitiveOffered: [
+      'dateOfBirth',
+      'nationality',
+      'maritalStatus',
+      'parentName',
+      'drivingLicence',
+    ],
     dateFormat: 'mmm-yyyy',
     spelling: 'British English spelling is customary.',
-    pageGuidance: 'Two to three pages is customary, including a signed declaration where employers expect one.',
+    pageGuidance:
+      'Two to three pages is customary, including a signed declaration where employers expect one.',
     reviewedAt: REGION_REVIEWED_AT,
   },
   'au-nz': {
@@ -107,11 +116,21 @@ export const REGIONS: Record<RegionId, RegionDef> = {
     photo: 'optional',
     photoNote:
       'Photos are uncommon on academic CVs in most countries. Completeness matters more than length: publications, research and teaching are listed in full.',
-    defaultSections: ['summary', 'education', 'research', 'publications', 'experience', 'courses', 'memberships', 'awards'],
+    defaultSections: [
+      'summary',
+      'education',
+      'research',
+      'publications',
+      'experience',
+      'courses',
+      'memberships',
+      'awards',
+    ],
     sensitiveOffered: [],
     dateFormat: 'yyyy',
     spelling: 'Match the spelling of the institution you are applying to.',
-    pageGuidance: 'No fixed limit — a full record is expected. Order by the conventions of your field.',
+    pageGuidance:
+      'No fixed limit — a full record is expected. Order by the conventions of your field.',
     reviewedAt: REGION_REVIEWED_AT,
   },
 };

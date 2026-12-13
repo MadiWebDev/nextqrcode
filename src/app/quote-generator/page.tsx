@@ -102,9 +102,9 @@ export default function QuoteGeneratorPage() {
   const [clientCompany, setClientCompany] = useState('');
   const [clientAddress, setClientAddress] = useState('');
   const [quoteNumber, setQuoteNumber] = useState('Q-1001');
-  const [quoteStatus, setQuoteStatus] = useState<
-    'draft' | 'sent' | 'accepted' | 'rejected'
-  >('draft');
+  const [quoteStatus, setQuoteStatus] = useState<'draft' | 'sent' | 'accepted' | 'rejected'>(
+    'draft'
+  );
   const [convertedNumber, setConvertedNumber] = useState<string | null>(null);
   const [convertError, setConvertError] = useState(false);
   const [issueDate, setIssueDate] = useState(todayInitial);
@@ -114,10 +114,10 @@ export default function QuoteGeneratorPage() {
   const [taxPercent, setTaxPercent] = useState(0);
   const [taxLabel, setTaxLabel] = useState('Tax');
   const [notes, setNotes] = useState(
-    'Optional items are listed for your consideration and are not included in the grand total unless you ask us to add them before accepting this quote.',
+    'Optional items are listed for your consideration and are not included in the grand total unless you ask us to add them before accepting this quote.'
   );
   const [terms, setTerms] = useState(
-    'This quotation is an estimate based on the scope described above. It is not an invoice and it is not a demand for payment. Prices hold until the valid-until date shown on this document. Work begins after written acceptance and payment of any deposit agreed at that stage. Changes to the agreed scope will be priced and approved in writing before extra work starts. Payment terms for the invoice raised from this quote will be confirmed on acceptance.',
+    'This quotation is an estimate based on the scope described above. It is not an invoice and it is not a demand for payment. Prices hold until the valid-until date shown on this document. Work begins after written acceptance and payment of any deposit agreed at that stage. Changes to the agreed scope will be priced and approved in writing before extra work starts. Payment terms for the invoice raised from this quote will be confirmed on acceptance.'
   );
   const [items, setItems] = useState<LineItem[]>([
     {
@@ -161,14 +161,8 @@ export default function QuoteGeneratorPage() {
   const totals = useMemo(() => {
     const included = items.filter((item) => !item.optional);
     const optional = items.filter((item) => item.optional);
-    const subtotal = included.reduce(
-      (sum, item) => sum + item.qty * item.unitPrice,
-      0,
-    );
-    const optionalTotal = optional.reduce(
-      (sum, item) => sum + item.qty * item.unitPrice,
-      0,
-    );
+    const subtotal = included.reduce((sum, item) => sum + item.qty * item.unitPrice, 0);
+    const optionalTotal = optional.reduce((sum, item) => sum + item.qty * item.unitPrice, 0);
     const discountAmount = (subtotal * Math.min(Math.max(discountPercent, 0), 100)) / 100;
     const taxable = Math.max(subtotal - discountAmount, 0);
     const taxAmount = (taxable * Math.max(taxPercent, 0)) / 100;
@@ -202,9 +196,7 @@ export default function QuoteGeneratorPage() {
             : `Expired ${Math.abs(daysRemaining)} day${Math.abs(daysRemaining) === 1 ? '' : 's'} ago`;
 
   const updateItem = (id: number, patch: Partial<LineItem>) => {
-    setItems((current) =>
-      current.map((item) => (item.id === id ? { ...item, ...patch } : item)),
-    );
+    setItems((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item)));
   };
 
   const addItem = () => {
@@ -235,12 +227,9 @@ export default function QuoteGeneratorPage() {
         profileRaw && typeof profileRaw === 'object'
           ? (profileRaw as Record<string, unknown>)
           : null;
-      const next =
-        typeof profile?.nextInvoiceNumber === 'number' ? profile.nextInvoiceNumber : 1;
-      const prefix =
-        typeof profile?.numberPrefix === 'string' ? profile.numberPrefix : 'INV-';
-      const suffix =
-        typeof profile?.numberSuffix === 'string' ? profile.numberSuffix : '';
+      const next = typeof profile?.nextInvoiceNumber === 'number' ? profile.nextInvoiceNumber : 1;
+      const prefix = typeof profile?.numberPrefix === 'string' ? profile.numberPrefix : 'INV-';
+      const suffix = typeof profile?.numberSuffix === 'string' ? profile.numberSuffix : '';
       const number = `${prefix}${String(next).padStart(4, '0')}${suffix}`;
       const now = new Date().toISOString();
       const invoice = {
@@ -256,10 +245,7 @@ export default function QuoteGeneratorPage() {
         clientName: clientName || clientCompany,
         clientEmail: '',
         clientPhone: '',
-        clientAddress: [
-          clientName && clientCompany ? clientCompany : '',
-          clientAddress,
-        ]
+        clientAddress: [clientName && clientCompany ? clientCompany : '', clientAddress]
           .filter(Boolean)
           .join('\n'),
         currency,
@@ -391,7 +377,7 @@ export default function QuoteGeneratorPage() {
         .filter(Boolean)
         .join('\n'),
       margin,
-      columnWidth,
+      columnWidth
     );
     const leftEndY = y;
     y = startY;
@@ -401,11 +387,9 @@ export default function QuoteGeneratorPage() {
     y += 5;
     doc.setFont('helvetica', 'normal');
     writeWrapped(
-      [clientName || 'Client name', clientCompany, clientAddress]
-        .filter(Boolean)
-        .join('\n'),
+      [clientName || 'Client name', clientCompany, clientAddress].filter(Boolean).join('\n'),
       rightX,
-      columnWidth,
+      columnWidth
     );
     y = Math.max(leftEndY, y) + 6;
 
@@ -432,9 +416,14 @@ export default function QuoteGeneratorPage() {
         doc.text(line, margin + 2, rowY + index * 5);
       });
       doc.text(String(item.qty), margin + 112, rowY, { align: 'right' });
-      doc.text(fmt(item.qty * item.unitPrice).replace(/^[^\d-]+/, ''), pageWidth - margin - 2, rowY, {
-        align: 'right',
-      });
+      doc.text(
+        fmt(item.qty * item.unitPrice).replace(/^[^\d-]+/, ''),
+        pageWidth - margin - 2,
+        rowY,
+        {
+          align: 'right',
+        }
+      );
       doc.text(fmt(item.unitPrice).replace(/^[^\d-]+/, ''), margin + 142, rowY, {
         align: 'right',
       });
@@ -507,7 +496,7 @@ export default function QuoteGeneratorPage() {
     doc.text(
       'Signing above accepts this quotation, its scope and its terms, at the grand total shown.',
       margin,
-      y,
+      y
     );
 
     doc.save(`quotation-${quoteNumber || 'quote'}.pdf`);
@@ -533,13 +522,13 @@ export default function QuoteGeneratorPage() {
           Quote Generator — Free Quotation &amp; Estimate Maker
         </h1>
         <p className="text-muted-foreground leading-relaxed">
-          A quotation is the document that wins the job before any work begins: it is a
-          written, priced promise of what you will do, what it will cost, and how long that
-          price will hold. This free generator helps freelancers, tradespeople, agencies and
-          small firms turn a conversation into a clear, professional estimate — with scope
-          lines, optional extras, a validity window and an acceptance line — then download it
-          as a polished PDF you can send the same day. Nothing is uploaded or stored; every
-          figure is calculated and rendered in your browser.
+          A quotation is the document that wins the job before any work begins: it is a written,
+          priced promise of what you will do, what it will cost, and how long that price will hold.
+          This free generator helps freelancers, tradespeople, agencies and small firms turn a
+          conversation into a clear, professional estimate — with scope lines, optional extras, a
+          validity window and an acceptance line — then download it as a polished PDF you can send
+          the same day. Nothing is uploaded or stored; every figure is calculated and rendered in
+          your browser.
         </p>
       </header>
 
@@ -677,10 +666,7 @@ export default function QuoteGeneratorPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="currency">Currency</Label>
-                <Select
-                  value={currency}
-                  onValueChange={(value) => setCurrency(value as Currency)}
-                >
+                <Select value={currency} onValueChange={(value) => setCurrency(value as Currency)}>
                   <SelectTrigger id="currency">
                     <SelectValue />
                   </SelectTrigger>
@@ -695,9 +681,10 @@ export default function QuoteGeneratorPage() {
               </div>
             </div>
             <p className="text-sm text-muted-foreground">
-              Validity countdown: <span className="font-medium text-foreground">{validityText}</span>.
-              A clear expiry date protects you when supplier prices rise and gives the client a
-              gentle, honest reason to decide promptly instead of letting the estimate drift.
+              Validity countdown:{' '}
+              <span className="font-medium text-foreground">{validityText}</span>. A clear expiry
+              date protects you when supplier prices rise and gives the client a gentle, honest
+              reason to decide promptly instead of letting the estimate drift.
             </p>
           </section>
 
@@ -706,10 +693,10 @@ export default function QuoteGeneratorPage() {
               <FileText className="h-5 w-5" /> Scope and line items
             </h2>
             <p className="text-sm text-muted-foreground">
-              Write each line as a piece of scope the client can recognise, not as an internal
-              cost code. Tick <span className="font-medium text-foreground">Optional</span> for
-              upgrades and add-ons: they print on the quote with their own price but stay out of
-              the grand total until the client asks for them.
+              Write each line as a piece of scope the client can recognise, not as an internal cost
+              code. Tick <span className="font-medium text-foreground">Optional</span> for upgrades
+              and add-ons: they print on the quote with their own price but stay out of the grand
+              total until the client asks for them.
             </p>
             <div className="space-y-3">
               {items.map((item, index) => (
@@ -722,9 +709,7 @@ export default function QuoteGeneratorPage() {
                     <Input
                       id={`item-desc-${item.id}`}
                       value={item.description}
-                      onChange={(event) =>
-                        updateItem(item.id, { description: event.target.value })
-                      }
+                      onChange={(event) => updateItem(item.id, { description: event.target.value })}
                       placeholder="What is included in this line?"
                     />
                   </div>
@@ -763,9 +748,7 @@ export default function QuoteGeneratorPage() {
                       type="checkbox"
                       className="h-4 w-4"
                       checked={item.optional}
-                      onChange={(event) =>
-                        updateItem(item.id, { optional: event.target.checked })
-                      }
+                      onChange={(event) => updateItem(item.id, { optional: event.target.checked })}
                     />
                     Optional
                   </label>
@@ -801,9 +784,7 @@ export default function QuoteGeneratorPage() {
                   max="100"
                   step="0.01"
                   value={discountPercent}
-                  onChange={(event) =>
-                    setDiscountPercent(Number(event.target.value) || 0)
-                  }
+                  onChange={(event) => setDiscountPercent(Number(event.target.value) || 0)}
                 />
               </div>
               <div className="space-y-2">
@@ -873,7 +854,9 @@ export default function QuoteGeneratorPage() {
                 <dd className="font-bold">{fmt(totals.grandTotal)}</dd>
               </div>
             </dl>
-            <p className="text-sm text-muted-foreground">{validityText} — valid until {formatDate(validUntil)}.</p>
+            <p className="text-sm text-muted-foreground">
+              {validityText} — valid until {formatDate(validUntil)}.
+            </p>
           </section>
 
           <section className="space-y-4" aria-label="Quotation preview">
@@ -895,15 +878,15 @@ export default function QuoteGeneratorPage() {
             {quoteStatus !== 'accepted' && !convertedNumber && (
               <p className="text-sm text-muted-foreground">
                 Tip: when your client accepts this quote, set its status to{' '}
-                <strong>Accepted</strong> above — a Convert to invoice button will appear
-                here, which creates a matching draft invoice in the free Invoice
-                Generator with the same items, prices and tax.
+                <strong>Accepted</strong> above — a Convert to invoice button will appear here,
+                which creates a matching draft invoice in the free Invoice Generator with the same
+                items, prices and tax.
               </p>
             )}
             {convertedNumber && (
               <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-900">
-                Invoice <strong>{convertedNumber}</strong> created as a draft in the
-                Invoice Generator.{' '}
+                Invoice <strong>{convertedNumber}</strong> created as a draft in the Invoice
+                Generator.{' '}
                 <a
                   className="font-semibold underline"
                   href="https://invoicegenerator.freeqrcode.tools/"
@@ -915,8 +898,8 @@ export default function QuoteGeneratorPage() {
             )}
             {convertError && (
               <div className="rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-900">
-                The invoice could not be saved in this browser (storage may be full or
-                blocked). Your quote is unchanged — download its PDF as a backup.
+                The invoice could not be saved in this browser (storage may be full or blocked).
+                Your quote is unchanged — download its PDF as a backup.
               </div>
             )}
             <div className="border rounded-lg bg-white text-slate-900 p-6 sm:p-8 space-y-6 shadow-sm">
@@ -1045,79 +1028,76 @@ export default function QuoteGeneratorPage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">How it works</h2>
         <p className="leading-relaxed text-muted-foreground">
-          Start with the two parties. Your business block tells the client exactly who is
-          making the offer, and the client block ties the price to one named person, company
-          and site address — important when a quote is forwarded around a family, a facilities
-          team or a procurement inbox and someone later asks who this price was actually for.
-          Give the document a quote number you can file and reference on the phone, then set
-          the issue date and, crucially, the valid-until date. That second date is what turns
-          a loose estimate into a quotation: it says this price is firm, but only for this
-          window.
+          Start with the two parties. Your business block tells the client exactly who is making the
+          offer, and the client block ties the price to one named person, company and site address —
+          important when a quote is forwarded around a family, a facilities team or a procurement
+          inbox and someone later asks who this price was actually for. Give the document a quote
+          number you can file and reference on the phone, then set the issue date and, crucially,
+          the valid-until date. That second date is what turns a loose estimate into a quotation: it
+          says this price is firm, but only for this window.
         </p>
         <p className="leading-relaxed text-muted-foreground">
           Next, build the scope line by line. Each line should describe a result or a clearly
           bounded piece of work — preparation, supply, installation, testing, cleanup — with a
-          quantity and a unit price, rather than one large unexplained lump sum. Clients
-          compare lump sums on price alone; they compare itemised scope on value. If there is
-          an upgrade you would recommend but do not want to force into the headline price, add
-          it as an optional line. It appears on the document with its price, it is clearly
-          labelled as excluded, and the grand total stays honest. Finally, apply any discount
-          deliberately rather than by default, set the tax rate and label that applies in your
-          market, read the live summary, check the preview reads like a document you would be
-          proud to sign yourself, and download the PDF.
+          quantity and a unit price, rather than one large unexplained lump sum. Clients compare
+          lump sums on price alone; they compare itemised scope on value. If there is an upgrade you
+          would recommend but do not want to force into the headline price, add it as an optional
+          line. It appears on the document with its price, it is clearly labelled as excluded, and
+          the grand total stays honest. Finally, apply any discount deliberately rather than by
+          default, set the tax rate and label that applies in your market, read the live summary,
+          check the preview reads like a document you would be proud to sign yourself, and download
+          the PDF.
         </p>
         <p className="leading-relaxed text-muted-foreground">
-          Sending the quote is only half the job. Note the expiry date in your own diary and
-          follow up once, politely, a few days before it lapses: a short message saying the
-          price holds until Friday and asking whether the scope still matches what they need
-          resolves most stalled quotes. If the client accepts, keep the signed copy. When the
-          work is done you will raise the invoice from these same lines, and the match between
-          the accepted quote and the final bill is what prevents the most common end-of-job
-          dispute — the belief that the price was somehow lower.
+          Sending the quote is only half the job. Note the expiry date in your own diary and follow
+          up once, politely, a few days before it lapses: a short message saying the price holds
+          until Friday and asking whether the scope still matches what they need resolves most
+          stalled quotes. If the client accepts, keep the signed copy. When the work is done you
+          will raise the invoice from these same lines, and the match between the accepted quote and
+          the final bill is what prevents the most common end-of-job dispute — the belief that the
+          price was somehow lower.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Who uses a quote generator, and for what</h2>
         <p className="leading-relaxed text-muted-foreground">
-          Builders, electricians, plumbers, painters and landscapers use quotations to price
-          work that cannot be charged by the hour sight unseen: a bathroom refit, a rewiring,
-          a garden redesign. For them the scope lines and the validity window matter most,
-          because material prices move and a quote with no expiry can be accepted six months
-          later at last season&apos;s prices. Freelance designers, writers, developers and
-          photographers use quotes to package project work — discovery, core delivery,
-          revisions — and to separate the base package from optional extras such as rush
-          delivery or additional concepts, so a client on a tight budget can say yes to the
-          core offer instead of walking away from an all-or-nothing price.
+          Builders, electricians, plumbers, painters and landscapers use quotations to price work
+          that cannot be charged by the hour sight unseen: a bathroom refit, a rewiring, a garden
+          redesign. For them the scope lines and the validity window matter most, because material
+          prices move and a quote with no expiry can be accepted six months later at last
+          season&apos;s prices. Freelance designers, writers, developers and photographers use
+          quotes to package project work — discovery, core delivery, revisions — and to separate the
+          base package from optional extras such as rush delivery or additional concepts, so a
+          client on a tight budget can say yes to the core offer instead of walking away from an
+          all-or-nothing price.
         </p>
         <p className="leading-relaxed text-muted-foreground">
-          Agencies and consultants use a formal quotation to survive internal approval: the
-          person you spoke to rarely signs alone, and a clean PDF with a quote number, dates
-          and terms is what gets forwarded to a manager or finance team. Event vendors,
-          caterers and equipment hire firms quote per head, per day or per item, where
-          quantities change late — the live totals here let them re-price a changed headcount
-          in front of the client instead of promising to recalculate later. Even internal
-          teams benefit: a support or maintenance quote with optional add-ons gives a client a
-          documented choice between cover levels, and the acceptance line records which level
-          they actually chose.
+          Agencies and consultants use a formal quotation to survive internal approval: the person
+          you spoke to rarely signs alone, and a clean PDF with a quote number, dates and terms is
+          what gets forwarded to a manager or finance team. Event vendors, caterers and equipment
+          hire firms quote per head, per day or per item, where quantities change late — the live
+          totals here let them re-price a changed headcount in front of the client instead of
+          promising to recalculate later. Even internal teams benefit: a support or maintenance
+          quote with optional add-ons gives a client a documented choice between cover levels, and
+          the acceptance line records which level they actually chose.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">A quote is not an invoice</h2>
         <p className="leading-relaxed text-muted-foreground">
-          The two documents look similar — parties, line items, tax, a total — which is exactly
-          why they get confused, and the confusion costs money. A quote is an offer made
-          before work: nothing is owed, nothing is due, and the client is free to decline,
-          negotiate the scope or ask for options to be added or removed. An invoice is a
-          record of a debt after agreement or delivery: it carries payment terms, a due date
-          and, in many tax systems, a formal tax-invoice status that a quote does not have.
-          Sending an invoice when you meant to send a quote pressures clients and can create
-          tax paperwork for income you have not earned; sending a quote when the work is
-          already done weakens your position, because you appear to still be negotiating a
-          price that was settled weeks ago. Use this generator for the offer stage. When the
-          signed quote comes back, the same figures become the backbone of the invoice — same
-          items, same total, with only agreed changes added and explained.
+          The two documents look similar — parties, line items, tax, a total — which is exactly why
+          they get confused, and the confusion costs money. A quote is an offer made before work:
+          nothing is owed, nothing is due, and the client is free to decline, negotiate the scope or
+          ask for options to be added or removed. An invoice is a record of a debt after agreement
+          or delivery: it carries payment terms, a due date and, in many tax systems, a formal
+          tax-invoice status that a quote does not have. Sending an invoice when you meant to send a
+          quote pressures clients and can create tax paperwork for income you have not earned;
+          sending a quote when the work is already done weakens your position, because you appear to
+          still be negotiating a price that was settled weeks ago. Use this generator for the offer
+          stage. When the signed quote comes back, the same figures become the backbone of the
+          invoice — same items, same total, with only agreed changes added and explained.
         </p>
       </section>
 
@@ -1129,46 +1109,46 @@ export default function QuoteGeneratorPage() {
               <tr className="border-b">
                 <th className="text-left p-3 font-semibold align-top w-48">Document type</th>
                 <td className="p-3 text-muted-foreground">
-                  Pre-sale quotation or estimate, headed QUOTATION in the preview and the PDF,
-                  with wording that states plainly it is not a demand for payment.
+                  Pre-sale quotation or estimate, headed QUOTATION in the preview and the PDF, with
+                  wording that states plainly it is not a demand for payment.
                 </td>
               </tr>
               <tr className="border-b">
                 <th className="text-left p-3 font-semibold align-top">Validity handling</th>
                 <td className="p-3 text-muted-foreground">
-                  Issue date and valid-until date on every quote, a live countdown of days
-                  remaining in the editor and the preview, and the expiry stated on the PDF.
+                  Issue date and valid-until date on every quote, a live countdown of days remaining
+                  in the editor and the preview, and the expiry stated on the PDF.
                 </td>
               </tr>
               <tr className="border-b">
                 <th className="text-left p-3 font-semibold align-top">Line items</th>
                 <td className="p-3 text-muted-foreground">
-                  Unlimited scope lines with description, quantity and unit price, add and
-                  remove controls, and an optional flag per line that prices the item but
-                  excludes it from all totals.
+                  Unlimited scope lines with description, quantity and unit price, add and remove
+                  controls, and an optional flag per line that prices the item but excludes it from
+                  all totals.
                 </td>
               </tr>
               <tr className="border-b">
                 <th className="text-left p-3 font-semibold align-top">Money</th>
                 <td className="p-3 text-muted-foreground">
                   Six currencies — PKR, USD, EUR, GBP, INR and AED — with a percentage discount
-                  applied before tax, and an editable tax label so the document can say VAT,
-                  GST, sales tax or your local equivalent.
+                  applied before tax, and an editable tax label so the document can say VAT, GST,
+                  sales tax or your local equivalent.
                 </td>
               </tr>
               <tr className="border-b">
                 <th className="text-left p-3 font-semibold align-top">Acceptance</th>
                 <td className="p-3 text-muted-foreground">
-                  A signature and date line for client acceptance at the foot of the preview
-                  and the PDF, turning an emailed estimate into a recorded agreement.
+                  A signature and date line for client acceptance at the foot of the preview and the
+                  PDF, turning an emailed estimate into a recorded agreement.
                 </td>
               </tr>
               <tr>
                 <th className="text-left p-3 font-semibold align-top">Privacy and output</th>
                 <td className="p-3 text-muted-foreground">
                   Everything runs in your browser with no account and no upload. The PDF is
-                  generated locally, wraps long terms text safely and adds pages automatically
-                  when a long scope runs over.
+                  generated locally, wraps long terms text safely and adds pages automatically when
+                  a long scope runs over.
                 </td>
               </tr>
             </tbody>
@@ -1179,35 +1159,34 @@ export default function QuoteGeneratorPage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Practical tips for quotes that win work</h2>
         <p className="leading-relaxed text-muted-foreground">
-          Quote quickly, but never vaguely. Speed matters — the first clear quote often sets
-          the frame every competitor is judged against — yet a fast quote that says little
-          invites the client to fill the gaps with their own optimistic assumptions. Describe
-          what is included and, where it commonly causes arguments, what is not: disposal of
-          old materials, parking or access costs, a second site visit, extra revision rounds.
-          One honest line about exclusions in the notes protects more margin than any discount
-          negotiation. Similarly, name the assumptions underneath the price, such as the site
-          being accessible on the agreed date or the client supplying final content by a set
-          day, so a delay on their side does not silently become a cost on yours.
+          Quote quickly, but never vaguely. Speed matters — the first clear quote often sets the
+          frame every competitor is judged against — yet a fast quote that says little invites the
+          client to fill the gaps with their own optimistic assumptions. Describe what is included
+          and, where it commonly causes arguments, what is not: disposal of old materials, parking
+          or access costs, a second site visit, extra revision rounds. One honest line about
+          exclusions in the notes protects more margin than any discount negotiation. Similarly,
+          name the assumptions underneath the price, such as the site being accessible on the agreed
+          date or the client supplying final content by a set day, so a delay on their side does not
+          silently become a cost on yours.
         </p>
         <p className="leading-relaxed text-muted-foreground">
-          Treat the validity window as a professional signal, not a pressure trick. A fair
-          window — long enough for a household to discuss or a manager to approve, short
-          enough that your prices are real — tells the client you have priced the job properly
-          rather than inventing a number that can drift. Use optional lines the same way: a
-          well-chosen upgrade, presented beside the core price instead of buried in a follow-up
-          email, regularly lifts the value of accepted work without making the base offer look
-          expensive. And when you discount, trade it for something — a faster decision, a
-          larger deposit, a wider scope — rather than simply lowering the number, because a
-          discount given for nothing teaches the client that your first price was never real.
+          Treat the validity window as a professional signal, not a pressure trick. A fair window —
+          long enough for a household to discuss or a manager to approve, short enough that your
+          prices are real — tells the client you have priced the job properly rather than inventing
+          a number that can drift. Use optional lines the same way: a well-chosen upgrade, presented
+          beside the core price instead of buried in a follow-up email, regularly lifts the value of
+          accepted work without making the base offer look expensive. And when you discount, trade
+          it for something — a faster decision, a larger deposit, a wider scope — rather than simply
+          lowering the number, because a discount given for nothing teaches the client that your
+          first price was never real.
         </p>
         <p className="leading-relaxed text-muted-foreground">
-          Finally, keep your numbering and filing boringly consistent. Quote numbers that run
-          in sequence, one folder per client, and a copy of every signed acceptance mean that
-          months later — when the invoice is queried or a warranty question arises — you can
-          produce the exact document the client agreed to. That record is the quiet advantage
-          of quoting in writing at all: memory fades and chat threads scroll away, but a
-          dated, signed quotation still says precisely what was offered, at what price, and
-          until when.
+          Finally, keep your numbering and filing boringly consistent. Quote numbers that run in
+          sequence, one folder per client, and a copy of every signed acceptance mean that months
+          later — when the invoice is queried or a warranty question arises — you can produce the
+          exact document the client agreed to. That record is the quiet advantage of quoting in
+          writing at all: memory fades and chat threads scroll away, but a dated, signed quotation
+          still says precisely what was offered, at what price, and until when.
         </p>
       </section>
 

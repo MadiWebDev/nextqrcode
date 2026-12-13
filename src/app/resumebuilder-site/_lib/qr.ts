@@ -49,11 +49,16 @@ export function buildVCard(doc: ResumeDoc): string {
     lines.push(`N:${escapeVCard(family)};${escapeVCard(given)};;;`);
     lines.push(`FN:${escapeVCard(name)}`);
   }
-  if (fields.has('title') && doc.basics.headline) lines.push(`TITLE:${escapeVCard(doc.basics.headline)}`);
-  if (fields.has('email') && doc.basics.email) lines.push(`EMAIL;TYPE=INTERNET:${escapeVCard(doc.basics.email)}`);
-  if (fields.has('phone') && doc.basics.phone) lines.push(`TEL;TYPE=CELL:${escapeVCard(doc.basics.phone)}`);
-  if (fields.has('location') && doc.basics.location) lines.push(`ADR:;;${escapeVCard(doc.basics.location)};;;;`);
-  if (fields.has('website') && doc.basics.website) lines.push(`URL:${escapeVCard(doc.basics.website)}`);
+  if (fields.has('title') && doc.basics.headline)
+    lines.push(`TITLE:${escapeVCard(doc.basics.headline)}`);
+  if (fields.has('email') && doc.basics.email)
+    lines.push(`EMAIL;TYPE=INTERNET:${escapeVCard(doc.basics.email)}`);
+  if (fields.has('phone') && doc.basics.phone)
+    lines.push(`TEL;TYPE=CELL:${escapeVCard(doc.basics.phone)}`);
+  if (fields.has('location') && doc.basics.location)
+    lines.push(`ADR:;;${escapeVCard(doc.basics.location)};;;;`);
+  if (fields.has('website') && doc.basics.website)
+    lines.push(`URL:${escapeVCard(doc.basics.website)}`);
   for (const link of doc.basics.links) {
     lines.push(`URL:${escapeVCard(link.url)}`);
   }
@@ -107,7 +112,11 @@ export async function generateQr(doc: ResumeDoc, sizePx = 480): Promise<QrResult
   const payload = buildQrPayload(doc);
   const warnings: string[] = [];
   if (!payload) {
-    return { dataUrl: '', payload, warnings: ['Add the contact detail this QR should carry first.'] };
+    return {
+      dataUrl: '',
+      payload,
+      warnings: ['Add the contact detail this QR should carry first.'],
+    };
   }
   let fg = '#000000';
   const accent = doc.theme.accent;
@@ -123,7 +132,9 @@ export async function generateQr(doc: ResumeDoc, sizePx = 480): Promise<QrResult
     color: { dark: fg, light: '#ffffff' },
   });
   if (payload.length > 700) {
-    warnings.push('This QR carries a lot of data, so its pattern is dense — test-scan it before printing.');
+    warnings.push(
+      'This QR carries a lot of data, so its pattern is dense — test-scan it before printing.'
+    );
   }
   return { dataUrl, payload, warnings };
 }

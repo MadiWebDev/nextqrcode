@@ -22,7 +22,18 @@ const DATE_RANGE_RE =
   /((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{4}|\d{1,2}\/\d{4}|\d{4})\s*(?:–|-|—|to)\s*(Present|Current|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{4}|\d{1,2}\/\d{4}|\d{4})/i;
 
 const MONTHS: Record<string, number> = {
-  jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
+  jan: 1,
+  feb: 2,
+  mar: 3,
+  apr: 4,
+  may: 5,
+  jun: 6,
+  jul: 7,
+  aug: 8,
+  sep: 9,
+  oct: 10,
+  nov: 11,
+  dec: 12,
 };
 
 function parseDate(text: string): { y: number; m?: number } | undefined {
@@ -41,7 +52,10 @@ function parseDate(text: string): { y: number; m?: number } | undefined {
 
 const HEADINGS: Array<{ kind: Section['kind']; patterns: RegExp }> = [
   { kind: 'summary', patterns: /^(professional\s+)?summary|profile|about(\s+me)?|objective/i },
-  { kind: 'experience', patterns: /^(work\s+|professional\s+)?experience|employment(\s+history)?|career\s+history/i },
+  {
+    kind: 'experience',
+    patterns: /^(work\s+|professional\s+)?experience|employment(\s+history)?|career\s+history/i,
+  },
   { kind: 'education', patterns: /^education|academic/i },
   { kind: 'skills', patterns: /^(technical\s+)?skills|competencies|expertise/i },
   { kind: 'projects', patterns: /^projects/i },
@@ -76,7 +90,8 @@ export function parseResumeText(text: string, source: string): ImportResult {
   const headerLines = chunks[0].lines.filter((l) => l !== email && l !== phone?.trim());
   if (headerLines[0]) doc.basics.name = headerLines[0];
   if (headerLines[1] && headerLines[1].length < 90) doc.basics.headline = headerLines[1];
-  if (!doc.basics.name) warnings.push('Could not find a name — the first line of the document was expected to be one.');
+  if (!doc.basics.name)
+    warnings.push('Could not find a name — the first line of the document was expected to be one.');
 
   const sections: Section[] = [];
   for (const chunk of chunks.slice(1)) {
@@ -129,7 +144,11 @@ export function parseResumeText(text: string, source: string): ImportResult {
         const isBullet = /^[•\-*·]/.test(line);
         if (dates && !isBullet) {
           flush();
-          current = { head: [line.replace(DATE_RANGE_RE, '').trim()].filter(Boolean), bullets: [], dates };
+          current = {
+            head: [line.replace(DATE_RANGE_RE, '').trim()].filter(Boolean),
+            bullets: [],
+            dates,
+          };
         } else if (isBullet) {
           if (!current) current = { head: [], bullets: [] };
           current.bullets.push(line.replace(/^[•\-*·]\s*/, ''));
@@ -143,14 +162,19 @@ export function parseResumeText(text: string, source: string): ImportResult {
       }
       flush();
       if ((s.experience?.length ?? 0) + (s.education?.length ?? 0) > 0) sections.push(s);
-      else warnings.push(`The ${chunk.kind} section was found but no entries could be separated — it was skipped.`);
+      else
+        warnings.push(
+          `The ${chunk.kind} section was found but no entries could be separated — it was skipped.`
+        );
     } else if (chunk.kind === 'skills') {
       const s = makeSection('skills');
       const names = chunk.lines
         .flatMap((l) => l.split(/[•·,|]/))
         .map((x) => x.trim())
         .filter((x) => x.length > 1 && x.length < 48);
-      s.skillGroups = [{ id: uid('grp'), name: 'Skills', skills: names.map((name) => ({ id: uid('sk'), name })) }];
+      s.skillGroups = [
+        { id: uid('grp'), name: 'Skills', skills: names.map((name) => ({ id: uid('sk'), name })) },
+      ];
       if (names.length) sections.push(s);
     } else {
       const s = makeSection('custom');
@@ -161,7 +185,10 @@ export function parseResumeText(text: string, source: string): ImportResult {
     }
   }
   if (sections.length) doc.sections = sections;
-  else warnings.push('No recognisable sections were found. The document may use unusual headings or be a scanned image (image-only PDFs carry no text to import).');
+  else
+    warnings.push(
+      'No recognisable sections were found. The document may use unusual headings or be a scanned image (image-only PDFs carry no text to import).'
+    );
   return { doc, warnings, source };
 }
 
@@ -169,7 +196,7 @@ export async function importPdf(file: File): Promise<ImportResult> {
   const pdfjs = await import('pdfjs-dist');
   pdfjs.GlobalWorkerOptions.workerSrc = new URL(
     'pdfjs-dist/build/pdf.worker.min.mjs',
-    import.meta.url,
+    import.meta.url
   ).toString();
   const data = await file.arrayBuffer();
   const pdf = await pdfjs.getDocument({ data }).promise;
@@ -188,12 +215,19 @@ export async function importPdf(file: File): Promise<ImportResult> {
     }
     const lines = [...rows.entries()]
       .sort((a, b) => b[0] - a[0])
-      .map(([, items]) => items.sort((a, b) => a.x - b.x).map((i) => i.str).join(' '));
+      .map(([, items]) =>
+        items
+          .sort((a, b) => a.x - b.x)
+          .map((i) => i.str)
+          .join(' ')
+      );
     pageTexts.push(lines.join('\n'));
   }
   const result = parseResumeText(pageTexts.join('\n'), 'PDF');
   if (!pageTexts.join('').trim()) {
-    result.warnings.push('This PDF contains no extractable text — it is probably a scanned image. Type the content or use a text-based PDF.');
+    result.warnings.push(
+      'This PDF contains no extractable text — it is probably a scanned image. Type the content or use a text-based PDF.'
+    );
   }
   return result;
 }
@@ -214,8 +248,13 @@ export function importJsonResume(json: unknown): ImportResult {
   doc.basics.email = basics.email ?? '';
   doc.basics.phone = basics.phone ?? '';
   doc.basics.website = basics.url ?? '';
-  doc.basics.location = [basics.location?.city, basics.location?.countryCode].filter(Boolean).join(', ');
-  doc.basics.links = (basics.profiles ?? []).map((p: any) => ({ label: p.network ?? 'Profile', url: p.url ?? '' })); // eslint-disable-line @typescript-eslint/no-explicit-any
+  doc.basics.location = [basics.location?.city, basics.location?.countryCode]
+    .filter(Boolean)
+    .join(', ');
+  doc.basics.links = (basics.profiles ?? []).map((p: Record<string, unknown>) => ({
+    label: (p.network as string) ?? 'Profile',
+    url: (p.url as string) ?? '',
+  }));
   const sections: Section[] = [];
   if (basics.summary) {
     const s = makeSection('summary');
@@ -224,43 +263,54 @@ export function importJsonResume(json: unknown): ImportResult {
   }
   if (Array.isArray(data.work) && data.work.length) {
     const s = makeSection('experience');
-    s.experience = data.work.map((w: any) => ({ // eslint-disable-line @typescript-eslint/no-explicit-any
+    s.experience = data.work.map((w: Record<string, unknown>) => ({
       id: uid('exp'),
-      role: w.position ?? '',
-      organization: w.name ?? '',
-      location: w.location,
-      start: w.startDate ? parseDate(w.startDate.slice(0, 7).replace('-', '/')) ?? parseDate(w.startDate.slice(0, 4)) : undefined,
-      end: w.endDate ? parseDate(w.endDate.slice(0, 4)) : undefined,
+      role: (w.position as string) ?? '',
+      organization: (w.name as string) ?? '',
+      location: w.location as string | undefined,
+      start: w.startDate
+        ? (parseDate((w.startDate as string).slice(0, 7).replace('-', '/')) ??
+          parseDate((w.startDate as string).slice(0, 4)))
+        : undefined,
+      end: w.endDate ? parseDate((w.endDate as string).slice(0, 4)) : undefined,
       current: !w.endDate,
-      bullets: [rt.bullets([...(w.highlights ?? []), ...(w.summary ? [w.summary] : [])])],
+      bullets: [
+        rt.bullets([
+          ...((w.highlights as string[]) ?? []),
+          ...((w.summary as string) ? [w.summary as string] : []),
+        ]),
+      ],
     }));
     sections.push(s);
   }
   if (Array.isArray(data.education) && data.education.length) {
     const s = makeSection('education');
-    s.education = data.education.map((e: any) => ({ // eslint-disable-line @typescript-eslint/no-explicit-any
+    s.education = data.education.map((e: Record<string, unknown>) => ({
       id: uid('edu'),
-      institution: e.institution ?? '',
-      area: e.area ?? '',
-      studyType: e.studyType ?? '',
-      start: e.startDate ? parseDate(e.startDate.slice(0, 4)) : undefined,
-      end: e.endDate ? parseDate(e.endDate.slice(0, 4)) : undefined,
-      score: e.score,
+      institution: (e.institution as string) ?? '',
+      area: (e.area as string) ?? '',
+      studyType: (e.studyType as string) ?? '',
+      start: e.startDate ? parseDate((e.startDate as string).slice(0, 4)) : undefined,
+      end: e.endDate ? parseDate((e.endDate as string).slice(0, 4)) : undefined,
+      score: e.score as string | undefined,
       bullets: [],
     }));
     sections.push(s);
   }
   if (Array.isArray(data.skills) && data.skills.length) {
     const s = makeSection('skills');
-    s.skillGroups = data.skills.map((g: any) => ({ // eslint-disable-line @typescript-eslint/no-explicit-any
+    s.skillGroups = data.skills.map((g: Record<string, unknown>) => ({
       id: uid('grp'),
-      name: g.name ?? 'Skills',
-      skills: (g.keywords ?? []).map((name: string) => ({ id: uid('sk'), name })),
+      name: (g.name as string) ?? 'Skills',
+      skills: ((g.keywords as string[]) ?? []).map((name: string) => ({ id: uid('sk'), name })),
     }));
     sections.push(s);
   }
   if (sections.length) doc.sections = sections;
-  else warnings.push('This JSON did not contain the usual JSON Resume sections (basics, work, education, skills).');
+  else
+    warnings.push(
+      'This JSON did not contain the usual JSON Resume sections (basics, work, education, skills).'
+    );
   return { doc, warnings, source: 'JSON Resume' };
 }
 
@@ -297,7 +347,7 @@ function parseCsv(text: string): Array<Record<string, string>> {
   const [header, ...body] = rows;
   if (!header) return [];
   return body.map((cells) =>
-    Object.fromEntries(header.map((h, i) => [h.trim(), (cells[i] ?? '').trim()])),
+    Object.fromEntries(header.map((h, i) => [h.trim(), (cells[i] ?? '').trim()]))
   );
 }
 
@@ -365,7 +415,11 @@ export async function importLinkedInZip(file: File): Promise<ImportResult> {
     if (rows.length) {
       const s = makeSection('skills');
       s.skillGroups = [
-        { id: uid('grp'), name: 'Skills', skills: rows.map((r) => ({ id: uid('sk'), name: r['Name'] ?? '' })).filter((x) => x.name) },
+        {
+          id: uid('grp'),
+          name: 'Skills',
+          skills: rows.map((r) => ({ id: uid('sk'), name: r['Name'] ?? '' })).filter((x) => x.name),
+        },
       ];
       sections.push(s);
     }
@@ -382,10 +436,23 @@ export async function importFile(file: File): Promise<ImportResult> {
   if (name.endsWith('.json')) {
     const parsed: unknown = JSON.parse(await file.text());
     // A native backup/resume JSON from this app also parses here.
-    if (parsed && typeof parsed === 'object' && 'basics' in (parsed as object) && 'sections' in (parsed as object)) {
+    if (
+      parsed &&
+      typeof parsed === 'object' &&
+      'basics' in (parsed as object) &&
+      'sections' in (parsed as object)
+    ) {
       const { ResumeDocSchema } = await import('./schema');
       const doc = ResumeDocSchema.parse(parsed);
-      return { doc: { ...doc, id: uid('resume'), meta: { ...doc.meta, title: `${doc.meta.title} (imported)` } }, warnings: [], source: 'Resume JSON' };
+      return {
+        doc: {
+          ...doc,
+          id: uid('resume'),
+          meta: { ...doc.meta, title: `${doc.meta.title} (imported)` },
+        },
+        warnings: [],
+        source: 'Resume JSON',
+      };
     }
     return importJsonResume(parsed);
   }

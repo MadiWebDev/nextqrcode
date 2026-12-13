@@ -42,7 +42,7 @@ export function ExportBar({
 
   const filename = useCallback(
     (ext: string) => resumeFilename(doc.basics.name, doc.basics.headline ?? '', ext),
-    [doc.basics.name, doc.basics.headline],
+    [doc.basics.name, doc.basics.headline]
   );
 
   const photoAsset = useCallback(async (): Promise<DocxAssets> => {
@@ -91,20 +91,17 @@ export function ExportBar({
     window.print();
   }, [doc.theme.pageSize, filename]);
 
-  const run = useCallback(
-    async (label: string, fn: () => Promise<void>) => {
-      setBusy(label);
-      setError(null);
-      try {
-        await fn();
-      } catch {
-        setError('That export did not finish. Your resume is unchanged — please try again.');
-      } finally {
-        setBusy(null);
-      }
-    },
-    [],
-  );
+  const run = useCallback(async (label: string, fn: () => Promise<void>) => {
+    setBusy(label);
+    setError(null);
+    try {
+      await fn();
+    } catch {
+      setError('That export did not finish. Your resume is unchanged — please try again.');
+    } finally {
+      setBusy(null);
+    }
+  }, []);
 
   if (!template) return null;
   const tpl: TemplateDef = template;
@@ -152,7 +149,9 @@ export function ExportBar({
         type="button"
         size="sm"
         variant="ghost"
-        onClick={() => saveBlob(new Blob([toPlainText(doc, tpl)], { type: 'text/plain' }), filename('txt'))}
+        onClick={() =>
+          saveBlob(new Blob([toPlainText(doc, tpl)], { type: 'text/plain' }), filename('txt'))
+        }
       >
         TXT
       </Button>
@@ -160,7 +159,9 @@ export function ExportBar({
         type="button"
         size="sm"
         variant="ghost"
-        onClick={() => saveBlob(new Blob([toMarkdown(doc, tpl)], { type: 'text/markdown' }), filename('md'))}
+        onClick={() =>
+          saveBlob(new Blob([toMarkdown(doc, tpl)], { type: 'text/markdown' }), filename('md'))
+        }
       >
         Markdown
       </Button>
@@ -179,7 +180,10 @@ export function ExportBar({
         size="sm"
         variant="ghost"
         onClick={() =>
-          saveBlob(new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json' }), filename('json'))
+          saveBlob(
+            new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json' }),
+            filename('json')
+          )
         }
       >
         JSON
@@ -191,7 +195,7 @@ export function ExportBar({
         onClick={() =>
           saveBlob(
             new Blob([JSON.stringify(toJsonResume(doc), null, 2)], { type: 'application/json' }),
-            filename('json').replace(/\.json$/, '-jsonresume.json'),
+            filename('json').replace(/\.json$/, '-jsonresume.json')
           )
         }
       >
@@ -206,7 +210,9 @@ export function ExportBar({
             const link = await encodeShareLink(doc, includeSensitive, window.location.origin);
             try {
               await navigator.clipboard.writeText(link);
-              setShareNote('Share link copied. Anyone with the link can read this resume — the photo is never included.');
+              setShareNote(
+                'Share link copied. Anyone with the link can read this resume — the photo is never included.'
+              );
             } catch {
               setShareNote(link);
             }
@@ -254,7 +260,9 @@ export function ExportBar({
           How do DOCX and PDF differ?
         </summary>
         <ul className="mt-1 list-disc space-y-1 pl-5">
-          <li>PDF looks exactly like the on-screen preview, with fonts embedded by your browser.</li>
+          <li>
+            PDF looks exactly like the on-screen preview, with fonts embedded by your browser.
+          </li>
           <li>
             DOCX is fully editable in Word or LibreOffice with real heading styles, but its fonts
             and page breaks follow the reader&apos;s software, and designed templates simplify to a
@@ -265,7 +273,9 @@ export function ExportBar({
             has the cleanest semantic structure. Both contain real, selectable text in the correct
             reading order.
           </li>
-          <li>PNG images use your device&apos;s system fonts as a fallback for the template fonts.</li>
+          <li>
+            PNG images use your device&apos;s system fonts as a fallback for the template fonts.
+          </li>
         </ul>
       </details>
       {error ? (

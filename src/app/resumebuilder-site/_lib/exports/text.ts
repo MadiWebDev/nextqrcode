@@ -52,13 +52,19 @@ export function flattenBlocks(doc: ResumeDoc, template: TemplateDef): FlatLine[]
         if (meta) out.push({ kind: 'text', text: meta });
         for (const m of p.meta ?? []) out.push({ kind: 'text', text: m });
         for (const line of richLines(p.body)) {
-          out.push({ kind: line.startsWith('- ') ? 'bullet' : 'text', text: line.replace(/^- /, '') });
+          out.push({
+            kind: line.startsWith('- ') ? 'bullet' : 'text',
+            text: line.replace(/^- /, ''),
+          });
         }
         break;
       }
       case 'rich':
         for (const line of richLines((block.payload as { blocks: RichText }).blocks)) {
-          out.push({ kind: line.startsWith('- ') ? 'bullet' : 'text', text: line.replace(/^- /, '') });
+          out.push({
+            kind: line.startsWith('- ') ? 'bullet' : 'text',
+            text: line.replace(/^- /, ''),
+          });
         }
         break;
       case 'skills': {
@@ -188,4 +194,3 @@ ${parts.join('\n')}
 </body>
 </html>`;
 }
-

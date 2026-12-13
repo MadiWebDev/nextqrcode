@@ -119,9 +119,7 @@ async function logScan(qrId: unknown, req: NextRequest): Promise<void> {
       // migration, and fall back to the Vercel header while both hosts
       // are in play.
       country:
-        req.headers.get('cf-ipcountry') ??
-        req.headers.get('x-vercel-ip-country') ??
-        'unknown',
+        req.headers.get('cf-ipcountry') ?? req.headers.get('x-vercel-ip-country') ?? 'unknown',
       deviceType: parsed.deviceType,
       os: parsed.os,
       browser: parsed.browser,

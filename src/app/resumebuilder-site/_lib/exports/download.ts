@@ -31,10 +31,13 @@ export interface ZipAssets extends DocxAssets {
 export async function buildAllFormatsZip(
   doc: ResumeDoc,
   template: TemplateDef,
-  assets: ZipAssets = {},
+  assets: ZipAssets = {}
 ): Promise<Blob> {
   const zip = new JSZip();
-  const base = resumeFilename(doc.basics.name, doc.basics.headline ?? '', 'pdf').replace(/-Resume\.pdf$/, '');
+  const base = resumeFilename(doc.basics.name, doc.basics.headline ?? '', 'pdf').replace(
+    /-Resume\.pdf$/,
+    ''
+  );
   zip.file(`${base}.txt`, toPlainText(doc, template));
   zip.file(`${base}.md`, toMarkdown(doc, template));
   zip.file(`${base}.html`, toStandaloneHtml(doc, template));
@@ -56,7 +59,7 @@ export async function buildAllFormatsZip(
       'and footers). The PDF is printed from the live preview so Urdu,',
       'Arabic and other complex scripts render correctly, which a',
       'generated file cannot guarantee.',
-    ].join('\n'),
+    ].join('\n')
   );
   return zip.generateAsync({ type: 'blob' });
 }

@@ -1,16 +1,11 @@
-import {
-  CURRENT_SCHEMA_VERSION,
-  type ResumeDoc,
-  type Section,
-  type SectionKind,
-} from './schema';
+import { CURRENT_SCHEMA_VERSION, type ResumeDoc, type Section, type SectionKind } from './schema';
 
 let counter = 0;
 /** Collision-safe-enough local id (not a security token). */
 export function uid(prefix = 'id'): string {
   counter += 1;
   return `${prefix}-${Date.now().toString(36)}-${counter.toString(36)}-${Math.floor(
-    Math.random() * 1e6,
+    Math.random() * 1e6
   ).toString(36)}`;
 }
 
@@ -73,7 +68,9 @@ export function makeSection(kind: SectionKind, title?: string): Section {
 }
 
 /** A fresh, empty resume with the standard section set (region defaults refine this in the editor). */
-export function newResumeDoc(init?: Partial<Pick<ResumeDoc['meta'], 'title' | 'templateId' | 'region'>>): ResumeDoc {
+export function newResumeDoc(
+  init?: Partial<Pick<ResumeDoc['meta'], 'title' | 'templateId' | 'region'>>
+): ResumeDoc {
   const now = Date.now();
   return {
     schemaVersion: CURRENT_SCHEMA_VERSION,
@@ -109,6 +106,12 @@ export function newResumeDoc(init?: Partial<Pick<ResumeDoc['meta'], 'title' | 't
       pageSize: 'a4',
       dateFormat: 'mmm-yyyy',
     },
-    qr: { enabled: false, target: 'url', placement: 'header', sizeMm: 22, vcardFields: ['name', 'email', 'phone'] },
+    qr: {
+      enabled: false,
+      target: 'url',
+      placement: 'header',
+      sizeMm: 22,
+      vcardFields: ['name', 'email', 'phone'],
+    },
   };
 }

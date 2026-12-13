@@ -12,7 +12,14 @@ describe('Editor', () => {
     const doc = newResumeDoc();
     await store.putResume(doc);
     const user = userEvent.setup();
-    render(<Editor initialDoc={doc} store={store} onBack={() => undefined} onDocSaved={() => undefined} />);
+    render(
+      <Editor
+        initialDoc={doc}
+        store={store}
+        onBack={() => undefined}
+        onDocSaved={() => undefined}
+      />
+    );
     const nameInput = screen.getByLabelText(/Full name/);
     await user.type(nameInput, 'Ayesha Khan');
     await waitFor(() => {
@@ -24,7 +31,7 @@ describe('Editor', () => {
         const saved = await store.getResume(doc.id);
         expect(saved?.basics.name).toBe('Ayesha Khan');
       },
-      { timeout: 3000 },
+      { timeout: 3000 }
     );
   });
 
@@ -32,7 +39,14 @@ describe('Editor', () => {
     const store = new MemoryStore();
     const doc = newResumeDoc();
     const user = userEvent.setup();
-    render(<Editor initialDoc={doc} store={store} onBack={() => undefined} onDocSaved={() => undefined} />);
+    render(
+      <Editor
+        initialDoc={doc}
+        store={store}
+        onBack={() => undefined}
+        onDocSaved={() => undefined}
+      />
+    );
     const select = document.getElementById('add-section-select') as HTMLSelectElement;
     await user.selectOptions(select, 'languages');
     const addButtons = screen.getAllByRole('button', { name: /^Add$/ });
@@ -46,7 +60,14 @@ describe('Editor', () => {
     const store = new MemoryStore();
     const doc = newResumeDoc();
     const user = userEvent.setup();
-    render(<Editor initialDoc={doc} store={store} onBack={() => undefined} onDocSaved={() => undefined} />);
+    render(
+      <Editor
+        initialDoc={doc}
+        store={store}
+        onBack={() => undefined}
+        onDocSaved={() => undefined}
+      />
+    );
     await user.click(screen.getByRole('button', { name: /Guided mode/ }));
     expect(screen.getByText(/step 1 of 8/)).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Skip \/ Next/ }));
