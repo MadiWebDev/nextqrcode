@@ -62,6 +62,12 @@ const contentCacheRoutes = [
 ];
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    resolveAlias: {
+      heic2any: { browser: 'heic2any', default: './src/lib/empty-browser-module.ts' },
+      'pdfjs-dist': { browser: 'pdfjs-dist', default: './src/lib/empty-browser-module.ts' },
+    },
+  },
   async headers() {
     return [
       {

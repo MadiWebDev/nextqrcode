@@ -23,9 +23,7 @@
  * Regenerate the two *.generated.ts files after adding/editing batches:
  *   npx tsx scripts/generate-article-meta.ts
  */
-import { ARTICLES, applyMetaOverrides } from './articles-seed';
 import { ARTICLE_META, ARTICLE_BATCH_BY_SLUG } from './articles-meta.generated';
-import { BATCH_LOADERS } from './pages/loaders.generated';
 
 export interface Article {
   slug: string;
@@ -73,20 +71,45 @@ export function getArticleMetaBySlug(slug: string): ArticleMeta | undefined {
 
 /**
  * Full article (including content/faqs/howTo) for one slug, loading only
- * the single content batch that contains it. Seed articles resolve from
- * articles-seed.ts without any dynamic import. Returns undefined for
- * unknown slugs. First occurrence wins for duplicate slugs, matching the
- * historical getArticleBySlug() semantics.
+ * the single JSON batch asset that contains it (via Cloudflare Workers
+ * ASSETS binding at runtime, or disk during Next build / Node / Vitest).
+ * Returns undefined for unknown slugs.
  */
 export async function getArticleBySlugAsync(slug: string): Promise<Article | undefined> {
-  const seed = ARTICLES.find((a) => a.slug === slug);
-  if (seed) return applyMetaOverrides(seed);
-
   const batchNo = ARTICLE_BATCH_BY_SLUG[slug];
   if (batchNo === undefined) return undefined;
-  const loader = BATCH_LOADERS[batchNo];
-  if (!loader) return undefined;
-  const batch = await loader();
-  const found = batch.find((a) => a.slug === slug);
-  return found ? applyMetaOverrides(found) : undefined;
+
+  let batch: Article[] | undefined;
+  try {
+    const { getCloudflareContext } = await import('@opennextjs/cloudflare');
+    const { env } = await getCloudflareContext({ async: true });
+    const assets = (env as { ASSETS?: { fetch: (input: RequestInfo | URL) => Promise<Response> } })
+      ?.ASSETS;
+    if (assets) {
+      const res = await assets.fetch(
+        new Request(`https://assets.local/_articles/batch-${batchNo}.json`)
+      );
+      if (res.ok) {
+        batch = (await res.json()) as Article[];
+      }
+    }
+  } catch {
+    // Outside Cloudflare Workers (next build, next dev, Node server, Vitest)
+  }
+
+  if (!batch) {
+    try {
+      const { readFile } = await import('node:fs/promises');
+      const { join } = await import('node:path');
+      const raw = await readFile(
+        join(process.cwd(), 'public', '_articles', `batch-${batchNo}.json`),
+        'utf8'
+      );
+      batch = JSON.parse(raw) as Article[];
+    } catch {
+      return undefined;
+    }
+  }
+
+  return batch.find((a) => a.slug === slug);
 }

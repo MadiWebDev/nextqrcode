@@ -20,7 +20,7 @@
  * Run after adding/editing any src/lib/pages/Batch*.ts or seed article:
  *   npx tsx scripts/generate-article-meta.ts
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -47,6 +47,11 @@ async function main() {
   const order = batchOrder();
   const meta: ArticleMeta[] = [];
   const batchBySlug: Record<string, number> = {};
+  const articlesOutDir = join(ROOT, 'public', '_articles');
+  mkdirSync(articlesOutDir, { recursive: true });
+
+  const seedResolved = ARTICLES.map((a) => applyMetaOverrides(a));
+  writeFileSync(join(articlesOutDir, 'batch-0.json'), JSON.stringify(seedResolved));
 
   for (const a of ARTICLES) {
     meta.push(toMeta(a));
@@ -59,6 +64,8 @@ async function main() {
     };
     const batch = mod[`batch${n}`];
     if (!Array.isArray(batch)) throw new Error(`Batch${n}.ts does not export batch${n}`);
+    const batchResolved = batch.map((a) => applyMetaOverrides(a));
+    writeFileSync(join(articlesOutDir, `batch-${n}.json`), JSON.stringify(batchResolved));
     for (const a of batch) {
       meta.push(toMeta(a));
       if (!(a.slug in batchBySlug)) batchBySlug[a.slug] = n;
