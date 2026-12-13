@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 /**
  * Circle crop: square-crop a photo with zoom/position controls and cut it
  * to a true circle with transparent corners (PNG/WebP out). Used for
@@ -84,15 +83,14 @@ export default function CircleCropTool() {
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
             <div className="relative mx-auto aspect-square w-full max-w-80 overflow-hidden rounded-full border-2 border-dashed border-blue-700/60">
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={loaded.previewUrl}
                 alt="Circle crop positioning preview"
                 className="absolute inset-0 h-full w-full object-cover"
                 style={{
                   transform: `scale(${scale}) translate(${-offsetX / 4}%, ${-offsetY / 4}%)`,
                 }}
-                width={500}
-                height={500}
               />
             </div>
             <p className="mt-2 text-center text-xs text-muted-foreground">
@@ -161,12 +159,11 @@ export default function CircleCropTool() {
             {result ? (
               <div className="mt-3">
                 <div className="rounded-xl bg-[repeating-conic-gradient(#e5e7eb_0%_25%,#ffffff_0%_50%)] bg-[length:16px_16px] p-4">
-                  <Image
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src={result.url}
                     alt="Circular cropped result on a transparency checkerboard"
                     className="mx-auto block max-h-64 w-auto max-w-full"
-                    width={500}
-                    height={500}
                   />
                 </div>
                 <div className="mt-3">

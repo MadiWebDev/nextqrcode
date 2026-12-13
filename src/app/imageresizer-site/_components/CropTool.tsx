@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { cropImage, type CropRect } from '../_lib/engine/crop';
@@ -295,14 +294,12 @@ export function CropTool() {
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
             >
-              {}
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
+              <img
                 src={loaded.previewUrl}
                 alt="Image being cropped"
                 draggable={false}
                 className="block max-w-full max-h-[55vh] w-auto h-auto rounded-md"
-                width={500}
-                height={500}
               />
               <div
                 role="application"

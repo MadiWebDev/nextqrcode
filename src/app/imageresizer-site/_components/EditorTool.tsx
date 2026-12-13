@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 /**
  * Professional image editor: upload once, then chain operations in a fixed,
  * documented stage order (crop → resize → rotate/flip → background →
@@ -351,12 +350,11 @@ export default function EditorTool() {
             {compare && result ? (
               <CompareSlider beforeUrl={loaded.previewUrl} afterUrl={result.url} />
             ) : result ? (
-              <Image
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
                 src={result.url}
                 alt="Edited preview"
                 className="mx-auto block max-h-[520px] w-auto max-w-full rounded-xl bg-slate-100 object-contain"
-                width={500}
-                height={500}
               />
             ) : (
               <div className="flex h-64 items-center justify-center rounded-xl bg-slate-100 text-sm text-muted-foreground">

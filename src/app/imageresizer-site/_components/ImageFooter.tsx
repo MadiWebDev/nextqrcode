@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Lock } from 'lucide-react';
 
@@ -65,8 +64,8 @@ export function ImageFooter() {
         <div className="grid gap-10 md:grid-cols-5">
           <div className="md:col-span-2">
             <div className="flex items-center gap-3">
-              {}
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element -- SVG brand mark served from /public */}
+              <img
                 src="/imageresizer-logo.svg"
                 alt=""
                 width={40}

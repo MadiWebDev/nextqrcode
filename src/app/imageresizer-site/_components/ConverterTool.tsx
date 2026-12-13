@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { convertImage } from '../_lib/engine/convert';
@@ -86,13 +85,11 @@ export function ConverterTool({
           <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
             <h3 className="font-semibold text-sm">Original</h3>
             <p className="mt-1 text-xs text-muted-foreground break-all">{loaded.name}</p>
-            {}
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
+            <img
               src={loaded.previewUrl}
               alt="Original preview"
               className="mt-3 max-h-64 w-auto max-w-full rounded-lg border border-border object-contain"
-              width={500}
-              height={500}
             />
             <p className="mt-3 text-sm">
               Detected format: <strong>{loaded.decoded.format.toUpperCase()}</strong> ·{' '}

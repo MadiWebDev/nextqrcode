@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 /**
  * Favicon & app-icon generator: one image → the full standard icon set
  * (16/32/48/180/192/512 PNG), a REAL .ico file (PNG entries packed into
@@ -104,12 +103,11 @@ export default function FaviconTool() {
       {loaded && (
         <div className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-5">
           <div className="flex flex-wrap items-center gap-3">
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={loaded.previewUrl}
               alt="Source for icons"
               className="h-16 w-16 rounded-lg border border-border object-cover"
-              width={500}
-              height={500}
             />
             <div className="text-sm">
               <p className="font-medium">{loaded.name}</p>
@@ -136,13 +134,8 @@ export default function FaviconTool() {
                     key={icon.name}
                     className="flex items-center gap-3 rounded-lg border border-border px-3 py-2 text-sm"
                   >
-                    <Image
-                      src={icon.url}
-                      alt=""
-                      className="h-8 w-8 object-contain"
-                      width={500}
-                      height={500}
-                    />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={icon.url} alt="" className="h-8 w-8 object-contain" />
                     <span className="min-w-0">
                       <span className="block truncate font-medium">{icon.name}</span>
                       <span className="text-xs text-muted-foreground">

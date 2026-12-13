@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Download, Pause, Play, RotateCcw, Trash2, X } from 'lucide-react';
 import { ProcessingQueue, type QueueItem } from '../_lib/engine/queue';
@@ -246,12 +245,11 @@ export function BulkProcessor({
               return (
                 <li key={item.id} className="flex items-center gap-3 px-3 py-2.5 min-w-0">
                   {trackedFile && (
-                    <Image
+                    // eslint-disable-next-line @next/next/no-img-element -- local object URL thumbnail
+                    <img
                       src={trackedFile.thumbUrl}
                       alt=""
                       className="w-11 h-11 rounded-md object-cover border border-border shrink-0"
-                      width={500}
-                      height={500}
                     />
                   )}
                   <div className="flex-1 min-w-0">

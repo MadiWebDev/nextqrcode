@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import JsPDF from 'jspdf';
 import {
@@ -314,12 +313,11 @@ export default function ImageToPdfConverterPage() {
               <ul className="divide-y rounded-lg border">
                 {items.map((item, index) => (
                   <li key={item.id} className="flex items-center gap-3 px-3 py-2.5">
-                    <Image
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
                       src={item.url}
                       alt={item.name}
                       className="h-14 w-14 shrink-0 rounded object-cover"
-                      width={500}
-                      height={500}
                     />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">

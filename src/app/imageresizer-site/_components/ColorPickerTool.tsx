@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 /**
  * Colour picker + palette extractor: click any pixel of the loaded image
  * to read its exact colour (sampled from the decoded pixels, not the
@@ -102,13 +101,12 @@ export default function ColorPickerTool() {
       {loaded && (
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="min-w-0">
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={loaded.previewUrl}
               alt="Click to pick a colour"
               onClick={onPick}
               className="mx-auto block max-h-135 w-auto max-w-full cursor-crosshair rounded-xl border border-border object-contain"
-              width={500}
-              height={500}
             />
             <p className="mt-2 text-center text-xs text-muted-foreground">
               Click anywhere on the image to sample that exact pixel.

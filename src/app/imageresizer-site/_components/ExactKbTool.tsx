@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { CheckCircle2, AlertTriangle } from 'lucide-react';
 import { browserEnv } from '../_lib/engine/canvas-env';
@@ -101,13 +100,11 @@ export function ExactKbTool({ defaultTarget = '100 KB' }: { defaultTarget?: stri
           <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
             <h3 className="font-semibold text-sm">Original</h3>
             <p className="mt-1 text-xs text-muted-foreground break-all">{loaded.name}</p>
-            {}
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
+            <img
               src={loaded.previewUrl}
               alt="Original preview"
               className="mt-3 max-h-64 w-auto max-w-full rounded-lg border border-border object-contain"
-              width={500}
-              height={500}
             />
             <p className="mt-3 text-sm">
               {loaded.decoded.width}×{loaded.decoded.height} · {formatBytes(loaded.sizeBytes)} ·{' '}

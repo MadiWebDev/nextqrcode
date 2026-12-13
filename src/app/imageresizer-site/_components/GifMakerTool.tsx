@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 /**
  * GIF maker: turn a sequence of images into an animated GIF with a
  * per-frame delay and loop control (gifenc encoder, loaded on demand).
@@ -110,13 +109,8 @@ export default function GifMakerTool() {
                 key={frame.id}
                 className="flex items-center gap-3 rounded-xl border border-border bg-card p-2.5"
               >
-                <Image
-                  src={frame.thumbUrl}
-                  alt=""
-                  className="h-12 w-12 rounded-lg object-cover"
-                  width={500}
-                  height={500}
-                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={frame.thumbUrl} alt="" className="h-12 w-12 rounded-lg object-cover" />
                 <span className="min-w-0 flex-1 truncate text-sm">
                   Frame {i + 1} · <span className="text-muted-foreground">{frame.file.name}</span>
                 </span>
@@ -205,12 +199,11 @@ export default function GifMakerTool() {
             </button>
             {result && (
               <div className="mt-4">
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={result.url}
                   alt="Your animated GIF"
                   className="block w-full rounded-lg border border-border"
-                  width={500}
-                  height={500}
                 />
                 <p className="mt-2 text-sm text-muted-foreground">
                   {result.w}×{result.h} · {formatBytes(result.size)} — the download has already

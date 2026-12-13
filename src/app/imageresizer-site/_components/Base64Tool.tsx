@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 /**
  * Base64 tools, both directions:
  * - encode: image file → data URL string (with the real size overhead shown)
@@ -174,12 +173,11 @@ export function Base64ToImageTool() {
         )}
         {result && (
           <div className="mt-4">
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={result.url}
               alt="Decoded from Base64"
               className="mx-auto block max-h-80 w-auto max-w-full rounded-lg border border-border object-contain"
-              width={500}
-              height={500}
             />
             <p className="mt-3 text-center text-sm">
               Detected format: <strong>{result.ext.toUpperCase()}</strong> ·{' '}

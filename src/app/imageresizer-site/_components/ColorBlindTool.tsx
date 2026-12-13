@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 /**
  * Colour-blindness simulator: shows (and exports) an image as seen with
  * protanopia, deuteranopia, tritanopia, their anomalous variants, or
@@ -77,12 +76,11 @@ export default function ColorBlindTool() {
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
             <h3 className="text-sm font-semibold">Original</h3>
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={loaded.previewUrl}
               alt="Original"
               className="mt-3 max-h-72 w-auto max-w-full rounded-lg border border-border object-contain"
-              width={500}
-              height={500}
             />
             <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Vision type">
               {TYPES.map((t) => (

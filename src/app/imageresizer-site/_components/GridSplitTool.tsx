@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 /**
  * Instagram grid splitter: cut one image into a 3×1 / 3×2 / 3×3 (or custom)
  * grid of tiles. Files are numbered in POSTING order — Instagram shows the
@@ -192,12 +191,11 @@ export default function GridSplitTool() {
                   if (!tile) return null;
                   return (
                     <div key={`${r}-${c}`} className="relative">
-                      <Image
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={tile.url}
                         alt={`Tile row ${r + 1} column ${c + 1}`}
                         className="block aspect-square w-full object-cover"
-                        width={500}
-                        height={500}
                       />
                       <span className="absolute top-1 left-1 rounded bg-black/65 px-1.5 py-0.5 text-xs font-bold text-white">
                         Post {tile.postOrder}
