@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -47,7 +48,7 @@ export default function QrGradientMakerPage() {
   }
   function loadImage(src: string): Promise<HTMLImageElement> {
     return new Promise((resolve, reject) => {
-      const img = new Image();
+      const img = new window.Image();
       img.onload = () => resolve(img);
       img.onerror = () => reject(new Error('Could not load image'));
       img.src = src;
@@ -276,10 +277,12 @@ export default function QrGradientMakerPage() {
         <Card className="p-6">
           <p className="text-xs font-semibold uppercase text-muted-foreground mb-3">Live preview</p>
           {preview ? (
-            <img
+            <Image
               src={preview}
               alt="QR code with gradient"
               className="w-full max-w-sm mx-auto rounded border"
+              width={500}
+              height={500}
             />
           ) : (
             <p className="text-sm text-muted-foreground">Preview will appear here.</p>
@@ -369,7 +372,6 @@ export default function QrGradientMakerPage() {
       </section>
 
       <AdSlot id="qr-gradient-maker-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

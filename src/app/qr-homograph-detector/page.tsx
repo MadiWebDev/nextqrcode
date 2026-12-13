@@ -316,7 +316,6 @@ export default function QRHomographDetectorPage() {
       </section>
 
       <AdSlot id="qr-homograph-detector-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

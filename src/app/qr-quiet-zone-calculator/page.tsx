@@ -289,7 +289,6 @@ export default function QRQuietZoneCalculatorPage() {
       </section>
 
       <AdSlot id="qr-quiet-zone-calculator-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

@@ -34,7 +34,6 @@ const SCANNER_FAQS = [
   },
 ];
 
-
 export const metadata: Metadata = {
   title: 'QR Code Scanner — Read QR Codes with Camera or Image',
   description:
@@ -303,4 +302,3 @@ export default function QrScannerPage() {
     </div>
   );
 }
-

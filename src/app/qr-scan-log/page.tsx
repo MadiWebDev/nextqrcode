@@ -409,7 +409,6 @@ export default function QRScanLogPage() {
       </section>
 
       <AdSlot id="qr-scan-log-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

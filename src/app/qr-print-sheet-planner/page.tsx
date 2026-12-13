@@ -318,7 +318,6 @@ export default function QrPrintSheetPlannerPage() {
       </section>
 
       <AdSlot id="qr-print-sheet-planner-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

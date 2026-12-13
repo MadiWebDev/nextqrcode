@@ -313,7 +313,6 @@ export default function QrScanInstructionCardPage() {
       </section>
 
       <AdSlot id="qr-scan-instruction-card-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

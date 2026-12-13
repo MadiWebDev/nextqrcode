@@ -274,7 +274,6 @@ export default function Page() {
       </section>
 
       <AdSlot id="qr-off-axis-scan-calculator-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

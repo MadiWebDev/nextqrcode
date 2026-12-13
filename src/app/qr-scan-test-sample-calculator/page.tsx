@@ -258,7 +258,6 @@ export default function QRScanTestSampleCalculatorPage() {
       </section>
 
       <AdSlot id="qr-scan-test-sample-calculator-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

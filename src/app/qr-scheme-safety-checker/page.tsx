@@ -296,7 +296,6 @@ export default function QRSchemeSafetyCheckerPage() {
       </section>
 
       <AdSlot id="qr-scheme-safety-checker-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

@@ -373,7 +373,6 @@ export default function QRRedirectChainViewerPage() {
       </section>
 
       <AdSlot id="qr-redirect-chain-viewer-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

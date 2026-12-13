@@ -399,7 +399,6 @@ export default function QRImageMetadataAuditorPage() {
       </section>
 
       <AdSlot id="qr-image-metadata-auditor-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

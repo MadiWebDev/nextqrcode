@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -46,7 +47,7 @@ export default function QrImageEnhancerPage() {
   }
   function loadImage(src: string): Promise<HTMLImageElement> {
     return new Promise((resolve, reject) => {
-      const img = new Image();
+      const img = new window.Image();
       img.onload = () => resolve(img);
       img.onerror = () => reject(new Error('Could not load image'));
       img.src = src;
@@ -290,12 +291,24 @@ export default function QrImageEnhancerPage() {
           </p>
           <div className="grid grid-cols-2 gap-3">
             {src ? (
-              <img src={src} alt="Original QR photo" className="w-full rounded border" />
+              <Image
+                src={src}
+                alt="Original QR photo"
+                className="w-full rounded border"
+                width={500}
+                height={500}
+              />
             ) : (
               <p className="text-sm text-muted-foreground">Original will appear here.</p>
             )}
             {result ? (
-              <img src={result} alt="Enhanced QR photo" className="w-full rounded border" />
+              <Image
+                src={result}
+                alt="Enhanced QR photo"
+                className="w-full rounded border"
+                width={500}
+                height={500}
+              />
             ) : (
               <p className="text-sm text-muted-foreground">Enhanced result will appear here.</p>
             )}
@@ -380,7 +393,6 @@ export default function QrImageEnhancerPage() {
       </section>
 
       <AdSlot id="qr-image-enhancer-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

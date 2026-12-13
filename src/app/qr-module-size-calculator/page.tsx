@@ -330,7 +330,6 @@ export default function QRModuleSizeCalculatorPage() {
       </section>
 
       <AdSlot id="qr-module-size-calculator-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

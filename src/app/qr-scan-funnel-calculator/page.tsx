@@ -241,7 +241,6 @@ export default function QRScanFunnelCalculatorPage() {
       </section>
 
       <AdSlot id="qr-scan-funnel-calculator-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

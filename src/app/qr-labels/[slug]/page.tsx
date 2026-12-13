@@ -187,7 +187,6 @@ export default async function LabelSheetPage({ params }: Props) {
       </section>
 
       <AdSlot id={`qr-labels-${sheet.slug}-bottom`} format="horizontal-banner" />
-
     </div>
   );
 }

@@ -272,7 +272,6 @@ export default function QRPayloadHashVerifierPage() {
       </section>
 
       <AdSlot id="qr-payload-hash-verifier-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

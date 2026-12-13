@@ -256,7 +256,6 @@ export default function QRPrintWasteEstimatorPage() {
       </section>
 
       <AdSlot id="qr-print-waste-estimator-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

@@ -353,7 +353,6 @@ export default function QRInkCoverageEstimatorPage() {
       </section>
 
       <AdSlot id="qr-ink-coverage-estimator-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

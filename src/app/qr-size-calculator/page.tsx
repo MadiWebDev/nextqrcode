@@ -462,7 +462,6 @@ export default function QRSizeCalculatorPage() {
       </section>
 
       <AdSlot id="qr-size-calculator-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

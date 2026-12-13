@@ -492,7 +492,6 @@ export default function QRPermissionExplainerPage() {
       </section>
 
       <AdSlot id="qr-permission-explainer-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

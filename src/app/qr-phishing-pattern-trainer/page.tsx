@@ -400,7 +400,6 @@ export default function QRPhishingPatternTrainerPage() {
       </section>
 
       <AdSlot id="qr-phishing-pattern-trainer-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

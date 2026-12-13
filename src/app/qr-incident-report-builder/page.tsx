@@ -337,7 +337,6 @@ export default function QRIncidentReportBuilderPage() {
       </section>
 
       <AdSlot id="qr-incident-report-builder-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

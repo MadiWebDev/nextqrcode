@@ -391,7 +391,6 @@ export default function QROfflineVerifierPage() {
       </section>
 
       <AdSlot id="qr-offline-verifier-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

@@ -270,7 +270,6 @@ export default function QRPrintAreaCalculatorPage() {
       </section>
 
       <AdSlot id="qr-print-area-calculator-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

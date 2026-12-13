@@ -311,7 +311,6 @@ export default function QRSignatureNoteBuilderPage() {
       </section>
 
       <AdSlot id="qr-signature-note-builder-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

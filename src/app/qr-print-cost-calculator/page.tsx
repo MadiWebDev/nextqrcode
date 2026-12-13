@@ -362,7 +362,6 @@ export default function QRPrintCostCalculatorPage() {
       </section>
 
       <AdSlot id="qr-print-cost-calculator-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

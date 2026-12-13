@@ -348,7 +348,6 @@ export default function QRLabelCountCalculatorPage() {
       </section>
 
       <AdSlot id="qr-label-count-calculator-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

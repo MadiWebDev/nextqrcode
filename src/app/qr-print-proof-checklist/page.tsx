@@ -389,7 +389,6 @@ export default function QRPrintProofChecklistPage() {
       </section>
 
       <AdSlot id="qr-print-proof-checklist-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

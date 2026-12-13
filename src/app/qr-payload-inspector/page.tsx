@@ -467,7 +467,6 @@ export default function QRPayloadInspectorPage() {
       </section>
 
       <AdSlot id="qr-payload-inspector-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

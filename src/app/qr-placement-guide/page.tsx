@@ -355,7 +355,6 @@ export default function QRPlacementGuidePage() {
       </section>
 
       <AdSlot id="qr-placement-guide-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

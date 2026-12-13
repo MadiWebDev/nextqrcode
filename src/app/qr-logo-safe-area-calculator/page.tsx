@@ -306,7 +306,6 @@ export default function QRLogoSafeAreaCalculatorPage() {
       </section>
 
       <AdSlot id="qr-logo-safe-area-calculator-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

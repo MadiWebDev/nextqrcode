@@ -32,18 +32,18 @@ export default function AnalyticsPanel() {
   const ws = store.activeWorkspace!;
   const posts = useMemo(
     () => store.data.posts.filter((p) => p.workspaceId === ws.id),
-    [store.data.posts, ws.id],
+    [store.data.posts, ws.id]
   );
   const entries = useMemo(
     () => store.data.performance.filter((e) => e.workspaceId === ws.id),
-    [store.data.performance, ws.id],
+    [store.data.performance, ws.id]
   );
   const pillarName = (id: string) =>
     store.data.pillars.find((p) => p.id === id)?.name ?? 'Unknown pillar';
   const summary = useMemo(
     () => summarize(posts, ws.timezone, pillarName),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- pillarName derives from store.data.pillars
-    [posts, ws.timezone, store.data.pillars],
+    [posts, ws.timezone, store.data.pillars]
   );
   const performance = useMemo(() => summarizePerformance(posts, entries), [posts, entries]);
 
@@ -75,12 +75,20 @@ export default function AnalyticsPanel() {
             </p>
             <h3 className="mt-4 text-sm font-semibold">Weekly cadence</h3>
             <Bars
-              rows={summary.weeklyCadence.map((w) => ({ key: `Week of ${w.weekStart}`, count: w.count }))}
+              rows={summary.weeklyCadence.map((w) => ({
+                key: `Week of ${w.weekStart}`,
+                count: w.count,
+              }))}
             />
           </div>
           <div className="rounded-xl border border-border bg-card p-4">
             <h3 className="text-sm font-semibold">By platform</h3>
-            <Bars rows={summary.byPlatform.map((d) => ({ key: getPlatform(d.key)?.name ?? d.key, count: d.count }))} />
+            <Bars
+              rows={summary.byPlatform.map((d) => ({
+                key: getPlatform(d.key)?.name ?? d.key,
+                count: d.count,
+              }))}
+            />
             <h3 className="mt-4 text-sm font-semibold">By status</h3>
             <Bars rows={summary.byStatus} />
           </div>
@@ -93,7 +101,9 @@ export default function AnalyticsPanel() {
             {summary.byPillar.length ? (
               <Bars rows={summary.byPillar} />
             ) : (
-              <p className="mt-1 text-sm text-muted-foreground">No posts are tagged with a pillar yet.</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                No posts are tagged with a pillar yet.
+              </p>
             )}
           </div>
         </div>
@@ -126,14 +136,19 @@ function Bars({ rows }: { rows: { key: string; count: number }[] }) {
           <li key={r.key} className="flex items-center gap-2 text-sm">
             <span className="w-36 shrink-0 truncate capitalize">{r.key}</span>
             <span className="h-2.5 flex-1 rounded bg-muted">
-              <span className="block h-2.5 rounded bg-primary" style={{ width: `${(r.count / max) * 100}%` }} />
+              <span
+                className="block h-2.5 rounded bg-primary"
+                style={{ width: `${(r.count / max) * 100}%` }}
+              />
             </span>
             <span className="w-8 text-right font-medium">{r.count}</span>
           </li>
         ))}
       </ul>
       <details className="mt-2">
-        <summary className="cursor-pointer text-xs text-muted-foreground">View as data table</summary>
+        <summary className="cursor-pointer text-xs text-muted-foreground">
+          View as data table
+        </summary>
         <table className="mt-1 w-full text-sm">
           <tbody>
             {rows.map((r) => (
@@ -192,9 +207,7 @@ function PerformanceSection({
     const text = await file.text();
     const rows = parseCsv(text);
     if (rows.length < 2) return;
-    setPerfPreview(
-      buildPerformanceFromRows(rows.slice(1), rows[0], { workspaceId: ws.id, posts }),
-    );
+    setPerfPreview(buildPerformanceFromRows(rows.slice(1), rows[0], { workspaceId: ws.id, posts }));
   };
 
   const applyPerfImport = async () => {
@@ -204,7 +217,8 @@ function PerformanceSection({
   };
 
   const exportPerformanceCsv = () => {
-    const header = 'postId,title,platform,date,reach,impressions,likes,comments,shares,saves,clicks,followersGained,videoViews,conversions';
+    const header =
+      'postId,title,platform,date,reach,impressions,likes,comments,shares,saves,clicks,followersGained,videoViews,conversions';
     const titleOf = new Map(posts.map((p) => [p.id, p.title]));
     const lines = entries.map((e) =>
       [
@@ -222,7 +236,7 @@ function PerformanceSection({
         e.metrics.followersGained ?? '',
         e.metrics.videoViews ?? '',
         e.metrics.conversions ?? '',
-      ].join(','),
+      ].join(',')
     );
     downloadText('performance.csv', [header, ...lines].join('\r\n'), 'text/csv');
   };
@@ -248,7 +262,12 @@ function PerformanceSection({
           <div className="mt-3 grid gap-4 lg:grid-cols-2">
             <div>
               <h3 className="text-sm font-semibold">Engagement by platform</h3>
-              <Bars rows={performance.byPlatform.map((p) => ({ key: getPlatform(p.platformId)?.name ?? p.platformId, count: p.engagement }))} />
+              <Bars
+                rows={performance.byPlatform.map((p) => ({
+                  key: getPlatform(p.platformId)?.name ?? p.platformId,
+                  count: p.engagement,
+                }))}
+              />
             </div>
             <div>
               <h3 className="text-sm font-semibold">Top posts</h3>
@@ -263,7 +282,9 @@ function PerformanceSection({
           </div>
         </>
       ) : (
-        <p className="mt-3 text-sm text-muted-foreground">No performance entries yet — add your first one below.</p>
+        <p className="mt-3 text-sm text-muted-foreground">
+          No performance entries yet — add your first one below.
+        </p>
       )}
 
       <h3 className="mt-5 text-sm font-semibold">Add an entry</h3>
@@ -289,7 +310,11 @@ function PerformanceSection({
         </label>
         <label className="text-sm font-medium">
           Platform
-          <select className={`${inputCls} mt-1`} value={platformId} onChange={(e) => setPlatformId(e.target.value)}>
+          <select
+            className={`${inputCls} mt-1`}
+            value={platformId}
+            onChange={(e) => setPlatformId(e.target.value)}
+          >
             <option value="">Choose…</option>
             {(selectedPost?.platformIds ?? ws.platformIds).map((pid) => (
               <option key={pid} value={pid}>
@@ -300,35 +325,74 @@ function PerformanceSection({
         </label>
         <label className="text-sm font-medium">
           Date
-          <input type="date" className={`${inputCls} mt-1`} value={date} onChange={(e) => setDate(e.target.value)} />
+          <input
+            type="date"
+            className={`${inputCls} mt-1`}
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+          />
         </label>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
-        {(['reach', 'impressions', 'likes', 'comments', 'shares', 'saves', 'clicks', 'followersGained', 'videoViews', 'conversions'] as const).map(
-          (key) => (
-            <label key={key} className="text-sm font-medium capitalize">
-              {key.replace(/([A-Z])/g, ' $1')}
-              <input
-                type="number"
-                min={0}
-                className={`${inputCls} mt-1`}
-                value={metrics[key] ?? ''}
-                onChange={(e) => setMetrics((prev) => ({ ...prev, [key]: e.target.value }))}
-              />
-            </label>
-          ),
-        )}
+        {(
+          [
+            'reach',
+            'impressions',
+            'likes',
+            'comments',
+            'shares',
+            'saves',
+            'clicks',
+            'followersGained',
+            'videoViews',
+            'conversions',
+          ] as const
+        ).map((key) => (
+          <label key={key} className="text-sm font-medium capitalize">
+            {key.replace(/([A-Z])/g, ' $1')}
+            <input
+              type="number"
+              min={0}
+              className={`${inputCls} mt-1`}
+              value={metrics[key] ?? ''}
+              onChange={(e) => setMetrics((prev) => ({ ...prev, [key]: e.target.value }))}
+            />
+          </label>
+        ))}
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" disabled={!postId || !platformId} className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50" onClick={() => void saveEntry()}>
+        <button
+          type="button"
+          disabled={!postId || !platformId}
+          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50"
+          onClick={() => void saveEntry()}
+        >
           Save entry
         </button>
-        <button type="button" className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent" onClick={() => fileRef.current?.click()}>
+        <button
+          type="button"
+          className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
+          onClick={() => fileRef.current?.click()}
+        >
           Import performance CSV
         </button>
-        <input ref={fileRef} type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void onPerfFile(f); e.target.value = ''; }} />
+        <input
+          ref={fileRef}
+          type="file"
+          accept=".csv,text/csv"
+          className="hidden"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) void onPerfFile(f);
+            e.target.value = '';
+          }}
+        />
         {entries.length > 0 && (
-          <button type="button" className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent" onClick={exportPerformanceCsv}>
+          <button
+            type="button"
+            className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
+            onClick={exportPerformanceCsv}
+          >
             Export performance CSV
           </button>
         )}
@@ -336,29 +400,43 @@ function PerformanceSection({
       {perfPreview && (
         <div className="mt-3 rounded-lg bg-muted p-4 text-sm" role="status">
           <p>
-            Dry run: {perfPreview.entries.length} entries ready, {perfPreview.errors.length} rows skipped of{' '}
-            {perfPreview.totalRows}.
+            Dry run: {perfPreview.entries.length} entries ready, {perfPreview.errors.length} rows
+            skipped of {perfPreview.totalRows}.
           </p>
           {perfPreview.errors.slice(0, 5).map((e) => (
-            <p key={e.row} className="text-muted-foreground">Row {e.row}: {e.message}</p>
+            <p key={e.row} className="text-muted-foreground">
+              Row {e.row}: {e.message}
+            </p>
           ))}
-          <button type="button" className="mt-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" onClick={() => void applyPerfImport()}>
+          <button
+            type="button"
+            className="mt-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+            onClick={() => void applyPerfImport()}
+          >
             Import {perfPreview.entries.length} entries
           </button>
         </div>
       )}
       {entries.length > 0 && (
         <details className="mt-4">
-          <summary className="cursor-pointer text-sm font-medium">All entries ({entries.length})</summary>
+          <summary className="cursor-pointer text-sm font-medium">
+            All entries ({entries.length})
+          </summary>
           <ul className="mt-2 space-y-1 text-sm">
             {entries.map((e) => (
               <li key={e.id} className="flex items-center justify-between gap-2">
                 <span>
                   {posts.find((p) => p.id === e.postId)?.title || '(deleted post)'} ·{' '}
                   {getPlatform(e.platformId)?.name ?? e.platformId} · {e.date} ·{' '}
-                  {Object.entries(e.metrics).map(([k, v]) => `${k} ${v}`).join(', ')}
+                  {Object.entries(e.metrics)
+                    .map(([k, v]) => `${k} ${v}`)
+                    .join(', ')}
                 </span>
-                <button type="button" className="text-xs text-destructive" onClick={() => void store.remove('performance', e.id)}>
+                <button
+                  type="button"
+                  className="text-xs text-destructive"
+                  onClick={() => void store.remove('performance', e.id)}
+                >
                   Delete
                 </button>
               </li>
@@ -397,7 +475,9 @@ function ExportsSection({ posts }: { posts: Post[] }) {
     let y = 84;
     doc.text(`Generated ${stamp} · ${posts.length} posts · Times shown in ${ws.timezone}`, 40, y);
     y += 22;
-    const sorted = [...posts].sort((a, b2) => (a.scheduledAt ?? '9999') < (b2.scheduledAt ?? '9999') ? -1 : 1);
+    const sorted = [...posts].sort((a, b2) =>
+      (a.scheduledAt ?? '9999') < (b2.scheduledAt ?? '9999') ? -1 : 1
+    );
     for (const p of sorted) {
       if (y > 780) {
         doc.addPage();
@@ -410,7 +490,11 @@ function ExportsSection({ posts }: { posts: Post[] }) {
       doc.text(`${when} — ${(p.title || 'Untitled').slice(0, 70)}`, 40, y);
       doc.setFontSize(9);
       doc.setTextColor(90, 90, 90);
-      doc.text(`${p.status} · ${p.platformIds.map((id) => getPlatform(id)?.name ?? id).join(', ')}`, 40, y + 12);
+      doc.text(
+        `${p.status} · ${p.platformIds.map((id) => getPlatform(id)?.name ?? id).join(', ')}`,
+        40,
+        y + 12
+      );
       doc.setTextColor(20, 20, 20);
       y += 30;
     }
@@ -451,50 +535,83 @@ function ExportsSection({ posts }: { posts: Post[] }) {
         calendars.
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent" onClick={() => downloadText(`posts-${stamp}.csv`, postsToCsv(posts, nameOf), 'text/csv')}>
+        <button
+          type="button"
+          className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
+          onClick={() => downloadText(`posts-${stamp}.csv`, postsToCsv(posts, nameOf), 'text/csv')}
+        >
           CSV
         </button>
         <button
           type="button"
           className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
-          onClick={() => void postsToXlsxBlob(posts, nameOf).then((blob) => downloadBlob(`posts-${stamp}.xlsx`, blob))}
+          onClick={() =>
+            void postsToXlsxBlob(posts, nameOf).then((blob) =>
+              downloadBlob(`posts-${stamp}.xlsx`, blob)
+            )
+          }
         >
           XLSX
         </button>
         <button
           type="button"
           className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
-          onClick={() => downloadText(`posts-${stamp}.json`, JSON.stringify(posts, null, 2), 'application/json')}
+          onClick={() =>
+            downloadText(`posts-${stamp}.json`, JSON.stringify(posts, null, 2), 'application/json')
+          }
         >
           JSON
         </button>
         <button
           type="button"
           className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
-          onClick={() => downloadText(`calendar-${stamp}.ics`, postsToIcs(posts, ws.brand.brandName || ws.name), 'text/calendar')}
+          onClick={() =>
+            downloadText(
+              `calendar-${stamp}.ics`,
+              postsToIcs(posts, ws.brand.brandName || ws.name),
+              'text/calendar'
+            )
+          }
         >
           ICS (calendar)
         </button>
-        <button type="button" className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent" onClick={exportPdf}>
+        <button
+          type="button"
+          className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
+          onClick={exportPdf}
+        >
           PDF report (A4)
         </button>
       </div>
       <div className="mt-4 flex flex-wrap items-end gap-3">
         <label className="text-sm font-medium">
           Month sheet
-          <input type="month" className={`${inputCls} mt-1 w-44`} value={month} onChange={(e) => setMonth(e.target.value)} />
+          <input
+            type="month"
+            className={`${inputCls} mt-1 w-44`}
+            value={month}
+            onChange={(e) => setMonth(e.target.value)}
+          />
         </label>
         <button
           type="button"
           className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
           onClick={() => {
             const [y, m] = month.split('-').map(Number);
-            downloadText(`calendar-${month}.svg`, monthSheetSvg(y, m, ws.weekStart, posts, ws.brand, ws.timezone), 'image/svg+xml');
+            downloadText(
+              `calendar-${month}.svg`,
+              monthSheetSvg(y, m, ws.weekStart, posts, ws.brand, ws.timezone),
+              'image/svg+xml'
+            );
           }}
         >
           SVG month sheet
         </button>
-        <button type="button" className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent" onClick={exportPng}>
+        <button
+          type="button"
+          className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
+          onClick={exportPng}
+        >
           PNG month sheet
         </button>
       </div>
@@ -522,7 +639,9 @@ function ImportSection() {
     setRows(data);
     setMapping(detectMapping(head));
     setPreview(null);
-    setMessage(`Loaded ${data.length} rows. Check the column mapping, then run the dry-run preview.`);
+    setMessage(
+      `Loaded ${data.length} rows. Check the column mapping, then run the dry-run preview.`
+    );
   };
 
   const runPreview = () => {
@@ -533,7 +652,7 @@ function ImportSection() {
         timezone: ws.timezone,
         existing: store.data.posts.filter((p) => p.workspaceId === ws.id),
         defaultPlatformIds: ws.platformIds,
-      }),
+      })
     );
   };
 
@@ -541,7 +660,9 @@ function ImportSection() {
     if (!preview) return;
     for (const p of preview.posts) await store.savePost(p, 'CSV import');
     setLastImportIds(preview.posts.map((p) => p.id));
-    setMessage(`Imported ${preview.posts.length} posts. You can undo this import below — it deletes exactly those posts.`);
+    setMessage(
+      `Imported ${preview.posts.length} posts. You can undo this import below — it deletes exactly those posts.`
+    );
     setPreview(null);
   };
 
@@ -551,7 +672,17 @@ function ImportSection() {
     setLastImportIds([]);
   };
 
-  const FIELDS: PostField[] = ['title', 'caption', 'date', 'time', 'platforms', 'status', 'contentType', 'tags', 'ignore'];
+  const FIELDS: PostField[] = [
+    'title',
+    'caption',
+    'date',
+    'time',
+    'platforms',
+    'status',
+    'contentType',
+    'tags',
+    'ignore',
+  ];
 
   return (
     <section aria-labelledby="import-h" className="rounded-xl border border-border bg-card p-5">
@@ -563,10 +694,24 @@ function ImportSection() {
         timezone ({ws.timezone}). Nothing is saved until you review the dry run and confirm.
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" onClick={() => fileRef.current?.click()}>
+        <button
+          type="button"
+          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          onClick={() => fileRef.current?.click()}
+        >
           Choose CSV file
         </button>
-        <input ref={fileRef} type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void onFile(f); e.target.value = ''; }} />
+        <input
+          ref={fileRef}
+          type="file"
+          accept=".csv,text/csv"
+          className="hidden"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) void onFile(f);
+            e.target.value = '';
+          }}
+        />
         <button
           type="button"
           className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
@@ -574,14 +719,18 @@ function ImportSection() {
             downloadText(
               'posts-import-template.csv',
               'title,caption,date,time,platforms,status,tags\r\nProduct launch,Our new product is live,2026-12-01,10:30,Instagram;LinkedIn,scheduled,launch\r\n',
-              'text/csv',
+              'text/csv'
             )
           }
         >
           Download template
         </button>
       </div>
-      {message && <p className="mt-2 text-sm" role="status">{message}</p>}
+      {message && (
+        <p className="mt-2 text-sm" role="status">
+          {message}
+        </p>
+      )}
       {headers.length > 0 && (
         <div className="mt-4">
           <h3 className="text-sm font-semibold">Column mapping</h3>
@@ -592,7 +741,9 @@ function ImportSection() {
                 <select
                   className={`${inputCls} mt-1`}
                   value={mapping[h] ?? 'ignore'}
-                  onChange={(e) => setMapping((prev) => ({ ...prev, [h]: e.target.value as PostField }))}
+                  onChange={(e) =>
+                    setMapping((prev) => ({ ...prev, [h]: e.target.value as PostField }))
+                  }
                 >
                   {FIELDS.map((f) => (
                     <option key={f} value={f}>
@@ -603,7 +754,11 @@ function ImportSection() {
               </label>
             ))}
           </div>
-          <button type="button" className="mt-3 rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent" onClick={runPreview}>
+          <button
+            type="button"
+            className="mt-3 rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
+            onClick={runPreview}
+          >
             Run dry-run preview
           </button>
         </div>
@@ -611,27 +766,45 @@ function ImportSection() {
       {preview && (
         <div className="mt-4 rounded-lg bg-muted p-4 text-sm" role="status">
           <p>
-            Dry run of {preview.totalRows} rows: <strong>{preview.posts.length} ready to import</strong>,{' '}
-            {preview.duplicates.length} duplicates skipped, {preview.errors.length} rows with problems.
+            Dry run of {preview.totalRows} rows:{' '}
+            <strong>{preview.posts.length} ready to import</strong>, {preview.duplicates.length}{' '}
+            duplicates skipped, {preview.errors.length} rows with problems.
           </p>
           {preview.duplicates.slice(0, 5).map((d) => (
-            <p key={d.row} className="text-muted-foreground">Row {d.row}: duplicate of an existing post (“{d.title}”) — skipped.</p>
+            <p key={d.row} className="text-muted-foreground">
+              Row {d.row}: duplicate of an existing post (“{d.title}”) — skipped.
+            </p>
           ))}
           {preview.errors.slice(0, 5).map((e) => (
-            <p key={e.row} className="text-muted-foreground">Row {e.row}: {e.message}</p>
+            <p key={e.row} className="text-muted-foreground">
+              Row {e.row}: {e.message}
+            </p>
           ))}
           <div className="mt-3 flex gap-2">
-            <button type="button" disabled={preview.posts.length === 0} className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50" onClick={() => void applyImport()}>
+            <button
+              type="button"
+              disabled={preview.posts.length === 0}
+              className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50"
+              onClick={() => void applyImport()}
+            >
               Import {preview.posts.length} posts
             </button>
-            <button type="button" className="rounded-md border border-input px-4 py-2 text-sm font-medium" onClick={() => setPreview(null)}>
+            <button
+              type="button"
+              className="rounded-md border border-input px-4 py-2 text-sm font-medium"
+              onClick={() => setPreview(null)}
+            >
               Discard
             </button>
           </div>
         </div>
       )}
       {lastImportIds.length > 0 && (
-        <button type="button" className="mt-3 rounded-md border border-input px-4 py-2 text-sm font-medium text-destructive hover:bg-accent" onClick={() => void undoImport()}>
+        <button
+          type="button"
+          className="mt-3 rounded-md border border-input px-4 py-2 text-sm font-medium text-destructive hover:bg-accent"
+          onClick={() => void undoImport()}
+        >
           Undo last import ({lastImportIds.length} posts)
         </button>
       )}

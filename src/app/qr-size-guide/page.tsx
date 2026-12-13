@@ -119,7 +119,6 @@ export default function SizeGuideHubPage() {
       </section>
 
       <AdSlot id="qr-size-guide-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

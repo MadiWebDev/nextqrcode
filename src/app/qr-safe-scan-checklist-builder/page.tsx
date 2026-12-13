@@ -295,7 +295,6 @@ export default function QRSafeScanChecklistBuilderPage() {
       </section>
 
       <AdSlot id="qr-safe-scan-checklist-builder-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

@@ -285,7 +285,6 @@ export default function QRReadabilityScoreCalculatorPage() {
       </section>
 
       <AdSlot id="qr-readability-score-calculator-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

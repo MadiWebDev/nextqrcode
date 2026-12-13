@@ -349,7 +349,6 @@ export default function QRPayloadLinterPage() {
       </section>
 
       <AdSlot id="qr-payload-linter-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

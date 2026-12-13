@@ -376,7 +376,6 @@ export default function Page() {
       </section>
 
       <AdSlot id="qr-roll-label-planner-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

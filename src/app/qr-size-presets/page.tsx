@@ -291,7 +291,6 @@ export default function QrSizePresetsPage() {
       </section>
 
       <AdSlot id="qr-size-presets-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

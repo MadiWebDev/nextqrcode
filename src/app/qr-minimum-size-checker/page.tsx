@@ -328,7 +328,6 @@ export default function QRMinimumSizeCheckerPage() {
       </section>
 
       <AdSlot id="qr-minimum-size-checker-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

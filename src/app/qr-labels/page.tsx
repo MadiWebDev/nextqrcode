@@ -59,7 +59,6 @@ export default function QrLabelsIndexPage() {
       </div>
 
       <AdSlot id="qr-labels-bottom" format="horizontal-banner" />
-
     </div>
   );
 }
