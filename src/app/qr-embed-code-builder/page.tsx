@@ -1,5 +1,4 @@
 'use client';
-import Image from 'next/image';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -42,7 +41,7 @@ export default function QrEmbedCodeBuilderPage() {
   const [wrapLink, setWrapLink] = useState(true);
   const [format, setFormat] = useState<'img' | 'iframe' | 'figure'>('img');
   const [copied, setCopied] = useState('');
-  const imgTag = `<Image src="${imgUrl}" alt="${alt.replace(/"/g, '&quot;')}" width="${width}"${lazy ? ' loading="lazy"' : ''} style="max-width:100%;height:auto;"  height={500} />`;
+  const imgTag = `<img src="${imgUrl}" alt="${alt.replace(/"/g, '&quot;')}" width="${width}"${lazy ? ' loading="lazy"' : ''} style="max-width:100%;height:auto;" />`;
   const snippet =
     format === 'img'
       ? wrapLink

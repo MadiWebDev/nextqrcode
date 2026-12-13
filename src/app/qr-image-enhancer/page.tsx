@@ -1,5 +1,4 @@
 'use client';
-import Image from 'next/image';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -47,7 +46,7 @@ export default function QrImageEnhancerPage() {
   }
   function loadImage(src: string): Promise<HTMLImageElement> {
     return new Promise((resolve, reject) => {
-      const img = new window.Image();
+      const img = new Image();
       img.onload = () => resolve(img);
       img.onerror = () => reject(new Error('Could not load image'));
       img.src = src;
@@ -291,24 +290,12 @@ export default function QrImageEnhancerPage() {
           </p>
           <div className="grid grid-cols-2 gap-3">
             {src ? (
-              <Image
-                src={src}
-                alt="Original QR photo"
-                className="w-full rounded border"
-                width={500}
-                height={500}
-              />
+              <img src={src} alt="Original QR photo" className="w-full rounded border" />
             ) : (
               <p className="text-sm text-muted-foreground">Original will appear here.</p>
             )}
             {result ? (
-              <Image
-                src={result}
-                alt="Enhanced QR photo"
-                className="w-full rounded border"
-                width={500}
-                height={500}
-              />
+              <img src={result} alt="Enhanced QR photo" className="w-full rounded border" />
             ) : (
               <p className="text-sm text-muted-foreground">Enhanced result will appear here.</p>
             )}

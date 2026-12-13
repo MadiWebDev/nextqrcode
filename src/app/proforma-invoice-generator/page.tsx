@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
@@ -653,13 +652,8 @@ export default function ProformaInvoiceGeneratorPage() {
               ) : null}
               {effectiveQrDataUrl ? (
                 <div className="flex items-center gap-4">
-                  <Image
-                    src={effectiveQrDataUrl}
-                    alt="Payment QR code"
-                    className="w-28 h-28"
-                    width={500}
-                    height={500}
-                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={effectiveQrDataUrl} alt="Payment QR code" className="w-28 h-28" />
                   <div className="text-sm">
                     <p className="font-semibold">Scan to pay the advance</p>
                     <p className="text-slate-600 break-all">{paymentText}</p>

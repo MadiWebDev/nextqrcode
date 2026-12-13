@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getAllPaymentSchemes } from '@/data/payments';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
-import { CreditCard, Building2, ArrowRight, Coins } from 'lucide-react';
+import { CreditCard, Building2, ArrowRight, ShieldCheck, Coins } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Payment QR Code Scheme Library — ISO 20022 & EMVCo Specs',

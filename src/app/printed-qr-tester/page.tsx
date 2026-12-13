@@ -1,12 +1,23 @@
 'use client';
 
-import Image from 'next/image';
 import React, { useState, useRef } from 'react';
 import jsQR from 'jsqr';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
 import { Card } from '@/components/ui/card';
-import { Camera, Upload, CheckCircle2, XCircle, FileCheck } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import {
+  Camera,
+  Upload,
+  CheckCircle2,
+  AlertTriangle,
+  XCircle,
+  Eye,
+  Sliders,
+  Sparkles,
+  RefreshCw,
+  FileCheck,
+} from 'lucide-react';
 
 import { JsonLd } from '@/lib/seo/jsonld';
 interface PrintAuditResult {
@@ -21,11 +32,13 @@ interface PrintAuditResult {
 
 export default function PrintedQRTesterPage() {
   const [imageSrc, setImageSrc] = useState<string | null>(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [audit, setAudit] = useState<PrintAuditResult | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const analyzeImage = (dataUrl: string) => {
-    const img = new window.Image();
+    setIsAnalyzing(true);
+    const img = new Image();
     img.onload = () => {
       const canvas = document.createElement('canvas');
       canvas.width = img.width;
@@ -140,6 +153,7 @@ export default function PrintedQRTesterPage() {
         decodedData: qrResult?.data,
         recommendations,
       });
+      setIsAnalyzing(false);
     };
     img.src = dataUrl;
   };
@@ -233,13 +247,7 @@ export default function PrintedQRTesterPage() {
                   Uploaded Sample:
                 </div>
                 <div className="rounded-xl overflow-hidden border border-border/70 max-h-72 flex items-center justify-center bg-black/5 dark:bg-white/5">
-                  <Image
-                    src={imageSrc}
-                    alt="Printed QR Sample"
-                    className="max-h-72 object-contain"
-                    width={500}
-                    height={500}
-                  />
+                  <img src={imageSrc} alt="Printed QR Sample" className="max-h-72 object-contain" />
                 </div>
               </div>
             )}

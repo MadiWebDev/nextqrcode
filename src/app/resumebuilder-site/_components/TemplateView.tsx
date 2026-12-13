@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useMemo } from 'react';
 import type { ResumeDoc, RichText } from '../_lib/schema';
 import type { Block, TemplateDef } from '../_lib/templates/types';
@@ -104,7 +103,8 @@ function HeaderBlock({
     .toUpperCase();
   const photo =
     payload.showPhoto && photoUrl ? (
-      <Image
+      // eslint-disable-next-line @next/next/no-img-element -- local object URL of the user's own photo
+      <img
         src={photoUrl}
         alt="Profile"
         style={{
@@ -118,18 +118,15 @@ function HeaderBlock({
               ? 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)'
               : undefined,
         }}
-        width={500}
-        height={500}
       />
     ) : null;
   const qr =
     payload.qrEnabled && qrUrl ? (
-      <Image
+      // eslint-disable-next-line @next/next/no-img-element -- locally generated QR data URL
+      <img
         src={qrUrl}
         alt="QR code"
         style={{ width: doc.qr.sizeMm * 3.78, height: doc.qr.sizeMm * 3.78 }}
-        width={500}
-        height={500}
       />
     ) : null;
   const nameEl = (
@@ -694,13 +691,11 @@ export function TemplateView(props: {
             props.qrUrl &&
             pageIdx === pageCount - 1 ? (
               <div style={{ marginTop: 16, display: 'flex', alignItems: 'center', gap: 10 }}>
-                {}
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element -- locally generated QR data URL */}
+                <img
                   src={props.qrUrl}
                   alt="QR code"
                   style={{ width: doc.qr.sizeMm * 3.78, height: doc.qr.sizeMm * 3.78 }}
-                  width={500}
-                  height={500}
                 />
                 {doc.qr.label ? (
                   <span style={{ fontSize: t.baseSize - 1.5, color: t.muted }}>{doc.qr.label}</span>

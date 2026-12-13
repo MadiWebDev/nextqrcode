@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import QRCode from 'qrcode';
 import jsQR from 'jsqr';
@@ -93,7 +92,7 @@ export default function QRSplitterScannerPage() {
     Array.from(files).forEach((file) => {
       const reader = new FileReader();
       reader.onload = (event) => {
-        const img = new window.Image();
+        const img = new Image();
         img.onload = () => {
           const canvas = document.createElement('canvas');
           canvas.width = img.width;
@@ -278,12 +277,10 @@ export default function QRSplitterScannerPage() {
               {chunkQRDataUrls[activeChunkIndex] ? (
                 <div className="flex flex-col items-center">
                   <div className="p-4 bg-white rounded-2xl border border-border shadow-xs">
-                    <Image
+                    <img
                       src={chunkQRDataUrls[activeChunkIndex]}
                       alt={`Part ${activeChunkIndex + 1}`}
                       className="w-56 h-56"
-                      width={500}
-                      height={500}
                     />
                   </div>
                   <div className="mt-3 text-xs font-mono text-muted-foreground truncate max-w-xs">

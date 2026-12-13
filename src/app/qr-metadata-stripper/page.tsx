@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import React, { useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -165,12 +164,10 @@ export default function QRMetadataStripperPage() {
           {info ? (
             <Card className="p-6 space-y-4">
               <h2 className="text-lg font-bold">Stripped copy</h2>
-              <Image
+              <img
                 src={info.dataUrl}
                 alt="Stripped QR image preview"
                 className="max-w-full max-h-64 mx-auto rounded-lg border"
-                width={500}
-                height={500}
               />
               <table className="w-full text-xs">
                 <tbody>

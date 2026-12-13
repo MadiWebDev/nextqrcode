@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
@@ -20,8 +19,8 @@ export function ResumeHeader() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center gap-4">
           <Link href="/" className="flex shrink-0 items-center gap-3">
-            {}
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element -- SVG brand mark served from /public */}
+            <img
               src="/resumebuilder-logo.svg"
               alt=""
               width={40}

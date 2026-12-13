@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
@@ -17,6 +18,7 @@ export default function QRBillboardSizeCalculatorPage() {
   const motionFactor = 1 + speed / 100;
   const recommendedM = baseWidthM * motionFactor;
   const recommendedCm = recommendedM * 100;
+  const scanWindowS = speed > 0 ? distance / (speed / 3.6) : dwell;
   const enoughTime = dwell >= 3;
 
   const faqs = [

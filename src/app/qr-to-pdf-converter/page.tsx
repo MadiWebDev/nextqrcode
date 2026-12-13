@@ -1,5 +1,4 @@
 'use client';
-import Image from 'next/image';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -48,7 +47,7 @@ export default function QrToPdfConverterPage() {
   }
   function loadImage(src: string): Promise<HTMLImageElement> {
     return new Promise((resolve, reject) => {
-      const img = new window.Image();
+      const img = new Image();
       img.onload = () => resolve(img);
       img.onerror = () => reject(new Error('Could not load image'));
       img.src = src;
@@ -259,12 +258,10 @@ export default function QrToPdfConverterPage() {
         <Card className="p-6">
           <p className="text-xs font-semibold uppercase text-muted-foreground mb-3">Preview</p>
           {mode === 'image' && imgSrc ? (
-            <Image
+            <img
               src={imgSrc}
               alt="Uploaded QR code"
               className="w-full max-w-xs mx-auto rounded border"
-              width={500}
-              height={500}
             />
           ) : mode === 'text' ? (
             <p className="text-sm text-muted-foreground">

@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import React, { useState, useEffect } from 'react';
 import QRCode from 'qrcode';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -287,13 +286,7 @@ export default function QRStickerSheetPrinterPage() {
                         {labelTitle}
                       </span>
                     )}
-                    <Image
-                      src={url}
-                      alt={`Label ${idx + 1}`}
-                      className="w-16 h-16 my-1"
-                      width={500}
-                      height={500}
-                    />
+                    <img src={url} alt={`Label ${idx + 1}`} className="w-16 h-16 my-1" />
                     <span className="text-[8px] font-mono text-slate-600 truncate max-w-[90px]">
                       {mode === 'single'
                         ? basePayload.replace(/^https?:\/\//, '')

@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -44,8 +44,7 @@ export default function QrBatchRenamerPage() {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   }
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  function _loadImage(src: string): Promise<HTMLImageElement> {
+  function loadImage(src: string): Promise<HTMLImageElement> {
     return new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => resolve(img);
@@ -53,8 +52,7 @@ export default function QrBatchRenamerPage() {
       img.src = src;
     });
   }
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  function _fileToDataUrl(file: File): Promise<string> {
+  function fileToDataUrl(file: File): Promise<string> {
     return new Promise((resolve, reject) => {
       const r = new FileReader();
       r.onload = () => resolve(String(r.result));
@@ -81,8 +79,7 @@ export default function QrBatchRenamerPage() {
     });
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   }
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  function _contrastRatio(a: string, b: string): number {
+  function contrastRatio(a: string, b: string): number {
     const l1 = luminance(a);
     const l2 = luminance(b);
     const hi = Math.max(l1, l2);
