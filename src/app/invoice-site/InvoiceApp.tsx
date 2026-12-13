@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   ArrowDown,
@@ -2936,12 +2935,11 @@ function ShareInvoicePanel({
         <div className="p-5 space-y-4">
           <div className="flex justify-center">
             {qrDataUrl ? (
-              <Image
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
                 src={qrDataUrl}
                 alt={`QR code to view invoice ${inv.number} online`}
                 className="w-52 h-52 rounded-lg border border-slate-200"
-                width={500}
-                height={500}
               />
             ) : qrFailed ? (
               <p className="text-sm text-muted-foreground py-8 text-center max-w-60">
@@ -3184,12 +3182,11 @@ export function InvoicePreview({
   const stampText =
     eff === 'paid' ? 'Paid' : eff === 'overdue' ? 'Overdue' : eff === 'draft' ? 'Draft' : null;
   const logoImg = settings.showLogo && profile.logoDataUrl && (
-    <Image
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
       src={profile.logoDataUrl}
       alt="Business logo"
       className="max-h-14 max-w-32 object-contain"
-      width={500}
-      height={500}
     />
   );
   return (
@@ -3519,12 +3516,11 @@ export function InvoicePreview({
               {...regionTap('payment')}
               className={`flex items-start gap-3${flashCls('payment')}`}
             >
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={qrDataUrl}
                 alt="Payment QR code"
                 className="w-24 h-24 border border-slate-200 rounded"
-                width={500}
-                height={500}
               />
               <div className="text-xs text-slate-500 max-w-44">
                 <p className="font-semibold text-slate-700 text-sm">Scan to pay</p>
@@ -3552,12 +3548,11 @@ export function InvoicePreview({
               </p>
             )}
             {settings.showStamp && profile.stampDataUrl && (
-              <Image
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
                 src={profile.stampDataUrl}
                 alt="Business stamp or signature"
                 className="max-h-16 max-w-44 object-contain opacity-90 pt-1"
-                width={500}
-                height={500}
               />
             )}
           </div>
@@ -5022,12 +5017,11 @@ function SettingsView({
                 </label>
                 {profile.logoDataUrl && (
                   <>
-                    <Image
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
                       src={profile.logoDataUrl}
                       alt="Your business logo"
                       className="max-h-10 max-w-24 object-contain border border-border rounded bg-white p-1"
-                      width={500}
-                      height={500}
                     />
                     <Button
                       size="sm"
@@ -5054,12 +5048,11 @@ function SettingsView({
                 </label>
                 {profile.stampDataUrl && (
                   <>
-                    <Image
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
                       src={profile.stampDataUrl}
                       alt="Your business stamp or signature"
                       className="max-h-10 max-w-24 object-contain border border-border rounded bg-white p-1"
-                      width={500}
-                      height={500}
                     />
                     <Button
                       size="sm"

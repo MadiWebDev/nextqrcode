@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 /**
  * Blur / pixelate / redact regions: draw rectangles over the parts of an
  * image that must not be shared (faces, plates, addresses, screens), pick
@@ -172,13 +171,12 @@ export default function RedactTool() {
               role="application"
               aria-label="Redaction canvas: drag to draw a region, drag inside a region to move it"
             >
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={loaded.previewUrl}
                 alt="Image being redacted"
                 className="absolute inset-0 h-full w-full object-contain"
                 draggable={false}
-                width={500}
-                height={500}
               />
               {shown.map((r, i) => (
                 <div

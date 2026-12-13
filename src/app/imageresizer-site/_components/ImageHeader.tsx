@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Expand, Menu, X } from 'lucide-react';
@@ -33,14 +32,8 @@ export function ImageHeader() {
             className="flex items-center gap-3 shrink-0"
             aria-label="Image Resizer — home"
           >
-            {}
-            <Image
-              src="/imageresizer-logo.svg"
-              alt=""
-              width={40}
-              height={40}
-              className="w-10 h-10"
-            />
+            {/* eslint-disable-next-line @next/next/no-img-element -- SVG brand mark served from /public */}
+            <img src="/imageresizer-logo.svg" alt="" width={40} height={40} className="w-10 h-10" />
             <span className="leading-tight">
               <span className="block font-bold text-base sm:text-lg">Image Resizer</span>
               <span className="block text-[11px] text-muted-foreground">by Free QR Code Tools</span>

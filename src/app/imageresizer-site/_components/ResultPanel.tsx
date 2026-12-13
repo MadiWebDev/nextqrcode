@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { Download } from 'lucide-react';
 import { formatBytes, formatPercentChange } from '../_lib/format';
 import type { ResultImage } from './use-image-loader';
@@ -15,13 +14,11 @@ export function ResultPanel({
 }) {
   return (
     <div>
-      {}
-      <Image
+      {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
+      <img
         src={result.url}
         alt="Processed result preview"
         className="max-h-72 w-auto max-w-full rounded-lg border border-border object-contain"
-        width={500}
-        height={500}
       />
       <dl className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
         <div className="rounded-lg bg-muted/60 px-2 py-2">

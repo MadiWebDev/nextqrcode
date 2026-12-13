@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Menu, PenLine, X } from 'lucide-react';
@@ -25,8 +24,8 @@ export function InvoiceHeader() {
             className="flex items-center gap-3 shrink-0"
             aria-label="Invoice Generator — home"
           >
-            {}
-            <Image src="/invoice-logo.svg" alt="" width={40} height={40} className="w-10 h-10" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- SVG brand mark served from /public */}
+            <img src="/invoice-logo.svg" alt="" width={40} height={40} className="w-10 h-10" />
             <span className="leading-tight">
               <span className="block font-bold text-base sm:text-lg">Invoice Generator</span>
               <span className="block text-[11px] text-muted-foreground">by QR Studio</span>

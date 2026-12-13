@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Download, Link2, Unlink } from 'lucide-react';
 import { browserEnv } from '../_lib/engine/canvas-env';
@@ -245,13 +244,11 @@ export function ResizerTool() {
           <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
             <h3 className="font-semibold text-sm">Original</h3>
             <p className="mt-1 text-xs text-muted-foreground break-all">{loaded.name}</p>
-            {}
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
+            <img
               src={loaded.previewUrl}
               alt="Original image preview"
               className="mt-3 max-h-64 w-auto max-w-full rounded-lg border border-border object-contain"
-              width={500}
-              height={500}
             />
             <dl className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
               <div className="rounded-lg bg-muted/60 px-2 py-2">
@@ -420,13 +417,11 @@ export function ResizerTool() {
             <h3 className="font-semibold text-sm">Result</h3>
             {result ? (
               <>
-                {}
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
+                <img
                   src={result.url}
                   alt="Resized image preview"
                   className="mt-3 max-h-64 w-auto max-w-full rounded-lg border border-border object-contain"
-                  width={500}
-                  height={500}
                 />
                 <dl className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
                   <div className="rounded-lg bg-muted/60 px-2 py-2">

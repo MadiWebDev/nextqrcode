@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 /**
  * PDF → images: renders chosen pages of a PDF to JPG/PNG at a chosen DPI,
  * entirely on-device via pdf.js (loaded only when a PDF is dropped).
@@ -230,12 +229,11 @@ export default function PdfToImagesTool() {
             <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {pages.map((p) => (
                 <li key={p.page} className="rounded-lg border border-border p-2.5">
-                  <Image
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src={p.url}
                     alt={`Rendered page ${p.page}`}
                     className="block max-h-56 w-full rounded object-contain bg-slate-50"
-                    width={500}
-                    height={500}
                   />
                   <p className="mt-2 flex items-center text-xs text-muted-foreground">
                     Page {p.page} · {p.width}×{p.height} · {formatBytes(p.blob.size)}

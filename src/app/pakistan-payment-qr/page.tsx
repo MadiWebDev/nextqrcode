@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import React, { useState, useEffect } from 'react';
 import QRCode from 'qrcode';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -9,7 +8,17 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { CreditCard, Download, Copy, Check, AlertTriangle, Building } from 'lucide-react';
+import {
+  CreditCard,
+  Download,
+  Copy,
+  Check,
+  ShieldCheck,
+  AlertTriangle,
+  Building,
+  QrCode,
+  DollarSign,
+} from 'lucide-react';
 
 import { JsonLd } from '@/lib/seo/jsonld';
 type PaymentProvider = 'raast' | 'jazzcash' | 'easypaisa' | 'upi';
@@ -247,13 +256,7 @@ export default function RegionalPaymentQRPage() {
             {qrDataUrl && (
               <div className="flex flex-col items-center">
                 <div className="p-4 bg-white rounded-2xl border border-border shadow-xs">
-                  <Image
-                    src={qrDataUrl}
-                    alt="Payment QR"
-                    className="w-56 h-56"
-                    width={500}
-                    height={500}
-                  />
+                  <img src={qrDataUrl} alt="Payment QR" className="w-56 h-56" />
                 </div>
                 <div className="mt-3 text-xs font-semibold text-foreground">{merchantName}</div>
                 {amount && (

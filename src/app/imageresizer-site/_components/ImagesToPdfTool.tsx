@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 /**
  * Images → PDF: combine multiple images into one PDF with page size
  * (A4 / Letter / fit-to-image), orientation and margin controls, and
@@ -146,13 +145,8 @@ export default function ImagesToPdfTool() {
                 key={item.id}
                 className="flex items-center gap-3 rounded-xl border border-border bg-card p-2.5"
               >
-                <Image
-                  src={item.thumbUrl}
-                  alt=""
-                  className="h-12 w-12 rounded-lg object-cover"
-                  width={500}
-                  height={500}
-                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item.thumbUrl} alt="" className="h-12 w-12 rounded-lg object-cover" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium">{item.name}</span>
                   <span className="text-xs text-muted-foreground">

@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 /**
  * Passport / visa / ID photo maker: pick a country preset (official size,
  * background guidance, source + verification date shown), position the
@@ -284,7 +283,8 @@ export default function PassportTool() {
                 className="relative mx-auto mt-3 w-full max-w-72 overflow-hidden rounded-lg border border-border"
                 style={{ aspectRatio: `${target.width} / ${target.height}` }}
               >
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={loaded.previewUrl}
                   alt="Positioning preview"
                   className="absolute inset-0 h-full w-full object-cover"
@@ -292,8 +292,6 @@ export default function PassportTool() {
                     transform: `scale(${scale * 1.0}) translate(${-offsetX / 4}%, ${-offsetY / 4}%)`,
                     transformOrigin: 'center',
                   }}
-                  width={500}
-                  height={500}
                 />
                 <svg
                   viewBox="0 0 100 100"
@@ -383,12 +381,11 @@ export default function PassportTool() {
                     </a>{' '}
                     — {target.width}×{target.height}px at 300 DPI. This is the exact export:
                   </p>
-                  <Image
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src={downloadUrl.url}
                     alt="Rendered passport photo at exact size"
                     className="mx-auto mt-2 w-full max-w-72 rounded-lg border border-border"
-                    width={500}
-                    height={500}
                   />
                 </div>
               )}

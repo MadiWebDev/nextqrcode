@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 /**
  * OG / social card composer: 1200×630 (or X/LinkedIn variants) share cards
  * with a background image or colour, accent bar, wrapped title/subtitle
@@ -190,12 +189,11 @@ export default function OgCardTool() {
           )}
           {result ? (
             <>
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={result.url}
                 alt="Composed social card preview"
                 className="mt-3 block w-full rounded-lg border border-border"
-                width={500}
-                height={500}
               />
               <p className="mt-3 flex flex-wrap items-center gap-3 text-sm">
                 <span className="text-muted-foreground">
