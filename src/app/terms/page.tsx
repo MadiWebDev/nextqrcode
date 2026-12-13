@@ -66,9 +66,9 @@ export default function TermsPage() {
         <p className="text-muted-foreground leading-relaxed">
           By accessing or using QR Code Tools (freeqrcode.tools), you agree to be bound by these
           Terms of Service and our{' '}
-          <a href="/privacy" className="text-primary hover:underline">
+          <Link href="/privacy" className="text-primary hover:underline">
             Privacy Policy
-          </a>
+          </Link>
           . If you do not agree to these terms, please do not use the service. These terms apply to
           all visitors and users of the service. QR Code Tools is provided by codexengr, an
           independent developer.
@@ -209,9 +209,9 @@ export default function TermsPage() {
           </p>
           <p>
             See the{' '}
-            <a href="/disclaimer" className="text-primary hover:underline">
+            <Link href="/disclaimer" className="text-primary hover:underline">
               Disclaimer page
-            </a>{' '}
+            </Link>{' '}
             for additional specific limitations relating to Medical ID QR codes and payment QR
             codes.
           </p>
@@ -226,13 +226,13 @@ export default function TermsPage() {
           governed by Google&apos;s own terms and privacy policies. We do not endorse the content of
           third-party advertisements. Google&apos;s use of advertising cookies is subject to your
           cookie consent choice. See the{' '}
-          <a href="/privacy" className="text-primary hover:underline">
+          <Link href="/privacy" className="text-primary hover:underline">
             Privacy Policy
-          </a>{' '}
+          </Link>{' '}
           and{' '}
-          <a href="/cookie-policy" className="text-primary hover:underline">
+          <Link href="/cookie-policy" className="text-primary hover:underline">
             Cookie Policy
-          </a>{' '}
+          </Link>{' '}
           for details.
         </p>
       </section>

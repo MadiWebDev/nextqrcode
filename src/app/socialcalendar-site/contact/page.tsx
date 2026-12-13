@@ -18,7 +18,11 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Social Media Calendar',
   },
-  twitter: { card: 'summary_large_image', title: 'Contact — Social Media Calendar', description: DESCRIPTION },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact — Social Media Calendar',
+    description: DESCRIPTION,
+  },
   robots: { index: true, follow: true },
 };
 
@@ -36,8 +40,8 @@ export default function ContactPage() {
           <Link href="/#faq" className="text-primary underline underline-offset-2">
             FAQ on the home page
           </Link>{' '}
-          answers the most common questions instantly, including where your data lives (your
-          browser — which is why we can never recover it for you).
+          answers the most common questions instantly, including where your data lives (your browser
+          — which is why we can never recover it for you).
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">

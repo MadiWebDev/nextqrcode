@@ -18,7 +18,7 @@ export function pillarBalance(
   posts: Post[],
   pillars: Pillar[],
   fromIso?: string,
-  toIso?: string,
+  toIso?: string
 ): PillarBalance[] {
   const inWindow = posts.filter((p) => {
     if (!p.scheduledAt) return false;
@@ -68,7 +68,7 @@ export function detectGaps(
   pillars: Pillar[],
   campaigns: Campaign[],
   mediaAlt: Map<string, boolean>,
-  horizonDays = 14,
+  horizonDays = 14
 ): GapSuggestion[] {
   const out: GapSuggestion[] = [];
   const today = toDateStrInZone(workspace.timezone, new Date());
@@ -86,14 +86,15 @@ export function detectGaps(
         kind: 'platform-empty',
         platformId: pid,
         message: `No upcoming posts for this platform in the next ${horizonDays} days.`,
-        suggestion: 'Plan at least one post — open the calendar and quick-create on the next free day.',
+        suggestion:
+          'Plan at least one post — open the calendar and quick-create on the next free day.',
       });
     }
   }
 
   // Empty days.
   const busyDays = new Set(
-    upcoming.map((p) => toDateStrInZone(workspace.timezone, new Date(p.scheduledAt!))),
+    upcoming.map((p) => toDateStrInZone(workspace.timezone, new Date(p.scheduledAt!)))
   );
   const emptyDays: string[] = [];
   for (let d = today; d <= horizon; d = addDays(d, 1)) {
@@ -139,7 +140,8 @@ export function detectGaps(
         kind: 'campaign-incomplete',
         campaignId: c.id,
         message: `Campaign "${c.name}" has only ${campaignPosts.length} post${campaignPosts.length === 1 ? '' : 's'} linked.`,
-        suggestion: 'Link or create at least 3 posts so the campaign has a beginning, middle and end.',
+        suggestion:
+          'Link or create at least 3 posts so the campaign has a beginning, middle and end.',
       });
     }
   }
@@ -193,10 +195,7 @@ export interface EvergreenCandidate {
   suggestedDate: string;
 }
 
-export function evergreenSuggestions(
-  posts: Post[],
-  timezone: string,
-): EvergreenCandidate[] {
+export function evergreenSuggestions(posts: Post[], timezone: string): EvergreenCandidate[] {
   const today = toDateStrInZone(timezone, new Date());
   const out: EvergreenCandidate[] = [];
   for (const p of posts) {
@@ -224,25 +223,69 @@ export interface RepurposeTarget {
 
 const REPURPOSE_MAP: Record<string, RepurposeTarget[]> = {
   video: [
-    { platformId: 'youtube-shorts', contentType: 'short', note: 'Cut the strongest 30 seconds as a Short.' },
-    { platformId: 'tiktok', contentType: 'video', note: 'Reframe vertical with captions burned in.' },
-    { platformId: 'instagram', contentType: 'reel', note: 'Same cut, new hook in the first 2 seconds.' },
-    { platformId: 'linkedin', contentType: 'text', note: 'Turn the transcript\u2019s key point into a text post.' },
+    {
+      platformId: 'youtube-shorts',
+      contentType: 'short',
+      note: 'Cut the strongest 30 seconds as a Short.',
+    },
+    {
+      platformId: 'tiktok',
+      contentType: 'video',
+      note: 'Reframe vertical with captions burned in.',
+    },
+    {
+      platformId: 'instagram',
+      contentType: 'reel',
+      note: 'Same cut, new hook in the first 2 seconds.',
+    },
+    {
+      platformId: 'linkedin',
+      contentType: 'text',
+      note: 'Turn the transcript\u2019s key point into a text post.',
+    },
   ],
   image: [
-    { platformId: 'pinterest', contentType: 'image', note: 'Export a tall 2:3 version for Pinterest.' },
-    { platformId: 'facebook', contentType: 'image', note: 'Reuse with a community question in the caption.' },
-    { platformId: 'threads', contentType: 'text', note: 'Post the takeaway as text with the image attached.' },
+    {
+      platformId: 'pinterest',
+      contentType: 'image',
+      note: 'Export a tall 2:3 version for Pinterest.',
+    },
+    {
+      platformId: 'facebook',
+      contentType: 'image',
+      note: 'Reuse with a community question in the caption.',
+    },
+    {
+      platformId: 'threads',
+      contentType: 'text',
+      note: 'Post the takeaway as text with the image attached.',
+    },
   ],
   carousel: [
-    { platformId: 'linkedin', contentType: 'carousel', note: 'Export slides as a document carousel.' },
-    { platformId: 'tiktok', contentType: 'video', note: 'Narrate the slides as a slideshow video.' },
-    { platformId: 'instagram', contentType: 'story', note: 'Tease slide 1 as a Story linking to the post.' },
+    {
+      platformId: 'linkedin',
+      contentType: 'carousel',
+      note: 'Export slides as a document carousel.',
+    },
+    {
+      platformId: 'tiktok',
+      contentType: 'video',
+      note: 'Narrate the slides as a slideshow video.',
+    },
+    {
+      platformId: 'instagram',
+      contentType: 'story',
+      note: 'Tease slide 1 as a Story linking to the post.',
+    },
   ],
   text: [
     { platformId: 'x', contentType: 'text', note: 'Split into a short thread, one idea per post.' },
     { platformId: 'linkedin', contentType: 'text', note: 'Expand with a personal example.' },
-    { platformId: 'instagram', contentType: 'image', note: 'Design the key line as a quote graphic.' },
+    {
+      platformId: 'instagram',
+      contentType: 'image',
+      note: 'Design the key line as a quote graphic.',
+    },
   ],
 };
 
@@ -275,10 +318,7 @@ export interface ComputedBestTime {
  * (spec §17): average engagement per (platform, weekday, hour) with at
  * least 2 samples. Returns the best slot per platform.
  */
-export function computeBestTimes(
-  posts: Post[],
-  entries: PerformanceEntry[],
-): ComputedBestTime[] {
+export function computeBestTimes(posts: Post[], entries: PerformanceEntry[]): ComputedBestTime[] {
   const postById = new Map(posts.map((p) => [p.id, p]));
   const buckets = new Map<string, { total: number; samples: number }>();
   for (const e of entries) {

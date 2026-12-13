@@ -17,7 +17,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
-const THEMES: Record<string, { header: string, sub: string, label: string }> = {
+const THEMES: Record<string, { header: string; sub: string; label: string }> = {
   navy: { header: '#1e3a8a', sub: '#3b82f6', label: 'Navy & Sky' },
   emerald: { header: '#065f46', sub: '#10b981', label: 'Emerald' },
   maroon: { header: '#7f1d1d', sub: '#dc2626', label: 'Maroon' },
@@ -156,7 +156,9 @@ export default function StudentIdCardGeneratorPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-      <Breadcrumbs items={[{ label: 'Student ID Card Generator', href: '/student-id-card-generator' }]} />
+      <Breadcrumbs
+        items={[{ label: 'Student ID Card Generator', href: '/student-id-card-generator' }]}
+      />
 
       <header className="space-y-3">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight flex items-center gap-3">
@@ -263,7 +265,9 @@ export default function StudentIdCardGeneratorPage() {
               </SelectContent>
             </Select>
           </div>
-          {qrEnabled && qrPayload === 'custom' && field('qrcustom', 'Custom QR text', qrCustom, setQrCustom)}
+          {qrEnabled &&
+            qrPayload === 'custom' &&
+            field('qrcustom', 'Custom QR text', qrCustom, setQrCustom)}
         </div>
 
         <div className="overflow-x-auto">
@@ -286,55 +290,151 @@ export default function StudentIdCardGeneratorPage() {
             <rect x="0" y="0" width={CARD_W} height="118" fill={t.header} />
             <rect x="0" y="118" width={CARD_W} height="8" fill={t.sub} />
             {logo ? (
-              <image href={logo} x="28" y="24" width="66" height="66" clipPath="url(#studentLogoClip)" preserveAspectRatio="xMidYMid slice" />
+              <image
+                href={logo}
+                x="28"
+                y="24"
+                width="66"
+                height="66"
+                clipPath="url(#studentLogoClip)"
+                preserveAspectRatio="xMidYMid slice"
+              />
             ) : (
               <rect x="28" y="24" width="66" height="66" rx="10" fill="#ffffff" opacity="0.18" />
             )}
-            <text x="112" y="66" fontFamily="Arial, Helvetica, sans-serif" fontSize="31" fontWeight="bold" fill="#ffffff">
+            <text
+              x="112"
+              y="66"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="31"
+              fontWeight="bold"
+              fill="#ffffff"
+            >
               {school || 'School Name'}
             </text>
-            <text x="112" y="96" fontFamily="Arial, Helvetica, sans-serif" fontSize="17" letterSpacing="3" fill="#ffffff" opacity="0.85">
+            <text
+              x="112"
+              y="96"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="17"
+              letterSpacing="3"
+              fill="#ffffff"
+              opacity="0.85"
+            >
               STUDENT IDENTITY CARD
             </text>
             <rect x="40" y="150" width="200" height="252" rx="14" fill="#e5e7eb" />
             {photo ? (
-              <image href={photo} x="40" y="150" width="200" height="252" clipPath="url(#studentPhotoClip)" preserveAspectRatio="xMidYMid slice" />
+              <image
+                href={photo}
+                x="40"
+                y="150"
+                width="200"
+                height="252"
+                clipPath="url(#studentPhotoClip)"
+                preserveAspectRatio="xMidYMid slice"
+              />
             ) : (
-              <text x="140" y="285" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="19" fill="#6b7280">
+              <text
+                x="140"
+                y="285"
+                textAnchor="middle"
+                fontFamily="Arial, Helvetica, sans-serif"
+                fontSize="19"
+                fill="#6b7280"
+              >
                 PHOTO
               </text>
             )}
-            <text x="272" y="196" fontFamily="Arial, Helvetica, sans-serif" fontSize="37" fontWeight="bold" fill="#111827">
+            <text
+              x="272"
+              y="196"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="37"
+              fontWeight="bold"
+              fill="#111827"
+            >
               {name || 'Student Name'}
             </text>
-            <text x="272" y="240" fontFamily="Arial, Helvetica, sans-serif" fontSize="21" fill="#374151">
+            <text
+              x="272"
+              y="240"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="21"
+              fill="#374151"
+            >
               {grade}
             </text>
-            <text x="272" y="288" fontFamily="Arial, Helvetica, sans-serif" fontSize="19" fill="#4b5563">
+            <text
+              x="272"
+              y="288"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="19"
+              fill="#4b5563"
+            >
               {`Roll / Adm No:  ${roll}`}
             </text>
-            <text x="272" y="322" fontFamily="Arial, Helvetica, sans-serif" fontSize="19" fill="#4b5563">
+            <text
+              x="272"
+              y="322"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="19"
+              fill="#4b5563"
+            >
               {`Date of Birth:  ${dob}`}
             </text>
-            <text x="272" y="356" fontFamily="Arial, Helvetica, sans-serif" fontSize="19" fill="#4b5563">
+            <text
+              x="272"
+              y="356"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="19"
+              fill="#4b5563"
+            >
               {`Blood Group:  ${blood}`}
             </text>
-            <text x="272" y="390" fontFamily="Arial, Helvetica, sans-serif" fontSize="19" fill="#4b5563">
+            <text
+              x="272"
+              y="390"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="19"
+              fill="#4b5563"
+            >
               {`Phone:  ${phone}`}
             </text>
             {effectiveQrUrl && (
               <>
                 <image href={effectiveQrUrl} x="706" y="330" width="118" height="118" />
-                <text x="765" y="470" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="13" fill="#6b7280">
+                <text
+                  x="765"
+                  y="470"
+                  textAnchor="middle"
+                  fontFamily="Arial, Helvetica, sans-serif"
+                  fontSize="13"
+                  fill="#6b7280"
+                >
                   SCAN TO VERIFY
                 </text>
               </>
             )}
             <rect x="0" y="486" width={CARD_W} height="54" fill={t.header} />
-            <text x="32" y="520" fontFamily="Arial, Helvetica, sans-serif" fontSize="16" fill="#ffffff">
+            <text
+              x="32"
+              y="520"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="16"
+              fill="#ffffff"
+            >
               {address}
             </text>
-            <text x="824" y="520" textAnchor="end" fontFamily="Arial, Helvetica, sans-serif" fontSize="16" fontWeight="bold" fill="#ffffff">
+            <text
+              x="824"
+              y="520"
+              textAnchor="end"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="16"
+              fontWeight="bold"
+              fill="#ffffff"
+            >
               {`VALID THRU ${valid}`}
             </text>
           </svg>
@@ -364,10 +464,11 @@ export default function StudentIdCardGeneratorPage() {
             checked against it at the gate, on trips and at exam doors.
           </li>
           <li>
-            <strong className="text-foreground">Add a photo and, if you have one, the school logo.</strong>{' '}
+            <strong className="text-foreground">
+              Add a photo and, if you have one, the school logo.
+            </strong>{' '}
             Both are read straight from your computer into the preview. A plain-background,
-            head-and-shoulders photo works best; the portrait frame crops it to shape
-            automatically.
+            head-and-shoulders photo works best; the portrait frame crops it to shape automatically.
           </li>
           <li>
             <strong className="text-foreground">Choose a colour scheme and QR setting.</strong> Four
@@ -388,71 +489,88 @@ export default function StudentIdCardGeneratorPage() {
           A student ID card has one job: let a teacher, guard or bus driver confirm in seconds that
           the child in front of them is who they should be, and know who to call if something is
           wrong. That means a clear recent photo, the pupil&apos;s full name, class and a unique
-          roll or admission number are essential. Date of birth helps staff verify identity
-          verbally and matters for age-banded activities. Blood group is standard on school cards
-          across South Asia and the Middle East because it speeds up first response in an
-          emergency, though it should always be confirmed against medical records before any
-          treatment decision. A guardian or school office phone number is the most useful line on
-          the whole card when a child is lost, ill or travelling. What does not belong on the front
-          of a child&apos;s card: a full home address in large type (a short footer line is enough),
-          national ID numbers, or anything encoded in the QR code that you would not want a
-          stranger with a phone camera to read. If your school prints a back side, the back is the
-          right place for the full address, the school&apos;s lost-card instructions — &quot;if
-          found, please return to…&quot; — and an authorised signature strip.
+          roll or admission number are essential. Date of birth helps staff verify identity verbally
+          and matters for age-banded activities. Blood group is standard on school cards across
+          South Asia and the Middle East because it speeds up first response in an emergency, though
+          it should always be confirmed against medical records before any treatment decision. A
+          guardian or school office phone number is the most useful line on the whole card when a
+          child is lost, ill or travelling. What does not belong on the front of a child&apos;s
+          card: a full home address in large type (a short footer line is enough), national ID
+          numbers, or anything encoded in the QR code that you would not want a stranger with a
+          phone camera to read. If your school prints a back side, the back is the right place for
+          the full address, the school&apos;s lost-card instructions — &quot;if found, please return
+          to…&quot; — and an authorised signature strip.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold tracking-tight">Design and print specifications</h2>
         <p className="text-muted-foreground">
-          The card uses the CR80 format, 85.6 mm × 53.98 mm with 3.375 inch × 2.125 inch
-          dimensions, the same blank used for bank cards and most school ID systems worldwide, so
-          it fits standard lanyards, holders and card-printer trays. Professional card printing
-          runs at 300 DPI, which needs 1012 × 638 pixels at finished size; this generator exports
-          2568 × 1620 pixels, comfortably above that, so text and photos stay crisp. Leave a quiet
-          margin: keep faces at least 4 mm from any edge, because card printers and guillotines
-          wander by a millimetre or two. If you print on PVC, choose gloss lamination for outdoor
-          use and matte if cards will be photographed or scanned often, since glare defeats phone
-          cameras. For the QR code, print it at 12 mm or larger, keep it on a white quiet zone, and
-          test-scan the first printed card with an ordinary phone before printing a whole class
-          set — ink spread on uncoated card is the number one cause of unscannable school IDs. If
-          cards will be punched for lanyard clips, use the top-centre slot position and keep the
-          header text clear of it; a hole through the school name is a classic first-batch mistake.
+          The card uses the CR80 format, 85.6 mm × 53.98 mm with 3.375 inch × 2.125 inch dimensions,
+          the same blank used for bank cards and most school ID systems worldwide, so it fits
+          standard lanyards, holders and card-printer trays. Professional card printing runs at 300
+          DPI, which needs 1012 × 638 pixels at finished size; this generator exports 2568 × 1620
+          pixels, comfortably above that, so text and photos stay crisp. Leave a quiet margin: keep
+          faces at least 4 mm from any edge, because card printers and guillotines wander by a
+          millimetre or two. If you print on PVC, choose gloss lamination for outdoor use and matte
+          if cards will be photographed or scanned often, since glare defeats phone cameras. For the
+          QR code, print it at 12 mm or larger, keep it on a white quiet zone, and test-scan the
+          first printed card with an ordinary phone before printing a whole class set — ink spread
+          on uncoated card is the number one cause of unscannable school IDs. If cards will be
+          punched for lanyard clips, use the top-centre slot position and keep the header text clear
+          of it; a hole through the school name is a classic first-batch mistake.
         </p>
       </section>
 
       <AdSlot id="student-id-card-generator-in-content" format="in-article" />
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-tight">Where schools use cards like these</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          Where schools use cards like these
+        </h2>
         <p className="text-muted-foreground">
           The obvious use is the everyday school ID worn on a lanyard, but the same design serves
-          several other jobs. Exam entry cards for board-style tests, where invigilators match
-          face, name and roll number at the door. School trip and sports-day passes, printed on
-          card for a day and colour-coded by group using the header themes. Library and computer
-          lab cards where the QR or roll number doubles as the borrower ID. Bus and van passes,
-          where drivers need the guardian phone number more than anything else. Tuition centres,
-          academies and summer camps issuing short-life IDs for a single term. And replacement
-          cards: when a pupil loses theirs mid-year, the office can regenerate an identical card
-          from the register in two minutes instead of waiting for the annual print run.
+          several other jobs. Exam entry cards for board-style tests, where invigilators match face,
+          name and roll number at the door. School trip and sports-day passes, printed on card for a
+          day and colour-coded by group using the header themes. Library and computer lab cards
+          where the QR or roll number doubles as the borrower ID. Bus and van passes, where drivers
+          need the guardian phone number more than anything else. Tuition centres, academies and
+          summer camps issuing short-life IDs for a single term. And replacement cards: when a pupil
+          loses theirs mid-year, the office can regenerate an identical card from the register in
+          two minutes instead of waiting for the annual print run.
         </p>
         <h2 className="text-2xl font-semibold tracking-tight flex items-center gap-2">
           <ImagePlus className="w-6 h-6 text-primary" aria-hidden="true" />
           Tips for cards that survive the school year
         </h2>
         <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-          <li>Photograph pupils against the same plain wall, at the same distance, in the same week — a consistent set looks professional and makes face-checking faster.</li>
-          <li>Put the valid-through year in large type; expired cards get spotted instantly at the gate and reissue lists become trivial to build.</li>
-          <li>Never encode a child&apos;s home address or medical details in the QR code. Roll number only — the register holds the sensitive data, the card holds a key to it.</li>
-          <li>Print one test card and scan the QR code, check the colours against the uniform, and proofread the phone number before committing to a full class set.</li>
-          <li>Keep a spreadsheet mapping roll numbers to card issue dates, so a found card can be matched to its owner and lost cards can be invalidated in your records.</li>
+          <li>
+            Photograph pupils against the same plain wall, at the same distance, in the same week —
+            a consistent set looks professional and makes face-checking faster.
+          </li>
+          <li>
+            Put the valid-through year in large type; expired cards get spotted instantly at the
+            gate and reissue lists become trivial to build.
+          </li>
+          <li>
+            Never encode a child&apos;s home address or medical details in the QR code. Roll number
+            only — the register holds the sensitive data, the card holds a key to it.
+          </li>
+          <li>
+            Print one test card and scan the QR code, check the colours against the uniform, and
+            proofread the phone number before committing to a full class set.
+          </li>
+          <li>
+            Keep a spreadsheet mapping roll numbers to card issue dates, so a found card can be
+            matched to its owner and lost cards can be invalidated in your records.
+          </li>
         </ul>
         <p className="text-muted-foreground flex items-start gap-2">
-          <QrCode className="w-5 h-5 mt-0.5 shrink-0 text-primary" aria-hidden="true" />
-          A note on privacy: because this tool never transmits data, it is suitable for use under
-          school data-handling policies that prohibit uploading pupil photos to unknown websites.
-          The PNG files you download are ordinary images — store and share them with the same care
-          you give the school register.
+          <QrCode className="w-5 h-5 mt-0.5 shrink-0 text-primary" aria-hidden="true" />A note on
+          privacy: because this tool never transmits data, it is suitable for use under school
+          data-handling policies that prohibit uploading pupil photos to unknown websites. The PNG
+          files you download are ordinary images — store and share them with the same care you give
+          the school register.
         </p>
       </section>
 

@@ -75,7 +75,7 @@ export function zonedTimeToUtc(
   day: number,
   hour = 0,
   minute = 0,
-  second = 0,
+  second = 0
 ): Date {
   const target = Date.UTC(year, month - 1, day, hour, minute, second);
   let guess = target;
@@ -97,7 +97,7 @@ export function zonedTimeToUtc(
     solved.day,
     solved.hour,
     solved.minute,
-    solved.second,
+    solved.second
   );
   if (solvedWall < target) {
     guess += target - solvedWall;

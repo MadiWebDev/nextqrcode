@@ -129,7 +129,7 @@ export type TableName = (typeof TABLE_NAMES)[number];
 
 /** Tables whose rows belong to a workspace (carry a workspaceId field). */
 export const WORKSPACE_TABLES: TableName[] = TABLE_NAMES.filter(
-  (t) => t !== 'profiles' && t !== 'workspaces',
+  (t) => t !== 'profiles' && t !== 'workspaces'
 ) as TableName[];
 
 export function isBackupFile(value: unknown): value is BackupFile {
@@ -155,7 +155,7 @@ export function validateBackup(value: unknown): string[] {
   }
   if (value.schemaVersion > SCHEMA_VERSION) {
     problems.push(
-      `Backup schema version ${value.schemaVersion} is newer than this app supports (${SCHEMA_VERSION}). Update the app first.`,
+      `Backup schema version ${value.schemaVersion} is newer than this app supports (${SCHEMA_VERSION}). Update the app first.`
     );
   }
   for (const key of Object.keys(value.data)) {

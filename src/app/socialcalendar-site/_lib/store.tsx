@@ -92,9 +92,7 @@ const EMPTY_DATA: WorkspaceData = {
 /** Workspace-scoped tables mirrored into WorkspaceData (same key names).
  *  `kv` is deliberately not mirrored — small settings are read through
  *  the repository directly by the components that own them. */
-const DATA_TABLES = WORKSPACE_TABLES.filter(
-  (t) => t !== 'notificationSettings' && t !== 'kv',
-);
+const DATA_TABLES = WORKSPACE_TABLES.filter((t) => t !== 'notificationSettings' && t !== 'kv');
 
 interface UndoEntry {
   label: string;
@@ -205,7 +203,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       out.notificationSettings = ns ?? null;
       return out;
     },
-    [],
+    []
   );
 
   const reload = useCallback(async () => {
@@ -245,8 +243,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       if (!r.persistent) setSaveState('memory');
       let all = await r.all<Workspace>('workspaces');
       if (all.length === 0) {
-        const tz =
-          Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
         const ws: Workspace = {
           id: uid(),
           name: 'My workspace',
@@ -295,7 +292,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setUndoStack([]);
       setRedoStack([]);
     },
-    [repo, loadWorkspaceData],
+    [repo, loadWorkspaceData]
   );
 
   const applyLocal = useCallback((table: TableName, row: unknown, removing = false) => {
@@ -345,7 +342,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         throw new Error('Save failed');
       }
     },
-    [repo, markSaving, applyLocal],
+    [repo, markSaving, applyLocal]
   );
 
   const remove = useCallback(
@@ -371,7 +368,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         throw new Error('Delete failed');
       }
     },
-    [repo, markSaving, applyLocal, data],
+    [repo, markSaving, applyLocal, data]
   );
 
   const logActivity = useCallback(
@@ -388,7 +385,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       };
       await put('activity', entry);
     },
-    [put],
+    [put]
   );
 
   const savePost = useCallback(
@@ -409,7 +406,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setUndoStack((s) => [...s.slice(-49), { label, postId: post.id, before, after: post }]);
       setRedoStack([]);
     },
-    [data.posts, put],
+    [data.posts, put]
   );
 
   const deletePost = useCallback(
@@ -432,7 +429,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       ]);
       setRedoStack([]);
     },
-    [data.posts, put, remove],
+    [data.posts, put, remove]
   );
 
   const applyUndoEntry = useCallback(
@@ -444,7 +441,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         await remove('posts', entry.postId);
       }
     },
-    [put, remove],
+    [put, remove]
   );
 
   const undo = useCallback(async () => {
@@ -489,7 +486,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setActiveWorkspace(ws.id);
       return ws;
     },
-    [repo, setActiveWorkspace],
+    [repo, setActiveWorkspace]
   );
 
   const updateWorkspace = useCallback(
@@ -500,7 +497,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       markSaving();
       setLastSavedAt(nowIso());
     },
-    [repo, markSaving],
+    [repo, markSaving]
   );
 
   const duplicateWorkspace = useCallback(
@@ -517,7 +514,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setWorkspaces(await repo.all<Workspace>('workspaces'));
       if (copy) setActiveWorkspace(copy.id);
     },
-    [repo, setActiveWorkspace],
+    [repo, setActiveWorkspace]
   );
 
   const deleteWorkspace = useCallback(
@@ -530,7 +527,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setActiveWorkspace(remaining[0].id);
       }
     },
-    [repo, setActiveWorkspace],
+    [repo, setActiveWorkspace]
   );
 
   const value = useMemo<StoreValue>(() => {

@@ -35,7 +35,7 @@ export const POST_CSV_HEADERS = [
 
 export function postsToCsv(
   posts: Post[],
-  nameOf: { campaign: (id: string) => string; pillar: (id: string) => string },
+  nameOf: { campaign: (id: string) => string; pillar: (id: string) => string }
 ): string {
   const lines = [POST_CSV_HEADERS.join(',')];
   for (const p of posts) {
@@ -69,7 +69,10 @@ function icsEscape(value: string): string {
 }
 
 function icsUtc(iso: string): string {
-  return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  return new Date(iso)
+    .toISOString()
+    .replace(/[-:]/g, '')
+    .replace(/\.\d{3}/, '');
 }
 
 /** iCalendar feed of scheduled posts (importable into Google/Apple/Outlook calendars). */
@@ -90,11 +93,15 @@ export function postsToIcs(posts: Post[], calendarName: string): string {
       `DTSTART:${icsUtc(p.scheduledAt)}`,
       `SUMMARY:${icsEscape(p.title || 'Untitled post')}`,
       `DESCRIPTION:${icsEscape(
-        [p.caption, p.platformIds.length ? `Platforms: ${p.platformIds.join(', ')}` : '', `Status: ${p.status}`]
+        [
+          p.caption,
+          p.platformIds.length ? `Platforms: ${p.platformIds.join(', ')}` : '',
+          `Status: ${p.status}`,
+        ]
           .filter(Boolean)
-          .join('\n'),
+          .join('\n')
       )}`,
-      'END:VEVENT',
+      'END:VEVENT'
     );
   }
   lines.push('END:VCALENDAR');
@@ -115,7 +122,7 @@ function xmlEscape(value: string): string {
  */
 export async function postsToXlsxBlob(
   posts: Post[],
-  nameOf: { campaign: (id: string) => string; pillar: (id: string) => string },
+  nameOf: { campaign: (id: string) => string; pillar: (id: string) => string }
 ): Promise<Blob> {
   const JSZip = (await import('jszip')).default;
   const csv = postsToCsv(posts, nameOf);
@@ -134,23 +141,23 @@ export async function postsToXlsxBlob(
   const zip = new JSZip();
   zip.file(
     '[Content_Types].xml',
-    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`,
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`
   );
   zip.file(
     '_rels/.rels',
-    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`
   );
   zip.file(
     'xl/workbook.xml',
-    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Posts" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Posts" sheetId="1" r:id="rId1"/></sheets></workbook>`
   );
   zip.file(
     'xl/_rels/workbook.xml.rels',
-    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`,
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`
   );
   zip.file(
     'xl/worksheets/sheet1.xml',
-    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${sheetRows}</sheetData></worksheet>`,
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${sheetRows}</sheetData></worksheet>`
   );
   return zip.generateAsync({
     type: 'blob',
@@ -189,7 +196,7 @@ export function monthSheetSvg(
   weekStart: number,
   posts: Post[],
   brand: BrandKit,
-  timeZone: string,
+  timeZone: string
 ): string {
   const cells = monthGrid(year, month, weekStart);
   const byDate = new Map<string, Post[]>();
@@ -217,12 +224,12 @@ export function monthSheetSvg(
     const inMonth = Number(dateStr.slice(5, 7)) === month;
     parts.push(
       `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" fill="${inMonth ? '#ffffff' : '#f4f4f5'}" stroke="#d4d4d8"/>`,
-      `<text x="${x + 8}" y="${y + 20}" font-family="sans-serif" font-size="13" fill="#3f3f46">${dateStr.slice(8)}</text>`,
+      `<text x="${x + 8}" y="${y + 20}" font-family="sans-serif" font-size="13" fill="#3f3f46">${dateStr.slice(8)}</text>`
     );
     (byDate.get(dateStr) ?? []).slice(0, 3).forEach((p, j) => {
       const title = (p.title || 'Untitled').slice(0, 24);
       parts.push(
-        `<text x="${x + 8}" y="${y + 42 + j * 16}" font-family="sans-serif" font-size="11" fill="#18181b">• ${xmlEscape(title)}</text>`,
+        `<text x="${x + 8}" y="${y + 42 + j * 16}" font-family="sans-serif" font-size="11" fill="#18181b">• ${xmlEscape(title)}</text>`
       );
     });
   });

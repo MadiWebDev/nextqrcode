@@ -111,10 +111,10 @@ export default function LandingPage() {
             The social media calendar that keeps your content on your device
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Plan posts for Instagram, TikTok, LinkedIn, YouTube, X and ten more platforms.
-            Organize campaigns, balance your content pillars, run approvals and track
-            results — free, with no sign-up, and with every caption stored privately in
-            your browser instead of on someone else&rsquo;s server.
+            Plan posts for Instagram, TikTok, LinkedIn, YouTube, X and ten more platforms. Organize
+            campaigns, balance your content pillars, run approvals and track results — free, with no
+            sign-up, and with every caption stored privately in your browser instead of on someone
+            else&rsquo;s server.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
@@ -140,7 +140,11 @@ export default function LandingPage() {
           <figcaption className="border-b border-border bg-muted/40 px-4 py-2 text-xs text-muted-foreground">
             Example preview — a planned month with sample posts
           </figcaption>
-          <div className="grid grid-cols-7 text-sm" role="img" aria-label="Illustration of a planned content month with posts on several days">
+          <div
+            className="grid grid-cols-7 text-sm"
+            role="img"
+            aria-label="Illustration of a planned content month with posts on several days"
+          >
             {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
               <div key={d} className="border-b border-border bg-muted/20 px-2 py-1 font-medium">
                 {d}
@@ -185,16 +189,12 @@ export default function LandingPage() {
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold">Plan for 15 platforms in one place</h2>
         <p className="mt-3 max-w-3xl text-muted-foreground">
-          Each platform in the planner carries its current caption limits, image and
-          video dimensions, and hashtag guidance, so what you prepare fits where it
-          will be published.
+          Each platform in the planner carries its current caption limits, image and video
+          dimensions, and hashtag guidance, so what you prepare fits where it will be published.
         </p>
         <ul className="mt-6 flex flex-wrap gap-2">
           {PLATFORMS.map((p) => (
-            <li
-              key={p.id}
-              className="rounded-full border border-border px-3 py-1 text-sm"
-            >
+            <li key={p.id} className="rounded-full border border-border px-3 py-1 text-sm">
               <span
                 aria-hidden
                 className="mr-2 inline-block h-2.5 w-2.5 rounded-full"
@@ -230,12 +230,11 @@ export default function LandingPage() {
         <div className="rounded-xl border border-border bg-muted/30 p-6 sm:p-8">
           <h2 className="text-3xl font-bold">Private by architecture, not by promise</h2>
           <p className="mt-3 max-w-3xl text-muted-foreground">
-            Most planners upload your unpublished campaigns, client notes and media to
-            their cloud. This one cannot: there is no server database for calendar
-            content at all. Everything is stored in your browser&rsquo;s local database,
-            share links carry their data inside the link itself (never through a
-            server), and backups are files you hold — optionally encrypted with a
-            passphrase only you know.
+            Most planners upload your unpublished campaigns, client notes and media to their cloud.
+            This one cannot: there is no server database for calendar content at all. Everything is
+            stored in your browser&rsquo;s local database, share links carry their data inside the
+            link itself (never through a server), and backups are files you hold — optionally
+            encrypted with a passphrase only you know.
           </p>
           <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
             <li>No account, no sign-up wall, no content tracking.</li>

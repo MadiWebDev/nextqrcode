@@ -33,7 +33,7 @@ export function buildSharePayload(
   posts: Post[],
   workspaceName: string,
   timezone: string,
-  options: ShareOptions,
+  options: ShareOptions
 ): SharePayload {
   const selected = posts.filter((p) => {
     if (!p.scheduledAt) return false;
@@ -84,7 +84,9 @@ async function compressBytes(bytes: Uint8Array): Promise<Uint8Array> {
 }
 
 async function decompressBytes(bytes: Uint8Array): Promise<Uint8Array> {
-  const stream = new Blob([bytes as BlobPart]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const stream = new Blob([bytes as BlobPart])
+    .stream()
+    .pipeThrough(new DecompressionStream('gzip'));
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
@@ -94,7 +96,7 @@ export async function encodeSharePayload(payload: SharePayload): Promise<string>
   const encoded = bytesToBase64Url(compressed);
   if (encoded.length > SHARE_MAX_CHARS) {
     throw new Error(
-      `This selection is too large for a link (${encoded.length.toLocaleString()} characters; limit ${SHARE_MAX_CHARS.toLocaleString()}). Narrow the date range or export a file instead.`,
+      `This selection is too large for a link (${encoded.length.toLocaleString()} characters; limit ${SHARE_MAX_CHARS.toLocaleString()}). Narrow the date range or export a file instead.`
     );
   }
   return encoded;
@@ -123,7 +125,7 @@ export function shareUrl(encoded: string, baseUrl: string): string {
 
 export async function encodeEncryptedSharePayload(
   payload: SharePayload,
-  password: string,
+  password: string
 ): Promise<string> {
   const envelope = await encryptJson(JSON.stringify(payload), password);
   return `e.${bytesToBase64Url(new TextEncoder().encode(JSON.stringify(envelope)))}`;
@@ -135,10 +137,10 @@ export function isEncryptedShare(encoded: string): boolean {
 
 export async function decryptSharePayload(
   encoded: string,
-  password: string,
+  password: string
 ): Promise<SharePayload> {
   const envelope = JSON.parse(
-    new TextDecoder().decode(base64UrlToBytes(encoded.slice(2))),
+    new TextDecoder().decode(base64UrlToBytes(encoded.slice(2)))
   ) as EncryptedEnvelope;
   const json = await decryptJson(envelope, password);
   const parsed: unknown = JSON.parse(json);

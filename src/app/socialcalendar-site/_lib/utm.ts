@@ -25,7 +25,7 @@ export interface UtmResult {
 export function buildUtmUrl(
   base: string,
   params: UtmParams,
-  custom?: Record<string, string>,
+  custom?: Record<string, string>
 ): UtmResult {
   const errors: string[] = [];
   let url: URL;
@@ -77,7 +77,7 @@ export function parseHashtagInput(text: string): string[] {
 
 /** Find duplicate hashtags across groups (case-insensitive). */
 export function findDuplicateTags(
-  groups: { name: string; tags: string[] }[],
+  groups: { name: string; tags: string[] }[]
 ): { tag: string; groups: string[] }[] {
   const map = new Map<string, { tag: string; groups: Set<string> }>();
   for (const g of groups) {
@@ -99,7 +99,10 @@ export function findBannedWords(text: string, banned: string[]): string[] {
   for (const word of banned) {
     const w = word.trim();
     if (!w) continue;
-    const re = new RegExp(`(^|[^\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\p{L}\\p{N}]|$)`, 'iu');
+    const re = new RegExp(
+      `(^|[^\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\p{L}\\p{N}]|$)`,
+      'iu'
+    );
     if (re.test(text)) hits.push(w);
   }
   return hits;

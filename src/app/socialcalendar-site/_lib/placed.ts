@@ -23,7 +23,7 @@ export function placePosts(
   posts: Post[],
   displayZone: string,
   fromDate: string,
-  toDate: string,
+  toDate: string
 ): PlacedPost[] {
   const from = new Date(`${fromDate}T00:00:00.000Z`);
   // Expand generously: zone differences shift instants by < 2 days.
@@ -48,7 +48,9 @@ export function placePosts(
         scheduledAt: occ.scheduledAt,
         localDate,
         localTime: parts,
-        isRecurrenceOccurrence: Boolean(post.recurrence) && occ.localDate !== toDateStrInZone(post.timezone, new Date(post.scheduledAt)),
+        isRecurrenceOccurrence:
+          Boolean(post.recurrence) &&
+          occ.localDate !== toDateStrInZone(post.timezone, new Date(post.scheduledAt)),
       });
     }
   }
@@ -59,7 +61,7 @@ export function placePosts(
         : 1
       : a.localDate < b.localDate
         ? -1
-        : 1,
+        : 1
   );
 }
 

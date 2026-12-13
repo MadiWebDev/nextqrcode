@@ -86,7 +86,8 @@ export const PLATFORMS: PlatformSpec[] = [
     charLimit: 5000,
     urlCountsAs: null,
     emojiWeight: 1,
-    hashtagGuidance: 'One to three hashtags is plenty; Facebook discovery is driven more by shares and comments.',
+    hashtagGuidance:
+      'One to three hashtags is plenty; Facebook discovery is driven more by shares and comments.',
     maxHashtagsGuidance: 3,
     imageSpecs: [
       { label: 'Shared image / link image', width: 1200, height: 630 },
@@ -98,7 +99,18 @@ export const PLATFORMS: PlatformSpec[] = [
       { label: 'Square video', width: 1080, height: 1080, maxDurationSec: 14400 },
       { label: 'Reel', width: 1080, height: 1920, maxDurationSec: 90 },
     ],
-    contentTypes: ['image', 'carousel', 'video', 'reel', 'story', 'text', 'link', 'poll', 'live', 'event'],
+    contentTypes: [
+      'image',
+      'carousel',
+      'video',
+      'reel',
+      'story',
+      'text',
+      'link',
+      'poll',
+      'live',
+      'event',
+    ],
     notes:
       'Facebook technically allows far longer posts (around 63,206 characters); 5,000 is used here as a practical guidance limit because engagement drops long before that.',
   },
@@ -127,7 +139,8 @@ export const PLATFORMS: PlatformSpec[] = [
     charLimit: 5000,
     urlCountsAs: null,
     emojiWeight: 1,
-    hashtagGuidance: 'Up to three hashtags in the description; the first ones may appear above the title.',
+    hashtagGuidance:
+      'Up to three hashtags in the description; the first ones may appear above the title.',
     maxHashtagsGuidance: 3,
     imageSpecs: [
       { label: 'Video thumbnail', width: 1280, height: 720 },
@@ -197,7 +210,8 @@ export const PLATFORMS: PlatformSpec[] = [
     charLimit: 500,
     urlCountsAs: null,
     emojiWeight: 1,
-    hashtagGuidance: 'Hashtags are not a primary discovery tool on Pinterest; spend the characters on searchable description keywords instead.',
+    hashtagGuidance:
+      'Hashtags are not a primary discovery tool on Pinterest; spend the characters on searchable description keywords instead.',
     maxHashtagsGuidance: 10,
     imageSpecs: [
       { label: 'Standard Pin (2:3)', width: 1000, height: 1500 },
@@ -215,7 +229,8 @@ export const PLATFORMS: PlatformSpec[] = [
     charLimit: 500,
     urlCountsAs: null,
     emojiWeight: 1,
-    hashtagGuidance: 'Threads uses a single topic tag per post rather than hashtag lists; keep extra tags minimal.',
+    hashtagGuidance:
+      'Threads uses a single topic tag per post rather than hashtag lists; keep extra tags minimal.',
     maxHashtagsGuidance: 5,
     imageSpecs: [
       { label: 'Portrait post', width: 1080, height: 1350 },
@@ -223,7 +238,8 @@ export const PLATFORMS: PlatformSpec[] = [
     ],
     videoSpecs: [{ label: 'Vertical video', width: 1080, height: 1920, maxDurationSec: 300 }],
     contentTypes: ['text', 'image', 'carousel', 'video', 'link', 'poll'],
-    notes: 'Post guidance limit is 500 characters. Longer ideas belong in a chained thread of connected posts.',
+    notes:
+      'Post guidance limit is 500 characters. Longer ideas belong in a chained thread of connected posts.',
   },
   {
     id: 'snapchat',
@@ -232,7 +248,8 @@ export const PLATFORMS: PlatformSpec[] = [
     charLimit: 0,
     urlCountsAs: null,
     emojiWeight: 1,
-    hashtagGuidance: 'Hashtags are not a discovery feature here; keep any overlaid text short and legible.',
+    hashtagGuidance:
+      'Hashtags are not a discovery feature here; keep any overlaid text short and legible.',
     maxHashtagsGuidance: 0,
     imageSpecs: [{ label: 'Snap / Story', width: 1080, height: 1920 }],
     videoSpecs: [{ label: 'Snap / Story video', width: 1080, height: 1920, maxDurationSec: 60 }],
@@ -247,7 +264,8 @@ export const PLATFORMS: PlatformSpec[] = [
     charLimit: 0,
     urlCountsAs: null,
     emojiWeight: 1,
-    hashtagGuidance: 'Hashtags do not work in Status; use plain overlaid text and, for broadcasts, a normal message for links.',
+    hashtagGuidance:
+      'Hashtags do not work in Status; use plain overlaid text and, for broadcasts, a normal message for links.',
     maxHashtagsGuidance: 0,
     imageSpecs: [{ label: 'Status image', width: 1080, height: 1920 }],
     videoSpecs: [{ label: 'Status video', width: 1080, height: 1920, maxDurationSec: 60 }],
@@ -262,7 +280,8 @@ export const PLATFORMS: PlatformSpec[] = [
     charLimit: 300,
     urlCountsAs: null,
     emojiWeight: 1,
-    hashtagGuidance: 'Hashtags do not work on Reddit; use the subreddit, its flair, and a clear title instead.',
+    hashtagGuidance:
+      'Hashtags do not work on Reddit; use the subreddit, its flair, and a clear title instead.',
     maxHashtagsGuidance: 0,
     imageSpecs: [
       { label: 'Image post', width: 1080, height: 1080 },
@@ -313,7 +332,8 @@ export const PLATFORMS: PlatformSpec[] = [
     charLimit: 1500,
     urlCountsAs: null,
     emojiWeight: 1,
-    hashtagGuidance: 'Hashtags do not help Google Business posts; spend the space on the offer, location keywords, and a call to action.',
+    hashtagGuidance:
+      'Hashtags do not help Google Business posts; spend the space on the offer, location keywords, and a call to action.',
     maxHashtagsGuidance: 3,
     imageSpecs: [
       { label: 'Post image (4:3)', width: 1200, height: 900 },

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -63,7 +64,7 @@ export default function Page() {
     }
     const reader = new FileReader();
     reader.onload = () => {
-      const img = new Image();
+      const img = new window.Image();
       img.onload = () => {
         const max = 240;
         const scale = Math.min(1, max / Math.max(img.width, img.height));
@@ -328,12 +329,13 @@ export default function Page() {
             <p className="text-sm text-muted-foreground">Scan to save the contact with photo</p>
             <div className="rounded-xl bg-white p-4 text-center border">
               {payload && qrUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <Image
                   src={qrUrl}
                   alt="Generated QR code"
                   style={{ width: qrSize, height: qrSize }}
                   className="mx-auto"
+                  width={500}
+                  height={500}
                 />
               ) : (
                 <div
@@ -368,11 +370,12 @@ export default function Page() {
             <div className="rounded-xl bg-white p-4 border text-slate-900">
               <div className="flex items-center gap-4">
                 {photoDataUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <Image
                     src={photoDataUrl}
                     alt="Headshot preview"
                     className="h-20 w-20 rounded-full object-cover border"
+                    width={500}
+                    height={500}
                   />
                 ) : (
                   <div className="flex h-20 w-20 items-center justify-center rounded-full border bg-slate-100 text-2xl font-bold text-slate-500">

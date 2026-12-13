@@ -41,14 +41,14 @@ async function deriveKey(password: string, salt: Uint8Array): Promise<CryptoKey>
     new TextEncoder().encode(password),
     'PBKDF2',
     false,
-    ['deriveKey'],
+    ['deriveKey']
   );
   return crypto.subtle.deriveKey(
     { name: 'PBKDF2', salt: salt as BufferSource, iterations: ITERATIONS, hash: 'SHA-256' },
     material,
     { name: 'AES-GCM', length: 256 },
     false,
-    ['encrypt', 'decrypt'],
+    ['encrypt', 'decrypt']
   );
 }
 
@@ -62,7 +62,7 @@ export async function encryptJson(plaintext: string, password: string): Promise<
   const ciphertext = await crypto.subtle.encrypt(
     { name: 'AES-GCM', iv: iv as BufferSource },
     key,
-    new TextEncoder().encode(plaintext),
+    new TextEncoder().encode(plaintext)
   );
   return {
     app: 'socialcalendar-encrypted',
@@ -92,10 +92,12 @@ export async function decryptJson(envelope: EncryptedEnvelope, password: string)
     const plain = await crypto.subtle.decrypt(
       { name: 'AES-GCM', iv: base64ToBytes(envelope.iv) as BufferSource },
       key,
-      base64ToBytes(envelope.ciphertext) as BufferSource,
+      base64ToBytes(envelope.ciphertext) as BufferSource
     );
     return new TextDecoder().decode(plain);
   } catch {
-    throw new Error('Could not decrypt this backup — the password is wrong or the file is damaged.');
+    throw new Error(
+      'Could not decrypt this backup — the password is wrong or the file is damaged.'
+    );
   }
 }

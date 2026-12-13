@@ -145,7 +145,7 @@ export class MemoryRepository implements Repository {
 
   async byWorkspace<T>(table: TableName, workspaceId: string): Promise<T[]> {
     return (await this.all<T>(table)).filter(
-      (row) => (row as { workspaceId?: string }).workspaceId === workspaceId,
+      (row) => (row as { workspaceId?: string }).workspaceId === workspaceId
     );
   }
 

@@ -88,21 +88,40 @@ export default function TimesheetInvoiceGeneratorPage() {
     'Lahore, Pakistan\nayesha@example.com'
   );
   const [clientName, setClientName] = useState('Northwind Traders');
-  const [clientDetails, setClientDetails] = useState(
-    'Office 402, Trade Centre, Karachi, Pakistan'
-  );
+  const [clientDetails, setClientDetails] = useState('Office 402, Trade Centre, Karachi, Pakistan');
   const [invoiceNumber, setInvoiceNumber] = useState('INV-2026-031');
   const [issueDate, setIssueDate] = useState(today);
-  const [dueDate, setDueDate] = useState(
-    () => new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+  const [dueDate, setDueDate] = useState(() =>
+    new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
   );
   const [currency, setCurrency] = useState('USD');
   const [defaultRate, setDefaultRate] = useState('45');
 
   const [entries, setEntries] = useState<TimeEntry[]>([
-    { id: 1, date: today, project: 'Mobile app redesign', task: 'Onboarding flow wireframes', hours: '3.5', rate: '45' },
-    { id: 2, date: today, project: 'Mobile app redesign', task: 'Design review call + revisions', hours: '1.25', rate: '45' },
-    { id: 3, date: today, project: 'Brand refresh', task: 'Logo exploration, round 1', hours: '2', rate: '50' },
+    {
+      id: 1,
+      date: today,
+      project: 'Mobile app redesign',
+      task: 'Onboarding flow wireframes',
+      hours: '3.5',
+      rate: '45',
+    },
+    {
+      id: 2,
+      date: today,
+      project: 'Mobile app redesign',
+      task: 'Design review call + revisions',
+      hours: '1.25',
+      rate: '45',
+    },
+    {
+      id: 3,
+      date: today,
+      project: 'Brand refresh',
+      task: 'Logo exploration, round 1',
+      hours: '2',
+      rate: '50',
+    },
   ]);
   const nextId = useRef(4);
   const [taxPercent, setTaxPercent] = useState('0');
@@ -138,9 +157,7 @@ export default function TimesheetInvoiceGeneratorPage() {
   }, [entries, taxPercent]);
 
   const updateEntry = (id: number, field: keyof TimeEntry, value: string) => {
-    setEntries((current) =>
-      current.map((e) => (e.id === id ? { ...e, [field]: value } : e))
-    );
+    setEntries((current) => current.map((e) => (e.id === id ? { ...e, [field]: value } : e)));
   };
 
   const addEntry = () => {
@@ -153,9 +170,7 @@ export default function TimesheetInvoiceGeneratorPage() {
   };
 
   const removeEntry = (id: number) => {
-    setEntries((current) =>
-      current.length > 1 ? current.filter((e) => e.id !== id) : current
-    );
+    setEntries((current) => (current.length > 1 ? current.filter((e) => e.id !== id) : current));
   };
 
   const sortedEntries = useMemo(
@@ -189,8 +204,14 @@ export default function TimesheetInvoiceGeneratorPage() {
     doc.text('Bill to', pageWidth / 2, y);
     y += 5;
     doc.setFont('helvetica', 'normal');
-    const from = doc.splitTextToSize([freelancerName, freelancerDetails].filter(Boolean).join('\n'), 82) as string[];
-    const to = doc.splitTextToSize([clientName, clientDetails].filter(Boolean).join('\n'), 82) as string[];
+    const from = doc.splitTextToSize(
+      [freelancerName, freelancerDetails].filter(Boolean).join('\n'),
+      82
+    ) as string[];
+    const to = doc.splitTextToSize(
+      [clientName, clientDetails].filter(Boolean).join('\n'),
+      82
+    ) as string[];
     doc.text(from, margin, y);
     doc.text(to, pageWidth / 2, y);
     y += Math.max(from.length, to.length) * 4.6 + 4;
@@ -221,7 +242,12 @@ export default function TimesheetInvoiceGeneratorPage() {
       doc.text(desc, 38, y);
       doc.text(parseAmount(e.hours).toFixed(2), 148, y, { align: 'right' });
       doc.text(formatMoney(parseAmount(e.rate), currency), 166, y, { align: 'right' });
-      doc.text(formatMoney(parseAmount(e.hours) * parseAmount(e.rate), currency), pageWidth - margin, y, { align: 'right' });
+      doc.text(
+        formatMoney(parseAmount(e.hours) * parseAmount(e.rate), currency),
+        pageWidth - margin,
+        y,
+        { align: 'right' }
+      );
       y += Math.max(desc.length, 1) * 4.4 + 1.6;
     }
     y += 2;
@@ -281,10 +307,10 @@ export default function TimesheetInvoiceGeneratorPage() {
           Free Timesheet Invoice Generator for Freelancers
         </h1>
         <p className="text-muted-foreground max-w-3xl">
-          Turn your timesheet straight into an invoice: dated entries with projects, tasks,
-          hours and per-entry rates, an automatic project summary, tax and a payment-ready PDF.
-          No more copying hours from a spreadsheet into a separate invoice at midnight.
-          Everything runs in your browser; nothing is uploaded.
+          Turn your timesheet straight into an invoice: dated entries with projects, tasks, hours
+          and per-entry rates, an automatic project summary, tax and a payment-ready PDF. No more
+          copying hours from a spreadsheet into a separate invoice at midnight. Everything runs in
+          your browser; nothing is uploaded.
         </p>
       </header>
 
@@ -294,19 +320,37 @@ export default function TimesheetInvoiceGeneratorPage() {
             <h2 className="text-lg font-semibold">You and your client</h2>
             <div className="space-y-2">
               <Label htmlFor="ts-name">Your name / business</Label>
-              <Input id="ts-name" value={freelancerName} onChange={(e) => setFreelancerName(e.target.value)} />
+              <Input
+                id="ts-name"
+                value={freelancerName}
+                onChange={(e) => setFreelancerName(e.target.value)}
+              />
             </div>
             <div className="space-y-2">
               <Label htmlFor="ts-details">Your details (address, email, tax number)</Label>
-              <Textarea id="ts-details" value={freelancerDetails} onChange={(e) => setFreelancerDetails(e.target.value)} rows={2} />
+              <Textarea
+                id="ts-details"
+                value={freelancerDetails}
+                onChange={(e) => setFreelancerDetails(e.target.value)}
+                rows={2}
+              />
             </div>
             <div className="space-y-2">
               <Label htmlFor="ts-client">Client name</Label>
-              <Input id="ts-client" value={clientName} onChange={(e) => setClientName(e.target.value)} />
+              <Input
+                id="ts-client"
+                value={clientName}
+                onChange={(e) => setClientName(e.target.value)}
+              />
             </div>
             <div className="space-y-2">
               <Label htmlFor="ts-client-details">Client address</Label>
-              <Textarea id="ts-client-details" value={clientDetails} onChange={(e) => setClientDetails(e.target.value)} rows={2} />
+              <Textarea
+                id="ts-client-details"
+                value={clientDetails}
+                onChange={(e) => setClientDetails(e.target.value)}
+                rows={2}
+              />
             </div>
           </Card>
 
@@ -315,15 +359,29 @@ export default function TimesheetInvoiceGeneratorPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="ts-number">Invoice number</Label>
-                <Input id="ts-number" value={invoiceNumber} onChange={(e) => setInvoiceNumber(e.target.value)} />
+                <Input
+                  id="ts-number"
+                  value={invoiceNumber}
+                  onChange={(e) => setInvoiceNumber(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ts-issue">Issue date</Label>
-                <Input id="ts-issue" type="date" value={issueDate} onChange={(e) => setIssueDate(e.target.value)} />
+                <Input
+                  id="ts-issue"
+                  type="date"
+                  value={issueDate}
+                  onChange={(e) => setIssueDate(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ts-due">Due date</Label>
-                <Input id="ts-due" type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+                <Input
+                  id="ts-due"
+                  type="date"
+                  value={dueDate}
+                  onChange={(e) => setDueDate(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ts-currency">Currency</Label>
@@ -344,15 +402,34 @@ export default function TimesheetInvoiceGeneratorPage() {
             <div className="grid sm:grid-cols-3 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="ts-rate">Default rate (per hour)</Label>
-                <Input id="ts-rate" type="number" min="0" step="0.01" value={defaultRate} onChange={(e) => setDefaultRate(e.target.value)} />
+                <Input
+                  id="ts-rate"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={defaultRate}
+                  onChange={(e) => setDefaultRate(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ts-tax-label">Tax label</Label>
-                <Input id="ts-tax-label" value={taxLabel} onChange={(e) => setTaxLabel(e.target.value)} />
+                <Input
+                  id="ts-tax-label"
+                  value={taxLabel}
+                  onChange={(e) => setTaxLabel(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ts-tax">Tax % (if registered)</Label>
-                <Input id="ts-tax" type="number" min="0" max="100" step="0.1" value={taxPercent} onChange={(e) => setTaxPercent(e.target.value)} />
+                <Input
+                  id="ts-tax"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  value={taxPercent}
+                  onChange={(e) => setTaxPercent(e.target.value)}
+                />
               </div>
             </div>
           </Card>
@@ -371,35 +448,73 @@ export default function TimesheetInvoiceGeneratorPage() {
                 <div className="grid grid-cols-[140px_1fr_36px] gap-2 items-end">
                   <div className="space-y-1">
                     <Label htmlFor={`ts-date-${e.id}`}>Date</Label>
-                    <Input id={`ts-date-${e.id}`} type="date" value={e.date} onChange={(ev) => updateEntry(e.id, 'date', ev.target.value)} />
+                    <Input
+                      id={`ts-date-${e.id}`}
+                      type="date"
+                      value={e.date}
+                      onChange={(ev) => updateEntry(e.id, 'date', ev.target.value)}
+                    />
                   </div>
                   <div className="space-y-1">
                     <Label htmlFor={`ts-project-${e.id}`}>Project</Label>
-                    <Input id={`ts-project-${e.id}`} value={e.project} onChange={(ev) => updateEntry(e.id, 'project', ev.target.value)} />
+                    <Input
+                      id={`ts-project-${e.id}`}
+                      value={e.project}
+                      onChange={(ev) => updateEntry(e.id, 'project', ev.target.value)}
+                    />
                   </div>
-                  <Button type="button" variant="ghost" size="icon" onClick={() => removeEntry(e.id)} aria-label="Remove entry">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => removeEntry(e.id)}
+                    aria-label="Remove entry"
+                  >
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </div>
                 <div className="grid grid-cols-[1fr_80px_90px] gap-2">
                   <div className="space-y-1">
                     <Label htmlFor={`ts-task-${e.id}`}>Task / what was done</Label>
-                    <Input id={`ts-task-${e.id}`} value={e.task} onChange={(ev) => updateEntry(e.id, 'task', ev.target.value)} />
+                    <Input
+                      id={`ts-task-${e.id}`}
+                      value={e.task}
+                      onChange={(ev) => updateEntry(e.id, 'task', ev.target.value)}
+                    />
                   </div>
                   <div className="space-y-1">
                     <Label htmlFor={`ts-hours-${e.id}`}>Hours</Label>
-                    <Input id={`ts-hours-${e.id}`} type="number" min="0" step="0.25" value={e.hours} onChange={(ev) => updateEntry(e.id, 'hours', ev.target.value)} />
+                    <Input
+                      id={`ts-hours-${e.id}`}
+                      type="number"
+                      min="0"
+                      step="0.25"
+                      value={e.hours}
+                      onChange={(ev) => updateEntry(e.id, 'hours', ev.target.value)}
+                    />
                   </div>
                   <div className="space-y-1">
                     <Label htmlFor={`ts-erate-${e.id}`}>Rate</Label>
-                    <Input id={`ts-erate-${e.id}`} type="number" min="0" step="0.01" value={e.rate} onChange={(ev) => updateEntry(e.id, 'rate', ev.target.value)} />
+                    <Input
+                      id={`ts-erate-${e.id}`}
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      value={e.rate}
+                      onChange={(ev) => updateEntry(e.id, 'rate', ev.target.value)}
+                    />
                   </div>
                 </div>
               </div>
             ))}
             <div className="space-y-2">
               <Label htmlFor="ts-notes">Notes (shown on the invoice)</Label>
-              <Textarea id="ts-notes" value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} />
+              <Textarea
+                id="ts-notes"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                rows={3}
+              />
             </div>
           </Card>
         </div>
@@ -463,7 +578,9 @@ export default function TimesheetInvoiceGeneratorPage() {
                       {[e.project.trim(), e.task.trim()].filter(Boolean).join(' — ') || 'Work'}
                     </td>
                     <td className="py-2 text-right">{parseAmount(e.hours).toFixed(2)}</td>
-                    <td className="py-2 text-right">{formatMoney(parseAmount(e.rate), currency)}</td>
+                    <td className="py-2 text-right">
+                      {formatMoney(parseAmount(e.rate), currency)}
+                    </td>
                     <td className="py-2 text-right">
                       {formatMoney(parseAmount(e.hours) * parseAmount(e.rate), currency)}
                     </td>
@@ -514,47 +631,46 @@ export default function TimesheetInvoiceGeneratorPage() {
       <section className="prose prose-neutral dark:prose-invert max-w-3xl space-y-4">
         <h2 className="text-2xl font-bold">Why hourly billing lives or dies on the timesheet</h2>
         <p>
-          When you sell time, the invoice is only as believable as the record behind it. A
-          client who receives a single line — &quot;Consulting, 40 hours&quot; — has nothing to check
-          the number against, so approval depends entirely on trust and on how busy the
-          approver is. A dated, task-level timesheet turns the same bill into a document that
-          can be verified in a minute: the days match the project calendar, the tasks match
-          what was delivered, and the total is arithmetic rather than assertion. Freelancers
-          who invoice this way are, in practice, simply paid faster and argued with less.
+          When you sell time, the invoice is only as believable as the record behind it. A client
+          who receives a single line — &quot;Consulting, 40 hours&quot; — has nothing to check the
+          number against, so approval depends entirely on trust and on how busy the approver is. A
+          dated, task-level timesheet turns the same bill into a document that can be verified in a
+          minute: the days match the project calendar, the tasks match what was delivered, and the
+          total is arithmetic rather than assertion. Freelancers who invoice this way are, in
+          practice, simply paid faster and argued with less.
         </p>
         <p>
-          The discipline that makes it work is logging time when it happens. Entries written
-          the same day are accurate and specific (&quot;fixed checkout redirect bug, released
+          The discipline that makes it work is logging time when it happens. Entries written the
+          same day are accurate and specific (&quot;fixed checkout redirect bug, released
           v2.3&quot;); entries reconstructed at month end are neither. Clients can tell the
-          difference, and so can you when a dispute surfaces three months later. Use a timer
-          or a running note during the day, then transfer the entries here when you invoice —
-          the tool keeps the format consistent month after month, which itself becomes part
-          of your professional signal.
+          difference, and so can you when a dispute surfaces three months later. Use a timer or a
+          running note during the day, then transfer the entries here when you invoice — the tool
+          keeps the format consistent month after month, which itself becomes part of your
+          professional signal.
         </p>
         <h2 className="text-2xl font-bold">Structuring a timesheet invoice that gets approved</h2>
         <p>
-          Keep entries small and concrete: one entry per task per day, named after the work
-          product, not the effort (&quot;homepage hero redesign — draft 2&quot;, not &quot;design work&quot;).
-          Group by project when you run several engagements for one client — the automatic
-          project summary in this tool exists because approvers think in project budgets, and
-          a summary lets them charge each total to the right cost centre without unpicking
-          your entries. Quote hours to two decimals with a consistent increment (0.25 for
-          quarter hours is the most readable), keep rates visible per entry if they vary, and
-          put the total hours where a manager scanning for one number will find it.
+          Keep entries small and concrete: one entry per task per day, named after the work product,
+          not the effort (&quot;homepage hero redesign — draft 2&quot;, not &quot;design
+          work&quot;). Group by project when you run several engagements for one client — the
+          automatic project summary in this tool exists because approvers think in project budgets,
+          and a summary lets them charge each total to the right cost centre without unpicking your
+          entries. Quote hours to two decimals with a consistent increment (0.25 for quarter hours
+          is the most readable), keep rates visible per entry if they vary, and put the total hours
+          where a manager scanning for one number will find it.
         </p>
         <h2 className="text-2xl font-bold">Caps, retainers and other agreements to settle first</h2>
         <p>
-          Most timesheet friction is really agreement friction discovered too late. Before the
-          month starts, settle in writing: the rate (and any premium rate for urgent work),
-          what counts as billable (calls? travel? revisions?), a weekly or monthly cap if the
-          client needs one, and the invoicing rhythm. If you work on a retainer — a fixed
-          block of hours bought in advance — the timesheet invoice becomes a draw-down
-          statement: entries burn the block down, and the invoice shows hours used, hours
-          remaining and any overage billed at the agreed rate. This generator handles the
-          overage style out of the box; for a pure draw-down statement, zero-rate the entries
-          inside the block and add the used-hours summary in the notes. Either way, the rule
-          is the same: the client should never learn what they owe from the invoice itself.
-          A short mid-month snapshot on big engagements removes the last source of surprise.
+          Most timesheet friction is really agreement friction discovered too late. Before the month
+          starts, settle in writing: the rate (and any premium rate for urgent work), what counts as
+          billable (calls? travel? revisions?), a weekly or monthly cap if the client needs one, and
+          the invoicing rhythm. If you work on a retainer — a fixed block of hours bought in advance
+          — the timesheet invoice becomes a draw-down statement: entries burn the block down, and
+          the invoice shows hours used, hours remaining and any overage billed at the agreed rate.
+          This generator handles the overage style out of the box; for a pure draw-down statement,
+          zero-rate the entries inside the block and add the used-hours summary in the notes. Either
+          way, the rule is the same: the client should never learn what they owe from the invoice
+          itself. A short mid-month snapshot on big engagements removes the last source of surprise.
         </p>
       </section>
 

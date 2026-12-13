@@ -5,11 +5,7 @@ import type { FilterState, Post } from './types';
  * case-insensitive, so "cafe" finds "Café launch".
  */
 export function normalizeText(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .trim();
+  return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 }
 
 export function postMatchesQuery(post: Post, query: string): boolean {
@@ -23,7 +19,7 @@ export function postMatchesQuery(post: Post, query: string): boolean {
       post.assigneeLabel,
       post.tags.join(' '),
       post.platformIds.join(' '),
-    ].join('\n'),
+    ].join('\n')
   );
   return q.split(/\s+/).every((word) => haystack.includes(word));
 }
@@ -31,7 +27,7 @@ export function postMatchesQuery(post: Post, query: string): boolean {
 export function filterPosts(
   posts: Post[],
   filter: FilterState,
-  mediaAlt?: Map<string, boolean>,
+  mediaAlt?: Map<string, boolean>
 ): Post[] {
   return posts.filter((p) => {
     if (!postMatchesQuery(p, filter.query)) return false;
@@ -71,7 +67,10 @@ export function filterToParams(filter: FilterState): URLSearchParams {
 
 export function filterFromParams(params: URLSearchParams): FilterState {
   const list = (key: string) =>
-    (params.get(key) ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+    (params.get(key) ?? '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
   return {
     query: params.get('q') ?? '',
     platformIds: list('platforms'),

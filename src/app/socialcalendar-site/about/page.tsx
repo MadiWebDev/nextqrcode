@@ -1,13 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  Building2,
-  CalendarRange,
-  CheckCircle2,
-  Eye,
-  Lock,
-  ScrollText,
-} from 'lucide-react';
+import { Building2, CalendarRange, CheckCircle2, Eye, Lock, ScrollText } from 'lucide-react';
 
 const DESCRIPTION =
   'Meet the free Social Media Calendar by QR Studio: why we built it, why it is free, and the principles behind it — private by architecture, no sign-up, honest planning.';
@@ -68,29 +61,28 @@ export default function AboutPage() {
           A content calendar that keeps your plans on your own device
         </h1>
         <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-          The Social Media Calendar is built by <strong className="text-foreground">QR Studio</strong>,
-          the small team behind{' '}
+          The Social Media Calendar is built by{' '}
+          <strong className="text-foreground">QR Studio</strong>, the small team behind{' '}
           <a href="https://freeqrcode.tools" className="text-primary underline underline-offset-2">
             freeqrcode.tools
           </a>{' '}
           — a family of free, browser-based tools. This one is for the creators, small businesses
           and freelancers who plan their own social media and are tired of planning it in a
-          spreadsheet — or paying a monthly fee to a platform that wants their account passwords
-          as the price of a calendar.
+          spreadsheet — or paying a monthly fee to a platform that wants their account passwords as
+          the price of a calendar.
         </p>
         <p className="mt-4 text-muted-foreground leading-relaxed">
           Most planning tools start by asking you to connect every social account you own. That
-          connection is what you are really paying for, and it comes with a server somewhere
-          holding your unpublished campaigns, your drafts and your strategy. For a large team
-          publishing hundreds of posts, that trade can make sense. For most people planning a
-          month of content, it is far more access than the job needs.
+          connection is what you are really paying for, and it comes with a server somewhere holding
+          your unpublished campaigns, your drafts and your strategy. For a large team publishing
+          hundreds of posts, that trade can make sense. For most people planning a month of content,
+          it is far more access than the job needs.
         </p>
         <p className="mt-4 text-muted-foreground leading-relaxed">
           This planner takes the other route. Everything runs in your browser: your workspaces are
-          stored on your device, exports are files you download, and sharing a plan means sending
-          a link that carries the content inside it — not inviting someone into an account. You
-          plan here, and you publish in each platform&rsquo;s own app, where your accounts stay
-          yours.
+          stored on your device, exports are files you download, and sharing a plan means sending a
+          link that carries the content inside it — not inviting someone into an account. You plan
+          here, and you publish in each platform&rsquo;s own app, where your accounts stay yours.
         </p>
         <h2 className="mt-10 text-2xl font-bold tracking-tight">Why is it free?</h2>
         <p className="mt-3 text-muted-foreground leading-relaxed">
@@ -139,9 +131,9 @@ export default function AboutPage() {
         <p className="mt-3 text-muted-foreground leading-relaxed">
           Solo creators planning a month of posts in one sitting. Small businesses keeping their
           offers, seasons and holidays in one view. Freelancers holding a separate workspace per
-          client and sharing a read-only link instead of a login. What they share is not an
-          industry — it is a preference: a proper planning tool that does not ask for their
-          accounts, their audience data, or a monthly fee.
+          client and sharing a read-only link instead of a login. What they share is not an industry
+          — it is a preference: a proper planning tool that does not ask for their accounts, their
+          audience data, or a monthly fee.
         </p>
         <div className="mt-10 rounded-3xl border border-border bg-card p-8 text-center">
           <CalendarRange className="w-8 h-8 text-primary mx-auto" />

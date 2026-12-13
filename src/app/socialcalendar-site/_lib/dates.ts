@@ -22,9 +22,7 @@ export function addDays(dateStr: string, days: number): string {
 export function diffDays(a: string, b: string): number {
   const pa = parseDateStr(a);
   const pb = parseDateStr(b);
-  return Math.round(
-    (Date.UTC(pb.y, pb.m - 1, pb.d) - Date.UTC(pa.y, pa.m - 1, pa.d)) / 86_400_000,
-  );
+  return Math.round((Date.UTC(pb.y, pb.m - 1, pb.d) - Date.UTC(pa.y, pa.m - 1, pa.d)) / 86_400_000);
 }
 
 export function weekdayOf(dateStr: string): number {

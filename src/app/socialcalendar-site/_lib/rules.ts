@@ -1,11 +1,5 @@
 import { detectGaps } from './intelligence';
-import type {
-  AutomationRule,
-  Campaign,
-  Pillar,
-  Post,
-  Workspace,
-} from './types';
+import type { AutomationRule, Campaign, Pillar, Post, Workspace } from './types';
 
 export interface RuleEvaluation {
   ruleId: string;
@@ -32,7 +26,7 @@ export function evaluateRule(
   workspace: Workspace,
   pillars: Pillar[],
   campaigns: Campaign[],
-  mediaAlt: Map<string, boolean>,
+  mediaAlt: Map<string, boolean>
 ): RuleEvaluation {
   const findings: string[] = [];
   const patches: RuleEvaluation['patches'] = [];
@@ -49,21 +43,21 @@ export function evaluateRule(
       }
       case 'gap-alert': {
         const gaps = detectGaps(posts, workspace, pillars, campaigns, mediaAlt).filter(
-          (g) => g.kind === 'platform-empty' || g.kind === 'day-empty',
+          (g) => g.kind === 'platform-empty' || g.kind === 'day-empty'
         );
         for (const g of gaps) findings.push(`${g.message} ${g.suggestion}`);
         break;
       }
       case 'remind-approval': {
         const gaps = detectGaps(posts, workspace, pillars, campaigns, mediaAlt).filter(
-          (g) => g.kind === 'awaiting-approval',
+          (g) => g.kind === 'awaiting-approval'
         );
         for (const g of gaps) findings.push(g.message);
         break;
       }
       case 'suggest-recycle': {
         const gaps = detectGaps(posts, workspace, pillars, campaigns, mediaAlt).filter(
-          (g) => g.kind === 'evergreen-eligible',
+          (g) => g.kind === 'evergreen-eligible'
         );
         for (const g of gaps) findings.push(`${g.message} Suggested date: ${g.date}.`);
         break;
@@ -73,7 +67,7 @@ export function evaluateRule(
           for (const p of posts) {
             if (p.status === 'approved' && p.scheduledAt) {
               findings.push(
-                `"${p.title || 'Untitled'}" is approved and dated — it could be marked Scheduled.`,
+                `"${p.title || 'Untitled'}" is approved and dated — it could be marked Scheduled.`
               );
             }
           }
@@ -81,9 +75,7 @@ export function evaluateRule(
           for (const p of posts) {
             if (p.status === 'approved' && p.scheduledAt) {
               patches.push({ postId: p.id, patch: { status: 'scheduled' } });
-              findings.push(
-                `"${p.title || 'Untitled'}" marked Scheduled (approved + has a date).`,
-              );
+              findings.push(`"${p.title || 'Untitled'}" marked Scheduled (approved + has a date).`);
             }
           }
         }
@@ -116,7 +108,7 @@ export function evaluateAllRules(
   workspace: Workspace,
   pillars: Pillar[],
   campaigns: Campaign[],
-  mediaAlt: Map<string, boolean>,
+  mediaAlt: Map<string, boolean>
 ): RuleEvaluation[] {
   return rules
     .filter((r) => r.enabled)

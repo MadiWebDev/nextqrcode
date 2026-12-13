@@ -392,11 +392,7 @@ export interface PostRevision {
   createdAt: string;
 }
 
-export type RuleTrigger =
-  | 'status-changed'
-  | 'post-created'
-  | 'campaign-starting'
-  | 'daily-check';
+export type RuleTrigger = 'status-changed' | 'post-created' | 'campaign-starting' | 'daily-check';
 
 export interface AutomationRule {
   id: string;

@@ -79,8 +79,14 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         dangerouslySetInnerHTML={{ __html: JSON.stringify(guideJsonLd(guide)) }}
       />
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/" className="hover:underline">Home</Link> {' / '}
-        <Link href="/guides" className="hover:underline">Guides</Link> {' / '}
+        <Link href="/" className="hover:underline">
+          Home
+        </Link>{' '}
+        {' / '}
+        <Link href="/guides" className="hover:underline">
+          Guides
+        </Link>{' '}
+        {' / '}
         <span aria-current="page">{guide.h1}</span>
       </nav>
       <h1 className="mt-4 text-3xl font-bold tracking-tight">{guide.h1}</h1>
@@ -134,8 +140,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <h2 className="font-semibold">Put it into practice</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           The free Social Media Calendar workspace runs this exact method — pillars with target
-          percentages, gap detection, batch planning and exports — with everything stored locally
-          in your browser.
+          percentages, gap detection, batch planning and exports — with everything stored locally in
+          your browser.
         </p>
         <Link
           href="/app"

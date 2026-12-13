@@ -104,7 +104,7 @@ export function buildPostsFromRows(
     timezone: string;
     existing: Post[];
     defaultPlatformIds: string[];
-  },
+  }
 ): ImportPreview {
   const errors: ImportPreview['errors'] = [];
   const duplicates: ImportPreview['duplicates'] = [];
@@ -119,7 +119,7 @@ export function buildPostsFromRows(
     return idx === undefined ? '' : (row[idx] ?? '').trim();
   };
   const existingKeys = new Set(
-    ctx.existing.map((p) => `${p.title.toLowerCase()}|${p.scheduledAt ?? ''}`),
+    ctx.existing.map((p) => `${p.title.toLowerCase()}|${p.scheduledAt ?? ''}`)
   );
   const platformByName = new Map<string, string>();
   for (const p of PLATFORMS) {
@@ -141,9 +141,15 @@ export function buildPostsFromRows(
     let scheduledAt: string | null = null;
     if (date) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-        errors.push({ row: rowNum, message: `Date "${date}" is not yyyy-mm-dd — row imported unscheduled.` });
+        errors.push({
+          row: rowNum,
+          message: `Date "${date}" is not yyyy-mm-dd — row imported unscheduled.`,
+        });
       } else if (!/^\d{1,2}:\d{2}$/.test(time)) {
-        errors.push({ row: rowNum, message: `Time "${time}" is not HH:MM — row imported unscheduled.` });
+        errors.push({
+          row: rowNum,
+          message: `Time "${time}" is not HH:MM — row imported unscheduled.`,
+        });
       } else {
         scheduledAt = wallTimeToUtc(ctx.timezone, date, time.padStart(5, '0')).toISOString();
       }
@@ -176,7 +182,10 @@ export function buildPostsFromRows(
       contentType: 'text',
       priority: 'normal',
       tags: get(row, 'tags')
-        ? get(row, 'tags').split(/[;|]/).map((t) => t.trim()).filter(Boolean)
+        ? get(row, 'tags')
+            .split(/[;|]/)
+            .map((t) => t.trim())
+            .filter(Boolean)
         : ['imported'],
       assigneeLabel: '',
       internalNotes: 'Imported from CSV.',
@@ -221,7 +230,7 @@ const METRIC_KEYS = [
 export function buildPerformanceFromRows(
   rows: string[][],
   headers: string[],
-  ctx: { workspaceId: string; posts: Post[] },
+  ctx: { workspaceId: string; posts: Post[] }
 ): PerformancePreview {
   const errors: PerformancePreview['errors'] = [];
   const entries: PerformanceEntry[] = [];
@@ -234,7 +243,7 @@ export function buildPerformanceFromRows(
   const metricCols = new Map<string, number>();
   for (const key of METRIC_KEYS) {
     const idx = norm.findIndex(
-      (h) => h === key.toLowerCase() || h === key.replace(/([A-Z])/g, ' $1').toLowerCase(),
+      (h) => h === key.toLowerCase() || h === key.replace(/([A-Z])/g, ' $1').toLowerCase()
     );
     if (idx >= 0) metricCols.set(key, idx);
   }
@@ -252,7 +261,10 @@ export function buildPerformanceFromRows(
       (idCol >= 0 ? byId.get((row[idCol] ?? '').trim()) : undefined) ??
       (titleCol >= 0 ? byTitle.get((row[titleCol] ?? '').trim().toLowerCase()) : undefined);
     if (!post) {
-      errors.push({ row: rowNum, message: 'Could not match this row to a post by id or title — skipped.' });
+      errors.push({
+        row: rowNum,
+        message: 'Could not match this row to a post by id or title — skipped.',
+      });
       return;
     }
     const platformId =

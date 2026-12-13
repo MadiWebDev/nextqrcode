@@ -65,7 +65,7 @@ export function extractPlatformIds(text: string): string[] {
 export function parseScheduleText(
   text: string,
   timeZone: string,
-  reference: Date = new Date(),
+  reference: Date = new Date()
 ): ParsedSchedule | null {
   const results = chrono.parse(text, reference, { forwardDate: true });
   const first = results[0];
@@ -83,7 +83,9 @@ export function parseScheduleText(
 
   // Recurrence phrasing: "every Monday", "every day", "every week".
   let recurrence: RecurrenceRule | undefined;
-  const every = text.toLowerCase().match(/every\s+(day|week|month|sunday|monday|tuesday|wednesday|thursday|friday|saturday)/);
+  const every = text
+    .toLowerCase()
+    .match(/every\s+(day|week|month|sunday|monday|tuesday|wednesday|thursday|friday|saturday)/);
   if (every) {
     const token = every[1];
     if (token === 'day') recurrence = { freq: 'daily', interval: 1 };

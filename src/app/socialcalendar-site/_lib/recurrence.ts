@@ -19,7 +19,7 @@ export function expandRecurrence(
   post: Pick<Post, 'scheduledAt' | 'timezone' | 'recurrence'>,
   from: Date,
   to: Date,
-  limit = 500,
+  limit = 500
 ): Occurrence[] {
   if (!post.scheduledAt) return [];
   const master = new Date(post.scheduledAt);
@@ -47,7 +47,7 @@ export function expandRecurrence(
       ...(() => {
         const { y, m, d } = parseDateStr(localDate);
         return [y, m, d, masterParts.hour, masterParts.minute, masterParts.second] as const;
-      })(),
+      })()
     );
     if (instant >= from && instant <= to) {
       out.push({ scheduledAt: instant.toISOString(), localDate });
@@ -105,12 +105,15 @@ export function expandRecurrence(
 export function occurrencesOn(
   posts: Pick<Post, 'scheduledAt' | 'timezone' | 'recurrence' | 'id'>[],
   localDate: string,
-  displayZone: string,
+  displayZone: string
 ): { postId: string; scheduledAt: string }[] {
-  const dayStart = zonedTimeToUtc(displayZone, ...(() => {
-    const { y, m, d } = parseDateStr(localDate);
-    return [y, m, d] as const;
-  })());
+  const dayStart = zonedTimeToUtc(
+    displayZone,
+    ...(() => {
+      const { y, m, d } = parseDateStr(localDate);
+      return [y, m, d] as const;
+    })()
+  );
   const dayEnd = new Date(dayStart.getTime() + 86_400_000 - 1);
   const out: { postId: string; scheduledAt: string }[] = [];
   for (const p of posts) {
