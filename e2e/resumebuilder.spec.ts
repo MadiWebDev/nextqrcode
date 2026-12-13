@@ -43,7 +43,10 @@ test.beforeEach(async ({ page }) => {
 
 async function createAndOpenResume(page: import('@playwright/test').Page) {
   await page.goto('/app');
-  await page.getByRole('button', { name: /Create a resume/ }).first().click();
+  await page
+    .getByRole('button', { name: /Create a resume/ })
+    .first()
+    .click();
   await expect(page.getByLabel('Full name')).toBeVisible({ timeout: 20_000 });
 }
 
@@ -76,16 +79,14 @@ test.describe('Resume Builder', () => {
     await expect(page.getByText('Recommended template:')).toBeVisible();
     const ldTypes = await page.evaluate(() => {
       const out: string[] = [];
-      document
-        .querySelectorAll('script[type="application/ld+json"]')
-      .forEach((s) => {
-          try {
-            const j = JSON.parse(s.textContent || '{}');
-            if (j['@type']) out.push(j['@type']);
-          } catch {
-            /* ignore */
-          }
-        });
+      document.querySelectorAll('script[type="application/ld+json"]').forEach((s) => {
+        try {
+          const j = JSON.parse(s.textContent || '{}');
+          if (j['@type']) out.push(j['@type']);
+        } catch {
+          /* ignore */
+        }
+      });
       return out;
     });
     expect(ldTypes).toContain('Article');
@@ -101,10 +102,15 @@ test.describe('Resume Builder', () => {
   test('gallery lists 47 templates and starting one opens the editor', async ({ page }) => {
     await page.goto('/templates');
     await expect(page.getByText(/of 47 templates/)).toBeVisible({ timeout: 20_000 });
-    await page.getByRole('button', { name: /Use this template/ }).first().click();
+    await page
+      .getByRole('button', { name: /Use this template/ })
+      .first()
+      .click();
     // The gallery creates the resume and lands on the library; Open enters the editor.
     // (exact name: the mobile header also has an "Open menu" button.)
-    await expect(page.getByRole('button', { name: 'Open', exact: true }).first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole('button', { name: 'Open', exact: true }).first()).toBeVisible({
+      timeout: 20_000,
+    });
     await page.getByRole('button', { name: 'Open', exact: true }).first().click();
     await expect(page.getByLabel('Full name')).toBeVisible({ timeout: 20_000 });
   });
@@ -174,7 +180,11 @@ test.describe('Resume Builder', () => {
       text += tc.items.map((it) => ('str' in it ? it.str : '')).join('\n') + '\n';
     }
     expect(text).toContain(MARKER);
-    const firstLine = text.split('\n').map((l) => l.trim()).filter(Boolean)[0] || '';
+    const firstLine =
+      text
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean)[0] || '';
     expect(firstLine).toContain(MARKER);
   });
 
@@ -194,7 +204,9 @@ test.describe('Resume Builder', () => {
     await page.getByLabel('Company').fill('E2E Example Ltd');
     await page.getByLabel('Role').fill('Support Specialist');
     await page.getByRole('button', { name: 'Add application' }).click();
-    await expect(page.getByText('E2E Example Ltd', { exact: true })).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText('E2E Example Ltd', { exact: true })).toBeVisible({
+      timeout: 10_000,
+    });
   });
 
   test('works offline after first load (service worker)', async ({ page, context }) => {
@@ -204,11 +216,9 @@ test.describe('Resume Builder', () => {
     });
     // First load installs the worker; a reload is controlled by it.
     await page.reload();
-    await page.waitForFunction(
-      () => !!navigator.serviceWorker?.controller,
-      undefined,
-      { timeout: 30_000 },
-    );
+    await page.waitForFunction(() => !!navigator.serviceWorker?.controller, undefined, {
+      timeout: 30_000,
+    });
     await context.setOffline(true);
     await page.reload();
     await expect(page.getByRole('button', { name: /Create a resume/ }).first()).toBeVisible({
@@ -217,7 +227,13 @@ test.describe('Resume Builder', () => {
     await context.setOffline(false);
   });
 
-  for (const path of ['/', '/templates', '/resume-templates/nurse', '/guides/ats-resume-guide', '/app']) {
+  for (const path of [
+    '/',
+    '/templates',
+    '/resume-templates/nurse',
+    '/guides/ats-resume-guide',
+    '/app',
+  ]) {
     test(`axe: zero critical/serious violations on ${path}`, async ({ page }) => {
       const res = await page.goto(path);
       expect(res?.status()).toBeLessThan(400);
@@ -226,11 +242,13 @@ test.describe('Resume Builder', () => {
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'])
         .analyze();
       const bad = results.violations.filter(
-        (v) => v.impact === 'critical' || v.impact === 'serious',
+        (v) => v.impact === 'critical' || v.impact === 'serious'
       );
       expect(
         bad,
-        bad.map((v) => `[${v.impact}] ${v.id}: ${v.description} (nodes: ${v.nodes.length})`).join('\n'),
+        bad
+          .map((v) => `[${v.impact}] ${v.id}: ${v.description} (nodes: ${v.nodes.length})`)
+          .join('\n')
       ).toEqual([]);
     });
   }

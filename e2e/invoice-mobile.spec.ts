@@ -42,9 +42,14 @@ async function openWorkspace(page: Page) {
 async function scrollToPanel(page: Page, panel: 'edit' | 'preview') {
   await page.evaluate((p) => {
     const s = document.querySelector('[data-testid="inv-panels"]');
-    const target = document.querySelector(p === 'preview' ? '#inv-panel-preview' : '#inv-panel-edit');
+    const target = document.querySelector(
+      p === 'preview' ? '#inv-panel-preview' : '#inv-panel-edit'
+    );
     if (s && target) {
-      s.scrollTo({ left: (target as HTMLElement).offsetLeft, behavior: 'instant' as ScrollBehavior });
+      s.scrollTo({
+        left: (target as HTMLElement).offsetLeft,
+        behavior: 'instant' as ScrollBehavior,
+      });
     }
   }, panel);
 }
@@ -181,9 +186,9 @@ test.describe('invoice mobile side-scroll workspace', () => {
     const barSave = page.locator('div.sticky.bottom-0 button').first();
     await expect(barSave).toBeVisible();
     await barSave.click();
-    await expect(
-      page.getByText(/find it any time under My invoices/).first()
-    ).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText(/find it any time under My invoices/).first()).toBeVisible({
+      timeout: 5000,
+    });
     expect(errors).toEqual([]);
   });
 

@@ -4,9 +4,15 @@ import { renderBlogMarkdown } from '../blog-markdown';
 describe('renderBlogMarkdown', () => {
   it('renders numbered corpus headings as anchored H2/H3 elements and returns TOC data', () => {
     const rendered = renderBlogMarkdown(
-      ['### 1. How QR Codes Work', '', 'Intro.', '', '#### Error correction', '', '### 1. How QR Codes Work'].join(
-        '\n'
-      )
+      [
+        '### 1. How QR Codes Work',
+        '',
+        'Intro.',
+        '',
+        '#### Error correction',
+        '',
+        '### 1. How QR Codes Work',
+      ].join('\n')
     );
 
     expect(rendered.headings).toEqual([
@@ -107,9 +113,7 @@ describe('renderBlogMarkdown', () => {
   });
 
   it('keeps heading IDs unique when a numbered heading collides', () => {
-    const { headings } = renderBlogMarkdown(
-      ['### Foo', '', '### Foo', '', '### Foo 2'].join('\n')
-    );
+    const { headings } = renderBlogMarkdown(['### Foo', '', '### Foo', '', '### Foo 2'].join('\n'));
 
     expect(headings.map((heading) => heading.id)).toEqual(['foo', 'foo-2', 'foo-2-2']);
   });

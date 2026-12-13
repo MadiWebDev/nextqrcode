@@ -58,3 +58,14 @@ docs/CONTENT_AUDIT.md
 content-draft/
 # generated content audit manifest
 src/content/__generated__/
+
+# scratch / generated
+content-audit-report.txt
+*.tsbuildinfo
+.wrangler
+.open-next
+.dev.vars
+secrets.json
+*-out.txt
+build_output.txt
+build-result.txt

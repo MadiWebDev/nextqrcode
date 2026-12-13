@@ -95,7 +95,11 @@ const SITE_HOSTS = new Set([
  * invoice host these are served as-is instead of being prefixed with
  * /invoice-site, so the whole invoice tool family shows on the subdomain.
  */
-const INVOICE_TOOL_PATHS = new Set(['/invoice-generator', '/quote-generator', '/receipt-generator']);
+const INVOICE_TOOL_PATHS = new Set([
+  '/invoice-generator',
+  '/quote-generator',
+  '/receipt-generator',
+]);
 
 export function proxy(request: NextRequest) {
   const contentSecurityPolicy = [
@@ -260,4 +264,3 @@ export const config = {
     },
   ],
 };
-

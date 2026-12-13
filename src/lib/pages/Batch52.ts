@@ -280,7 +280,7 @@ The most common mistakes are easy to avoid once you know them. Long payloads mak
       },
     ]
   ),
-  { ...art(
+  art(
     'qr-code-school-attendance-system',
     'QR Code Attendance for Schools: Register Classes Quickly and Accurately',
     'qr code school attendance register system',
@@ -393,7 +393,7 @@ Handle the human risks honestly. A photographed or copied code can be presented 
       {
         question: 'Does scanning a pupil card prove that pupil arrived?',
         answer:
-          'No. A scan proves a card was presented, not who presented it. Pupils can swap cards or carry a friend\'s card, so always pair scanning with a teacher\'s visual check at the door. QR codes speed up recording attendance; they do not prove identity, and staff should be briefed on that limit.',
+          "No. A scan proves a card was presented, not who presented it. Pupils can swap cards or carry a friend's card, so always pair scanning with a teacher's visual check at the door. QR codes speed up recording attendance; they do not prove identity, and staff should be briefed on that limit.",
       },
       {
         question: 'What happens if a pupil loses their ID card?',
@@ -413,7 +413,7 @@ Handle the human risks honestly. A photographed or copied code can be presented 
       {
         question: 'Is pupil data uploaded when we create the codes?',
         answer:
-          'No. The generators run entirely in your browser, so ID lists are processed on your own computer, nothing is uploaded, and no account is needed. The site does not track scans. Your register data stays in your school\'s own system, under your existing access controls, policies and retention rules.',
+          "No. The generators run entirely in your browser, so ID lists are processed on your own computer, nothing is uploaded, and no account is needed. The site does not track scans. Your register data stays in your school's own system, under your existing access controls, policies and retention rules.",
       },
       {
         question: 'Do the attendance codes expire or need internet to work?',
@@ -421,7 +421,7 @@ Handle the human risks honestly. A photographed or copied code can be presented 
           'No. The codes are static, so the ID number fixed inside them never changes, they never expire, and they keep working offline once printed. Your scanning app may need a connection to update the central register, so agree a paper fallback for outages and reconcile it the same day.',
       },
     ]
-  ), updatedAt: '2026-11-25' },
+  ),
   art(
     'qr-code-student-assignment-submission',
     'QR Codes for Student Assignment Submission: Paperless, Trackable, and Instant',

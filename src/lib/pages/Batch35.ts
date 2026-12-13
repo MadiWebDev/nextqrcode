@@ -146,7 +146,7 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  { ...art(
+  art(
     'qr-code-for-workplace-wellness',
     'QR Codes for Workplace Wellness: Mental Health Days, EAP Access, and Mindfulness Resources',
     'qr code workplace wellness eap mental health',
@@ -268,7 +268,7 @@ Check displayed posters for tampering: a sticker over your code could divert sta
       {
         question: 'Can our organisation see who scanned a wellbeing QR code?',
         answer:
-          'No. Our generators produce static codes and we do not track scans, so there is no scan history for anyone to inspect. That is a genuine advantage for wellbeing resources, because neither managers nor HR can use a poster scan to infer an individual employee\'s health interests or concerns.',
+          "No. Our generators produce static codes and we do not track scans, so there is no scan history for anyone to inspect. That is a genuine advantage for wellbeing resources, because neither managers nor HR can use a poster scan to infer an individual employee's health interests or concerns.",
       },
       {
         question: 'Where is the best place to put mental health resource codes?',
@@ -301,7 +301,7 @@ Check displayed posters for tampering: a sticker over your code could divert sta
           'Check every location monthly. Scan each code in place, confirm the destination page still works and support details are current, and look for damage, fading, or stickers placed over the code. Because static codes cannot be edited, a changed page address means printing and displaying a replacement poster.',
       },
     ]
-  ), updatedAt: '2026-11-25' },
+  ),
   art(
     'qr-code-for-ferry-and-marine-transport',
     'QR Codes for Ferries and Marine Transport: Tickets, Timetables, and Onboard Services',

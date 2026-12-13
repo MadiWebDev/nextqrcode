@@ -137,7 +137,7 @@ test.describe('Social Media Calendar', () => {
         .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
         .analyze();
       const bad = results.violations.filter(
-        (v) => v.impact === 'critical' || v.impact === 'serious',
+        (v) => v.impact === 'critical' || v.impact === 'serious'
       );
       expect(bad, `${path}: ${bad.map((v) => v.id).join(', ')}`).toHaveLength(0);
     }

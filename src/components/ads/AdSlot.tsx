@@ -194,7 +194,7 @@ function injectSocialBarScript(cfg: AdsterraConfig): void {
  *  1. siteConfig.flags.ads === true
  *  2. eligible !== false
  *  3. advertising consent granted (localStorage qrs_cookie_consent)
- *  4. Adsterra not paused: NEXT_PUBLIC_ADSTERRA_ENABLED !== 'false'
+ *  4. Adsterra opted in: NEXT_PUBLIC_ADSTERRA_ENABLED === 'true' (off by default so AdSense is the only ad network during review)
  *     (set it to 'false' in Vercel + redeploy to pause Adsterra during
  *     an AdSense review, without a code change; default is enabled)
  *
@@ -221,9 +221,7 @@ export function AdSlot({ format, eligible = true }: AdSlotProps) {
   }, []);
 
   const gated =
-    siteConfig.flags.ads &&
-    eligible &&
-    process.env.NEXT_PUBLIC_ADSTERRA_ENABLED !== 'false';
+    siteConfig.flags.ads && eligible && process.env.NEXT_PUBLIC_ADSTERRA_ENABLED === 'true';
   const showAd = gated && consent === 'granted';
   const reserveSpace = gated && consent === 'unknown';
 

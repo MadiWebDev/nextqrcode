@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import { useRef } from 'react';
 import { toast } from 'sonner';
 import {
@@ -341,10 +342,12 @@ export function CustomizationPanel({ options, onChange, qrText }: CustomizationP
           >
             {options.logoUrl ? (
               <div className="flex items-center justify-center gap-3">
-                <img
+                <Image
                   src={options.logoUrl}
                   alt="Logo preview"
                   className="w-12 h-12 object-contain rounded-md border border-border"
+                  width={500}
+                  height={500}
                 />
                 <div className="text-left">
                   <p className="text-xs font-medium">Logo loaded</p>

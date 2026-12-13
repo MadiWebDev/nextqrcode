@@ -513,51 +513,63 @@ More reading is collected in the [blog](/blog), including [QR code sizes for pri
 
 export const howQrCodesWorkFaqs: { question: string; answer: string }[] = [
   {
-    "question": "Do QR codes expire?",
-    "answer": "A static QR code does not expire, because the printed modules permanently encode the same text. What can expire is the destination behind it: a domain registration, redirect service, campaign page, ticket validity period, or account that hosts the linked content. Before printing, ask who controls that destination, how long it will be maintained, and what scanners will see if it disappears."
+    question: 'Do QR codes expire?',
+    answer:
+      'A static QR code does not expire, because the printed modules permanently encode the same text. What can expire is the destination behind it: a domain registration, redirect service, campaign page, ticket validity period, or account that hosts the linked content. Before printing, ask who controls that destination, how long it will be maintained, and what scanners will see if it disappears.',
   },
   {
-    "question": "What is the difference between static and dynamic QR codes?",
-    "answer": "A static code contains its final text directly, such as a web address, WiFi details, or contact card. A dynamic code usually contains a short redirect address managed by a service, allowing the destination to change and scans to be counted. The printed symbol itself is still an ordinary QR code; the difference is the service standing behind the address it carries."
+    question: 'What is the difference between static and dynamic QR codes?',
+    answer:
+      'A static code contains its final text directly, such as a web address, WiFi details, or contact card. A dynamic code usually contains a short redirect address managed by a service, allowing the destination to change and scans to be counted. The printed symbol itself is still an ordinary QR code; the difference is the service standing behind the address it carries.',
   },
   {
-    "question": "How much data can a QR code hold?",
-    "answer": "Capacity depends on the version, error-correction level, and type of characters. At the maximum version and lowest correction level, a QR code can hold thousands of digits, but practical codes should carry far less. More data creates a denser symbol with smaller modules, which is harder to print and scan. Short links, IDs, and concise text usually outperform long embedded content."
+    question: 'How much data can a QR code hold?',
+    answer:
+      'Capacity depends on the version, error-correction level, and type of characters. At the maximum version and lowest correction level, a QR code can hold thousands of digits, but practical codes should carry far less. More data creates a denser symbol with smaller modules, which is harder to print and scan. Short links, IDs, and concise text usually outperform long embedded content.',
   },
   {
-    "question": "How much damage or logo coverage can a QR code survive?",
-    "answer": "Error correction can recover some missing or obscured codewords, with level H offering the most protection and level L the least. It does not guarantee that any fixed percentage of the area can be covered, because finder and timing patterns matter greatly. Keep logos small, use a higher correction level, preserve clear space around the symbol, and test the printed result."
+    question: 'How much damage or logo coverage can a QR code survive?',
+    answer:
+      'Error correction can recover some missing or obscured codewords, with level H offering the most protection and level L the least. It does not guarantee that any fixed percentage of the area can be covered, because finder and timing patterns matter greatly. Keep logos small, use a higher correction level, preserve clear space around the symbol, and test the printed result.',
   },
   {
-    "question": "What is the minimum size for a printed QR code?",
-    "answer": "There is no universal minimum, because scanning distance, payload density, print quality, lighting, and camera quality all matter. A simple code read at arm's length can be much smaller than a dense code across a room. Use a size calculator as a starting point, print at the final size on the final material, and test from the real distance before production."
+    question: 'What is the minimum size for a printed QR code?',
+    answer:
+      "There is no universal minimum, because scanning distance, payload density, print quality, lighting, and camera quality all matter. A simple code read at arm's length can be much smaller than a dense code across a room. Use a size calculator as a starting point, print at the final size on the final material, and test from the real distance before production.",
   },
   {
-    "question": "Can a QR code be coloured or inverted?",
-    "answer": "Yes, provided the modules keep strong contrast against their background and scanners can distinguish them reliably. Dark colours on a light background are safest. Pale colours, gradients, busy images, and light modules on dark backgrounds often fail, especially in poor light or on older phones. Check the colour pair, keep the quiet zone plain, and test the actual printed piece."
+    question: 'Can a QR code be coloured or inverted?',
+    answer:
+      'Yes, provided the modules keep strong contrast against their background and scanners can distinguish them reliably. Dark colours on a light background are safest. Pale colours, gradients, busy images, and light modules on dark backgrounds often fail, especially in poor light or on older phones. Check the colour pair, keep the quiet zone plain, and test the actual printed piece.',
   },
   {
-    "question": "Is it safe to share WiFi details with a QR code?",
-    "answer": "It is convenient, but the code normally contains the network name and password in readable form. Anyone who photographs or scans it may be able to join the network or extract the password. Use WiFi codes only where that access is acceptable, prefer a guest network for visitors, and change the password and reprint the code if access should end."
+    question: 'Is it safe to share WiFi details with a QR code?',
+    answer:
+      'It is convenient, but the code normally contains the network name and password in readable form. Anyone who photographs or scans it may be able to join the network or extract the password. Use WiFi codes only where that access is acceptable, prefer a guest network for visitors, and change the password and reprint the code if access should end.',
   },
   {
-    "question": "Can a QR code track me or invade my privacy?",
-    "answer": "The printed symbol alone does not track you; it simply contains text. Privacy questions arise when that text opens a website or redirect service, which may log the visit, device details, approximate location, or campaign source like any other web request. Read the destination before opening it, avoid unnecessary tracking parameters, and use a static code when measurement is not needed."
+    question: 'Can a QR code track me or invade my privacy?',
+    answer:
+      'The printed symbol alone does not track you; it simply contains text. Privacy questions arise when that text opens a website or redirect service, which may log the visit, device details, approximate location, or campaign source like any other web request. Read the destination before opening it, avoid unnecessary tracking parameters, and use a static code when measurement is not needed.',
   },
   {
-    "question": "Which file format should I use for printing a QR code?",
-    "answer": "Choose a vector format such as SVG or PDF when the generator offers it and the code will be placed in print artwork, because it scales without becoming blurry. A large PNG can work for documents and slides if it is not enlarged beyond its resolution. Whatever the format, keep the quiet zone intact and proof the code at final printed size."
+    question: 'Which file format should I use for printing a QR code?',
+    answer:
+      'Choose a vector format such as SVG or PDF when the generator offers it and the code will be placed in print artwork, because it scales without becoming blurry. A large PNG can work for documents and slides if it is not enlarged beyond its resolution. Whatever the format, keep the quiet zone intact and proof the code at final printed size.',
   },
   {
-    "question": "Why does my QR code scan on screen but fail when printed?",
-    "answer": "Screens are backlit and sharp, while print introduces smaller size, ink spread, paper texture, glare, folds, and imperfect lighting. The printed modules may also be denser or lower in contrast than they appeared during design. Shorten the payload, enlarge the symbol, strengthen contrast, restore the quiet zone, and test a physical proof with more than one phone."
+    question: 'Why does my QR code scan on screen but fail when printed?',
+    answer:
+      'Screens are backlit and sharp, while print introduces smaller size, ink spread, paper texture, glare, folds, and imperfect lighting. The printed modules may also be denser or lower in contrast than they appeared during design. Shorten the payload, enlarge the symbol, strengthen contrast, restore the quiet zone, and test a physical proof with more than one phone.',
   },
   {
-    "question": "Should I use Micro QR or Data Matrix instead of QR?",
-    "answer": "Consider Micro QR when space is very tight, the payload is short, and every intended scanner supports it. Consider Data Matrix for tiny industrial, healthcare, or component marking, especially where existing equipment already reads it. For public-facing links, contacts, and WiFi, ordinary QR remains the safer default because phone cameras support it widely and users recognise what to do."
+    question: 'Should I use Micro QR or Data Matrix instead of QR?',
+    answer:
+      'Consider Micro QR when space is very tight, the payload is short, and every intended scanner supports it. Consider Data Matrix for tiny industrial, healthcare, or component marking, especially where existing equipment already reads it. For public-facing links, contacts, and WiFi, ordinary QR remains the safer default because phone cameras support it widely and users recognise what to do.',
   },
   {
-    "question": "Can a QR code contain a file or image directly?",
-    "answer": "Not in any practical general-purpose sense. A QR code stores a limited amount of encoded text or bytes, far too little for a normal photo, PDF, or document. The usual approach is to host the file at a stable address and encode that link instead. Remember that the file then depends on the host, its permissions, and the address continuing to work."
-  }
+    question: 'Can a QR code contain a file or image directly?',
+    answer:
+      'Not in any practical general-purpose sense. A QR code stores a limited amount of encoded text or bytes, far too little for a normal photo, PDF, or document. The usual approach is to host the file at a stable address and encode that link instead. Remember that the file then depends on the host, its permissions, and the address continuing to work.',
+  },
 ];

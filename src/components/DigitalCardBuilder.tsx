@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import {
   Sparkles,
@@ -165,11 +166,12 @@ export function DigitalCardBuilder({ data, onChange }: DigitalCardBuilderProps) 
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-full overflow-hidden border border-border bg-muted flex items-center justify-center shrink-0">
                 {data['avatarUrl'] ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <Image
                     src={data['avatarUrl']}
                     alt="Avatar"
                     className="w-full h-full object-cover"
+                    width={500}
+                    height={500}
                   />
                 ) : (
                   <span className="text-xs font-bold text-muted-foreground">

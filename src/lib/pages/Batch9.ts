@@ -296,7 +296,7 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  { ...art(
+  art(
     'qr-code-for-access-control',
     'QR Codes for Access Control: Visitor Management and Temporary Passes',
     'qr code access control visitor management',
@@ -429,7 +429,7 @@ Be honest with visitors too. A short notice explaining that the pass holds only 
       {
         question: 'How big should the code on a visitor badge be?',
         answer:
-          'Print badge codes at least 25 to 30 mm square, and 30 to 40 mm for tickets scanned at arm\'s length. Leave a quiet zone of four modules on all sides, print dark on light and never inverted, and use error correction level Q or H for passes that get folded or creased.',
+          "Print badge codes at least 25 to 30 mm square, and 30 to 40 mm for tickets scanned at arm's length. Leave a quiet zone of four modules on all sides, print dark on light and never inverted, and use error correction level Q or H for passes that get folded or creased.",
       },
       {
         question: 'Are visitor details uploaded when we create passes on this site?',
@@ -437,7 +437,7 @@ Be honest with visitors too. A short notice explaining that the pass holds only 
           'No. The generators run entirely in your browser, nothing is uploaded, and no account or sign-up is required. The site does not track scans. You should not be putting visitor details in the codes anyway: keep names and visit records in your own system, under your own retention policy.',
       },
     ]
-  ), updatedAt: '2026-11-25' },
+  ),
   art(
     'qr-code-outdoor-signage-durability',
     'Outdoor QR Signage Durability: UV, Rain, and Vandal Resistance',

@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import type { RefObject } from 'react';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -212,7 +213,7 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
       } else if (mode === 'embed') {
         const dataUrl = await plainDataUrl(qrText);
         await navigator.clipboard.writeText(
-          `<img src="${dataUrl}" alt="QR Code" style="max-width:100%;height:auto;" />`
+          `<Image src="${dataUrl}" alt="QR Code" style="max-width:100%;height:auto;"  width={500} height={500} />`
         );
         trackQRCopied(type);
         toast.success('Embed HTML copied to clipboard');
@@ -271,7 +272,7 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
         return;
       }
       w.document.write(
-        `<!DOCTYPE html><html><head><title>Print QR Code</title><style>body{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;font-family:system-ui}.qr{text-align:center;padding:40px}img{max-width:400px;width:100%;height:auto}p{margin-top:16px;font-size:14px;color:#666}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><div class="qr"><img src="${dataUrl}" alt="QR Code"/><p>Generated with QR Code Tools</p></div><script>window.onload=()=>{setTimeout(()=>{window.print();window.close();},200);}<\/script></body></html>`
+        `<!DOCTYPE html><html><head><title>Print QR Code</title><style>body{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;font-family:system-ui}.qr{text-align:center;padding:40px}img{max-width:400px;width:100%;height:auto}p{margin-top:16px;font-size:14px;color:#666}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><div class="qr"><Image src="${dataUrl}" alt="QR Code" width={500} height={500} /><p>Generated with QR Code Tools</p></div><script>window.onload=()=>{setTimeout(()=>{window.print();window.close();},200);}<\/script></body></html>`
       );
       w.document.close();
     } catch {

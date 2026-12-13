@@ -34,7 +34,7 @@ test.describe('invoice workspace (live browser)', () => {
     // Hydration must have run: the workspace's currency control is live.
     const currencyTrigger = page
       .locator(
-        'xpath=//label[normalize-space(.)="Currency"]/following-sibling::div[1]//*[@role="combobox"]',
+        'xpath=//label[normalize-space(.)="Currency"]/following-sibling::div[1]//*[@role="combobox"]'
       )
       .first();
     await expect(currencyTrigger).toBeVisible();
@@ -92,9 +92,10 @@ test.describe('invoice workspace (live browser)', () => {
     expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
 
     // --- The whole session must be error-free ---------------------------------
-    expect(pageErrors, `browser errors during workspace session:\n${pageErrors.join('\n')}`).toEqual(
-      [],
-    );
+    expect(
+      pageErrors,
+      `browser errors during workspace session:\n${pageErrors.join('\n')}`
+    ).toEqual([]);
   });
 });
 
@@ -150,9 +151,9 @@ test.describe('invoice view-QR sharing', () => {
     await page.getByRole('button', { name: 'Share / QR code' }).click();
     const dialog = page.getByRole('dialog', { name: `Share invoice ${number}` });
     await expect(dialog).toBeVisible();
-    await expect(
-      dialog.locator('img[alt*="QR code to view invoice"]'),
-    ).toBeVisible({ timeout: 15_000 });
+    await expect(dialog.locator('img[alt*="QR code to view invoice"]')).toBeVisible({
+      timeout: 15_000,
+    });
     await expect(dialog.getByRole('button', { name: 'Copy link' })).toBeVisible();
     const viewUrl = await dialog.getByLabel('Invoice view link').inputValue();
     expect(viewUrl).toContain('/v#');
@@ -174,9 +175,7 @@ test.describe('invoice view-QR sharing', () => {
       timeout: 15_000,
     });
     await expect(
-      viewPage
-        .locator('xpath=//dl//dt[normalize-space()="Total"]/following-sibling::dd[1]')
-        .first(),
+      viewPage.locator('xpath=//dl//dt[normalize-space()="Total"]/following-sibling::dd[1]').first()
     ).toContainText('$100.00');
     await expect(viewPage.getByText(/read-only view/)).toBeVisible();
     const viewDownload = viewPage.waitForEvent('download', { timeout: 20_000 });
@@ -258,7 +257,8 @@ const SEED_DRAFT = {
   clientName: 'Consolidated Retail Group Holdings (Private) Limited',
   clientEmail: 'ap@consolidated-retail-group.example.com',
   clientPhone: '+92 21 3580 0000',
-  clientAddress: 'Plot 42-C, Bukhari Commercial Area, Khayaban-e-Bukhari, DHA Phase VI, Karachi, Pakistan',
+  clientAddress:
+    'Plot 42-C, Bukhari Commercial Area, Khayaban-e-Bukhari, DHA Phase VI, Karachi, Pakistan',
   currency: 'USD',
   items: Array.from({ length: 12 }, (_, i) => seedItem(i + 1)),
   discountPct: 10,
@@ -305,7 +305,7 @@ async function seedWorkspace(page: import('@playwright/test').Page) {
       localStorage.setItem('invoicegenerator:invoices', JSON.stringify([]));
       localStorage.setItem('invoicegenerator:clients', JSON.stringify([]));
     },
-    [SEED_PROFILE, SEED_DRAFT],
+    [SEED_PROFILE, SEED_DRAFT]
   );
   await page.goto('/invoice-site');
   const rejectCookies = page.getByRole('button', { name: 'Reject Non-Essential' });
@@ -315,9 +315,7 @@ async function seedWorkspace(page: import('@playwright/test').Page) {
   // Wait until the seeded draft is actually rendered (hydration + restore),
   // so the geometry/PDF assertions below measure the loaded invoice.
   await expect(
-    page
-      .locator('xpath=//dl//dt[normalize-space()="Balance due"]/following-sibling::dd[1]')
-      .first(),
+    page.locator('xpath=//dl//dt[normalize-space()="Balance due"]/following-sibling::dd[1]').first()
   ).toContainText('$10,270.14', { timeout: 15_000 });
 }
 
@@ -335,18 +333,25 @@ test.describe('invoice responsiveness', () => {
     }));
     expect(
       metrics.docScrollWidth,
-      `page is ${metrics.docScrollWidth}px wide in a ${metrics.innerWidth}px viewport`,
+      `page is ${metrics.docScrollWidth}px wide in a ${metrics.innerWidth}px viewport`
     ).toBeLessThanOrEqual(metrics.innerWidth + 1);
 
     // Every totals row of the on-screen preview is inside the viewport width.
     // (Measured via evaluate: the workspace re-renders on autosave, which
     // detaches Playwright element handles mid-action.)
     const rowBoxes = await page.evaluate(() => {
-      const labels = ['Subtotal', 'Discount (10%)', 'GST (18%)', 'Shipping', 'Total', 'Balance due'];
+      const labels = [
+        'Subtotal',
+        'Discount (10%)',
+        'GST (18%)',
+        'Shipping',
+        'Total',
+        'Balance due',
+      ];
       const out: Record<string, { left: number; right: number; width: number } | null> = {};
       for (const label of labels) {
         const dt = [...document.querySelectorAll('dl dt')].find(
-          (d) => d.textContent?.trim() === label,
+          (d) => d.textContent?.trim() === label
         );
         const row = dt?.parentElement;
         if (!row) {
@@ -366,7 +371,7 @@ test.describe('invoice responsiveness', () => {
       expect(box!.width, `preview totals row "${label}" width`).toBeGreaterThan(200);
     }
     await expect(
-      page.locator('xpath=//dl//dt[normalize-space()="Total"]/following-sibling::dd[1]').first(),
+      page.locator('xpath=//dl//dt[normalize-space()="Total"]/following-sibling::dd[1]').first()
     ).toContainText('$10,770.14');
   });
 
@@ -405,12 +410,12 @@ test.describe('invoice responsiveness', () => {
       // No pdftotext in this environment — fall back to the printed source:
       // the preview sheet's totals (the same data the PDF is generated from).
       await expect(
-        page.locator('xpath=//dl//dt[normalize-space()="Total"]/following-sibling::dd[1]').first(),
+        page.locator('xpath=//dl//dt[normalize-space()="Total"]/following-sibling::dd[1]').first()
       ).toContainText('$10,770.14');
       await expect(
         page
           .locator('xpath=//dl//dt[normalize-space()="Balance due"]/following-sibling::dd[1]')
-          .first(),
+          .first()
       ).toContainText('$10,270.14');
     }
   });

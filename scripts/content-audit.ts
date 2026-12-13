@@ -252,12 +252,12 @@ function writeOutputs() {
             : []),
         ]),
   ];
-  writeFileSync(join(ROOT, 'docs', 'CONTENT_AUDIT.md'), lines.join('\n'));
+  writeFileSync(join(ROOT, 'content-audit-report.txt'), lines.join('\n'));
 
   console.log(`Content audit: ${passed}/${results.length} passed.`);
   if (failed.length > 0) {
     console.log(
-      `Failing pages (${failed.length}) → noindex + sitemap exclusion. See docs/CONTENT_AUDIT.md`
+      `Failing pages (${failed.length}) → noindex + sitemap exclusion. See content-audit-report.txt`
     );
   }
   if (corrupt) {

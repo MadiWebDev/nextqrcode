@@ -207,7 +207,7 @@ The most common mistakes in bulk shipping labels are easy to avoid once they are
       },
     ]
   ),
-  { ...art(
+  art(
     'printing-bulk-shipping-labels-qr-codes',
     'Printing Bulk Shipping Labels with QR Codes',
     'printing bulk shipping labels qr codes',
@@ -316,7 +316,7 @@ The codes our bulk tools create are static and generated in your browser from th
       {
         question: 'Can I shrink a carrier shipping label to fit smaller label stock?',
         answer:
-          'No. A carrier label is the carrier\'s document, with their barcode and routing information. Shrinking or cropping it can take the barcode outside scanning tolerance and get the parcel hand-processed or returned. Print carrier labels at 100% on stock that fits them.',
+          "No. A carrier label is the carrier's document, with their barcode and routing information. Shrinking or cropping it can take the barcode outside scanning tolerance and get the parcel hand-processed or returned. Print carrier labels at 100% on stock that fits them.",
       },
       {
         question: 'How big should the QR code be on a shipping label?',
@@ -349,7 +349,7 @@ The codes our bulk tools create are static and generated in your browser from th
           'No. Codes are generated in your browser from the data you paste in; nothing is uploaded, stored or tracked, and there is no account. Keep the source spreadsheet safe — it is the master copy of everything the labels say.',
       },
     ]
-  ), updatedAt: '2026-11-25' },
+  ),
   art(
     'cost-of-bulk-shipping-labels-qr-codes',
     'Cost of Bulk Shipping Labels QR Codes',

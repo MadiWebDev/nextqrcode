@@ -303,7 +303,7 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  { ...art(
+  art(
     'qr-code-for-food-labelling',
     'QR Codes on Food Labels: Ingredients, Allergens and Rules',
     'qr code food labelling',
@@ -422,7 +422,7 @@ Finally, a security note for shoppers that brands do well to respect: a code on 
       {
         question: 'What should a food label QR code link to?',
         answer:
-          'The product\'s own page, opening with the allergen summary and ingredient detail, then sourcing, preparation and recycling information. It should load fast, need no login, and never be a homepage or a campaign page.',
+          "The product's own page, opening with the allergen summary and ingredient detail, then sourcing, preparation and recycling information. It should load fast, need no login, and never be a homepage or a campaign page.",
       },
       {
         question: 'Which error correction level is right for food packaging?',
@@ -445,7 +445,7 @@ Finally, a security note for shoppers that brands do well to respect: a code on 
           'Test the finished, filled pack: scan it in aisle lighting, straight from the fridge with condensation, through any wrap, and with an older mid-range phone. For unique-code runs, also audit samples from the start, middle and end of the run against the batch data.',
       },
     ]
-  ), updatedAt: '2026-11-25' },
+  ),
   art(
     'qr-code-for-pharmaceutical-packaging',
     'QR Codes on Pharmaceutical Packaging: Serialisation, DSCSA, and FMD Compliance',

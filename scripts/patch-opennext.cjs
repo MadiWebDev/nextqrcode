@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // scripts/patch-opennext.cjs
 // Ensures @opennextjs/aws works reliably on Windows & Cloudflare Workers:
 // 1. Fixes copyTracedFiles symlink EPERM on Windows NTFS.

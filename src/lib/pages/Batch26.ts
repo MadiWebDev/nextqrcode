@@ -74,7 +74,7 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  { ...art(
+  art(
     'qr-code-for-car-dealerships',
     'QR Codes for Car Dealerships: Specs, Finance and Test Drives',
     'qr code car dealership vehicle specs',
@@ -180,7 +180,7 @@ The codes themselves are static and created in your browser with our tools: they
       {
         question: 'What should a windscreen QR code open?',
         answer:
-          'That car\'s own page: price, mileage, year, fuel and transmission at the top, then specification, service history summary, more photos and a video walkaround, a finance illustration for that vehicle, and one clear action such as booking a test drive.',
+          "That car's own page: price, mileage, year, fuel and transmission at the top, then specification, service history summary, more photos and a video walkaround, a finance illustration for that vehicle, and one clear action such as booking a test drive.",
       },
       {
         question: 'How big should a QR code on a car windscreen be?',
@@ -193,14 +193,14 @@ The codes themselves are static and created in your browser with our tools: they
           'Keep a simple register of registration number, page address and code file. Generate the code, fit it, then scan it and read the registration on the page that opens. That thirty-second check, done for every car, is the reliable cure for swapped codes.',
       },
       {
-        question: 'What should happen to a car\'s QR code when the car is sold?',
+        question: "What should happen to a car's QR code when the car is sold?",
         answer:
           'Update its page the same day to show it is sold, with links to similar available stock, and remove the windscreen sheet. Do not delete the page — the buyer may scan the code in their document pack later, and an error page looks careless.',
       },
       {
         question: 'Can the code show finance figures for the car?',
         answer:
-          'The code should open your finance illustration or calculator with the vehicle\'s price already filled in, so the shopper sees figures for the car in front of them. Keep the required regulated wording on that finance page itself, accurate and current.',
+          "The code should open your finance illustration or calculator with the vehicle's price already filled in, so the shopper sees figures for the car in front of them. Keep the required regulated wording on that finance page itself, accurate and current.",
       },
       {
         question: 'Can we see how many times a windscreen code is scanned?',
@@ -213,7 +213,7 @@ The codes themselves are static and created in your browser with our tools: they
           'Out-of-hours shoppers can still get the full specification, history, video and finance illustration, and can book a test drive or start a part-exchange valuation. The enquiry arrives attached to the right vehicle, ready for the team in the morning.',
       },
     ]
-  ), updatedAt: '2026-11-25' },
+  ),
   art(
     'qr-code-for-school-canteens',
     'QR Codes in School Canteens: Weekly Menus, Allergens, and Cashless Payment',

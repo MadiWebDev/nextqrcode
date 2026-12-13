@@ -66,17 +66,28 @@ function pngDimensions(buf: Buffer): { width: number; height: number } {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 }
 
-async function downloadBytes(page: import('@playwright/test').Page, namePart: string): Promise<Buffer> {
+async function downloadBytes(
+  page: import('@playwright/test').Page,
+  namePart: string
+): Promise<Buffer> {
   const [download] = await Promise.all([
     page.waitForEvent('download', { timeout: 30_000 }),
-    page.getByRole('link', { name: new RegExp(`Download.*${namePart}`) }).first().click(),
+    page
+      .getByRole('link', { name: new RegExp(`Download.*${namePart}`) })
+      .first()
+      .click(),
   ]);
   const path = await download.path();
   if (!path) throw new Error('download produced no file');
   return readFile(path);
 }
 
-async function setFile(page: import('@playwright/test').Page, name: string, mimeType: string, buffer: Buffer) {
+async function setFile(
+  page: import('@playwright/test').Page,
+  name: string,
+  mimeType: string,
+  buffer: Buffer
+) {
   await page.locator('input[type="file"]').first().setInputFiles({ name, mimeType, buffer });
 }
 
@@ -99,7 +110,10 @@ test.describe('imageresizer tools (live browser)', () => {
   test('compress-to-100KB lands at or under the target', async ({ page }) => {
     await page.goto('/imageresizer-site/compress-image-to-100kb');
     await setFile(page, 'shot.jpg', 'image/jpeg', photoBuffer(1600, 1200, 'jpeg'));
-    await page.getByRole('button', { name: /Compress to/ }).first().click();
+    await page
+      .getByRole('button', { name: /Compress to/ })
+      .first()
+      .click();
     await expect(page.getByText(/Target met:/).first()).toBeVisible({
       timeout: 60_000,
     });
@@ -118,10 +132,13 @@ test.describe('imageresizer tools (live browser)', () => {
 
   test('bulk resizer processes two files and the ZIP contains both outputs', async ({ page }) => {
     await page.goto('/imageresizer-site/bulk-image-resizer');
-    await page.locator('input[type="file"]').first().setInputFiles([
-      { name: 'one.png', mimeType: 'image/png', buffer: photoBuffer(800, 500, 'png') },
-      { name: 'two.png', mimeType: 'image/png', buffer: photoBuffer(700, 700, 'png') },
-    ]);
+    await page
+      .locator('input[type="file"]')
+      .first()
+      .setInputFiles([
+        { name: 'one.png', mimeType: 'image/png', buffer: photoBuffer(800, 500, 'png') },
+        { name: 'two.png', mimeType: 'image/png', buffer: photoBuffer(700, 700, 'png') },
+      ]);
     await expect(page.getByText('Done').first()).toBeVisible({ timeout: 30_000 });
     const [download] = await Promise.all([
       page.waitForEvent('download', { timeout: 30_000 }),
@@ -138,8 +155,13 @@ test.describe('imageresizer tools (live browser)', () => {
     await page.goto('/imageresizer-site/remove-exif-data');
     await setFile(page, 'cam.jpg', 'image/jpeg', exifJpegBuffer());
     await expect(page.getByText('TestCam').first()).toBeVisible({ timeout: 15_000 });
-    await page.getByRole('button', { name: /Strip metadata/ }).first().click();
-    await expect(page.getByText(/No embedded metadata was found in this file/i).first()).toBeVisible({ timeout: 15_000 });
+    await page
+      .getByRole('button', { name: /Strip metadata/ })
+      .first()
+      .click();
+    await expect(
+      page.getByText(/No embedded metadata was found in this file/i).first()
+    ).toBeVisible({ timeout: 15_000 });
     const bytes = await downloadBytes(page, 'cam');
     expect(bytes.includes(Buffer.from('Exif\0\0', 'latin1'))).toBe(false);
   });
@@ -193,11 +215,15 @@ test.describe('imageresizer host routing (Host header)', () => {
     expect(logo.headers()['content-type']).toContain('image/svg+xml');
     const sitemap = await ctx.get('/sitemap/9.xml');
     expect(sitemap.status()).toBe(200);
-    expect(await sitemap.text()).toContain('https://imageresizer.freeqrcode.tools/passport-photo-maker');
+    expect(await sitemap.text()).toContain(
+      'https://imageresizer.freeqrcode.tools/passport-photo-maker'
+    );
     await ctx.dispose();
   });
 
-  test('invoice logo still serves on the invoice host (static-asset guard)', async ({ baseURL }) => {
+  test('invoice logo still serves on the invoice host (static-asset guard)', async ({
+    baseURL,
+  }) => {
     const ctx = await pwRequest.newContext({
       baseURL,
       extraHTTPHeaders: { Host: 'invoicegenerator.freeqrcode.tools' },

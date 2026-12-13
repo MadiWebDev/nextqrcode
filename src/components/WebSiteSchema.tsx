@@ -37,7 +37,7 @@ const SUB_SITE_HOSTS = new Set([
 export function WebSiteSchema() {
   const pathname = usePathname() ?? '';
   const pathIsSubSite = SUB_SITE_PATH_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
   );
   const hostIsSubSite =
     typeof window !== 'undefined' && SUB_SITE_HOSTS.has(window.location.hostname);

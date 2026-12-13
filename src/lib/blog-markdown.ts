@@ -69,8 +69,9 @@ function isSafeImageSrc(src: string): boolean {
   const value = src.trim();
   if (/[\\\u0000-\u001f\u007f]/.test(value)) return false;
   return (
-    (value.startsWith('/') && !value.startsWith('//')) || /^https:\/\//i.test(value)
-  ) && !/[\s<>"']/.test(value);
+    ((value.startsWith('/') && !value.startsWith('//')) || /^https:\/\//i.test(value)) &&
+    !/[\s<>"']/.test(value)
+  );
 }
 
 /**
@@ -250,7 +251,9 @@ export function renderBlogMarkdown(markdown: string): RenderedBlogMarkdown {
         level === 2
           ? 'mt-10 mb-4 scroll-mt-24 text-xl font-bold tracking-tight text-foreground first:mt-0 sm:text-2xl'
           : 'mt-7 mb-3 scroll-mt-24 text-lg font-semibold tracking-tight text-foreground';
-      blocks.push(`<h${level} id="${id}" class="${classes}">${renderInline(heading[2])}</h${level}>`);
+      blocks.push(
+        `<h${level} id="${id}" class="${classes}">${renderInline(heading[2])}</h${level}>`
+      );
       index += 1;
       continue;
     }
