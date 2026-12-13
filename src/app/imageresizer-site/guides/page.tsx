@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/guides` },
   openGraph: {
     title: 'Image Guides & Tutorials',
-    description: 'Practical guides to resizing, compression, formats, EXIF privacy, passport photos, DPI and social sizes.',
+    description:
+      'Practical guides to resizing, compression, formats, EXIF privacy, passport photos, DPI and social sizes.',
     url: `${SITE_URL}/guides`,
     type: 'website',
     siteName: 'Free QR Code Tools – Image Resizer',
@@ -24,8 +25,8 @@ export default function GuidesIndexPage() {
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Image guides & tutorials</h1>
         <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
           Straight answers about working with images — how resizing really works, what formats are
-          for, what your photos reveal, and how print sizes are calculated. Every guide links to
-          the free tool that does the job it describes.
+          for, what your photos reveal, and how print sizes are calculated. Every guide links to the
+          free tool that does the job it describes.
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {GUIDES.map((guide) => (

@@ -109,9 +109,9 @@ export function SeoLanding({ slug, title, standfirst, sections, faqs, related }:
             Put it into practice — your first invoice takes two minutes
           </h2>
           <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            The generator saves your business details and clients in your own browser, tracks
-            what has been paid, and produces a polished PDF with your branding. No sign-up, no
-            watermark, no per-invoice fees.
+            The generator saves your business details and clients in your own browser, tracks what
+            has been paid, and produces a polished PDF with your branding. No sign-up, no watermark,
+            no per-invoice fees.
           </p>
           <Link
             href="/#create"

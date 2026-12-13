@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -248,10 +249,12 @@ export default function MuseumQRSuitePage() {
           <Card className="p-6 space-y-4">
             <h2 className="text-lg font-bold">Your QR code</h2>
             {qrUrl ? (
-              <img
+              <Image
                 src={qrUrl}
                 alt="Museum QR code preview"
                 className="w-56 h-56 mx-auto rounded-lg border"
+                width={500}
+                height={500}
               />
             ) : (
               <p className="text-sm text-muted-foreground text-center">Generating preview…</p>

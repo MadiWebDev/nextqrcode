@@ -64,7 +64,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'Try it',
         paragraphs: [
-          'The Image Resizer on this site downscales with high-quality smoothing and shows before/after sizes. The Editor\'s Enhance mode does multi-step resampling with an unsharp mask for enlargements — labelled honestly as resampling, because that is what it is.',
+          "The Image Resizer on this site downscales with high-quality smoothing and shows before/after sizes. The Editor's Enhance mode does multi-step resampling with an unsharp mask for enlargements — labelled honestly as resampling, because that is what it is.",
         ],
       },
     ],
@@ -96,9 +96,9 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
-        heading: 'WebP — the web\'s modern default',
+        heading: "WebP — the web's modern default",
         paragraphs: [
-          'Google\'s format does lossy (like JPG) and lossless (like PNG), plus transparency and animation, typically 25–35% smaller than JPG at the same quality. Every modern browser displays it. Best for: websites. Caution: some older desktop apps and email clients still cannot open it.',
+          "Google's format does lossy (like JPG) and lossless (like PNG), plus transparency and animation, typically 25–35% smaller than JPG at the same quality. Every modern browser displays it. Best for: websites. Caution: some older desktop apps and email clients still cannot open it.",
         ],
       },
       {
@@ -110,7 +110,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'GIF and HEIC — the specialists',
         paragraphs: [
-          'GIF survives on one trick: universal animation. Its 256-colour limit makes photos band and bloat; use it for simple animations and memes, and prefer video or WebP for photographic motion. HEIC is the iPhone\'s efficient storage format — excellent masters, miserable compatibility. Convert HEIC to JPG when a photo needs to leave the Apple ecosystem.',
+          "GIF survives on one trick: universal animation. Its 256-colour limit makes photos band and bloat; use it for simple animations and memes, and prefer video or WebP for photographic motion. HEIC is the iPhone's efficient storage format — excellent masters, miserable compatibility. Convert HEIC to JPG when a photo needs to leave the Apple ecosystem.",
         ],
       },
       {
@@ -171,12 +171,20 @@ export const GUIDES: Guide[] = [
         ],
       },
     ],
-    relatedTools: ['compress-image', 'compress-image-to-100kb', 'bulk-image-compressor', 'image-pipeline'],
-    relatedGuides: ['image-file-formats-explained', 'how-to-resize-an-image-without-losing-quality'],
+    relatedTools: [
+      'compress-image',
+      'compress-image-to-100kb',
+      'bulk-image-compressor',
+      'image-pipeline',
+    ],
+    relatedGuides: [
+      'image-file-formats-explained',
+      'how-to-resize-an-image-without-losing-quality',
+    ],
   },
   {
     slug: 'what-is-exif-data-and-why-it-matters',
-    title: 'What Is EXIF Data — and Why Your Photos\' GPS Is in It',
+    title: "What Is EXIF Data — and Why Your Photos' GPS Is in It",
     description:
       'EXIF explained in plain language: what your camera writes into every photo, what it reveals about you, and how to check and remove it.',
     publishedAt: '2026-11-13',
@@ -208,7 +216,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'Check, then strip',
         paragraphs: [
-          'You cannot manage what you cannot see, so look first: the Metadata Viewer parses a photo\'s EXIF in your browser and prints GPS plainly if present. Removing it is trivial and permanent for the copy: re-encoding the pixels writes a fresh file with no metadata. Our EXIF Remover does that and then re-parses its own output, showing you the empty report as proof.',
+          "You cannot manage what you cannot see, so look first: the Metadata Viewer parses a photo's EXIF in your browser and prints GPS plainly if present. Removing it is trivial and permanent for the copy: re-encoding the pixels writes a fresh file with no metadata. Our EXIF Remover does that and then re-parses its own output, showing you the empty report as proof.",
         ],
       },
       {
@@ -260,7 +268,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'Head size and position',
         paragraphs: [
-          'Specifications define the head\'s share of the frame — for the US, the head (chin to crown) must be 1–1⅜ inches of the 2-inch height; ICAO-style rules (UK/EU) put the face at roughly 70–80% of the height. This is why a positioning guide matters more than the crop: our Passport Photo Maker overlays crown/chin guides for exactly this, while being explicit that the guide is approximate.',
+          "Specifications define the head's share of the frame — for the US, the head (chin to crown) must be 1–1⅜ inches of the 2-inch height; ICAO-style rules (UK/EU) put the face at roughly 70–80% of the height. This is why a positioning guide matters more than the crop: our Passport Photo Maker overlays crown/chin guides for exactly this, while being explicit that the guide is approximate.",
         ],
       },
       {
@@ -282,7 +290,7 @@ export const GUIDES: Guide[] = [
     updatedAt: '2026-11-13',
     readingMinutes: 5,
     intro: [
-      'Instagram displays a handful of shapes and quietly crops everything else. Upload at the platform\'s own sizes and the crop is yours; upload anything else and the crop is theirs. Here are the sizes, with the reasoning that helps you remember them.',
+      "Instagram displays a handful of shapes and quietly crops everything else. Upload at the platform's own sizes and the crop is yours; upload anything else and the crop is theirs. Here are the sizes, with the reasoning that helps you remember them.",
     ],
     sections: [
       {
@@ -311,7 +319,10 @@ export const GUIDES: Guide[] = [
       },
     ],
     relatedTools: ['social-image-resizer', 'instagram-grid-splitter', 'circle-crop-image'],
-    relatedGuides: ['how-to-resize-an-image-without-losing-quality', 'og-images-and-social-cards-guide'],
+    relatedGuides: [
+      'how-to-resize-an-image-without-losing-quality',
+      'og-images-and-social-cards-guide',
+    ],
   },
   {
     slug: 'how-to-make-a-favicon',
@@ -384,7 +395,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'Working it out',
         paragraphs: [
-          'Size (inches) = pixels ÷ DPI. Pixels needed = inches × DPI. Our DPI Calculator and Print Size Calculator do both directions instantly, with the common presets (72 screen, 150 draft, 300 print) built in — handy when a lab\'s requirement is phrased in any of the three forms.',
+          "Size (inches) = pixels ÷ DPI. Pixels needed = inches × DPI. Our DPI Calculator and Print Size Calculator do both directions instantly, with the common presets (72 screen, 150 draft, 300 print) built in — handy when a lab's requirement is phrased in any of the three forms.",
         ],
       },
       {
@@ -395,18 +406,21 @@ export const GUIDES: Guide[] = [
       },
     ],
     relatedTools: ['dpi-calculator', 'print-size-calculator', 'passport-photo-maker'],
-    relatedGuides: ['passport-photo-requirements-guide', 'how-to-resize-an-image-without-losing-quality'],
+    relatedGuides: [
+      'passport-photo-requirements-guide',
+      'how-to-resize-an-image-without-losing-quality',
+    ],
   },
   {
     slug: 'how-to-convert-heic-to-jpg',
     title: 'How to Convert HEIC to JPG (and Why Your iPhone Uses HEIC)',
     description:
-      'HEIC keeps iPhone storage small but breaks half the world\'s software. Convert to JPG privately on-device — single photos or a whole camera roll.',
+      "HEIC keeps iPhone storage small but breaks half the world's software. Convert to JPG privately on-device — single photos or a whole camera roll.",
     publishedAt: '2026-11-13',
     updatedAt: '2026-11-13',
     readingMinutes: 4,
     intro: [
-      'Since iOS 11, iPhones save photos as HEIC by default. It is a genuinely better format — about half the size of JPG at the same quality — with one fatal flaw: vast amounts of the world\'s software still cannot open it. Here is how to convert, and how to stop needing to.',
+      "Since iOS 11, iPhones save photos as HEIC by default. It is a genuinely better format — about half the size of JPG at the same quality — with one fatal flaw: vast amounts of the world's software still cannot open it. Here is how to convert, and how to stop needing to.",
     ],
     sections: [
       {
@@ -440,7 +454,7 @@ export const GUIDES: Guide[] = [
     updatedAt: '2026-11-13',
     readingMinutes: 5,
     intro: [
-      'The GIF is a 1987 format with a 256-colour palette that somehow became the internet\'s favourite moving picture. Working with it well means respecting its limits — and never letting a tool silently flatten your animation into a still.',
+      "The GIF is a 1987 format with a 256-colour palette that somehow became the internet's favourite moving picture. Working with it well means respecting its limits — and never letting a tool silently flatten your animation into a still.",
     ],
     sections: [
       {
@@ -467,7 +481,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'Shrink strategy',
         paragraphs: [
-          'Cut dimensions first (480px wide is plenty for chat), then frame rate (10–12fps still reads smoothly), then duration. If it is still heavy and the destination allows it, send an MP4/WebP instead — the same clip is often 5–10× smaller. GIF\'s remaining kingdom is universal support: every chat, forum and email-ish surface plays it.',
+          "Cut dimensions first (480px wide is plenty for chat), then frame rate (10–12fps still reads smoothly), then duration. If it is still heavy and the destination allows it, send an MP4/WebP instead — the same clip is often 5–10× smaller. GIF's remaining kingdom is universal support: every chat, forum and email-ish surface plays it.",
         ],
       },
     ],
@@ -489,7 +503,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'The size and the tags',
         paragraphs: [
-          'The standard card is 1200×630 (X uses 1200×628; one asset at 1200×630 serves both acceptably). It is wired up with meta tags in your page\'s <head>: og:image (absolute URL), og:title, og:description, and twitter:card summary_large_image for X. Platforms cache aggressively — change the file name or add a version query when you update the card, or the old one may haunt shares for days.',
+          "The standard card is 1200×630 (X uses 1200×628; one asset at 1200×630 serves both acceptably). It is wired up with meta tags in your page's <head>: og:image (absolute URL), og:title, og:description, and twitter:card summary_large_image for X. Platforms cache aggressively — change the file name or add a version query when you update the card, or the old one may haunt shares for days.",
         ],
       },
       {
@@ -540,7 +554,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'Presets: recipes you can share',
         paragraphs: [
-          'Save a pipeline (or a bulk tool\'s settings) as a named preset and it persists in your browser. Export presets as JSON to move them between machines or hand them to a teammate — the file is settings only, no images, so sharing it leaks nothing. Importing a preset never runs anything by itself; it just loads the recipe.',
+          "Save a pipeline (or a bulk tool's settings) as a named preset and it persists in your browser. Export presets as JSON to move them between machines or hand them to a teammate — the file is settings only, no images, so sharing it leaks nothing. Importing a preset never runs anything by itself; it just loads the recipe.",
         ],
       },
       {
@@ -550,7 +564,12 @@ export const GUIDES: Guide[] = [
         ],
       },
     ],
-    relatedTools: ['image-pipeline', 'bulk-image-resizer', 'bulk-image-compressor', 'bulk-watermark'],
+    relatedTools: [
+      'image-pipeline',
+      'bulk-image-resizer',
+      'bulk-image-compressor',
+      'bulk-watermark',
+    ],
     relatedGuides: ['how-to-compress-images-for-a-website', 'animated-gif-guide'],
   },
 ];

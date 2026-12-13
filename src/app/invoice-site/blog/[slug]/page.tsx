@@ -52,11 +52,7 @@ function formatDate(iso: string) {
   });
 }
 
-export default async function BlogArticlePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function BlogArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) notFound();
@@ -71,8 +67,18 @@ export default async function BlogArticlePage({
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://invoicegenerator.freeqrcode.tools/' },
-            { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://invoicegenerator.freeqrcode.tools/blog' },
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Home',
+              item: 'https://invoicegenerator.freeqrcode.tools/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Blog',
+              item: 'https://invoicegenerator.freeqrcode.tools/blog',
+            },
             { '@type': 'ListItem', position: 3, name: article.title, item: url },
           ],
         }}
@@ -130,7 +136,10 @@ export default async function BlogArticlePage({
                 {section.bullets && (
                   <ul className="mt-4 space-y-2.5">
                     {section.bullets.map((b) => (
-                      <li key={b.slice(0, 40)} className="flex gap-2.5 text-muted-foreground leading-relaxed">
+                      <li
+                        key={b.slice(0, 40)}
+                        className="flex gap-2.5 text-muted-foreground leading-relaxed"
+                      >
                         <Check className="w-4 h-4 mt-1 shrink-0 text-primary" />
                         <span>{b}</span>
                       </li>
@@ -145,8 +154,8 @@ export default async function BlogArticlePage({
                     <h2 className="text-xl font-bold">Do it the easy way — free</h2>
                     <p className="mt-1.5 text-sm text-primary-foreground/85 leading-relaxed">
                       The invoice generator applies this guide automatically: saved business and
-                      client details, calculated totals, due dates from your terms, and a payment
-                      QR on every PDF.
+                      client details, calculated totals, due dates from your terms, and a payment QR
+                      on every PDF.
                     </p>
                   </div>
                   <Link

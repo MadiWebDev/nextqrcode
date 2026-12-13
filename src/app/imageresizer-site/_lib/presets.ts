@@ -57,14 +57,23 @@ export function deletePreset(scope: string, name: string): void {
 /** Serialize one scope's presets for sharing/backup. */
 export function exportPresetsJson(scope: string): string {
   return JSON.stringify(
-    { app: 'imageresizer.freeqrcode.tools', kind: 'presets', version: 1, scope, presets: listPresets(scope) },
+    {
+      app: 'imageresizer.freeqrcode.tools',
+      kind: 'presets',
+      version: 1,
+      scope,
+      presets: listPresets(scope),
+    },
     null,
     2
   );
 }
 
 /** Import presets JSON (same scope only). Returns how many were imported. */
-export function importPresetsJson(scope: string, json: string): { imported: number; error?: string } {
+export function importPresetsJson(
+  scope: string,
+  json: string
+): { imported: number; error?: string } {
   try {
     const parsed = JSON.parse(json) as { kind?: string; presets?: StoredPreset[] };
     if (parsed.kind !== 'presets' || !Array.isArray(parsed.presets)) {

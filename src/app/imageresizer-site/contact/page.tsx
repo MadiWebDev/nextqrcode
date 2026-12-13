@@ -18,7 +18,11 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Free QR Code Tools – Image Resizer',
   },
-  twitter: { card: 'summary_large_image', title: 'Contact — Image Resizer', description: DESCRIPTION },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact — Image Resizer',
+    description: DESCRIPTION,
+  },
   robots: { index: true, follow: true },
 };
 

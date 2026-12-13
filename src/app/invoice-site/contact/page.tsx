@@ -18,7 +18,11 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Invoice Generator by QR Studio',
   },
-  twitter: { card: 'summary_large_image', title: 'Contact — Invoice Generator', description: DESCRIPTION },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact — Invoice Generator',
+    description: DESCRIPTION,
+  },
   robots: { index: true, follow: true },
 };
 
@@ -31,14 +35,13 @@ export default function ContactPage() {
         <h1 className="text-4xl font-extrabold tracking-tight">Talk to a human</h1>
         <p className="mt-4 text-muted-foreground leading-relaxed">
           We are a small team, and we read everything ourselves. Whether it is a question about an
-          invoice format, a feature you wish existed, a bug that cost you time, or a privacy
-          concern — write to us and a person who works on this product will answer. Before you
-          write, the{' '}
+          invoice format, a feature you wish existed, a bug that cost you time, or a privacy concern
+          — write to us and a person who works on this product will answer. Before you write, the{' '}
           <Link href="/#faq" className="text-primary underline underline-offset-2">
             FAQ on the home page
           </Link>{' '}
-          answers the most common questions instantly, including where your data lives (your
-          browser — which is why we can never recover it for you).
+          answers the most common questions instantly, including where your data lives (your browser
+          — which is why we can never recover it for you).
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -74,8 +77,8 @@ export default function ContactPage() {
         </div>
 
         <p className="mt-8 text-sm text-muted-foreground leading-relaxed">
-          One important note: because your invoices, clients and business profile are stored only
-          in your own browser, we cannot see them, reset them or restore them. If something looks
+          One important note: because your invoices, clients and business profile are stored only in
+          your own browser, we cannot see them, reset them or restore them. If something looks
           wrong, the answer is almost always in your browser\u2019s stored data — and exporting a
           backup from Settings is the best insurance. The guides on our{' '}
           <Link href="/blog" className="text-primary underline underline-offset-2">

@@ -5,7 +5,9 @@ export const metadata: Metadata = {
   title: 'Recurring Invoice Generator — Retainers, Rent & Subscriptions',
   description:
     'Set an invoice to repeat weekly, monthly, quarterly, yearly or every N periods and get a fresh numbered draft each cycle. You review and send every invoice.',
-  alternates: { canonical: 'https://invoicegenerator.freeqrcode.tools/recurring-invoice-generator' },
+  alternates: {
+    canonical: 'https://invoicegenerator.freeqrcode.tools/recurring-invoice-generator',
+  },
   openGraph: {
     title: 'Recurring Invoice Generator — Retainers, Rent & Subscriptions',
     description:

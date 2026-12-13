@@ -76,7 +76,10 @@ export default function TemplatesPage() {
         { href: '/printable-invoice-template', label: 'Printable invoice templates' },
         { href: '/invoice-for-freelancers', label: 'Invoices for freelancers' },
         { href: '/invoice-for-small-business', label: 'Invoices for small businesses' },
-        { href: '/blog/what-to-include-on-an-invoice', label: 'Guide: what an invoice must include' },
+        {
+          href: '/blog/what-to-include-on-an-invoice',
+          label: 'Guide: what an invoice must include',
+        },
       ]}
     />
   );

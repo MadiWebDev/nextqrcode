@@ -52,17 +52,27 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <main className="min-w-0">
       <JsonLd graph={guideJsonLd(guide)} />
       <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Link href="/" className="hover:text-foreground">Home</Link>
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-1.5 text-xs text-muted-foreground"
+        >
+          <Link href="/" className="hover:text-foreground">
+            Home
+          </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-          <Link href="/guides" className="hover:text-foreground">Guides</Link>
+          <Link href="/guides" className="hover:text-foreground">
+            Guides
+          </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-          <span aria-current="page" className="font-medium text-foreground">{guide.title}</span>
+          <span aria-current="page" className="font-medium text-foreground">
+            {guide.title}
+          </span>
         </nav>
 
         <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{guide.title}</h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          {guide.readingMinutes} min read · Published {guide.publishedAt} · Updated {guide.updatedAt}
+          {guide.readingMinutes} min read · Published {guide.publishedAt} · Updated{' '}
+          {guide.updatedAt}
         </p>
 
         <div className="mt-6 space-y-3">
@@ -102,7 +112,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </div>
 
         {tools.length > 0 && (
-          <section aria-label="Tools mentioned in this guide" className="mt-12 rounded-xl border border-border bg-card p-5">
+          <section
+            aria-label="Tools mentioned in this guide"
+            className="mt-12 rounded-xl border border-border bg-card p-5"
+          >
             <h2 className="text-lg font-bold">Do it now — free tools from this guide</h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {tools.map((tool) => (
@@ -112,7 +125,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                   className="rounded-lg border border-border p-3.5 transition-colors hover:border-primary/60"
                 >
                   <span className="text-sm font-semibold">{tool.name}</span>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{tool.summary}</span>
+                  <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+                    {tool.summary}
+                  </span>
                 </Link>
               ))}
             </div>

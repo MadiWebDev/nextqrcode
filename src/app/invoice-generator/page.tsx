@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
@@ -81,9 +82,7 @@ export default function InvoiceGeneratorPage() {
   const [sellerEmail, setSellerEmail] = useState('billing@example.com');
   const [sellerPhone, setSellerPhone] = useState('+92 300 1234567');
   const [buyerName, setBuyerName] = useState('Northwind Traders');
-  const [buyerAddress, setBuyerAddress] = useState(
-    'Office 402, Trade Centre, Karachi, Pakistan'
-  );
+  const [buyerAddress, setBuyerAddress] = useState('Office 402, Trade Centre, Karachi, Pakistan');
   const [invoiceNumber, setInvoiceNumber] = useState('INV-001');
   const [issueDate, setIssueDate] = useState(today);
   const [dueDate, setDueDate] = useState(defaultDue);
@@ -233,14 +232,8 @@ export default function InvoiceGeneratorPage() {
     y += 4;
     const totalRows: Array<[string, string]> = [
       ['Subtotal', formatMoney(totals.subtotal, currency)],
-      [
-        `Discount (${totals.discountRate}%)`,
-        `-${formatMoney(totals.discountAmount, currency)}`,
-      ],
-      [
-        `${taxLabel || 'Tax'} (${totals.taxRate}%)`,
-        formatMoney(totals.taxAmount, currency),
-      ],
+      [`Discount (${totals.discountRate}%)`, `-${formatMoney(totals.discountAmount, currency)}`],
+      [`${taxLabel || 'Tax'} (${totals.taxRate}%)`, formatMoney(totals.taxAmount, currency)],
       ['Grand total', formatMoney(totals.grandTotal, currency)],
     ];
     totalRows.forEach(([label, value], index) => {
@@ -287,16 +280,14 @@ export default function InvoiceGeneratorPage() {
           <Receipt className="w-3.5 h-3.5" />
           Free tool, no sign-up
         </div>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
-          Free Invoice Generator
-        </h1>
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Free Invoice Generator</h1>
         <p className="text-muted-foreground leading-relaxed">
-          Create a clean, professional invoice in about two minutes, without a spreadsheet,
-          a word processor template, or an accounting subscription. Type in who you are,
-          who you are billing, and what you sold, and this tool adds up the line items,
-          applies your discount and your GST, VAT or sales tax, and produces a print-ready
-          PDF with a running total you can trust. Add an optional payment QR code and your
-          client can pay straight from the document.
+          Create a clean, professional invoice in about two minutes, without a spreadsheet, a word
+          processor template, or an accounting subscription. Type in who you are, who you are
+          billing, and what you sold, and this tool adds up the line items, applies your discount
+          and your GST, VAT or sales tax, and produces a print-ready PDF with a running total you
+          can trust. Add an optional payment QR code and your client can pay straight from the
+          document.
         </p>
       </header>
 
@@ -418,15 +409,11 @@ export default function InvoiceGeneratorPage() {
               {items.map((item, index) => (
                 <div key={item.id} className="grid grid-cols-12 gap-2 items-end">
                   <div className="col-span-12 sm:col-span-5 space-y-1">
-                    <Label htmlFor={`item-desc-${item.id}`}>
-                      Description {index + 1}
-                    </Label>
+                    <Label htmlFor={`item-desc-${item.id}`}>Description {index + 1}</Label>
                     <Input
                       id={`item-desc-${item.id}`}
                       value={item.description}
-                      onChange={(event) =>
-                        updateItem(item.id, 'description', event.target.value)
-                      }
+                      onChange={(event) => updateItem(item.id, 'description', event.target.value)}
                       placeholder="Service or product"
                     />
                   </div>
@@ -449,16 +436,11 @@ export default function InvoiceGeneratorPage() {
                       min="0"
                       step="any"
                       value={item.price}
-                      onChange={(event) =>
-                        updateItem(item.id, 'price', event.target.value)
-                      }
+                      onChange={(event) => updateItem(item.id, 'price', event.target.value)}
                     />
                   </div>
                   <div className="col-span-4 sm:col-span-2 text-sm font-medium pb-2">
-                    {formatMoney(
-                      parseAmount(item.qty) * parseAmount(item.price),
-                      currency
-                    )}
+                    {formatMoney(parseAmount(item.qty) * parseAmount(item.price), currency)}
                   </div>
                   <div className="col-span-1 pb-1">
                     <Button
@@ -544,8 +526,8 @@ export default function InvoiceGeneratorPage() {
                   placeholder="https://your-payment-link.example/pay or PK36 MEZN 0001 2345 6789 0123"
                 />
                 <p className="text-xs text-muted-foreground">
-                  The QR code encodes exactly the text above, character for character.
-                  Nothing is shortened, tracked or redirected.
+                  The QR code encodes exactly the text above, character for character. Nothing is
+                  shortened, tracked or redirected.
                 </p>
               </div>
             ) : null}
@@ -600,10 +582,7 @@ export default function InvoiceGeneratorPage() {
                           {formatMoney(parseAmount(item.price), currency)}
                         </td>
                         <td className="py-2 text-right">
-                          {formatMoney(
-                            parseAmount(item.qty) * parseAmount(item.price),
-                            currency
-                          )}
+                          {formatMoney(parseAmount(item.qty) * parseAmount(item.price), currency)}
                         </td>
                       </tr>
                     ))}
@@ -635,8 +614,13 @@ export default function InvoiceGeneratorPage() {
               ) : null}
               {effectiveQrDataUrl ? (
                 <div className="flex items-center gap-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={effectiveQrDataUrl} alt="Payment QR code" className="w-28 h-28" />
+                  <Image
+                    src={effectiveQrDataUrl}
+                    alt="Payment QR code"
+                    className="w-28 h-28"
+                    width={500}
+                    height={500}
+                  />
                   <div className="text-sm">
                     <p className="font-semibold">Scan to pay</p>
                     <p className="text-slate-600 break-all">{paymentText}</p>
@@ -657,48 +641,45 @@ export default function InvoiceGeneratorPage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">How it works, step by step</h2>
         <p className="text-muted-foreground leading-relaxed">
-          An invoice is a simple document with a strict job: it tells a buyer exactly what
-          was supplied, what it costs, what tax applies, and when and how to pay. This
-          generator follows the same order a bookkeeper would, so the finished PDF reads
-          the way clients and accountants expect.
+          An invoice is a simple document with a strict job: it tells a buyer exactly what was
+          supplied, what it costs, what tax applies, and when and how to pay. This generator follows
+          the same order a bookkeeper would, so the finished PDF reads the way clients and
+          accountants expect.
         </p>
         <ol className="list-decimal pl-6 space-y-3 text-muted-foreground leading-relaxed">
           <li>
-            <strong className="text-foreground">Add your details once.</strong> Enter your
-            name or business name, address, email and phone number. These appear in the
-            From block at the top of the invoice, which is also where a client looks when
-            they need to contact you about payment.
+            <strong className="text-foreground">Add your details once.</strong> Enter your name or
+            business name, address, email and phone number. These appear in the From block at the
+            top of the invoice, which is also where a client looks when they need to contact you
+            about payment.
           </li>
           <li>
-            <strong className="text-foreground">Name the buyer.</strong> Add the client
-            name and address exactly as they appear on their own records. For a registered
-            company, use the full legal name rather than a trading nickname, because their
-            accounts team will match your invoice against a purchase order or contract.
+            <strong className="text-foreground">Name the buyer.</strong> Add the client name and
+            address exactly as they appear on their own records. For a registered company, use the
+            full legal name rather than a trading nickname, because their accounts team will match
+            your invoice against a purchase order or contract.
           </li>
           <li>
-            <strong className="text-foreground">Set the number and dates.</strong> Give
-            the invoice the next number in your sequence, set the issue date to today, and
-            pick a due date that matches your agreed terms — seven, fourteen or thirty
-            days later are the usual choices.
+            <strong className="text-foreground">Set the number and dates.</strong> Give the invoice
+            the next number in your sequence, set the issue date to today, and pick a due date that
+            matches your agreed terms — seven, fourteen or thirty days later are the usual choices.
           </li>
           <li>
-            <strong className="text-foreground">List each item separately.</strong> Add
-            one row per product or service, with a clear description, a quantity and a
-            unit price. Ten hours of design work at 40 per hour is far easier for a client
-            to approve than one unexplained line that says services, 400.
+            <strong className="text-foreground">List each item separately.</strong> Add one row per
+            product or service, with a clear description, a quantity and a unit price. Ten hours of
+            design work at 40 per hour is far easier for a client to approve than one unexplained
+            line that says services, 400.
           </li>
           <li>
-            <strong className="text-foreground">Apply discount and tax in that order.</strong>{' '}
-            Enter a discount percentage if you agreed one, then set your tax rate and
-            label. The tool discounts the subtotal first and charges tax on what remains,
-            which is the order most tax rules require, and shows every step in the totals
-            block so there is nothing hidden.
+            <strong className="text-foreground">Apply discount and tax in that order.</strong> Enter
+            a discount percentage if you agreed one, then set your tax rate and label. The tool
+            discounts the subtotal first and charges tax on what remains, which is the order most
+            tax rules require, and shows every step in the totals block so there is nothing hidden.
           </li>
           <li>
-            <strong className="text-foreground">Check the preview, then download.</strong>{' '}
-            Read the live preview once, top to bottom, then download the PDF and send it
-            by email. Keep your own copy with the same file name as the invoice number so
-            you can find it at tax time.
+            <strong className="text-foreground">Check the preview, then download.</strong> Read the
+            live preview once, top to bottom, then download the PDF and send it by email. Keep your
+            own copy with the same file name as the invoice number so you can find it at tax time.
           </li>
         </ol>
       </section>
@@ -706,21 +687,20 @@ export default function InvoiceGeneratorPage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Who uses an invoice generator like this?</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Freelancers are the heaviest users: designers, writers, developers, translators
-          and consultants who bill two to twenty clients a month and cannot justify a full
-          accounting package for that volume. A generator gives them a numbered, dated,
-          correctly totalled document in minutes, and the payment QR shortens the gap
-          between sending the invoice and seeing the money arrive.
+          Freelancers are the heaviest users: designers, writers, developers, translators and
+          consultants who bill two to twenty clients a month and cannot justify a full accounting
+          package for that volume. A generator gives them a numbered, dated, correctly totalled
+          document in minutes, and the payment QR shortens the gap between sending the invoice and
+          seeing the money arrive.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Small shops and tradespeople use it differently. A phone repair shop in Lahore, a
-          bakery taking a wedding order in Dubai, or an electrician in Manchester finishing
-          a rewiring job all need the same thing on the spot: a written record of parts and
-          labour, with GST or VAT shown separately, that the customer can keep for warranty
-          and expenses. Online sellers and tutors use it for one-off sales that never pass
-          through a checkout — a bulk order arranged over chat, a month of lessons paid in
-          advance, or a deposit on a booking. In each case the invoice is the proof of the
-          deal for both sides, and it costs nothing to issue properly.
+          Small shops and tradespeople use it differently. A phone repair shop in Lahore, a bakery
+          taking a wedding order in Dubai, or an electrician in Manchester finishing a rewiring job
+          all need the same thing on the spot: a written record of parts and labour, with GST or VAT
+          shown separately, that the customer can keep for warranty and expenses. Online sellers and
+          tutors use it for one-off sales that never pass through a checkout — a bulk order arranged
+          over chat, a month of lessons paid in advance, or a deposit on a booking. In each case the
+          invoice is the proof of the deal for both sides, and it costs nothing to issue properly.
         </p>
       </section>
 
@@ -750,8 +730,7 @@ export default function InvoiceGeneratorPage() {
               <tr className="border-b">
                 <td className="py-2 px-3 font-medium">Tax</td>
                 <td className="py-2 px-3 text-muted-foreground">
-                  Any rate from 0 to 100 percent, with an editable GST, VAT or Sales tax
-                  label
+                  Any rate from 0 to 100 percent, with an editable GST, VAT or Sales tax label
                 </td>
               </tr>
               <tr className="border-b">
@@ -763,53 +742,49 @@ export default function InvoiceGeneratorPage() {
               <tr className="border-b">
                 <td className="py-2 px-3 font-medium">Payment QR</td>
                 <td className="py-2 px-3 text-muted-foreground">
-                  Optional QR encoding your exact payment link, wallet address or IBAN,
-                  shown in the preview and printed on the PDF
+                  Optional QR encoding your exact payment link, wallet address or IBAN, shown in the
+                  preview and printed on the PDF
                 </td>
               </tr>
               <tr>
                 <td className="py-2 px-3 font-medium">Privacy</td>
                 <td className="py-2 px-3 text-muted-foreground">
-                  Fully in-browser. No account, no upload, no copy of your invoice kept by
-                  this site
+                  Fully in-browser. No account, no upload, no copy of your invoice kept by this site
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
         <p className="text-muted-foreground leading-relaxed">
-          Totals are recalculated on every keystroke: the subtotal is the sum of quantity
-          times unit price across all rows, the discount is taken off that subtotal, tax is
-          charged on the discounted amount, and the grand total is the result. Amounts are
-          shown with two decimal places and thousand separators, so an invoice for 12,500
-          never reads as 12500.00 buried in a wall of digits.
+          Totals are recalculated on every keystroke: the subtotal is the sum of quantity times unit
+          price across all rows, the discount is taken off that subtotal, tax is charged on the
+          discounted amount, and the grand total is the result. Amounts are shown with two decimal
+          places and thousand separators, so an invoice for 12,500 never reads as 12500.00 buried in
+          a wall of digits.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Practical tips for invoices that get paid faster</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Send the invoice the day the work is delivered, not at the end of the month.
-          Studies of small-business payments consistently show that invoices sent within 24
-          hours of delivery are paid days sooner than invoices batched monthly, simply
-          because the work is still fresh in the mind of the client. Address the invoice to
-          a named person or accounts department where you can, and use the exact due date —
-          Friday 28 November — rather than a vague phrase such as payment on receipt, which
-          different readers interpret differently.
+          Send the invoice the day the work is delivered, not at the end of the month. Studies of
+          small-business payments consistently show that invoices sent within 24 hours of delivery
+          are paid days sooner than invoices batched monthly, simply because the work is still fresh
+          in the mind of the client. Address the invoice to a named person or accounts department
+          where you can, and use the exact due date — Friday 28 November — rather than a vague
+          phrase such as payment on receipt, which different readers interpret differently.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Describe work in the language of the buyer. Hours booked, pages designed and
-          parts fitted are easy to approve; internal job codes are not. If you are
-          registered for GST or VAT, add your registration number to the seller address
-          block so the buyer can reclaim the tax, and keep the rate consistent with your
-          registration — in Pakistan the standard GST rate on goods is 18 percent, in the
-          United Kingdom VAT is commonly 20 percent, and in the UAE VAT is 5 percent, but rates
-          and exemptions vary by trade and province, so check your own obligation before
-          you bill. Finally, keep a simple register — even a notebook list of number,
-          client, amount and date paid — and chase politely on the due date, again a week
-          later, and again at thirty days. Most late payment is forgetfulness, not refusal,
-          and a prompt, courteous reminder with the invoice attached again solves most of
-          it.
+          Describe work in the language of the buyer. Hours booked, pages designed and parts fitted
+          are easy to approve; internal job codes are not. If you are registered for GST or VAT, add
+          your registration number to the seller address block so the buyer can reclaim the tax, and
+          keep the rate consistent with your registration — in Pakistan the standard GST rate on
+          goods is 18 percent, in the United Kingdom VAT is commonly 20 percent, and in the UAE VAT
+          is 5 percent, but rates and exemptions vary by trade and province, so check your own
+          obligation before you bill. Finally, keep a simple register — even a notebook list of
+          number, client, amount and date paid — and chase politely on the due date, again a week
+          later, and again at thirty days. Most late payment is forgetfulness, not refusal, and a
+          prompt, courteous reminder with the invoice attached again solves most of it.
         </p>
       </section>
 

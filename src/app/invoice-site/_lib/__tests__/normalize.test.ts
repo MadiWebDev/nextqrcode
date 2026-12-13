@@ -1,11 +1,7 @@
 // Data-compatibility tests (spec §11/§18): saves written by older versions
 // of the app must keep loading with safe defaults after every upgrade.
 import { describe, expect, it } from 'vitest';
-import {
-  normalizeClient,
-  normalizeInvoice,
-  normalizeProfile,
-} from '../../InvoiceApp';
+import { normalizeClient, normalizeInvoice, normalizeProfile } from '../../InvoiceApp';
 
 describe('normalizeInvoice', () => {
   it('fills every field for an empty object', () => {

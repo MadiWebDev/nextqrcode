@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -268,12 +269,13 @@ export default function Page() {
             <p className="text-sm text-muted-foreground">Ask a grown-up first</p>
             <div className="rounded-xl bg-white p-4 text-center border">
               {payload && qrUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <Image
                   src={qrUrl}
                   alt="Generated QR code"
                   style={{ width: qrSize, height: qrSize }}
                   className="mx-auto"
+                  width={500}
+                  height={500}
                 />
               ) : (
                 <div

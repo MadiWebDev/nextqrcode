@@ -203,7 +203,8 @@ export const TOOLS: ToolDef[] = [
       'Convert images between JPG, PNG, WebP, AVIF and GIF online for free. Open HEIC, TIFF, BMP and SVG files too. Real conversion in your browser — nothing uploaded.',
     h1: 'Convert Image Format Online',
     category: 'convert',
-    summary: 'Turn any picture into JPG, PNG, WebP, AVIF or GIF — and open HEIC, TIFF and SVG files.',
+    summary:
+      'Turn any picture into JPG, PNG, WebP, AVIF or GIF — and open HEIC, TIFF and SVG files.',
     intro: [
       'Every platform wants a different format: the iPhone shoots HEIC, designers hand over TIFFs, websites run best on WebP, and some stubborn form only accepts JPG. This converter opens JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, HEIC/HEIF, SVG and ICO files and saves them as JPG, PNG, WebP, AVIF or GIF — entirely in your browser.',
       'The limits are stated, not hidden: AVIF saving works in Chrome-based browsers (you will be told if yours cannot, with WebP offered instead); HEIC and TIFF are opened with decoders bundled into the page and are converted out to web formats; converting a transparent image to JPG flattens it onto a background colour you choose, because JPG has no transparency.',
@@ -233,7 +234,8 @@ export const TOOLS: ToolDef[] = [
   {
     slug: 'crop-image',
     name: 'Crop Image',
-    title: 'Crop Image Online Free – Crop JPG, PNG & WebP to Any Size or Ratio | Free QR Code Tools',
+    title:
+      'Crop Image Online Free – Crop JPG, PNG & WebP to Any Size or Ratio | Free QR Code Tools',
     description:
       'Crop images online for free with a drag-to-select editor: freeform or fixed ratios (1:1, 4:3, 16:9), precise pixel coordinates, touch support. No upload, no watermark.',
     h1: 'Crop Image Online',
@@ -387,7 +389,7 @@ export const TOOLS: ToolDef[] = [
     ],
     howTo: [
       'Start from a built-in pipeline or a blank one, and name it.',
-      'Add steps and set each step\'s values; use the checkboxes to test variations.',
+      "Add steps and set each step's values; use the checkboxes to test variations.",
       'Save the pipeline as a preset (My presets) if you will reuse it.',
       'Drop a batch of images and download the results individually or as a ZIP.',
     ],
@@ -398,11 +400,11 @@ export const TOOLS: ToolDef[] = [
       },
       {
         q: 'Where are my pipeline presets stored?',
-        a: 'In this browser\'s local storage, as settings-only JSON (no images). Export them to a file to move them to another machine, and import from the same bar.',
+        a: "In this browser's local storage, as settings-only JSON (no images). Export them to a file to move them to another machine, and import from the same bar.",
       },
       {
         q: 'Can a pipeline hit an exact file size?',
-        a: 'Pipelines control format and quality. For exact KB targets across a batch, use the Bulk Compressor\'s exact-size mode instead.',
+        a: "Pipelines control format and quality. For exact KB targets across a batch, use the Bulk Compressor's exact-size mode instead.",
       },
     ],
     related: ['bulk-image-resizer', 'bulk-image-compressor', 'image-editor', 'bulk-watermark'],
@@ -415,8 +417,7 @@ export const TOOLS: ToolDef[] = [
       'Compress a whole batch of images at once: by quality, or to an exact target size per file with honest per-file reporting. ZIP download. Free and private — nothing is uploaded.',
     h1: 'Bulk Image Compressor',
     category: 'bulk',
-    summary:
-      'Compress dozens of images in one run — by quality or to an exact KB target per file.',
+    summary: 'Compress dozens of images in one run — by quality or to an exact KB target per file.',
     intro: [
       'The single-image compressor, scaled up: drop a whole shoot or a folder of product photos and compress them all with one settings block. Choose quality mode for everyday shrinking, or exact-size mode to bring every file to the same target (200KB for a portal upload, 500KB for email) — files that genuinely cannot reach the target are delivered at the smallest size found and named "-smallest-possible", so the report is honest per file.',
       'Processing runs two files at a time with per-file progress, pause/resume, cancel and retry, and everything downloads as one ZIP.',
@@ -486,11 +487,10 @@ export const TOOLS: ToolDef[] = [
       'Apply the same text watermark to a whole batch of images: position, opacity, size and colour controls, consistent branding across every file. Free and private.',
     h1: 'Bulk Watermark Tool',
     category: 'bulk',
-    summary:
-      'One watermark, every photo: brand a whole batch consistently in a single run.',
+    summary: 'One watermark, every photo: brand a whole batch consistently in a single run.',
     intro: [
       'Photographers and sellers watermark whole shoots, not single files. Set your text, position (including a tiled pattern for proofing), opacity, size and colour once, drop the batch, and every image comes out marked identically — sized relative to each image, so a watermark looks the same on a thumbnail and a full-size export.',
-      'For one-off images with logos and finer control, the Image Editor\'s watermark tab adds logo overlays and per-image tweaks.',
+      "For one-off images with logos and finer control, the Image Editor's watermark tab adds logo overlays and per-image tweaks.",
     ],
     howTo: [
       'Type your watermark text and pick position, opacity, size and colour.',
@@ -500,7 +500,7 @@ export const TOOLS: ToolDef[] = [
     faqs: [
       {
         q: 'Does the watermark scale per image?',
-        a: 'Yes — size is a percentage of each image\'s width, so mixed-size batches get visually consistent marks instead of one absolute size that looks huge on small files.',
+        a: "Yes — size is a percentage of each image's width, so mixed-size batches get visually consistent marks instead of one absolute size that looks huge on small files.",
       },
       {
         q: 'Can I watermark with my logo image instead of text?',
@@ -521,10 +521,11 @@ export const TOOLS: ToolDef[] = [
       'Resize images to the exact published sizes for Instagram, Facebook, YouTube, TikTok, LinkedIn, Pinterest, X, WhatsApp and 9 more platforms. Cover-crop or contain, free and private.',
     h1: 'Social Media Image Resizer',
     category: 'social',
-    summary: 'Exact, platform-published sizes for 17 social platforms — pick a placement and get the perfect file.',
+    summary:
+      'Exact, platform-published sizes for 17 social platforms — pick a placement and get the perfect file.',
     intro: [
       'Every platform crops uploads to its own sizes, and guessing costs you the edges of your design. Pick the platform and placement — Instagram portrait post, YouTube thumbnail, LinkedIn background, Etsy listing — and this tool produces exactly the published pixel size, either cover-cropped to fill the frame or contained on a background colour of your choice.',
-      'The preset library covers 17 platforms and is reviewed against the platforms\' own documentation (review date shown in the tool). Platforms change specs occasionally, so treat the numbers as the best documented starting point — every preset states its size openly before you commit.',
+      "The preset library covers 17 platforms and is reviewed against the platforms' own documentation (review date shown in the tool). Platforms change specs occasionally, so treat the numbers as the best documented starting point — every preset states its size openly before you commit.",
     ],
     howTo: [
       'Choose the platform and placement.',
@@ -555,10 +556,11 @@ export const TOOLS: ToolDef[] = [
       'Make passport, visa and ID photos to official size: country presets with sources and verification dates, positioning guide, exact 300 DPI export and printable sheets. No biometric claims.',
     h1: 'Passport & Visa Photo Maker',
     category: 'passport',
-    summary: 'Country-preset ID photos at exact print size, with the official source for every spec — plus print sheets.',
+    summary:
+      'Country-preset ID photos at exact print size, with the official source for every spec — plus print sheets.',
     intro: [
       'Pick your country and document, and the tool works to the published specification: physical size, pixel dimensions at 300 DPI, and background guidance — every preset shows its official source and the date we last verified it. Position your portrait with zoom and move controls against an on-screen guide (crown and chin lines), then export the exact-size photo or a printable sheet (A4 or 4×6 inch) with cut guides.',
-      'Two honesty rules: this tool does no face recognition or biometric measurement — the guide is approximate and the issuing authority\'s template prevails; and a background colour can only fill transparency, it cannot repaint the wall behind you. Acceptance is always the authority\'s decision — check the final photo against the official guidance before submitting.',
+      "Two honesty rules: this tool does no face recognition or biometric measurement — the guide is approximate and the issuing authority's template prevails; and a background colour can only fill transparency, it cannot repaint the wall behind you. Acceptance is always the authority's decision — check the final photo against the official guidance before submitting.",
     ],
     howTo: [
       'Choose the country / document preset and read its specification and source.',
@@ -569,10 +571,10 @@ export const TOOLS: ToolDef[] = [
     faqs: [
       {
         q: 'Will my photo definitely be accepted?',
-        a: 'No tool can promise that — acceptance depends on lighting, expression, shadows, head size and the officer\'s or automated checker\'s judgement. This tool guarantees the measurable parts (size, dimensions, DPI) and shows you the official guidance for the rest.',
+        a: "No tool can promise that — acceptance depends on lighting, expression, shadows, head size and the officer's or automated checker's judgement. This tool guarantees the measurable parts (size, dimensions, DPI) and shows you the official guidance for the rest.",
       },
       {
-        q: 'Can it change my photo\'s background to white?',
+        q: "Can it change my photo's background to white?",
         a: 'Not honestly: repainting a real backdrop around hair and shoulders is an AI segmentation job, and a bad edge is a common rejection cause. The background setting here only fills transparent areas (e.g. a cut-out PNG). Take the photo against the right background — the preset tells you which.',
       },
       {
@@ -594,7 +596,8 @@ export const TOOLS: ToolDef[] = [
       'View EXIF, camera settings and GPS coordinates hidden in JPG, PNG and WebP photos — parsed locally in your browser. Nothing is uploaded, GPS is shown only to you.',
     h1: 'Image Metadata & EXIF Viewer',
     category: 'privacy',
-    summary: 'See exactly what a photo reveals: camera, settings, timestamps and GPS — before you share it.',
+    summary:
+      'See exactly what a photo reveals: camera, settings, timestamps and GPS — before you share it.',
     intro: [
       'Photos carry a hidden diary: camera model, lens, exposure, the time the shutter fired — and often the GPS coordinates of exactly where you were standing. This viewer parses that metadata from the file bytes (JPEG EXIF/TIFF, PNG text and eXIf chunks, WebP EXIF presence) and shows it in plain language.',
       'Everything happens in your browser: the file is never uploaded, and GPS coordinates are displayed only on your screen. If the viewer finds location data in a photo you plan to post, the EXIF Remover can strip it in one click.',
@@ -628,7 +631,8 @@ export const TOOLS: ToolDef[] = [
       'Strip EXIF, GPS and camera metadata from photos by re-encoding, then verify: the tool re-parses the output file and shows the empty report as proof. Free, in-browser.',
     h1: 'EXIF & Metadata Remover',
     category: 'privacy',
-    summary: 'Remove GPS and camera metadata — and see the verification report parsed from the cleaned file itself.',
+    summary:
+      'Remove GPS and camera metadata — and see the verification report parsed from the cleaned file itself.',
     intro: [
       'The reliable way to remove metadata is to re-encode the pixels without it — which is exactly what this tool does, keeping the same format and full resolution. Then it does something most removers skip: it parses the produced file again and shows you the after-report, so "clean" is verified from the actual bytes you are about to download, not just promised.',
       'The before report shows what was in the file (camera, timestamps, GPS) so you know what you just protected. Your image never leaves the browser in either step.',
@@ -662,7 +666,8 @@ export const TOOLS: ToolDef[] = [
       'Draw rectangles over faces, number plates, addresses or screens and blur, pixelate or black them out. Redaction is baked into the pixels. Free and private.',
     h1: 'Blur & Redact Image',
     category: 'privacy',
-    summary: 'Hide the parts of a photo that should not be shared — blur, pixelate or solid black, per region.',
+    summary:
+      'Hide the parts of a photo that should not be shared — blur, pixelate or solid black, per region.',
     intro: [
       'Before a photo goes public, the sensitive parts have to go: faces of bystanders, number plates, house numbers, names on documents, data on screens. Draw a rectangle over each one and choose its treatment — blur for a soft cover, pixelate for the classic mosaic, or solid black for total redaction — with a strength control per region.',
       'The treatments are baked into the exported pixels (not a layer that can be peeled off), and re-encoding strips the metadata too. Check the full image once before sharing: redaction only covers what you drew over.',
@@ -670,7 +675,7 @@ export const TOOLS: ToolDef[] = [
     howTo: [
       'Drop the image.',
       'Drag on empty space to draw each region; drag inside a region to move it.',
-      'Set each region\'s treatment and strength, then apply and download.',
+      "Set each region's treatment and strength, then apply and download.",
     ],
     faqs: [
       {
@@ -696,14 +701,14 @@ export const TOOLS: ToolDef[] = [
       'Click any pixel of an image to get its exact HEX, RGB and HSL values, and extract the dominant colour palette with one click. Free, in your browser.',
     h1: 'Image Colour Picker & Palette Extractor',
     category: 'utility',
-    summary: 'Exact pixel colours (HEX/RGB/HSL) plus the image\'s dominant palette — click to copy.',
+    summary: "Exact pixel colours (HEX/RGB/HSL) plus the image's dominant palette — click to copy.",
     intro: [
       'Designers constantly need "that exact colour" from a photo or screenshot. Click any pixel and this tool reads the real value from the decoded image data (not a screen approximation), giving HEX, RGB and HSL with one-click copy. The palette extractor analyses the whole image and returns its dominant colours — weighted toward the vivid ones a human would actually name — with each colour\'s share of the image.',
     ],
     howTo: [
       'Drop an image.',
       'Click any point to sample its exact colour; copy the format you need.',
-      'Extract the palette for the image\'s main colours, and click a swatch to copy it.',
+      "Extract the palette for the image's main colours, and click a swatch to copy it.",
     ],
     faqs: [
       {
@@ -729,7 +734,11 @@ export const TOOLS: ToolDef[] = [
     intro: [
       'Enter any width and height and get the simplified aspect ratio (1920×1080 becomes 16:9), the decimal form, and a proportional resize calculator: give a new width and the matching height is worked out for you. Handy before cropping, embedding video, or briefing a designer.',
     ],
-    howTo: ['Enter width and height.', 'Read the simplified ratio.', 'Optionally type a new width to get the matching height.'],
+    howTo: [
+      'Enter width and height.',
+      'Read the simplified ratio.',
+      'Optionally type a new width to get the matching height.',
+    ],
     faqs: [
       {
         q: 'What are the common ratios?',
@@ -754,7 +763,11 @@ export const TOOLS: ToolDef[] = [
     intro: [
       'DPI is just pixels divided by inches — which means the same image is 300 DPI in a wallet print and 72 DPI on a poster. Enter an image width and a print width to see its effective resolution (with a plain-English quality verdict), or set a target DPI to learn how many pixels that print size really needs.',
     ],
-    howTo: ['Enter image width in pixels and print width in inches.', 'Read the effective DPI and verdict.', 'Or set a target DPI to get the required pixel width.'],
+    howTo: [
+      'Enter image width in pixels and print width in inches.',
+      'Read the effective DPI and verdict.',
+      'Or set a target DPI to get the required pixel width.',
+    ],
     faqs: [
       {
         q: 'Is 300 DPI always required?',
@@ -779,7 +792,11 @@ export const TOOLS: ToolDef[] = [
     intro: [
       'A 3000×2000 photo is not "big" or "small" until you pick a print quality. Choose a DPI — 300 for close-up print, 150 for a poster, 72 for screen equivalence — and see the physical size your pixels cover, in inches, centimetres and millimetres.',
     ],
-    howTo: ['Enter the image width and height in pixels.', 'Choose or type a DPI.', 'Read the print size in your preferred unit.'],
+    howTo: [
+      'Enter the image width and height in pixels.',
+      'Choose or type a DPI.',
+      'Read the print size in your preferred unit.',
+    ],
     faqs: [
       {
         q: 'What size is a phone photo in print?',
@@ -803,7 +820,7 @@ export const TOOLS: ToolDef[] = [
     summary: 'Many images, one tidy PDF — with page size, margins and order under your control.',
     intro: [
       'Drop a set of images and get one PDF: choose A4 or US Letter pages (orientation follows each image), or fit each page to its image at 150 DPI. Reorder pages with the arrow buttons, set margins and JPEG quality, and download a single file that is easy to email, upload or print.',
-      'This is the companion of the main site\'s PDF tools, tuned for the image workflow: images are placed on white pages, re-encoded (which strips their metadata), and never uploaded anywhere.',
+      "This is the companion of the main site's PDF tools, tuned for the image workflow: images are placed on white pages, re-encoded (which strips their metadata), and never uploaded anywhere.",
     ],
     howTo: [
       'Drop all the images (order can be fixed afterwards).',
@@ -834,10 +851,11 @@ export const TOOLS: ToolDef[] = [
       'Convert PDF pages to JPG or PNG images at 72–300 DPI, with page-range selection and ZIP download. Runs locally via pdf.js — your document is never uploaded.',
     h1: 'PDF to Images Converter',
     category: 'convert',
-    summary: 'Turn PDF pages into images at print or screen resolution — pick the pages, pick the DPI.',
+    summary:
+      'Turn PDF pages into images at print or screen resolution — pick the pages, pick the DPI.',
     intro: [
       'Sometimes you need the pages of a PDF as pictures: for a presentation, a thumbnail, a social post, or a system that only accepts images. Drop a PDF and this tool renders the pages you choose (all, or a range like 1-3,5) at 72 DPI for screens up to 300 DPI for print, as JPG or PNG.',
-      'Rendering uses Mozilla\'s pdf.js entirely in your browser — the document never leaves your device. Very large renders are sensibly capped so a huge page at 300 DPI cannot freeze your tab.',
+      "Rendering uses Mozilla's pdf.js entirely in your browser — the document never leaves your device. Very large renders are sensibly capped so a huge page at 300 DPI cannot freeze your tab.",
     ],
     howTo: [
       'Drop or browse for a PDF.',
@@ -872,7 +890,11 @@ export const TOOLS: ToolDef[] = [
     intro: [
       'Base64 embeds an image as text — handy for tiny icons in CSS, email templates, JSON payloads and quick demos. Drop an image and get the complete data URL (prefix included), its exact length, and the honest overhead: Base64 always inflates data by about a third, which is why it suits small assets, not hero photos.',
     ],
-    howTo: ['Drop an image.', 'Copy the data URL, or download it as a .txt file.', 'Paste it into your HTML, CSS or JSON.'],
+    howTo: [
+      'Drop an image.',
+      'Copy the data URL, or download it as a .txt file.',
+      'Paste it into your HTML, CSS or JSON.',
+    ],
     faqs: [
       {
         q: 'When should I NOT use Base64?',
@@ -897,7 +919,11 @@ export const TOOLS: ToolDef[] = [
     intro: [
       'Got a wall of Base64 from an API, a log or an old email? Paste it here (with or without the data: prefix) and the tool decodes it, detects the real format from the magic bytes — JPG, PNG, GIF or WebP — previews it, and lets you download the file. Malformed strings get a specific error instead of a broken picture.',
     ],
-    howTo: ['Paste the data URL or raw Base64.', 'Click decode.', 'Check the preview and detected format, then download.'],
+    howTo: [
+      'Paste the data URL or raw Base64.',
+      'Click decode.',
+      'Check the preview and detected format, then download.',
+    ],
     faqs: [
       {
         q: 'It says the decoded bytes are not an image — why?',
@@ -918,11 +944,16 @@ export const TOOLS: ToolDef[] = [
       'Crop a photo into a perfect circle with transparent corners (real PNG transparency). Zoom and position controls, sizes up to 2048px. For avatars and profile pictures.',
     h1: 'Circle Crop Image',
     category: 'crop',
-    summary: 'Round avatars done right: a true circle with transparent corners, at the size you choose.',
+    summary:
+      'Round avatars done right: a true circle with transparent corners, at the size you choose.',
     intro: [
-      'Profile pictures everywhere are round, but uploading a square and hoping the platform\'s mask aligns is a gamble. This tool makes the circle itself: position your photo with zoom and move controls, pick an output size, and get a PNG whose corners are genuinely transparent (shown on a checkerboard so you can verify). Upload it anywhere and it sits perfectly on any background.',
+      "Profile pictures everywhere are round, but uploading a square and hoping the platform's mask aligns is a gamble. This tool makes the circle itself: position your photo with zoom and move controls, pick an output size, and get a PNG whose corners are genuinely transparent (shown on a checkerboard so you can verify). Upload it anywhere and it sits perfectly on any background.",
     ],
-    howTo: ['Drop the image.', 'Zoom and move until the circle frames the subject.', 'Pick a size and create the PNG.'],
+    howTo: [
+      'Drop the image.',
+      'Zoom and move until the circle frames the subject.',
+      'Pick a size and create the PNG.',
+    ],
     faqs: [
       {
         q: 'Why PNG only?',
@@ -943,11 +974,16 @@ export const TOOLS: ToolDef[] = [
       'Generate the complete favicon set from one image: favicon.ico (real ICO container), 16/32/48 PNG, Apple touch icon, Android 192/512, ZIP download and the HTML snippet.',
     h1: 'Favicon & App Icon Generator',
     category: 'utility',
-    summary: 'One logo in → every icon a website needs out, including a genuine .ico and the HTML to use them.',
+    summary:
+      'One logo in → every icon a website needs out, including a genuine .ico and the HTML to use them.',
     intro: [
       'A modern site needs more than one favicon: the classic .ico, PNG icons for browsers, an Apple touch icon for home screens, and Android/PWA sizes. Drop one image and this tool generates the full set at exact sizes — the .ico is a real ICO container with PNG entries packed to the format spec, not a renamed PNG — plus a ZIP and the exact HTML link tags to paste into your page.',
     ],
-    howTo: ['Drop a logo or image (square, simple and bold works best at 16px).', 'Generate the set and preview each size.', 'Download individually or as a ZIP, and paste the HTML snippet into your site.'],
+    howTo: [
+      'Drop a logo or image (square, simple and bold works best at 16px).',
+      'Generate the set and preview each size.',
+      'Download individually or as a ZIP, and paste the HTML snippet into your site.',
+    ],
     faqs: [
       {
         q: 'What makes a good favicon source?',
@@ -959,7 +995,7 @@ export const TOOLS: ToolDef[] = [
       },
       {
         q: 'Where do the files go on my site?',
-        a: 'In the site root (where the snippet\'s paths point). The included favicon-links.html has the exact tags.',
+        a: "In the site root (where the snippet's paths point). The included favicon-links.html has the exact tags.",
       },
     ],
     related: ['image-to-base64', 'resize-image', 'og-image-generator', 'circle-crop-image'],
@@ -972,11 +1008,16 @@ export const TOOLS: ToolDef[] = [
       'Split one image into 3×1, 3×2, 3×3 or custom grid tiles, numbered in posting order (post 01 first), with a ZIP download. Make the big-picture profile grid.',
     h1: 'Instagram Grid Splitter',
     category: 'social',
-    summary: 'One striking image → a full profile grid, with tiles numbered in the order to post them.',
+    summary:
+      'One striking image → a full profile grid, with tiles numbered in the order to post them.',
     intro: [
-      'The giant-image profile grid is one of Instagram\'s most striking layouts — and the fiddliest to produce by hand. Drop one image, choose 3×1 (banner), 3×2 or 3×3 (or a custom grid), and the tool centre-crops and slices it into tiles. The catch everyone trips on is order: Instagram shows your newest post first, so the tiles come numbered in posting order — post 01 (the bottom-right piece) first, and the mosaic assembles itself correctly as you post.',
+      "The giant-image profile grid is one of Instagram's most striking layouts — and the fiddliest to produce by hand. Drop one image, choose 3×1 (banner), 3×2 or 3×3 (or a custom grid), and the tool centre-crops and slices it into tiles. The catch everyone trips on is order: Instagram shows your newest post first, so the tiles come numbered in posting order — post 01 (the bottom-right piece) first, and the mosaic assembles itself correctly as you post.",
     ],
-    howTo: ['Drop a high-resolution image (at least ~1080px per tile column ideally).', 'Choose the grid size and split.', 'Preview the mosaic with posting numbers, then download the ZIP and post in order.'],
+    howTo: [
+      'Drop a high-resolution image (at least ~1080px per tile column ideally).',
+      'Choose the grid size and split.',
+      'Preview the mosaic with posting numbers, then download the ZIP and post in order.',
+    ],
     faqs: [
       {
         q: 'Why is tile 01 the bottom-right?',
@@ -1001,11 +1042,16 @@ export const TOOLS: ToolDef[] = [
       'Simulate protanopia, deuteranopia, tritanopia, anomalous variants and achromatopsia with published Machado matrices. Check designs and charts for accessibility.',
     h1: 'Colour-Blindness Simulator',
     category: 'utility',
-    summary: 'How does your image read to the 1 in 12 men with red-green deficiency? See it, then fix it.',
+    summary:
+      'How does your image read to the 1 in 12 men with red-green deficiency? See it, then fix it.',
     intro: [
       'Charts that rely on red-versus-green, warning icons distinguished only by hue, text on a coloured background — colour-vision deficiency quietly breaks all of them for millions of users. This simulator renders your image through the published Machado, Oliveira & Fernandes (2009) matrices for seven vision types, so you can see exactly what survives and export the simulation for design reviews.',
     ],
-    howTo: ['Drop the image (design, chart, photo).', 'Step through the vision types — start with deuteranopia, the most common.', 'Where meaning disappears, add labels, patterns, icons or brightness contrast.'],
+    howTo: [
+      'Drop the image (design, chart, photo).',
+      'Step through the vision types — start with deuteranopia, the most common.',
+      'Where meaning disappears, add labels, patterns, icons or brightness contrast.',
+    ],
     faqs: [
       {
         q: 'How accurate is the simulation?',
@@ -1026,11 +1072,16 @@ export const TOOLS: ToolDef[] = [
       'Compose Open Graph share cards: background image or colour, accent bar, wrapped title, subtitle and brand line at exact 1200×630 (plus X and blog sizes). Export PNG/JPG.',
     h1: 'OG / Social Card Generator',
     category: 'social',
-    summary: 'The card that appears when your link is shared — designed in the browser, exported at exact size.',
+    summary:
+      'The card that appears when your link is shared — designed in the browser, exported at exact size.',
     intro: [
-      'When a link is shared, the OG image is the headline, cover and advert in one. This composer builds it properly: 1200×630 exactly (plus X-card and blog-header sizes), your background photo cover-fitted under a contrast overlay (or a solid brand colour), an accent bar, a title that is measured and wrapped with real font metrics — shrinking to fit rather than clipping — a subtitle and a brand line. Export as PNG or JPG and wire it into your page\'s og:image tag.',
+      "When a link is shared, the OG image is the headline, cover and advert in one. This composer builds it properly: 1200×630 exactly (plus X-card and blog-header sizes), your background photo cover-fitted under a contrast overlay (or a solid brand colour), an accent bar, a title that is measured and wrapped with real font metrics — shrinking to fit rather than clipping — a subtitle and a brand line. Export as PNG or JPG and wire it into your page's og:image tag.",
     ],
-    howTo: ['Pick a card size and type your title, subtitle and brand.', 'Choose colours; optionally add a background photo.', 'Watch the live preview and download the PNG or JPG.'],
+    howTo: [
+      'Pick a card size and type your title, subtitle and brand.',
+      'Choose colours; optionally add a background photo.',
+      'Watch the live preview and download the PNG or JPG.',
+    ],
     faqs: [
       {
         q: 'What size is an OG image?',
@@ -1053,9 +1104,13 @@ export const TOOLS: ToolDef[] = [
     category: 'edit',
     summary: 'A sequence of stills → a proper animated GIF, with delay and loop controls.',
     intro: [
-      'Drop a sequence of images — product angles, drawing steps, photo bursts — order them, set how long each frame shows, choose looping, and get a real animated GIF encoded in your browser. Frames are cover-resized to a consistent size (set by the first frame\'s shape, or a width you pick) so mixed inputs animate cleanly instead of jumping.',
+      "Drop a sequence of images — product angles, drawing steps, photo bursts — order them, set how long each frame shows, choose looping, and get a real animated GIF encoded in your browser. Frames are cover-resized to a consistent size (set by the first frame's shape, or a width you pick) so mixed inputs animate cleanly instead of jumping.",
     ],
-    howTo: ['Drop at least two images.', 'Reorder frames with the arrows; set delay and looping.', 'Create the GIF — it downloads and previews, motion included.'],
+    howTo: [
+      'Drop at least two images.',
+      'Reorder frames with the arrows; set delay and looping.',
+      'Create the GIF — it downloads and previews, motion included.',
+    ],
     faqs: [
       {
         q: 'What delay should I use?',
@@ -1063,7 +1118,7 @@ export const TOOLS: ToolDef[] = [
       },
       {
         q: 'Why does my GIF look grainy?',
-        a: 'GIF is limited to 256 colours per frame — photographs band and dither. It is the price of the format\'s universal support; for photographic motion, short WebP or MP4 files are smaller and smoother.',
+        a: "GIF is limited to 256 colours per frame — photographs band and dither. It is the price of the format's universal support; for photographic motion, short WebP or MP4 files are smaller and smoother.",
       },
       {
         q: 'Can I edit an existing animated GIF?',
@@ -1105,11 +1160,16 @@ export const TOOLS: ToolDef[] = [
       'Convert PNG to JPG for much smaller photo files. Choose what fills transparency (JPG has none). Free, private, full-resolution.',
     h1: 'PNG to JPG Converter',
     category: 'convert',
-    summary: 'PNG screenshots and exports → compact JPGs, with the transparency fill under your control.',
+    summary:
+      'PNG screenshots and exports → compact JPGs, with the transparency fill under your control.',
     intro: [
       'PNG is a heavyweight format for photographs. Converting photo-like PNGs to JPG typically cuts the file by 70–90% at quality 85–90, with no visible difference. Because JPG has no transparency, you choose the background colour transparent areas are filled with (white by default) — check logos and cut-outs before you commit.',
     ],
-    howTo: ['Drop the PNG.', 'Pick quality and the transparency fill colour.', 'Convert and download the JPG.'],
+    howTo: [
+      'Drop the PNG.',
+      'Pick quality and the transparency fill colour.',
+      'Convert and download the JPG.',
+    ],
     faqs: [
       {
         q: 'What quality should I choose?',
@@ -1134,7 +1194,11 @@ export const TOOLS: ToolDef[] = [
     intro: [
       'WebP was built for exactly this: photographic images, visibly identical, roughly 25–35% smaller than JPG at matched quality — and every modern browser displays it. Drop your JPGs and convert at the quality you choose; for whole folders, the Bulk Converter runs the same conversion over a batch.',
     ],
-    howTo: ['Drop the JPG.', 'Set quality (82–88 is the web sweet spot).', 'Convert and download the WebP.'],
+    howTo: [
+      'Drop the JPG.',
+      'Set quality (82–88 is the web sweet spot).',
+      'Convert and download the WebP.',
+    ],
     faqs: [
       {
         q: 'Is WebP really supported everywhere?',
@@ -1159,7 +1223,11 @@ export const TOOLS: ToolDef[] = [
     intro: [
       'WebP does the two things web graphics need at once: an alpha channel like PNG, and compression like JPG. Logos, overlays and UI graphics typically shrink 50–80% versus PNG at the quality setting, and this converter keeps the transparency intact. (For pixel-perfect archival copies, keep the PNG master — conversion at a quality setting is lossy; that trade is the point.)',
     ],
-    howTo: ['Drop the PNG.', 'Set quality — higher for crisp logo edges.', 'Convert and download the WebP.'],
+    howTo: [
+      'Drop the PNG.',
+      'Set quality — higher for crisp logo edges.',
+      'Convert and download the WebP.',
+    ],
     faqs: [
       {
         q: 'Is transparency really preserved?',
@@ -1180,7 +1248,7 @@ export const TOOLS: ToolDef[] = [
       'Convert HEIC/HEIF photos from iPhone to universally-compatible JPG, decoded privately on your device. No upload, no sign-up, full resolution.',
     h1: 'HEIC to JPG Converter',
     category: 'convert',
-    summary: 'iPhone photos that Windows, websites and grandma\'s PC can actually open.',
+    summary: "iPhone photos that Windows, websites and grandma's PC can actually open.",
     intro: [
       'iPhones shoot HEIC by default — efficient, but still refused by half the websites, Windows PCs and office software on earth. This converter decodes HEIC entirely on your device (the decoder loads only when a HEIC file is dropped) and gives you a standard full-resolution JPG that works everywhere. For a whole camera roll, the Bulk Converter does the same in batch.',
     ],
@@ -1192,7 +1260,7 @@ export const TOOLS: ToolDef[] = [
       },
       {
         q: 'What about Live Photos?',
-        a: 'A Live Photo\'s still image converts normally; the short video component is a separate .mov file and is not part of the HEIC still.',
+        a: "A Live Photo's still image converts normally; the short video component is a separate .mov file and is not part of the HEIC still.",
       },
       {
         q: 'Does conversion lose quality?',

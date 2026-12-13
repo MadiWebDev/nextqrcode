@@ -4,16 +4,23 @@ import type { ReactNode } from 'react';
 // Unique metadata for this tool page.
 // Client-component pages cannot export metadata themselves, so it lives here.
 export const metadata: Metadata = {
-  title: "Live Stream QR Generator \u2014 Free QR Code Generator | QR Studio",
-  description: "Create a free Live Stream QR Generator with QR Studio. Works 100% in your browser, no sign-up, download PNG, SVG or PDF instantly.",
+  title: 'Live Stream QR Generator \u2014 Free QR Code Generator | QR Studio',
+  description:
+    'Create a free Live Stream QR Generator with QR Studio. Works 100% in your browser, no sign-up, download PNG, SVG or PDF instantly.',
   alternates: { canonical: 'https://freeqrcode.tools/live-stream-qr-generator' },
   openGraph: {
-    title: "Live Stream QR Generator \u2014 Free QR Code Generator | QR Studio",
-    description: "Create a free Live Stream QR Generator with QR Studio. Works 100% in your browser, no sign-up, download PNG, SVG or PDF instantly.",
+    title: 'Live Stream QR Generator \u2014 Free QR Code Generator | QR Studio',
+    description:
+      'Create a free Live Stream QR Generator with QR Studio. Works 100% in your browser, no sign-up, download PNG, SVG or PDF instantly.',
     url: 'https://freeqrcode.tools/live-stream-qr-generator',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: "Live Stream QR Generator \u2014 Free QR Code Generator | QR Studio", description: "Create a free Live Stream QR Generator with QR Studio. Works 100% in your browser, no sign-up, download PNG, SVG or PDF instantly." },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Live Stream QR Generator \u2014 Free QR Code Generator | QR Studio',
+    description:
+      'Create a free Live Stream QR Generator with QR Studio. Works 100% in your browser, no sign-up, download PNG, SVG or PDF instantly.',
+  },
   robots: { index: true, follow: true },
 };
 

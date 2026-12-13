@@ -191,12 +191,12 @@ export default function LateFeeCalculatorPage() {
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Free Late Fee Calculator</h1>
         <p className="text-muted-foreground leading-relaxed">
-          Work out exactly what an overdue invoice has accrued, down to the day. Enter the
-          invoice amount, the due date, and the fee your terms specify — a percentage per month,
-          a percentage per year, or a flat amount per month — add any grace days you allow, and
-          this calculator counts the chargeable days, applies simple, non-compounding maths, and
-          shows every step of the working so you can paste the breakdown straight into a reminder
-          letter or hand it to your accountant.
+          Work out exactly what an overdue invoice has accrued, down to the day. Enter the invoice
+          amount, the due date, and the fee your terms specify — a percentage per month, a
+          percentage per year, or a flat amount per month — add any grace days you allow, and this
+          calculator counts the chargeable days, applies simple, non-compounding maths, and shows
+          every step of the working so you can paste the breakdown straight into a reminder letter
+          or hand it to your accountant.
         </p>
       </header>
 
@@ -290,9 +290,9 @@ export default function LateFeeCalculatorPage() {
               </div>
             </div>
             <p className="text-sm text-muted-foreground">
-              Use the fee exactly as written in your agreed terms. The basis matters as much as
-              the number: 1.5 percent per month and 1.5 percent per year differ by a factor of
-              twelve, and confusing them is the most common late-fee mistake there is.
+              Use the fee exactly as written in your agreed terms. The basis matters as much as the
+              number: 1.5 percent per month and 1.5 percent per year differ by a factor of twelve,
+              and confusing them is the most common late-fee mistake there is.
             </p>
           </section>
 
@@ -334,9 +334,9 @@ export default function LateFeeCalculatorPage() {
               </div>
               {calc.notOverdue ? (
                 <p className="text-sm rounded-md bg-emerald-50 text-emerald-900 px-3 py-2">
-                  Not yet overdue: the as-of date is on or before the due date, so no late fee
-                  has accrued. The invoice only starts accruing a fee once it passes the due
-                  date plus your {calc.grace} grace days.
+                  Not yet overdue: the as-of date is on or before the due date, so no late fee has
+                  accrued. The invoice only starts accruing a fee once it passes the due date plus
+                  your {calc.grace} grace days.
                 </p>
               ) : null}
               <div className="border-t pt-3 space-y-2">
@@ -372,12 +372,7 @@ export default function LateFeeCalculatorPage() {
               <Label htmlFor="breakdown-text">
                 Breakdown as text — copy it into your reminder letter
               </Label>
-              <Textarea
-                id="breakdown-text"
-                value={breakdownLines.join('\n')}
-                readOnly
-                rows={4}
-              />
+              <Textarea id="breakdown-text" value={breakdownLines.join('\n')} readOnly rows={4} />
               <Button
                 type="button"
                 variant="outline"
@@ -404,107 +399,111 @@ export default function LateFeeCalculatorPage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">How late fees work: the three common structures</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Almost every late-fee clause in a small-business contract uses one of three
-          structures. The first, and by far the most common for freelancers and service
-          businesses, is a percentage per month: the overdue amount grows by a fixed slice —
-          often 1 to 2 percent — for each month, or part of a month, that it stays unpaid. The
-          second is a percentage per year, the style banks, card issuers and larger suppliers
-          prefer: the same idea expressed as an annual rate, so the fee for a period is the
-          amount multiplied by the annual rate multiplied by the days divided by 365. The
-          third is a flat amount per month — say 25 dollars for every month an invoice remains
-          unpaid — which is simple to explain and does not scale with the size of the invoice,
-          making it popular for small recurring bills such as rent, retainers and subscriptions.
+          Almost every late-fee clause in a small-business contract uses one of three structures.
+          The first, and by far the most common for freelancers and service businesses, is a
+          percentage per month: the overdue amount grows by a fixed slice — often 1 to 2 percent —
+          for each month, or part of a month, that it stays unpaid. The second is a percentage per
+          year, the style banks, card issuers and larger suppliers prefer: the same idea expressed
+          as an annual rate, so the fee for a period is the amount multiplied by the annual rate
+          multiplied by the days divided by 365. The third is a flat amount per month — say 25
+          dollars for every month an invoice remains unpaid — which is simple to explain and does
+          not scale with the size of the invoice, making it popular for small recurring bills such
+          as rent, retainers and subscriptions.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Here is the monthly-percentage structure worked through in full, using exactly the
-          numbers this calculator loads with. An invoice for USD 1,200.00 falls due, and the
-          check is run 47 calendar days later. The terms allow 5 grace days, so the chargeable
-          period is 47 − 5 = 42 days. Converted to months at 30 days per month, 42 days is 1.40
-          months. The fee is therefore USD 1,200.00 × 1.5% per month × 1.40 months = USD 25.20,
-          and the total now due is USD 1,200.00 + USD 25.20 = USD 1,225.20. Notice what the fee
-          is calculated on: the original 1,200.00, once, for the whole period. Nothing in that
-          sum charges a fee on a fee, and every number in it can be checked by the client with
-          a pocket calculator — which is exactly why this style of breakdown, pasted into a
-          reminder letter, ends arguments before they start.
+          Here is the monthly-percentage structure worked through in full, using exactly the numbers
+          this calculator loads with. An invoice for USD 1,200.00 falls due, and the check is run 47
+          calendar days later. The terms allow 5 grace days, so the chargeable period is 47 − 5 = 42
+          days. Converted to months at 30 days per month, 42 days is 1.40 months. The fee is
+          therefore USD 1,200.00 × 1.5% per month × 1.40 months = USD 25.20, and the total now due
+          is USD 1,200.00 + USD 25.20 = USD 1,225.20. Notice what the fee is calculated on: the
+          original 1,200.00, once, for the whole period. Nothing in that sum charges a fee on a fee,
+          and every number in it can be checked by the client with a pocket calculator — which is
+          exactly why this style of breakdown, pasted into a reminder letter, ends arguments before
+          they start.
         </p>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold">Simple versus compound: why this calculator uses simple maths only</h2>
+        <h2 className="text-2xl font-bold">
+          Simple versus compound: why this calculator uses simple maths only
+        </h2>
         <p className="text-muted-foreground leading-relaxed">
-          A simple fee is charged only on the original invoice amount. A compound fee is charged
-          on the amount plus the fees already added, so the balance — and the next fee — keeps
-          growing on itself. Over a single month the difference is pennies; over a year of
-          non-payment it becomes the difference between a fee a client accepts as fair and a
-          number they dispute on sight. Compounding is also the version most likely to fall foul
-          of the law: many jurisdictions restrict interest-on-interest for consumer debts, some
-          standard contract rules treat unexplained compounding as an unfair term, and a client
-          who agreed to “1.5 percent per month” almost certainly did not understand themselves
-          to be agreeing to a rate that rises every month.
+          A simple fee is charged only on the original invoice amount. A compound fee is charged on
+          the amount plus the fees already added, so the balance — and the next fee — keeps growing
+          on itself. Over a single month the difference is pennies; over a year of non-payment it
+          becomes the difference between a fee a client accepts as fair and a number they dispute on
+          sight. Compounding is also the version most likely to fall foul of the law: many
+          jurisdictions restrict interest-on-interest for consumer debts, some standard contract
+          rules treat unexplained compounding as an unfair term, and a client who agreed to “1.5
+          percent per month” almost certainly did not understand themselves to be agreeing to a rate
+          that rises every month.
         </p>
         <p className="text-muted-foreground leading-relaxed">
           That is why this calculator is deliberately simple-only. The daily cost of an overdue
-          invoice stays constant — the monthly fee divided by 30, per chargeable day — so the
-          figure you quote on day 20 and the figure you quote on day 50 come from the same
-          straight line, and you can reconcile them in seconds. If your own signed agreement
-          genuinely specifies compound interest, this tool is not the right instrument: model
-          that in a spreadsheet period by period, and be ready to show the client the clause
-          they signed. For the overwhelming majority of freelance and small-business terms —
-          a flat percentage per month on the invoice amount — simple maths is not a limitation.
-          It is the agreement, calculated correctly.
+          invoice stays constant — the monthly fee divided by 30, per chargeable day — so the figure
+          you quote on day 20 and the figure you quote on day 50 come from the same straight line,
+          and you can reconcile them in seconds. If your own signed agreement genuinely specifies
+          compound interest, this tool is not the right instrument: model that in a spreadsheet
+          period by period, and be ready to show the client the clause they signed. For the
+          overwhelming majority of freelance and small-business terms — a flat percentage per month
+          on the invoice amount — simple maths is not a limitation. It is the agreement, calculated
+          correctly.
         </p>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold">Are late fees legal and enforceable? The honest answer</h2>
+        <h2 className="text-2xl font-bold">
+          Are late fees legal and enforceable? The honest answer
+        </h2>
         <p className="text-muted-foreground leading-relaxed">
-          A late fee is not something you are owed just because a payment is late. In most
-          places it is enforceable for one of two reasons: either the client agreed to it in
-          advance — it was written in the contract, the signed quote, or the payment terms they
-          accepted before the work began — or a law gives you a statutory right to interest on
-          overdue invoices, as some countries do for business-to-business trade. If neither of
-          those is true, adding a fee after the event is usually just a request the client can
-          decline, and insisting on it can slow down payment of the original invoice, which was
-          never in dispute. This calculator takes no position on your specific situation: it
-          does the arithmetic on whatever basis you enter, and it is your job to enter only a
-          fee you are actually entitled to charge.
+          A late fee is not something you are owed just because a payment is late. In most places it
+          is enforceable for one of two reasons: either the client agreed to it in advance — it was
+          written in the contract, the signed quote, or the payment terms they accepted before the
+          work began — or a law gives you a statutory right to interest on overdue invoices, as some
+          countries do for business-to-business trade. If neither of those is true, adding a fee
+          after the event is usually just a request the client can decline, and insisting on it can
+          slow down payment of the original invoice, which was never in dispute. This calculator
+          takes no position on your specific situation: it does the arithmetic on whatever basis you
+          enter, and it is your job to enter only a fee you are actually entitled to charge.
         </p>
         <p className="text-muted-foreground leading-relaxed">
           Etiquette supports the same conclusion as the law. Disclose the fee before the work
-          starts, keep the rate modest — 1 to 2 percent per month is the range clients
-          recognise as normal — apply it consistently rather than only to clients you dislike,
-          and show the full working whenever you charge it, the way the breakdown panel above
-          does. If a long-standing client pays a few days late for the first time, waiving the
-          fee and saying so buys more goodwill than the fee was worth. Reserve actually charging
-          fees for repeat late payers, and always warn in the reminder letter before the fee
-          lands. Nothing in this page is legal advice; if a large amount turns on a fee, a
-          short conversation with a local lawyer or accountant costs less than a disputed
-          invoice.
+          starts, keep the rate modest — 1 to 2 percent per month is the range clients recognise as
+          normal — apply it consistently rather than only to clients you dislike, and show the full
+          working whenever you charge it, the way the breakdown panel above does. If a long-standing
+          client pays a few days late for the first time, waiving the fee and saying so buys more
+          goodwill than the fee was worth. Reserve actually charging fees for repeat late payers,
+          and always warn in the reminder letter before the fee lands. Nothing in this page is legal
+          advice; if a large amount turns on a fee, a short conversation with a local lawyer or
+          accountant costs less than a disputed invoice.
         </p>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold">Better than fees: how to get paid on time in the first place</h2>
+        <h2 className="text-2xl font-bold">
+          Better than fees: how to get paid on time in the first place
+        </h2>
         <p className="text-muted-foreground leading-relaxed">
-          A late fee compensates you for waiting; it does not make the money arrive. Businesses
-          that rarely chase payments usually prevent lateness instead. The strongest lever is
-          money up front: a deposit of 30 to 50 percent before work starts, or milestone billing
-          on long projects, means an overdue final invoice is an annoyance rather than a
-          crisis. The second lever is shorter terms — Net 7 or Net 14 instead of Net 30 halves
-          the time your cash spends in someone else’s bank account, and small clients rarely
-          object when the terms are stated on the quote. The third is making payment effortless:
-          a payment link or QR code on the invoice, bank details printed in full, and the
-          invoice addressed to the person who can actually approve it.
+          A late fee compensates you for waiting; it does not make the money arrive. Businesses that
+          rarely chase payments usually prevent lateness instead. The strongest lever is money up
+          front: a deposit of 30 to 50 percent before work starts, or milestone billing on long
+          projects, means an overdue final invoice is an annoyance rather than a crisis. The second
+          lever is shorter terms — Net 7 or Net 14 instead of Net 30 halves the time your cash
+          spends in someone else’s bank account, and small clients rarely object when the terms are
+          stated on the quote. The third is making payment effortless: a payment link or QR code on
+          the invoice, bank details printed in full, and the invoice addressed to the person who can
+          actually approve it.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Early-payment discounts work on the same psychology from the other side: “2/10 Net 30”
-          — 2 percent off if paid within 10 days, full amount due in 30 — costs you a little
-          margin and buys you payment weeks early, and unlike a fee it makes the client feel
-          rewarded rather than punished. Combine that with a reminder rhythm — a friendly note
-          before the due date, one on the day, one a week later — and a pause-work clause you
-          are genuinely willing to use, and the late-fee calculator becomes what it should be:
-          a tool you reach for rarely, whose main job is proving that the small number on your
-          reminder letter was worked out fairly, in the open, day by day.
+          Early-payment discounts work on the same psychology from the other side: “2/10 Net 30” — 2
+          percent off if paid within 10 days, full amount due in 30 — costs you a little margin and
+          buys you payment weeks early, and unlike a fee it makes the client feel rewarded rather
+          than punished. Combine that with a reminder rhythm — a friendly note before the due date,
+          one on the day, one a week later — and a pause-work clause you are genuinely willing to
+          use, and the late-fee calculator becomes what it should be: a tool you reach for rarely,
+          whose main job is proving that the small number on your reminder letter was worked out
+          fairly, in the open, day by day.
         </p>
       </section>
 

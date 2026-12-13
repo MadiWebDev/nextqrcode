@@ -82,8 +82,16 @@ export function guideJsonLd(guide: Guide): Record<string, unknown>[] {
       url,
       datePublished: guide.publishedAt,
       dateModified: guide.updatedAt,
-      author: { '@type': 'Organization', name: 'Free QR Code Tools', url: 'https://freeqrcode.tools/' },
-      publisher: { '@type': 'Organization', name: 'Free QR Code Tools', url: 'https://freeqrcode.tools/' },
+      author: {
+        '@type': 'Organization',
+        name: 'Free QR Code Tools',
+        url: 'https://freeqrcode.tools/',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Free QR Code Tools',
+        url: 'https://freeqrcode.tools/',
+      },
       mainEntityOfPage: url,
     },
     {

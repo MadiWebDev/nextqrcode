@@ -40,8 +40,9 @@ export default function ImageResizerHome() {
             Free Online Image Resizer – Resize, Compress &amp; Edit Images
           </h1>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
-            Resize images to exact dimensions, compress photos to specific KB sizes, convert image formats, crop
-            pictures, and process multiple files at once. Free, fast, private, and easy to use.
+            Resize images to exact dimensions, compress photos to specific KB sizes, convert image
+            formats, crop pictures, and process multiple files at once. Free, fast, private, and
+            easy to use.
           </p>
 
           <div id="resize" className="mt-8 scroll-mt-24">
@@ -69,7 +70,9 @@ export default function ImageResizerHome() {
                 className="rounded-xl border border-border bg-card p-4 hover:border-primary/60 transition-colors"
               >
                 <span className="font-semibold text-sm">{tool.name}</span>
-                <span className="block mt-1 text-xs text-muted-foreground leading-relaxed">{tool.summary}</span>
+                <span className="block mt-1 text-xs text-muted-foreground leading-relaxed">
+                  {tool.summary}
+                </span>
               </Link>
             ))}
           </div>
@@ -181,7 +184,9 @@ export default function ImageResizerHome() {
             {FAQS.map((faq) => (
               <div key={faq.q}>
                 <h3 className="font-semibold">{faq.q}</h3>
-                <p className="mt-1.5 text-sm sm:text-base text-muted-foreground leading-relaxed">{faq.a}</p>
+                <p className="mt-1.5 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {faq.a}
+                </p>
               </div>
             ))}
           </div>

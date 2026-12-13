@@ -180,9 +180,7 @@ describe('view-QR share payload', () => {
     expect(decodeSharePayload(b64urlOf('{"v":1,"currency":"EUR"}'))).toBeNull();
     expect(decodeSharePayload(b64urlOf('{"v":1,"currency":"EUR","items":[]}'))).toBeNull();
     expect(
-      decodeSharePayload(
-        b64urlOf('{"v":1,"currency":"EUR","items":[{"qty":"two","price":10}]}')
-      )
+      decodeSharePayload(b64urlOf('{"v":1,"currency":"EUR","items":[{"qty":"two","price":10}]}'))
     ).toBeNull();
     const good = encodeSharePayload(
       buildSharePayload(sampleInvoice(), profile, computeTotals(sampleInvoice()).totalPaid)

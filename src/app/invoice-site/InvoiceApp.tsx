@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   ArrowDown,
@@ -163,13 +164,7 @@ export interface Payment {
 
 export type InvoiceStatus = 'draft' | 'sent' | 'viewed' | 'paid' | 'cancelled';
 export type EffectiveStatus =
-  | 'draft'
-  | 'sent'
-  | 'viewed'
-  | 'partial'
-  | 'overdue'
-  | 'paid'
-  | 'cancelled';
+  'draft' | 'sent' | 'viewed' | 'partial' | 'overdue' | 'paid' | 'cancelled';
 export type DiscountType = 'pct' | 'fixed';
 export type DueTerms = 'receipt' | 'net7' | 'net14' | 'net30' | 'net60' | 'custom';
 export type RecurringFrequency = 'weekly' | 'monthly' | 'quarterly' | 'yearly';
@@ -656,9 +651,7 @@ export function profileAddressLines(profile: Profile): string[] {
     .map((x) => (x || '').trim())
     .filter(Boolean)
     .join(', ');
-  return [profile.address, cityLine, profile.country]
-    .map((x) => (x || '').trim())
-    .filter(Boolean);
+  return [profile.address, cityLine, profile.country].map((x) => (x || '').trim()).filter(Boolean);
 }
 
 /** Bank details assembled from the structured fields, when paymentDetails is empty. */
@@ -728,7 +721,11 @@ function makeDraft(profile: Profile): Invoice {
   const today = todayIso();
   return {
     id: '',
-    number: formatInvoiceNumber(profile.nextInvoiceNumber, profile.numberPrefix, profile.numberSuffix),
+    number: formatInvoiceNumber(
+      profile.nextInvoiceNumber,
+      profile.numberPrefix,
+      profile.numberSuffix
+    ),
     issueDate: today,
     dueDate: addDaysIso(today, 14),
     dueTerms: 'net14',
@@ -960,8 +957,7 @@ export function InvoiceApp() {
   /** setProfile also keeps the profiles list in sync (same id is replaced). */
   const setProfile: React.Dispatch<React.SetStateAction<Profile>> = (action) => {
     setProfileState((cur) => {
-      const next =
-        typeof action === 'function' ? (action as (p: Profile) => Profile)(cur) : action;
+      const next = typeof action === 'function' ? (action as (p: Profile) => Profile)(cur) : action;
       setProfiles((list) => {
         const idx = list.findIndex((p) => p.id === next.id);
         if (idx >= 0) {
@@ -1183,9 +1179,7 @@ export function InvoiceApp() {
   useEffect(() => {
     const t = window.setTimeout(() => {
       saveLS(DRAFT_KEY, draft);
-      setDraftSavedAt(
-        new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      );
+      setDraftSavedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
     }, 400);
     return () => window.clearTimeout(t);
   }, [draft]);
@@ -1278,7 +1272,11 @@ export function InvoiceApp() {
       return [record, ...list];
     });
     setDraft(record);
-    if (!draft.id && draft.number === formatInvoiceNumber(profile.nextInvoiceNumber, profile.numberPrefix, profile.numberSuffix)) {
+    if (
+      !draft.id &&
+      draft.number ===
+        formatInvoiceNumber(profile.nextInvoiceNumber, profile.numberPrefix, profile.numberSuffix)
+    ) {
       setProfile((p) => ({ ...p, nextInvoiceNumber: p.nextInvoiceNumber + 1 }));
     }
     setSavedNote(`Saved ${record.number} — find it any time under My invoices.`);
@@ -1303,7 +1301,11 @@ export function InvoiceApp() {
     setDraft({
       ...normalizeInvoice(inv),
       id: '',
-      number: formatInvoiceNumber(profile.nextInvoiceNumber, profile.numberPrefix, profile.numberSuffix),
+      number: formatInvoiceNumber(
+        profile.nextInvoiceNumber,
+        profile.numberPrefix,
+        profile.numberSuffix
+      ),
       issueDate: today,
       dueDate: addDaysIso(today, 14),
       dueTerms: 'net14',
@@ -1516,13 +1518,7 @@ export function InvoiceApp() {
     for (const inv of selected) {
       const t = computeTotals(inv);
       const eff = effectiveStatus(inv);
-      const doc = await buildInvoicePdf(
-        inv,
-        profile,
-        t,
-        STATUS_LABELS[eff],
-        stampFor(eff)
-      );
+      const doc = await buildInvoicePdf(inv, profile, t, STATUS_LABELS[eff], stampFor(eff));
       let name = `${inv.number || inv.id}.pdf`;
       let n = 2;
       while (usedNames.has(name)) {
@@ -1605,1165 +1601,1191 @@ export function InvoiceApp() {
                 </SelectContent>
               </Select>
               <span className="text-xs text-muted-foreground">
-                Branding, currency and tax defaults for this invoice come from the selected
-                profile.
+                Branding, currency and tax defaults for this invoice come from the selected profile.
               </span>
             </div>
           )}
-        {/* Mobile Edit | Preview segmented toggle (spec §1) — sticky above
+          {/* Mobile Edit | Preview segmented toggle (spec §1) — sticky above
             the panels; hidden on desktop where both panels are visible. */}
-        <div className="lg:hidden sticky top-0 z-30 bg-background/95 backdrop-blur-sm py-2">
-          <div
-            role="tablist"
-            aria-label="Invoice editor and preview"
-            className="grid grid-cols-2 gap-1 rounded-full border border-border bg-card p-1 shadow-sm"
-            onKeyDown={(e) => {
-              if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-              e.preventDefault();
-              const next =
-                e.key === 'ArrowRight'
-                  ? 'preview'
-                  : 'edit';
-              goToPanel(next as 'edit' | 'preview');
-              (next === 'preview' ? tabPreviewRef : tabEditRef).current?.focus();
-            }}
-          >
-            <button
-              type="button"
-              role="tab"
-              ref={tabEditRef}
-              id="inv-tab-edit"
-              aria-selected={mobilePanel === 'edit'}
-              aria-controls="inv-panel-edit"
-              tabIndex={mobilePanel === 'edit' ? 0 : -1}
-              onClick={() => goToPanel('edit')}
-              className={`min-h-11 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors ${
-                mobilePanel === 'edit'
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground'
-              }`}
+          <div className="lg:hidden sticky top-0 z-30 bg-background/95 backdrop-blur-sm py-2">
+            <div
+              role="tablist"
+              aria-label="Invoice editor and preview"
+              className="grid grid-cols-2 gap-1 rounded-full border border-border bg-card p-1 shadow-sm"
+              onKeyDown={(e) => {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                e.preventDefault();
+                const next = e.key === 'ArrowRight' ? 'preview' : 'edit';
+                goToPanel(next as 'edit' | 'preview');
+                (next === 'preview' ? tabPreviewRef : tabEditRef).current?.focus();
+              }}
             >
-              <Pencil className="w-4 h-4" /> Edit
-            </button>
-            <button
-              type="button"
-              role="tab"
-              ref={tabPreviewRef}
-              id="inv-tab-preview"
-              aria-selected={mobilePanel === 'preview'}
-              aria-controls="inv-panel-preview"
-              tabIndex={mobilePanel === 'preview' ? 0 : -1}
-              onClick={() => goToPanel('preview')}
-              className={`relative min-h-11 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors ${
-                mobilePanel === 'preview'
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground'
-              }`}
-            >
-              <Eye className="w-4 h-4" /> Preview
-              {previewUpdated && (
-                <span className="absolute top-1 right-2 inline-flex items-center rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold text-amber-950">
-                  Updated
-                </span>
-              )}
-            </button>
-          </div>
-        </div>
-
-        <div className="relative">
-        <div
-          ref={snapRef}
-          data-testid="inv-panels"
-          className="relative flex gap-6 lg:grid lg:grid-cols-2 items-start [&>*]:min-w-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none overscroll-x-contain h-[calc(100dvh-3.75rem)] lg:h-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {/* ── Editor ── */}
-          <div
-            ref={editorPanelRef}
-            id="inv-panel-edit"
-            aria-labelledby="inv-tab-edit"
-            className="w-full shrink-0 snap-start lg:w-auto h-full lg:h-auto overflow-y-auto lg:overflow-visible min-w-0"
-          >
-            <div className="space-y-5 min-w-0 pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pb-0 pr-0.5">
-            <Card className="p-5 space-y-4">
-              <h3 className="font-semibold">Invoice details</h3>
-              <div className="grid grid-cols-2 gap-3">
-                <Field label="Invoice number">
-                  <Input
-                    data-focus="number"
-                    value={draft.number}
-                    onChange={(e) => patchDraft({ number: e.target.value })}
-                  />
-                </Field>
-                <Field label="Status">
-                  <Select
-                    value={draft.status}
-                    onValueChange={(v) => patchDraft({ status: v as InvoiceStatus })}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="draft">Draft</SelectItem>
-                      <SelectItem value="sent">Sent</SelectItem>
-                      <SelectItem value="viewed">Viewed</SelectItem>
-                      <SelectItem value="paid">Paid</SelectItem>
-                      <SelectItem value="cancelled">Cancelled</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </Field>
-                <Field label="PO / reference number">
-                  <Input
-                    value={draft.poNumber}
-                    onChange={(e) => patchDraft({ poNumber: e.target.value })}
-                    placeholder="e.g. PO-2026-118"
-                  />
-                </Field>
-                <Field label="Reference number">
-                  <Input
-                    value={draft.referenceNumber}
-                    onChange={(e) => patchDraft({ referenceNumber: e.target.value })}
-                    placeholder="Contract, order or job ref"
-                  />
-                </Field>
-                <Field label="Document title">
-                  <Input
-                    value={draft.docTitle}
-                    onChange={(e) => patchDraft({ docTitle: e.target.value })}
-                    placeholder="INVOICE (or TAX INVOICE, PROFORMA…)"
-                  />
-                </Field>
-                <Field label="Currency">
-                  <Select value={draft.currency} onValueChange={(v) => patchDraft({ currency: v })}>
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {CURRENCIES.map((c) => (
-                        <SelectItem key={c} value={c}>
-                          {currencyLabel(c)}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </Field>
-                <Field label="Issue date">
-                  <Input
-                    type="date"
-                    value={draft.issueDate}
-                    onChange={(e) => handleIssueDate(e.target.value)}
-                  />
-                </Field>
-                <Field label="Payment terms">
-                  <Select
-                    value={draft.dueTerms}
-                    onValueChange={(v) => handleDueTerms(v as DueTerms)}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {(Object.keys(DUE_TERMS_LABELS) as DueTerms[]).map((k) => (
-                        <SelectItem key={k} value={k}>
-                          {DUE_TERMS_LABELS[k]}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </Field>
-                <Field label="Due date">
-                  <Input
-                    type="date"
-                    value={draft.dueDate}
-                    onChange={(e) => patchDraft({ dueDate: e.target.value, dueTerms: 'custom' })}
-                  />
-                </Field>
-                <Field label="Brand colour (Modern template)">
-                  <div className="flex items-center gap-2">
-                    <Input
-                      type="color"
-                      className="w-14 h-10 p-1 cursor-pointer"
-                      value={profile.brandColor}
-                      onChange={(e) => setProfile((p) => ({ ...p, brandColor: e.target.value }))}
-                    />
-                    <Input
-                      value={profile.brandColor}
-                      onChange={(e) => setProfile((p) => ({ ...p, brandColor: e.target.value }))}
-                    />
-                  </div>
-                </Field>
-              </div>
-
-              <div className="border-t border-border pt-4">
-                <label className="flex items-center gap-2 text-sm font-medium cursor-pointer">
-                  <input
-                    type="checkbox"
-                    className="w-4 h-4 accent-primary"
-                    checked={!!draft.recurring}
-                    onChange={(e) =>
-                      patchDraft({
-                        recurring: e.target.checked
-                          ? {
-                              frequency: 'monthly',
-                              intervalCount: 1,
-                              nextDate: shiftDateByFrequency(draft.issueDate, 'monthly'),
-                              active: true,
-                            }
-                          : null,
-                      })
-                    }
-                  />
-                  <Repeat className="w-4 h-4 text-primary" /> Make this a recurring invoice
-                </label>
-                {draft.recurring && (
-                  <div className="grid grid-cols-2 gap-3 mt-3">
-                    <Field label="Repeats">
-                      <Select
-                        value={draft.recurring.frequency}
-                        onValueChange={(v) =>
-                          patchDraft({
-                            recurring: {
-                              ...draft.recurring!,
-                              frequency: v as RecurringFrequency,
-                            },
-                          })
-                        }
-                      >
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {(Object.keys(RECURRING_LABELS) as RecurringFrequency[]).map((k) => (
-                            <SelectItem key={k} value={k}>
-                              {RECURRING_LABELS[k]}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </Field>
-                    <Field label="Every (interval)">
-                      <NumInput
-                        value={draft.recurring.intervalCount}
-                        min={1}
-                        max={36}
-                        step={1}
-                        onChange={(n) =>
-                          patchDraft({
-                            recurring: {
-                              ...draft.recurring!,
-                              intervalCount: Math.min(36, Math.max(1, Math.floor(n) || 1)),
-                            },
-                          })
-                        }
-                      />
-                    </Field>
-                    <Field label="Next issue date">
-                      <Input
-                        type="date"
-                        value={draft.recurring.nextDate}
-                        onChange={(e) =>
-                          patchDraft({
-                            recurring: { ...draft.recurring!, nextDate: e.target.value },
-                          })
-                        }
-                      />
-                    </Field>
-                    <label className="flex items-center gap-2 h-10 text-sm cursor-pointer col-span-2">
-                      <input
-                        type="checkbox"
-                        className="w-4 h-4 accent-primary"
-                        checked={draft.recurring.active}
-                        onChange={(e) =>
-                          patchDraft({
-                            recurring: { ...draft.recurring!, active: e.target.checked },
-                          })
-                        }
-                      />
-                      Active — a fresh draft is created in this app when each date arrives
-                    </label>
-                  </div>
+              <button
+                type="button"
+                role="tab"
+                ref={tabEditRef}
+                id="inv-tab-edit"
+                aria-selected={mobilePanel === 'edit'}
+                aria-controls="inv-panel-edit"
+                tabIndex={mobilePanel === 'edit' ? 0 : -1}
+                onClick={() => goToPanel('edit')}
+                className={`min-h-11 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors ${
+                  mobilePanel === 'edit'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'text-muted-foreground'
+                }`}
+              >
+                <Pencil className="w-4 h-4" /> Edit
+              </button>
+              <button
+                type="button"
+                role="tab"
+                ref={tabPreviewRef}
+                id="inv-tab-preview"
+                aria-selected={mobilePanel === 'preview'}
+                aria-controls="inv-panel-preview"
+                tabIndex={mobilePanel === 'preview' ? 0 : -1}
+                onClick={() => goToPanel('preview')}
+                className={`relative min-h-11 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors ${
+                  mobilePanel === 'preview'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'text-muted-foreground'
+                }`}
+              >
+                <Eye className="w-4 h-4" /> Preview
+                {previewUpdated && (
+                  <span className="absolute top-1 right-2 inline-flex items-center rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold text-amber-950">
+                    Updated
+                  </span>
                 )}
-              </div>
-            </Card>
+              </button>
+            </div>
+          </div>
 
-            <Card className="p-5 space-y-4">
-              <h3 className="font-semibold">Template &amp; design</h3>
-              <p className="text-xs text-muted-foreground -mt-2">
-                Ten print-ready designs. Switching templates never changes your figures — only how
-                the invoice looks, in the preview and the PDF alike.
-              </p>
-              <div className="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Invoice template">
-                {TEMPLATES.map((t) => {
-                  const active = draft.template === t.id;
-                  const brand = profile.brandColor || '#1d4ed8';
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => {
-                        patchDraft({ template: t.id });
-                        gaEvent({
-                          action: 'template_selected',
-                          category: 'invoice',
-                          label: t.id,
-                        });
-                      }}
-                      className={`text-left rounded-lg border p-2 transition-shadow hover:shadow ${
-                        active ? 'border-primary ring-2 ring-primary/40' : 'border-border'
-                      }`}
-                    >
-                      <span className="block h-16 rounded border border-slate-200 bg-white relative overflow-hidden">
-                        {t.header === 'band' && (
-                          <span
-                            className="block h-4 w-full"
-                            style={{
-                              backgroundColor: t.bandTone === 'dark' ? '#1e293b' : brand,
-                            }}
+          <div className="relative">
+            <div
+              ref={snapRef}
+              data-testid="inv-panels"
+              className="relative flex gap-6 lg:grid lg:grid-cols-2 items-start [&>*]:min-w-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none overscroll-x-contain h-[calc(100dvh-3.75rem)] lg:h-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {/* ── Editor ── */}
+              <div
+                ref={editorPanelRef}
+                id="inv-panel-edit"
+                aria-labelledby="inv-tab-edit"
+                className="w-full shrink-0 snap-start lg:w-auto h-full lg:h-auto overflow-y-auto lg:overflow-visible min-w-0"
+              >
+                <div className="space-y-5 min-w-0 pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pb-0 pr-0.5">
+                  <Card className="p-5 space-y-4">
+                    <h3 className="font-semibold">Invoice details</h3>
+                    <div className="grid grid-cols-2 gap-3">
+                      <Field label="Invoice number">
+                        <Input
+                          data-focus="number"
+                          value={draft.number}
+                          onChange={(e) => patchDraft({ number: e.target.value })}
+                        />
+                      </Field>
+                      <Field label="Status">
+                        <Select
+                          value={draft.status}
+                          onValueChange={(v) => patchDraft({ status: v as InvoiceStatus })}
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="draft">Draft</SelectItem>
+                            <SelectItem value="sent">Sent</SelectItem>
+                            <SelectItem value="viewed">Viewed</SelectItem>
+                            <SelectItem value="paid">Paid</SelectItem>
+                            <SelectItem value="cancelled">Cancelled</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </Field>
+                      <Field label="PO / reference number">
+                        <Input
+                          value={draft.poNumber}
+                          onChange={(e) => patchDraft({ poNumber: e.target.value })}
+                          placeholder="e.g. PO-2026-118"
+                        />
+                      </Field>
+                      <Field label="Reference number">
+                        <Input
+                          value={draft.referenceNumber}
+                          onChange={(e) => patchDraft({ referenceNumber: e.target.value })}
+                          placeholder="Contract, order or job ref"
+                        />
+                      </Field>
+                      <Field label="Document title">
+                        <Input
+                          value={draft.docTitle}
+                          onChange={(e) => patchDraft({ docTitle: e.target.value })}
+                          placeholder="INVOICE (or TAX INVOICE, PROFORMA…)"
+                        />
+                      </Field>
+                      <Field label="Currency">
+                        <Select
+                          value={draft.currency}
+                          onValueChange={(v) => patchDraft({ currency: v })}
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {CURRENCIES.map((c) => (
+                              <SelectItem key={c} value={c}>
+                                {currencyLabel(c)}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </Field>
+                      <Field label="Issue date">
+                        <Input
+                          type="date"
+                          value={draft.issueDate}
+                          onChange={(e) => handleIssueDate(e.target.value)}
+                        />
+                      </Field>
+                      <Field label="Payment terms">
+                        <Select
+                          value={draft.dueTerms}
+                          onValueChange={(v) => handleDueTerms(v as DueTerms)}
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {(Object.keys(DUE_TERMS_LABELS) as DueTerms[]).map((k) => (
+                              <SelectItem key={k} value={k}>
+                                {DUE_TERMS_LABELS[k]}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </Field>
+                      <Field label="Due date">
+                        <Input
+                          type="date"
+                          value={draft.dueDate}
+                          onChange={(e) =>
+                            patchDraft({ dueDate: e.target.value, dueTerms: 'custom' })
+                          }
+                        />
+                      </Field>
+                      <Field label="Brand colour (Modern template)">
+                        <div className="flex items-center gap-2">
+                          <Input
+                            type="color"
+                            className="w-14 h-10 p-1 cursor-pointer"
+                            value={profile.brandColor}
+                            onChange={(e) =>
+                              setProfile((p) => ({ ...p, brandColor: e.target.value }))
+                            }
                           />
-                        )}
-                        {t.header === 'side' && (
-                          <span
-                            className="absolute inset-y-0 left-0 w-1.5"
-                            style={{ backgroundColor: brand }}
+                          <Input
+                            value={profile.brandColor}
+                            onChange={(e) =>
+                              setProfile((p) => ({ ...p, brandColor: e.target.value }))
+                            }
                           />
-                        )}
-                        {t.header === 'serif' && (
-                          <span className="block px-2 pt-1.5 font-serif text-[13px] font-bold text-slate-800">
-                            Invoice
-                          </span>
-                        )}
-                        {t.header === 'centered' && (
-                          <span className="block pt-1.5 text-center text-[10px] font-bold text-slate-700">
-                            YOUR BUSINESS
-                          </span>
-                        )}
-                        <span className="block px-2 pt-1.5 space-y-1">
-                          <span
-                            className={`block h-1 rounded ${
-                              t.table === 'filled' ? '' : 'bg-slate-200'
-                            }`}
-                            style={t.table === 'filled' ? { backgroundColor: brand } : undefined}
-                          />
-                          <span className="block h-1 w-5/6 rounded bg-slate-100" />
-                          <span className="block h-1 w-4/6 rounded bg-slate-100" />
-                          <span className="block h-1 w-3/6 rounded bg-slate-200 ml-auto" />
-                        </span>
-                      </span>
-                      <span className="block mt-1.5 text-xs font-semibold">{t.name}</span>
-                      <span className="block text-[11px] text-muted-foreground leading-snug">
-                        {t.blurb}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="grid grid-cols-2 gap-3 border-t border-border pt-4">
-                <Field label="Secondary colour">
-                  <div className="flex items-center gap-2">
-                    <Input
-                      type="color"
-                      className="w-14 h-10 p-1 cursor-pointer"
-                      value={draft.templateSettings.secondaryColor || profile.brandColor}
-                      onChange={(e) => patchSettings({ secondaryColor: e.target.value })}
-                    />
-                    <Input
-                      value={draft.templateSettings.secondaryColor}
-                      onChange={(e) => patchSettings({ secondaryColor: e.target.value })}
-                      placeholder="Brand colour"
-                    />
-                  </div>
-                </Field>
-                <Field label="Text size">
-                  <Select
-                    value={draft.templateSettings.fontScale}
-                    onValueChange={(v) =>
-                      patchSettings({ fontScale: v as TemplateSettings['fontScale'] })
-                    }
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="compact">Compact</SelectItem>
-                      <SelectItem value="regular">Regular</SelectItem>
-                      <SelectItem value="large">Large</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </Field>
-                <Field label="PDF paper size">
-                  <Select
-                    value={draft.templateSettings.paperSize}
-                    onValueChange={(v) =>
-                      patchSettings({ paperSize: v as TemplateSettings['paperSize'] })
-                    }
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="a4">A4</SelectItem>
-                      <SelectItem value="letter">Letter</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </Field>
-                <Field label="PDF orientation">
-                  <Select
-                    value={draft.templateSettings.orientation}
-                    onValueChange={(v) =>
-                      patchSettings({ orientation: v as TemplateSettings['orientation'] })
-                    }
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="portrait">Portrait</SelectItem>
-                      <SelectItem value="landscape">Landscape</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </Field>
-              </div>
-              <div className="flex flex-wrap gap-x-5 gap-y-2">
-                {(
-                  [
-                    ['showLogo', 'Logo'],
-                    ['showStamp', 'Stamp / signature'],
-                    ['showPayments', 'Payments list'],
-                    ['showNotes', 'Notes'],
-                    ['showTerms', 'Terms'],
-                  ] as Array<[keyof TemplateSettings, string]>
-                ).map(([key, label]) => (
-                  <label key={key} className="flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input
-                      type="checkbox"
-                      className="w-4 h-4 accent-primary"
-                      checked={Boolean(draft.templateSettings[key])}
-                      onChange={(e) => patchSettings({ [key]: e.target.checked })}
-                    />
-                    {label}
-                  </label>
-                ))}
-              </div>
-            </Card>
-
-            <Card className="p-5 space-y-4">
-              <h3 className="font-semibold">Client</h3>
-              <Field label="Choose from your address book, or type a new client">
-                <Select value={clientSelectValue} onValueChange={handleClientSelect}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select a client" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="manual">Type details manually</SelectItem>
-                    <SelectItem value="new">
-                      + New client (saved when you save the invoice)
-                    </SelectItem>
-                    {clients.map((c) => (
-                      <SelectItem key={c.id} value={c.id}>
-                        {c.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </Field>
-              <div className="grid grid-cols-2 gap-3">
-                <Field label="Client name">
-                  <Input
-                    data-focus="clientName"
-                    autoComplete="organization"
-                    value={draft.clientName}
-                    onChange={(e) => patchDraft({ clientName: e.target.value })}
-                    placeholder="Northwind Traders"
-                  />
-                </Field>
-                <Field label="Client email">
-                  <Input
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    value={draft.clientEmail}
-                    onChange={(e) => patchDraft({ clientEmail: e.target.value })}
-                    placeholder="accounts@client.com"
-                  />
-                </Field>
-                <Field label="Client phone (for WhatsApp)">
-                  <Input
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    value={draft.clientPhone}
-                    onChange={(e) => patchDraft({ clientPhone: e.target.value })}
-                    placeholder="+92 300 1234567"
-                  />
-                </Field>
-              </div>
-              <Field label="Client address">
-                <Textarea
-                  rows={2}
-                  value={draft.clientAddress}
-                  onChange={(e) => patchDraft({ clientAddress: e.target.value })}
-                  placeholder={'Street, city, country'}
-                />
-              </Field>
-              {!profile.businessName && (
-                <p className="text-xs text-muted-foreground">
-                  Tip: add your business name, logo and payment details once under{' '}
-                  <button
-                    type="button"
-                    className="underline underline-offset-2"
-                    onClick={() => setView('settings')}
-                  >
-                    Business &amp; clients
-                  </button>{' '}
-                  and they will appear on every invoice automatically.
-                </p>
-              )}
-            </Card>
-
-            <Card className="p-5 space-y-4">
-              <h3 className="font-semibold">Items</h3>
-              <div className="space-y-3">
-                {draft.items.map((item, idx) => (
-                  <div
-                    key={item.id}
-                    className={`rounded-lg border border-border/70 p-2.5 space-y-2 ${
-                      dragItemId === item.id ? 'opacity-50' : ''
-                    }`}
-                    onDragOver={(e) => {
-                      if (dragItemId && dragItemId !== item.id) e.preventDefault();
-                    }}
-                    onDrop={(e) => {
-                      e.preventDefault();
-                      if (dragItemId) moveItem(dragItemId, item.id);
-                      setDragItemId(null);
-                    }}
-                  >
-                    <div className="flex flex-wrap gap-2 items-start">
-                      <button
-                        type="button"
-                        draggable
-                        aria-label="Drag to reorder item"
-                        title="Drag to reorder"
-                        className="order-1 shrink-0 pt-2.5 cursor-grab text-muted-foreground hover:text-foreground"
-                        onDragStart={() => setDragItemId(item.id)}
-                        onDragEnd={() => setDragItemId(null)}
-                      >
-                        <GripVertical className="w-4 h-4" />
-                      </button>
-                      <Input
-                        data-focus={`item-desc-${idx}`}
-                        className="order-2 grow min-w-0 basis-[calc(100%-4.5rem)] sm:basis-0"
-                        placeholder="Description of work or product"
-                        value={item.description}
-                        onChange={(e) => patchItem(item.id, { description: e.target.value })}
-                        aria-label="Item description"
-                      />
-                      <NumInput
-                        ariaLabel="Quantity"
-                        className="order-4 sm:order-3 w-16 sm:w-20 shrink-0"
-                        value={item.qty}
-                        onChange={(n) => patchItem(item.id, { qty: n })}
-                      />
-                      <NumInput
-                        ariaLabel="Unit price"
-                        className="order-5 sm:order-4 w-24 sm:w-28 shrink-0"
-                        value={item.unitPrice}
-                        onChange={(n) => patchItem(item.id, { unitPrice: n })}
-                      />
-                      <span className="order-6 sm:order-5 grow sm:grow-0 sm:w-24 min-w-0 text-right text-sm font-medium pt-2.5">
-                        {money(totals.lines[idx]?.net ?? 0, draft.currency)}
-                      </span>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="order-7 sm:order-6 shrink-0"
-                        aria-label="Duplicate item"
-                        onClick={() => {
-                          setDraft((d) => {
-                            const at = d.items.findIndex((it) => it.id === item.id);
-                            const copy = { ...item, id: uid() };
-                            const items = [...d.items];
-                            items.splice(at + 1, 0, copy);
-                            return { ...d, items };
-                          });
-                          noteEdit('items');
-                        }}
-                      >
-                        <Copy className="w-4 h-4" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="order-3 sm:order-7 shrink-0"
-                        aria-label="Remove item"
-                        onClick={() => {
-                          setDraft((d) => ({
-                            ...d,
-                            items:
-                              d.items.length > 1
-                                ? d.items.filter((it) => it.id !== item.id)
-                                : d.items,
-                          }));
-                          noteEdit('items');
-                        }}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
+                        </div>
+                      </Field>
                     </div>
-                    <div className="flex flex-wrap gap-2 items-center pl-0 sm:pl-6">
-                      {/* Touch reorder (mobile): the drag handle is mouse-only,
-                          so phones get explicit up/down buttons. */}
-                      <div className="flex items-center gap-1 lg:hidden">
-                        <button
-                          type="button"
-                          aria-label="Move item up"
-                          disabled={idx === 0}
-                          onClick={() =>
-                            setDraft((d) => {
-                              const items = [...d.items];
-                              [items[idx - 1], items[idx]] = [items[idx], items[idx - 1]];
-                              return { ...d, items };
-                            })
-                          }
-                          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border bg-card disabled:opacity-40"
-                        >
-                          <ArrowUp className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Move item down"
-                          disabled={idx === draft.items.length - 1}
-                          onClick={() =>
-                            setDraft((d) => {
-                              const items = [...d.items];
-                              [items[idx + 1], items[idx]] = [items[idx], items[idx + 1]];
-                              return { ...d, items };
-                            })
-                          }
-                          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border bg-card disabled:opacity-40"
-                        >
-                          <ArrowDown className="w-4 h-4" />
-                        </button>
-                      </div>
-                      <Input
-                        className="flex-1 min-w-28 sm:min-w-44 h-8 text-xs"
-                        placeholder="Detail (optional — scope, dates, specs…)"
-                        value={item.detail}
-                        onChange={(e) => patchItem(item.id, { detail: e.target.value })}
-                        aria-label="Item detail"
-                      />
-                      <Input
-                        className="w-24 h-8 text-xs"
-                        placeholder="SKU"
-                        value={item.sku}
-                        onChange={(e) => patchItem(item.id, { sku: e.target.value })}
-                        aria-label="SKU or product code"
-                      />
-                      <Select
-                        value={item.unit}
-                        onValueChange={(v) => patchItem(item.id, { unit: v })}
-                      >
-                        <SelectTrigger className="w-28 h-8 text-xs" aria-label="Unit type">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {UNIT_TYPES.map((u) => (
-                            <SelectItem key={u.value || 'none'} value={u.value}>
-                              {u.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <div className="flex items-center gap-1">
-                        <span className="text-xs text-muted-foreground">Disc %</span>
-                        <NumInput
-                          ariaLabel="Item discount percent"
-                          className="w-16 h-8 text-xs"
-                          value={item.discountPct}
-                          min={0}
-                          max={100}
-                          onChange={(n) => patchItem(item.id, { discountPct: n })}
-                        />
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <span className="text-xs text-muted-foreground">Disc {draft.currency}</span>
-                        <NumInput
-                          ariaLabel="Item fixed discount"
-                          className="w-20 h-8 text-xs"
-                          value={item.discountFixed}
-                          min={0}
-                          onChange={(n) => patchItem(item.id, { discountFixed: n })}
-                        />
-                      </div>
-                      <label className="flex items-center gap-1.5 text-xs cursor-pointer">
+
+                    <div className="border-t border-border pt-4">
+                      <label className="flex items-center gap-2 text-sm font-medium cursor-pointer">
                         <input
                           type="checkbox"
-                          className="w-5 h-5 sm:w-3.5 sm:h-3.5 accent-primary"
-                          checked={item.taxable}
-                          onChange={(e) => patchItem(item.id, { taxable: e.target.checked })}
+                          className="w-4 h-4 accent-primary"
+                          checked={!!draft.recurring}
+                          onChange={(e) =>
+                            patchDraft({
+                              recurring: e.target.checked
+                                ? {
+                                    frequency: 'monthly',
+                                    intervalCount: 1,
+                                    nextDate: shiftDateByFrequency(draft.issueDate, 'monthly'),
+                                    active: true,
+                                  }
+                                : null,
+                            })
+                          }
                         />
-                        Taxable
+                        <Repeat className="w-4 h-4 text-primary" /> Make this a recurring invoice
                       </label>
+                      {draft.recurring && (
+                        <div className="grid grid-cols-2 gap-3 mt-3">
+                          <Field label="Repeats">
+                            <Select
+                              value={draft.recurring.frequency}
+                              onValueChange={(v) =>
+                                patchDraft({
+                                  recurring: {
+                                    ...draft.recurring!,
+                                    frequency: v as RecurringFrequency,
+                                  },
+                                })
+                              }
+                            >
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {(Object.keys(RECURRING_LABELS) as RecurringFrequency[]).map(
+                                  (k) => (
+                                    <SelectItem key={k} value={k}>
+                                      {RECURRING_LABELS[k]}
+                                    </SelectItem>
+                                  )
+                                )}
+                              </SelectContent>
+                            </Select>
+                          </Field>
+                          <Field label="Every (interval)">
+                            <NumInput
+                              value={draft.recurring.intervalCount}
+                              min={1}
+                              max={36}
+                              step={1}
+                              onChange={(n) =>
+                                patchDraft({
+                                  recurring: {
+                                    ...draft.recurring!,
+                                    intervalCount: Math.min(36, Math.max(1, Math.floor(n) || 1)),
+                                  },
+                                })
+                              }
+                            />
+                          </Field>
+                          <Field label="Next issue date">
+                            <Input
+                              type="date"
+                              value={draft.recurring.nextDate}
+                              onChange={(e) =>
+                                patchDraft({
+                                  recurring: { ...draft.recurring!, nextDate: e.target.value },
+                                })
+                              }
+                            />
+                          </Field>
+                          <label className="flex items-center gap-2 h-10 text-sm cursor-pointer col-span-2">
+                            <input
+                              type="checkbox"
+                              className="w-4 h-4 accent-primary"
+                              checked={draft.recurring.active}
+                              onChange={(e) =>
+                                patchDraft({
+                                  recurring: { ...draft.recurring!, active: e.target.checked },
+                                })
+                              }
+                            />
+                            Active — a fresh draft is created in this app when each date arrives
+                          </label>
+                        </div>
+                      )}
                     </div>
-                  </div>
-                ))}
-              </div>
-              <Button
-                variant="outline"
-                className="gap-2"
-                onClick={() => {
-                  setDraft((d) => ({
-                    ...d,
-                    items: [...d.items, blankLineItem()],
-                  }));
-                  noteEdit('items');
-                }}
-              >
-                <Plus className="w-4 h-4" /> Add item
-              </Button>
-            </Card>
+                  </Card>
 
-            <Card className="p-5 space-y-4">
-              <h3 className="font-semibold">Totals, tax &amp; payment</h3>
-              <div className="grid grid-cols-2 gap-3">
-                <Field label="Discount">
-                  <div className="flex gap-2">
-                    <NumInput
-                      className="flex-1"
-                      value={draft.discountValue}
-                      onChange={(n) =>
-                        patchDraft({
-                          discountValue: n,
-                          discountPct: draft.discountType === 'pct' ? n : draft.discountPct,
-                        })
-                      }
-                      min={0}
-                      max={draft.discountType === 'pct' ? 100 : undefined}
-                    />
-                    <div className="flex rounded-md border border-border overflow-hidden shrink-0">
-                      <button
-                        type="button"
-                        aria-label="Discount as a percentage"
-                        className={`px-2.5 text-sm font-medium ${
-                          draft.discountType === 'pct'
-                            ? 'bg-primary text-primary-foreground'
-                            : 'bg-background hover:bg-muted'
-                        }`}
-                        onClick={() => handleDiscountType('pct')}
-                      >
-                        %
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Discount as a fixed amount"
-                        className={`px-2.5 text-sm font-medium ${
-                          draft.discountType === 'fixed'
-                            ? 'bg-primary text-primary-foreground'
-                            : 'bg-background hover:bg-muted'
-                        }`}
-                        onClick={() => handleDiscountType('fixed')}
-                      >
-                        {draft.currency}
-                      </button>
+                  <Card className="p-5 space-y-4">
+                    <h3 className="font-semibold">Template &amp; design</h3>
+                    <p className="text-xs text-muted-foreground -mt-2">
+                      Ten print-ready designs. Switching templates never changes your figures — only
+                      how the invoice looks, in the preview and the PDF alike.
+                    </p>
+                    <div
+                      className="grid grid-cols-2 gap-2.5"
+                      role="radiogroup"
+                      aria-label="Invoice template"
+                    >
+                      {TEMPLATES.map((t) => {
+                        const active = draft.template === t.id;
+                        const brand = profile.brandColor || '#1d4ed8';
+                        return (
+                          <button
+                            key={t.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={active}
+                            onClick={() => {
+                              patchDraft({ template: t.id });
+                              gaEvent({
+                                action: 'template_selected',
+                                category: 'invoice',
+                                label: t.id,
+                              });
+                            }}
+                            className={`text-left rounded-lg border p-2 transition-shadow hover:shadow ${
+                              active ? 'border-primary ring-2 ring-primary/40' : 'border-border'
+                            }`}
+                          >
+                            <span className="block h-16 rounded border border-slate-200 bg-white relative overflow-hidden">
+                              {t.header === 'band' && (
+                                <span
+                                  className="block h-4 w-full"
+                                  style={{
+                                    backgroundColor: t.bandTone === 'dark' ? '#1e293b' : brand,
+                                  }}
+                                />
+                              )}
+                              {t.header === 'side' && (
+                                <span
+                                  className="absolute inset-y-0 left-0 w-1.5"
+                                  style={{ backgroundColor: brand }}
+                                />
+                              )}
+                              {t.header === 'serif' && (
+                                <span className="block px-2 pt-1.5 font-serif text-[13px] font-bold text-slate-800">
+                                  Invoice
+                                </span>
+                              )}
+                              {t.header === 'centered' && (
+                                <span className="block pt-1.5 text-center text-[10px] font-bold text-slate-700">
+                                  YOUR BUSINESS
+                                </span>
+                              )}
+                              <span className="block px-2 pt-1.5 space-y-1">
+                                <span
+                                  className={`block h-1 rounded ${
+                                    t.table === 'filled' ? '' : 'bg-slate-200'
+                                  }`}
+                                  style={
+                                    t.table === 'filled' ? { backgroundColor: brand } : undefined
+                                  }
+                                />
+                                <span className="block h-1 w-5/6 rounded bg-slate-100" />
+                                <span className="block h-1 w-4/6 rounded bg-slate-100" />
+                                <span className="block h-1 w-3/6 rounded bg-slate-200 ml-auto" />
+                              </span>
+                            </span>
+                            <span className="block mt-1.5 text-xs font-semibold">{t.name}</span>
+                            <span className="block text-[11px] text-muted-foreground leading-snug">
+                              {t.blurb}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
-                  </div>
-                </Field>
-                <Field label="Shipping / delivery">
-                  <NumInput
-                    value={draft.shipping}
-                    onChange={(n) => patchDraft({ shipping: Math.max(0, n) })}
-                    min={0}
-                  />
-                </Field>
-                <Field label="Additional charges">
-                  <NumInput
-                    value={draft.additionalCharges}
-                    onChange={(n) => patchDraft({ additionalCharges: Math.max(0, n) })}
-                    min={0}
-                  />
-                </Field>
-                <Field label="Tax label">
-                  <Input
-                    value={draft.taxLabel}
-                    onChange={(e) => patchDraft({ taxLabel: e.target.value })}
-                    placeholder="VAT / GST / Sales tax"
-                  />
-                </Field>
-                <Field label="Tax rate %">
-                  <NumInput
-                    value={draft.taxPct}
-                    onChange={(n) => patchDraft({ taxPct: n })}
-                    min={0}
-                    max={100}
-                  />
-                </Field>
-                <Field label="Tax calculated">
-                  <Select
-                    value={draft.taxMode}
-                    onValueChange={(v) => patchDraft({ taxMode: v as TaxMode })}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="afterDiscount">After discount</SelectItem>
-                      <SelectItem value="beforeDiscount">Before discount</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </Field>
-                <Field label="Rounding adjustment (+/−)">
-                  <NumInput
-                    value={draft.roundingAdjustment}
-                    onChange={(n) => patchDraft({ roundingAdjustment: n })}
-                  />
-                </Field>
-                <Field label="Other amount paid (manual lump sum)">
-                  <NumInput
-                    value={draft.amountPaid}
-                    onChange={(n) => patchDraft({ amountPaid: Math.max(0, n) })}
-                    min={0}
-                  />
-                </Field>
-                <Field label="Payment QR code">
-                  <label className="flex items-center gap-2 h-10 text-sm cursor-pointer">
-                    <input
-                      type="checkbox"
-                      className="w-4 h-4 accent-primary"
-                      checked={draft.showQr}
-                      onChange={(e) => patchDraft({ showQr: e.target.checked })}
-                    />
-                    Print a payment QR on this invoice
-                  </label>
-                </Field>
-              </div>
-              {draft.showQr && (
-                <Field label="QR content (leave blank to use your saved payment details)">
-                  <Input
-                    value={draft.qrPayload}
-                    onChange={(e) => patchDraft({ qrPayload: e.target.value })}
-                    placeholder="https://your-payment-link or IBAN + account title"
-                  />
-                </Field>
-              )}
-              <Field label="Notes (printed on the invoice)">
-                <Textarea
-                  data-focus="notes"
-                  rows={2}
-                  value={draft.notes}
-                  onChange={(e) => patchDraft({ notes: e.target.value })}
-                  placeholder="Thank you for your business."
-                />
-              </Field>
-              <Field label="Terms (printed on the invoice)">
-                <Textarea
-                  data-focus="terms"
-                  rows={2}
-                  value={draft.terms}
-                  onChange={(e) => patchDraft({ terms: e.target.value })}
-                />
-              </Field>
-              <Field label="Custom footer (printed at the bottom of the invoice)">
-                <Input
-                  data-focus="footer"
-                  value={draft.footerText}
-                  onChange={(e) => patchDraft({ footerText: e.target.value })}
-                  placeholder="e.g. Registered in Pakistan · NTN 1234567-8"
-                />
-              </Field>
-              <Field label="Internal notes (private — never printed)">
-                <Textarea
-                  rows={2}
-                  value={draft.internalNotes}
-                  onChange={(e) => patchDraft({ internalNotes: e.target.value })}
-                  placeholder="Reminders for yourself: promised discount next time, client prefers email…"
-                />
-              </Field>
-              <div className="rounded-lg bg-muted/60 px-4 py-3 text-sm space-y-1">
-                <p className="flex justify-between">
-                  <span>Subtotal</span>
-                  <span>{money(totals.subtotal, draft.currency)}</span>
-                </p>
-                {totals.itemDiscounts > 0 && (
-                  <p className="flex justify-between text-muted-foreground">
-                    <span>Item discounts (already deducted)</span>
-                    <span>− {money(totals.itemDiscounts, draft.currency)}</span>
-                  </p>
-                )}
-                {totals.discountAmount > 0 && (
-                  <p className="flex justify-between">
-                    <span>Discount</span>
-                    <span>− {money(totals.discountAmount, draft.currency)}</span>
-                  </p>
-                )}
-                {totals.taxAmount > 0 && (
-                  <p className="flex justify-between">
-                    <span>{draft.taxLabel || 'Tax'}</span>
-                    <span>{money(totals.taxAmount, draft.currency)}</span>
-                  </p>
-                )}
-                {totals.additionalCharges > 0 && (
-                  <p className="flex justify-between">
-                    <span>Additional charges</span>
-                    <span>{money(totals.additionalCharges, draft.currency)}</span>
-                  </p>
-                )}
-                {totals.roundingAdjustment !== 0 && (
-                  <p className="flex justify-between">
-                    <span>Rounding adjustment</span>
-                    <span>
-                      {totals.roundingAdjustment > 0 ? '+' : '−'}{' '}
-                      {money(Math.abs(totals.roundingAdjustment), draft.currency)}
-                    </span>
-                  </p>
-                )}
-                <p className="flex justify-between font-medium">
-                  <span>Total</span>
-                  <span>{money(totals.total, draft.currency)}</span>
-                </p>
-                <p className="flex justify-between">
-                  <span>Total paid so far</span>
-                  <span>{money(totals.totalPaid, draft.currency)}</span>
-                </p>
-                <p className="flex justify-between font-semibold text-base pt-1 border-t border-border">
-                  <span>Balance due</span>
-                  <span>{money(totals.balance, draft.currency)}</span>
-                </p>
-              </div>
-            </Card>
+                    <div className="grid grid-cols-2 gap-3 border-t border-border pt-4">
+                      <Field label="Secondary colour">
+                        <div className="flex items-center gap-2">
+                          <Input
+                            type="color"
+                            className="w-14 h-10 p-1 cursor-pointer"
+                            value={draft.templateSettings.secondaryColor || profile.brandColor}
+                            onChange={(e) => patchSettings({ secondaryColor: e.target.value })}
+                          />
+                          <Input
+                            value={draft.templateSettings.secondaryColor}
+                            onChange={(e) => patchSettings({ secondaryColor: e.target.value })}
+                            placeholder="Brand colour"
+                          />
+                        </div>
+                      </Field>
+                      <Field label="Text size">
+                        <Select
+                          value={draft.templateSettings.fontScale}
+                          onValueChange={(v) =>
+                            patchSettings({ fontScale: v as TemplateSettings['fontScale'] })
+                          }
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="compact">Compact</SelectItem>
+                            <SelectItem value="regular">Regular</SelectItem>
+                            <SelectItem value="large">Large</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </Field>
+                      <Field label="PDF paper size">
+                        <Select
+                          value={draft.templateSettings.paperSize}
+                          onValueChange={(v) =>
+                            patchSettings({ paperSize: v as TemplateSettings['paperSize'] })
+                          }
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="a4">A4</SelectItem>
+                            <SelectItem value="letter">Letter</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </Field>
+                      <Field label="PDF orientation">
+                        <Select
+                          value={draft.templateSettings.orientation}
+                          onValueChange={(v) =>
+                            patchSettings({ orientation: v as TemplateSettings['orientation'] })
+                          }
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="portrait">Portrait</SelectItem>
+                            <SelectItem value="landscape">Landscape</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </Field>
+                    </div>
+                    <div className="flex flex-wrap gap-x-5 gap-y-2">
+                      {(
+                        [
+                          ['showLogo', 'Logo'],
+                          ['showStamp', 'Stamp / signature'],
+                          ['showPayments', 'Payments list'],
+                          ['showNotes', 'Notes'],
+                          ['showTerms', 'Terms'],
+                        ] as Array<[keyof TemplateSettings, string]>
+                      ).map(([key, label]) => (
+                        <label
+                          key={key}
+                          className="flex items-center gap-1.5 text-sm cursor-pointer"
+                        >
+                          <input
+                            type="checkbox"
+                            className="w-4 h-4 accent-primary"
+                            checked={Boolean(draft.templateSettings[key])}
+                            onChange={(e) => patchSettings({ [key]: e.target.checked })}
+                          />
+                          {label}
+                        </label>
+                      ))}
+                    </div>
+                  </Card>
 
-            <Card className="p-5 space-y-4">
-              <h3 className="font-semibold flex items-center gap-2">
-                <Wallet className="w-4 h-4" /> Payments received
-              </h3>
-              <p className="text-xs text-muted-foreground -mt-2">
-                Record each payment as it arrives — bank transfer, cash, card — and the balance due
-                updates instantly. Save the invoice to keep the record.
-              </p>
-              {draft.payments.length > 0 ? (
-                <ul className="divide-y divide-border">
-                  {draft.payments.map((p) => (
-                    <li key={p.id} className="py-2 flex items-center gap-3 text-sm">
-                      <div className="min-w-0 flex-1">
-                        <p className="font-medium">
-                          {money(p.amount, draft.currency)}
-                          <span className="text-muted-foreground font-normal">
-                            {' '}
-                            · {p.method} · {p.date || 'No date'}
+                  <Card className="p-5 space-y-4">
+                    <h3 className="font-semibold">Client</h3>
+                    <Field label="Choose from your address book, or type a new client">
+                      <Select value={clientSelectValue} onValueChange={handleClientSelect}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a client" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="manual">Type details manually</SelectItem>
+                          <SelectItem value="new">
+                            + New client (saved when you save the invoice)
+                          </SelectItem>
+                          {clients.map((c) => (
+                            <SelectItem key={c.id} value={c.id}>
+                              {c.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </Field>
+                    <div className="grid grid-cols-2 gap-3">
+                      <Field label="Client name">
+                        <Input
+                          data-focus="clientName"
+                          autoComplete="organization"
+                          value={draft.clientName}
+                          onChange={(e) => patchDraft({ clientName: e.target.value })}
+                          placeholder="Northwind Traders"
+                        />
+                      </Field>
+                      <Field label="Client email">
+                        <Input
+                          type="email"
+                          inputMode="email"
+                          autoComplete="email"
+                          value={draft.clientEmail}
+                          onChange={(e) => patchDraft({ clientEmail: e.target.value })}
+                          placeholder="accounts@client.com"
+                        />
+                      </Field>
+                      <Field label="Client phone (for WhatsApp)">
+                        <Input
+                          type="tel"
+                          inputMode="tel"
+                          autoComplete="tel"
+                          value={draft.clientPhone}
+                          onChange={(e) => patchDraft({ clientPhone: e.target.value })}
+                          placeholder="+92 300 1234567"
+                        />
+                      </Field>
+                    </div>
+                    <Field label="Client address">
+                      <Textarea
+                        rows={2}
+                        value={draft.clientAddress}
+                        onChange={(e) => patchDraft({ clientAddress: e.target.value })}
+                        placeholder={'Street, city, country'}
+                      />
+                    </Field>
+                    {!profile.businessName && (
+                      <p className="text-xs text-muted-foreground">
+                        Tip: add your business name, logo and payment details once under{' '}
+                        <button
+                          type="button"
+                          className="underline underline-offset-2"
+                          onClick={() => setView('settings')}
+                        >
+                          Business &amp; clients
+                        </button>{' '}
+                        and they will appear on every invoice automatically.
+                      </p>
+                    )}
+                  </Card>
+
+                  <Card className="p-5 space-y-4">
+                    <h3 className="font-semibold">Items</h3>
+                    <div className="space-y-3">
+                      {draft.items.map((item, idx) => (
+                        <div
+                          key={item.id}
+                          className={`rounded-lg border border-border/70 p-2.5 space-y-2 ${
+                            dragItemId === item.id ? 'opacity-50' : ''
+                          }`}
+                          onDragOver={(e) => {
+                            if (dragItemId && dragItemId !== item.id) e.preventDefault();
+                          }}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            if (dragItemId) moveItem(dragItemId, item.id);
+                            setDragItemId(null);
+                          }}
+                        >
+                          <div className="flex flex-wrap gap-2 items-start">
+                            <button
+                              type="button"
+                              draggable
+                              aria-label="Drag to reorder item"
+                              title="Drag to reorder"
+                              className="order-1 shrink-0 pt-2.5 cursor-grab text-muted-foreground hover:text-foreground"
+                              onDragStart={() => setDragItemId(item.id)}
+                              onDragEnd={() => setDragItemId(null)}
+                            >
+                              <GripVertical className="w-4 h-4" />
+                            </button>
+                            <Input
+                              data-focus={`item-desc-${idx}`}
+                              className="order-2 grow min-w-0 basis-[calc(100%-4.5rem)] sm:basis-0"
+                              placeholder="Description of work or product"
+                              value={item.description}
+                              onChange={(e) => patchItem(item.id, { description: e.target.value })}
+                              aria-label="Item description"
+                            />
+                            <NumInput
+                              ariaLabel="Quantity"
+                              className="order-4 sm:order-3 w-16 sm:w-20 shrink-0"
+                              value={item.qty}
+                              onChange={(n) => patchItem(item.id, { qty: n })}
+                            />
+                            <NumInput
+                              ariaLabel="Unit price"
+                              className="order-5 sm:order-4 w-24 sm:w-28 shrink-0"
+                              value={item.unitPrice}
+                              onChange={(n) => patchItem(item.id, { unitPrice: n })}
+                            />
+                            <span className="order-6 sm:order-5 grow sm:grow-0 sm:w-24 min-w-0 text-right text-sm font-medium pt-2.5">
+                              {money(totals.lines[idx]?.net ?? 0, draft.currency)}
+                            </span>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="order-7 sm:order-6 shrink-0"
+                              aria-label="Duplicate item"
+                              onClick={() => {
+                                setDraft((d) => {
+                                  const at = d.items.findIndex((it) => it.id === item.id);
+                                  const copy = { ...item, id: uid() };
+                                  const items = [...d.items];
+                                  items.splice(at + 1, 0, copy);
+                                  return { ...d, items };
+                                });
+                                noteEdit('items');
+                              }}
+                            >
+                              <Copy className="w-4 h-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="order-3 sm:order-7 shrink-0"
+                              aria-label="Remove item"
+                              onClick={() => {
+                                setDraft((d) => ({
+                                  ...d,
+                                  items:
+                                    d.items.length > 1
+                                      ? d.items.filter((it) => it.id !== item.id)
+                                      : d.items,
+                                }));
+                                noteEdit('items');
+                              }}
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          </div>
+                          <div className="flex flex-wrap gap-2 items-center pl-0 sm:pl-6">
+                            {/* Touch reorder (mobile): the drag handle is mouse-only,
+                          so phones get explicit up/down buttons. */}
+                            <div className="flex items-center gap-1 lg:hidden">
+                              <button
+                                type="button"
+                                aria-label="Move item up"
+                                disabled={idx === 0}
+                                onClick={() =>
+                                  setDraft((d) => {
+                                    const items = [...d.items];
+                                    [items[idx - 1], items[idx]] = [items[idx], items[idx - 1]];
+                                    return { ...d, items };
+                                  })
+                                }
+                                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border bg-card disabled:opacity-40"
+                              >
+                                <ArrowUp className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label="Move item down"
+                                disabled={idx === draft.items.length - 1}
+                                onClick={() =>
+                                  setDraft((d) => {
+                                    const items = [...d.items];
+                                    [items[idx + 1], items[idx]] = [items[idx], items[idx + 1]];
+                                    return { ...d, items };
+                                  })
+                                }
+                                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border bg-card disabled:opacity-40"
+                              >
+                                <ArrowDown className="w-4 h-4" />
+                              </button>
+                            </div>
+                            <Input
+                              className="flex-1 min-w-28 sm:min-w-44 h-8 text-xs"
+                              placeholder="Detail (optional — scope, dates, specs…)"
+                              value={item.detail}
+                              onChange={(e) => patchItem(item.id, { detail: e.target.value })}
+                              aria-label="Item detail"
+                            />
+                            <Input
+                              className="w-24 h-8 text-xs"
+                              placeholder="SKU"
+                              value={item.sku}
+                              onChange={(e) => patchItem(item.id, { sku: e.target.value })}
+                              aria-label="SKU or product code"
+                            />
+                            <Select
+                              value={item.unit}
+                              onValueChange={(v) => patchItem(item.id, { unit: v })}
+                            >
+                              <SelectTrigger className="w-28 h-8 text-xs" aria-label="Unit type">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {UNIT_TYPES.map((u) => (
+                                  <SelectItem key={u.value || 'none'} value={u.value}>
+                                    {u.label}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            <div className="flex items-center gap-1">
+                              <span className="text-xs text-muted-foreground">Disc %</span>
+                              <NumInput
+                                ariaLabel="Item discount percent"
+                                className="w-16 h-8 text-xs"
+                                value={item.discountPct}
+                                min={0}
+                                max={100}
+                                onChange={(n) => patchItem(item.id, { discountPct: n })}
+                              />
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <span className="text-xs text-muted-foreground">
+                                Disc {draft.currency}
+                              </span>
+                              <NumInput
+                                ariaLabel="Item fixed discount"
+                                className="w-20 h-8 text-xs"
+                                value={item.discountFixed}
+                                min={0}
+                                onChange={(n) => patchItem(item.id, { discountFixed: n })}
+                              />
+                            </div>
+                            <label className="flex items-center gap-1.5 text-xs cursor-pointer">
+                              <input
+                                type="checkbox"
+                                className="w-5 h-5 sm:w-3.5 sm:h-3.5 accent-primary"
+                                checked={item.taxable}
+                                onChange={(e) => patchItem(item.id, { taxable: e.target.checked })}
+                              />
+                              Taxable
+                            </label>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <Button
+                      variant="outline"
+                      className="gap-2"
+                      onClick={() => {
+                        setDraft((d) => ({
+                          ...d,
+                          items: [...d.items, blankLineItem()],
+                        }));
+                        noteEdit('items');
+                      }}
+                    >
+                      <Plus className="w-4 h-4" /> Add item
+                    </Button>
+                  </Card>
+
+                  <Card className="p-5 space-y-4">
+                    <h3 className="font-semibold">Totals, tax &amp; payment</h3>
+                    <div className="grid grid-cols-2 gap-3">
+                      <Field label="Discount">
+                        <div className="flex gap-2">
+                          <NumInput
+                            className="flex-1"
+                            value={draft.discountValue}
+                            onChange={(n) =>
+                              patchDraft({
+                                discountValue: n,
+                                discountPct: draft.discountType === 'pct' ? n : draft.discountPct,
+                              })
+                            }
+                            min={0}
+                            max={draft.discountType === 'pct' ? 100 : undefined}
+                          />
+                          <div className="flex rounded-md border border-border overflow-hidden shrink-0">
+                            <button
+                              type="button"
+                              aria-label="Discount as a percentage"
+                              className={`px-2.5 text-sm font-medium ${
+                                draft.discountType === 'pct'
+                                  ? 'bg-primary text-primary-foreground'
+                                  : 'bg-background hover:bg-muted'
+                              }`}
+                              onClick={() => handleDiscountType('pct')}
+                            >
+                              %
+                            </button>
+                            <button
+                              type="button"
+                              aria-label="Discount as a fixed amount"
+                              className={`px-2.5 text-sm font-medium ${
+                                draft.discountType === 'fixed'
+                                  ? 'bg-primary text-primary-foreground'
+                                  : 'bg-background hover:bg-muted'
+                              }`}
+                              onClick={() => handleDiscountType('fixed')}
+                            >
+                              {draft.currency}
+                            </button>
+                          </div>
+                        </div>
+                      </Field>
+                      <Field label="Shipping / delivery">
+                        <NumInput
+                          value={draft.shipping}
+                          onChange={(n) => patchDraft({ shipping: Math.max(0, n) })}
+                          min={0}
+                        />
+                      </Field>
+                      <Field label="Additional charges">
+                        <NumInput
+                          value={draft.additionalCharges}
+                          onChange={(n) => patchDraft({ additionalCharges: Math.max(0, n) })}
+                          min={0}
+                        />
+                      </Field>
+                      <Field label="Tax label">
+                        <Input
+                          value={draft.taxLabel}
+                          onChange={(e) => patchDraft({ taxLabel: e.target.value })}
+                          placeholder="VAT / GST / Sales tax"
+                        />
+                      </Field>
+                      <Field label="Tax rate %">
+                        <NumInput
+                          value={draft.taxPct}
+                          onChange={(n) => patchDraft({ taxPct: n })}
+                          min={0}
+                          max={100}
+                        />
+                      </Field>
+                      <Field label="Tax calculated">
+                        <Select
+                          value={draft.taxMode}
+                          onValueChange={(v) => patchDraft({ taxMode: v as TaxMode })}
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="afterDiscount">After discount</SelectItem>
+                            <SelectItem value="beforeDiscount">Before discount</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </Field>
+                      <Field label="Rounding adjustment (+/−)">
+                        <NumInput
+                          value={draft.roundingAdjustment}
+                          onChange={(n) => patchDraft({ roundingAdjustment: n })}
+                        />
+                      </Field>
+                      <Field label="Other amount paid (manual lump sum)">
+                        <NumInput
+                          value={draft.amountPaid}
+                          onChange={(n) => patchDraft({ amountPaid: Math.max(0, n) })}
+                          min={0}
+                        />
+                      </Field>
+                      <Field label="Payment QR code">
+                        <label className="flex items-center gap-2 h-10 text-sm cursor-pointer">
+                          <input
+                            type="checkbox"
+                            className="w-4 h-4 accent-primary"
+                            checked={draft.showQr}
+                            onChange={(e) => patchDraft({ showQr: e.target.checked })}
+                          />
+                          Print a payment QR on this invoice
+                        </label>
+                      </Field>
+                    </div>
+                    {draft.showQr && (
+                      <Field label="QR content (leave blank to use your saved payment details)">
+                        <Input
+                          value={draft.qrPayload}
+                          onChange={(e) => patchDraft({ qrPayload: e.target.value })}
+                          placeholder="https://your-payment-link or IBAN + account title"
+                        />
+                      </Field>
+                    )}
+                    <Field label="Notes (printed on the invoice)">
+                      <Textarea
+                        data-focus="notes"
+                        rows={2}
+                        value={draft.notes}
+                        onChange={(e) => patchDraft({ notes: e.target.value })}
+                        placeholder="Thank you for your business."
+                      />
+                    </Field>
+                    <Field label="Terms (printed on the invoice)">
+                      <Textarea
+                        data-focus="terms"
+                        rows={2}
+                        value={draft.terms}
+                        onChange={(e) => patchDraft({ terms: e.target.value })}
+                      />
+                    </Field>
+                    <Field label="Custom footer (printed at the bottom of the invoice)">
+                      <Input
+                        data-focus="footer"
+                        value={draft.footerText}
+                        onChange={(e) => patchDraft({ footerText: e.target.value })}
+                        placeholder="e.g. Registered in Pakistan · NTN 1234567-8"
+                      />
+                    </Field>
+                    <Field label="Internal notes (private — never printed)">
+                      <Textarea
+                        rows={2}
+                        value={draft.internalNotes}
+                        onChange={(e) => patchDraft({ internalNotes: e.target.value })}
+                        placeholder="Reminders for yourself: promised discount next time, client prefers email…"
+                      />
+                    </Field>
+                    <div className="rounded-lg bg-muted/60 px-4 py-3 text-sm space-y-1">
+                      <p className="flex justify-between">
+                        <span>Subtotal</span>
+                        <span>{money(totals.subtotal, draft.currency)}</span>
+                      </p>
+                      {totals.itemDiscounts > 0 && (
+                        <p className="flex justify-between text-muted-foreground">
+                          <span>Item discounts (already deducted)</span>
+                          <span>− {money(totals.itemDiscounts, draft.currency)}</span>
+                        </p>
+                      )}
+                      {totals.discountAmount > 0 && (
+                        <p className="flex justify-between">
+                          <span>Discount</span>
+                          <span>− {money(totals.discountAmount, draft.currency)}</span>
+                        </p>
+                      )}
+                      {totals.taxAmount > 0 && (
+                        <p className="flex justify-between">
+                          <span>{draft.taxLabel || 'Tax'}</span>
+                          <span>{money(totals.taxAmount, draft.currency)}</span>
+                        </p>
+                      )}
+                      {totals.additionalCharges > 0 && (
+                        <p className="flex justify-between">
+                          <span>Additional charges</span>
+                          <span>{money(totals.additionalCharges, draft.currency)}</span>
+                        </p>
+                      )}
+                      {totals.roundingAdjustment !== 0 && (
+                        <p className="flex justify-between">
+                          <span>Rounding adjustment</span>
+                          <span>
+                            {totals.roundingAdjustment > 0 ? '+' : '−'}{' '}
+                            {money(Math.abs(totals.roundingAdjustment), draft.currency)}
                           </span>
                         </p>
-                        {p.note && (
-                          <p className="text-xs text-muted-foreground truncate">{p.note}</p>
-                        )}
-                      </div>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        aria-label="Delete payment"
-                        onClick={() =>
-                          patchDraft({ payments: draft.payments.filter((x) => x.id !== p.id) })
-                        }
-                        className="gap-1"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" /> Delete
-                      </Button>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-sm text-muted-foreground">
-                  No payments recorded yet for this invoice.
-                </p>
-              )}
-              <div className="border-t border-border pt-4 grid grid-cols-2 gap-3">
-                <Field label="Payment date">
-                  <Input
-                    type="date"
-                    value={payForm.date}
-                    onChange={(e) => setPayForm((f) => ({ ...f, date: e.target.value }))}
-                  />
-                </Field>
-                <Field label="Amount">
-                  <NumInput
-                    ariaLabel="Payment amount"
-                    value={payForm.amount}
-                    onChange={(n) => setPayForm((f) => ({ ...f, amount: Math.max(0, n) }))}
-                    min={0}
-                  />
-                </Field>
-                <Field label="Method">
-                  <Select
-                    value={payForm.method}
-                    onValueChange={(v) => setPayForm((f) => ({ ...f, method: v as PaymentMethod }))}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {PAYMENT_METHODS.map((m) => (
-                        <SelectItem key={m} value={m}>
-                          {m}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </Field>
-                <Field label="Note (optional)">
-                  <Input
-                    value={payForm.note}
-                    onChange={(e) => setPayForm((f) => ({ ...f, note: e.target.value }))}
-                    placeholder="e.g. First instalment"
-                  />
-                </Field>
+                      )}
+                      <p className="flex justify-between font-medium">
+                        <span>Total</span>
+                        <span>{money(totals.total, draft.currency)}</span>
+                      </p>
+                      <p className="flex justify-between">
+                        <span>Total paid so far</span>
+                        <span>{money(totals.totalPaid, draft.currency)}</span>
+                      </p>
+                      <p className="flex justify-between font-semibold text-base pt-1 border-t border-border">
+                        <span>Balance due</span>
+                        <span>{money(totals.balance, draft.currency)}</span>
+                      </p>
+                    </div>
+                  </Card>
+
+                  <Card className="p-5 space-y-4">
+                    <h3 className="font-semibold flex items-center gap-2">
+                      <Wallet className="w-4 h-4" /> Payments received
+                    </h3>
+                    <p className="text-xs text-muted-foreground -mt-2">
+                      Record each payment as it arrives — bank transfer, cash, card — and the
+                      balance due updates instantly. Save the invoice to keep the record.
+                    </p>
+                    {draft.payments.length > 0 ? (
+                      <ul className="divide-y divide-border">
+                        {draft.payments.map((p) => (
+                          <li key={p.id} className="py-2 flex items-center gap-3 text-sm">
+                            <div className="min-w-0 flex-1">
+                              <p className="font-medium">
+                                {money(p.amount, draft.currency)}
+                                <span className="text-muted-foreground font-normal">
+                                  {' '}
+                                  · {p.method} · {p.date || 'No date'}
+                                </span>
+                              </p>
+                              {p.note && (
+                                <p className="text-xs text-muted-foreground truncate">{p.note}</p>
+                              )}
+                            </div>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              aria-label="Delete payment"
+                              onClick={() =>
+                                patchDraft({
+                                  payments: draft.payments.filter((x) => x.id !== p.id),
+                                })
+                              }
+                              className="gap-1"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" /> Delete
+                            </Button>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-sm text-muted-foreground">
+                        No payments recorded yet for this invoice.
+                      </p>
+                    )}
+                    <div className="border-t border-border pt-4 grid grid-cols-2 gap-3">
+                      <Field label="Payment date">
+                        <Input
+                          type="date"
+                          value={payForm.date}
+                          onChange={(e) => setPayForm((f) => ({ ...f, date: e.target.value }))}
+                        />
+                      </Field>
+                      <Field label="Amount">
+                        <NumInput
+                          ariaLabel="Payment amount"
+                          value={payForm.amount}
+                          onChange={(n) => setPayForm((f) => ({ ...f, amount: Math.max(0, n) }))}
+                          min={0}
+                        />
+                      </Field>
+                      <Field label="Method">
+                        <Select
+                          value={payForm.method}
+                          onValueChange={(v) =>
+                            setPayForm((f) => ({ ...f, method: v as PaymentMethod }))
+                          }
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {PAYMENT_METHODS.map((m) => (
+                              <SelectItem key={m} value={m}>
+                                {m}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </Field>
+                      <Field label="Note (optional)">
+                        <Input
+                          value={payForm.note}
+                          onChange={(e) => setPayForm((f) => ({ ...f, note: e.target.value }))}
+                          placeholder="e.g. First instalment"
+                        />
+                      </Field>
+                    </div>
+                    <Button
+                      variant="outline"
+                      className="gap-2"
+                      disabled={payForm.amount <= 0}
+                      onClick={handleAddPayment}
+                    >
+                      <Plus className="w-4 h-4" /> Add payment
+                    </Button>
+                  </Card>
+
+                  <div className="flex flex-wrap gap-2">
+                    <Button onClick={handleSave} className="gap-2">
+                      <Save className="w-4 h-4" /> {draft.id ? 'Save changes' : 'Save invoice'}
+                    </Button>
+                    <Button variant="outline" onClick={downloadPdf} className="gap-2">
+                      <Download className="w-4 h-4" /> Download PDF
+                    </Button>
+                    <Button variant="outline" onClick={printPdf} className="gap-2">
+                      <Printer className="w-4 h-4" /> Print / preview PDF
+                    </Button>
+                    <Button variant="ghost" onClick={handleNew} className="gap-2">
+                      <FilePlus2 className="w-4 h-4" /> New invoice
+                    </Button>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a href={emailHref(draft, profile)} className={SHARE_BTN_CLASS}>
+                      <Mail className="w-4 h-4" /> Email invoice
+                    </a>
+                    <a
+                      href={whatsappHref(draft, profile)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={SHARE_BTN_CLASS}
+                    >
+                      <MessageCircle className="w-4 h-4" /> WhatsApp
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setShareOpen(true)}
+                      className={SHARE_BTN_CLASS}
+                    >
+                      <QrCode className="w-4 h-4" /> Share / QR code
+                    </button>
+                    <span className="text-xs text-muted-foreground">
+                      Opens your email app — attach the PDF you downloaded.
+                    </span>
+                  </div>
+                  {savedNote && <p className="text-sm text-emerald-600">{savedNote}</p>}
+                  {draftSavedAt && (
+                    <p className="text-xs text-muted-foreground">
+                      Draft autosaved at {draftSavedAt} — safe to close; it will be restored when
+                      you return.
+                    </p>
+                  )}
+                  {draft.id && (
+                    <p className="text-xs text-muted-foreground">
+                      You are editing {draft.number}. Saving overwrites the stored copy.
+                    </p>
+                  )}
+                  {recurringCount > 0 && view === 'create' && (
+                    <p className="text-xs text-muted-foreground">
+                      {recurringCount} recurring template{recurringCount === 1 ? '' : 's'} active in
+                      your list — manage them under My invoices.
+                    </p>
+                  )}
+                </div>
               </div>
-              <Button
-                variant="outline"
-                className="gap-2"
-                disabled={payForm.amount <= 0}
-                onClick={handleAddPayment}
-              >
-                <Plus className="w-4 h-4" /> Add payment
-              </Button>
-            </Card>
 
-            <div className="flex flex-wrap gap-2">
-              <Button onClick={handleSave} className="gap-2">
-                <Save className="w-4 h-4" /> {draft.id ? 'Save changes' : 'Save invoice'}
-              </Button>
-              <Button variant="outline" onClick={downloadPdf} className="gap-2">
-                <Download className="w-4 h-4" /> Download PDF
-              </Button>
-              <Button variant="outline" onClick={printPdf} className="gap-2">
-                <Printer className="w-4 h-4" /> Print / preview PDF
-              </Button>
-              <Button variant="ghost" onClick={handleNew} className="gap-2">
-                <FilePlus2 className="w-4 h-4" /> New invoice
-              </Button>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <a href={emailHref(draft, profile)} className={SHARE_BTN_CLASS}>
-                <Mail className="w-4 h-4" /> Email invoice
-              </a>
-              <a
-                href={whatsappHref(draft, profile)}
-                target="_blank"
-                rel="noreferrer"
-                className={SHARE_BTN_CLASS}
+              {/* ── Live preview ── */}
+              <div
+                ref={previewPanelRef}
+                id="inv-panel-preview"
+                aria-labelledby="inv-tab-preview"
+                className="w-full shrink-0 snap-start lg:w-auto h-full lg:h-auto overflow-y-auto lg:overflow-visible min-w-0"
               >
-                <MessageCircle className="w-4 h-4" /> WhatsApp
-              </a>
-              <button type="button" onClick={() => setShareOpen(true)} className={SHARE_BTN_CLASS}>
-                <QrCode className="w-4 h-4" /> Share / QR code
+                <div className="lg:sticky lg:top-6 min-w-0 pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pb-0">
+                  <button
+                    type="button"
+                    onClick={() => goToPanel('edit')}
+                    className="lg:hidden mb-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold shadow-sm"
+                  >
+                    <ArrowLeft className="w-4 h-4" /> Back to edit
+                  </button>
+                  <p className="text-xs font-medium text-muted-foreground mb-2">
+                    LIVE PREVIEW — exactly what your client receives
+                  </p>
+                  <PreviewScaler>
+                    <InvoicePreview
+                      inv={draft}
+                      profile={profile}
+                      totals={totals}
+                      qrDataUrl={effectiveQr}
+                      flashRegion={flash?.region ?? null}
+                      onRegionTap={focusRegion}
+                    />
+                  </PreviewScaler>
+                </div>
+              </div>
+            </div>
+
+            {/* Floating Preview button (mobile, Edit panel only) */}
+            {mobilePanel === 'edit' && (
+              <button
+                type="button"
+                onClick={() => goToPanel('preview')}
+                className="lg:hidden absolute bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-3 z-30 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-lg"
+              >
+                <Eye className="w-4 h-4" /> Preview
+                {previewUpdated && (
+                  <span className="inline-flex items-center rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold text-amber-950">
+                    Updated
+                  </span>
+                )}
               </button>
-              <span className="text-xs text-muted-foreground">
-                Opens your email app — attach the PDF you downloaded.
-              </span>
-            </div>
-            {savedNote && <p className="text-sm text-emerald-600">{savedNote}</p>}
-            {draftSavedAt && (
-              <p className="text-xs text-muted-foreground">
-                Draft autosaved at {draftSavedAt} — safe to close; it will be restored when you
-                return.
-              </p>
             )}
-            {draft.id && (
-              <p className="text-xs text-muted-foreground">
-                You are editing {draft.number}. Saving overwrites the stored copy.
-              </p>
-            )}
-            {recurringCount > 0 && view === 'create' && (
-              <p className="text-xs text-muted-foreground">
-                {recurringCount} recurring template{recurringCount === 1 ? '' : 's'} active in your
-                list — manage them under My invoices.
-              </p>
+
+            {/* One-time swipe hint (mobile, until first preview view) */}
+            {!hintSeen && mobilePanel === 'edit' && (
+              <div className="inv-hint lg:hidden absolute bottom-[calc(9.25rem+env(safe-area-inset-bottom))] right-3 z-30 flex items-center gap-1.5 rounded-full bg-slate-900/90 py-1.5 pl-3 pr-1.5 text-xs font-medium text-white shadow-lg">
+                Swipe to see the preview
+                <span aria-hidden="true" className="inv-hint-arrow">
+                  →
+                </span>
+                <button
+                  type="button"
+                  aria-label="Dismiss hint"
+                  onClick={dismissHint}
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full hover:bg-white/15"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
             )}
           </div>
-          </div>
 
-          {/* ── Live preview ── */}
-          <div
-            ref={previewPanelRef}
-            id="inv-panel-preview"
-            aria-labelledby="inv-tab-preview"
-            className="w-full shrink-0 snap-start lg:w-auto h-full lg:h-auto overflow-y-auto lg:overflow-visible min-w-0"
-          >
-            <div className="lg:sticky lg:top-6 min-w-0 pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pb-0">
-            <button
-              type="button"
-              onClick={() => goToPanel('edit')}
-              className="lg:hidden mb-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold shadow-sm"
-            >
-              <ArrowLeft className="w-4 h-4" /> Back to edit
-            </button>
-            <p className="text-xs font-medium text-muted-foreground mb-2">
-              LIVE PREVIEW — exactly what your client receives
-            </p>
-            <PreviewScaler>
-              <InvoicePreview
-                inv={draft}
-                profile={profile}
-                totals={totals}
-                qrDataUrl={effectiveQr}
-                flashRegion={flash?.region ?? null}
-                onRegionTap={focusRegion}
-              />
-            </PreviewScaler>
-            </div>
-          </div>
-        </div>
-
-        {/* Floating Preview button (mobile, Edit panel only) */}
-        {mobilePanel === 'edit' && (
-          <button
-            type="button"
-            onClick={() => goToPanel('preview')}
-            className="lg:hidden absolute bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-3 z-30 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-lg"
-          >
-            <Eye className="w-4 h-4" /> Preview
-            {previewUpdated && (
-              <span className="inline-flex items-center rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold text-amber-950">
-                Updated
-              </span>
-            )}
-          </button>
-        )}
-
-        {/* One-time swipe hint (mobile, until first preview view) */}
-        {!hintSeen && mobilePanel === 'edit' && (
-          <div className="inv-hint lg:hidden absolute bottom-[calc(9.25rem+env(safe-area-inset-bottom))] right-3 z-30 flex items-center gap-1.5 rounded-full bg-slate-900/90 py-1.5 pl-3 pr-1.5 text-xs font-medium text-white shadow-lg">
-            Swipe to see the preview
-            <span aria-hidden="true" className="inv-hint-arrow">
-              →
-            </span>
-            <button
-              type="button"
-              aria-label="Dismiss hint"
-              onClick={dismissHint}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full hover:bg-white/15"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        )}
-        </div>
-
-        {/* Mobile sticky action bar (spec §3): sticky inside this view —
+          {/* Mobile sticky action bar (spec §3): sticky inside this view —
             never position:fixed — so it hugs the viewport bottom only
             while the workspace is on screen and scrolls away before the
             page content and ads below it. */}
-        <div className="lg:hidden sticky bottom-0 z-30 mt-4 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] pt-2 backdrop-blur-sm">
-          <div className="grid grid-cols-3 gap-2">
-            <Button onClick={handleSave} className="gap-1.5 px-2">
-              <Save className="w-4 h-4 shrink-0" /> {draft.id ? 'Save changes' : 'Save'}
-            </Button>
-            <Button variant="outline" onClick={downloadPdf} className="gap-1.5 px-2">
-              <Download className="w-4 h-4 shrink-0" /> PDF
-            </Button>
-            <Button variant="outline" onClick={printPdf} className="gap-1.5 px-2">
-              <Printer className="w-4 h-4 shrink-0" /> Print
-            </Button>
+          <div className="lg:hidden sticky bottom-0 z-30 mt-4 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] pt-2 backdrop-blur-sm">
+            <div className="grid grid-cols-3 gap-2">
+              <Button onClick={handleSave} className="gap-1.5 px-2">
+                <Save className="w-4 h-4 shrink-0" /> {draft.id ? 'Save changes' : 'Save'}
+              </Button>
+              <Button variant="outline" onClick={downloadPdf} className="gap-1.5 px-2">
+                <Download className="w-4 h-4 shrink-0" /> PDF
+              </Button>
+              <Button variant="outline" onClick={printPdf} className="gap-1.5 px-2">
+                <Printer className="w-4 h-4 shrink-0" /> Print
+              </Button>
+            </div>
           </div>
-        </div>
         </>
       )}
 
@@ -2914,11 +2936,12 @@ function ShareInvoicePanel({
         <div className="p-5 space-y-4">
           <div className="flex justify-center">
             {qrDataUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 src={qrDataUrl}
                 alt={`QR code to view invoice ${inv.number} online`}
                 className="w-52 h-52 rounded-lg border border-slate-200"
+                width={500}
+                height={500}
               />
             ) : qrFailed ? (
               <p className="text-sm text-muted-foreground py-8 text-center max-w-60">
@@ -3161,8 +3184,13 @@ export function InvoicePreview({
   const stampText =
     eff === 'paid' ? 'Paid' : eff === 'overdue' ? 'Overdue' : eff === 'draft' ? 'Draft' : null;
   const logoImg = settings.showLogo && profile.logoDataUrl && (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={profile.logoDataUrl} alt="Business logo" className="max-h-14 max-w-32 object-contain" />
+    <Image
+      src={profile.logoDataUrl}
+      alt="Business logo"
+      className="max-h-14 max-w-32 object-contain"
+      width={500}
+      height={500}
+    />
   );
   return (
     <div
@@ -3197,7 +3225,9 @@ export function InvoicePreview({
               {profile.businessName || 'Your Business'}
             </p>
             <p className="text-xs opacity-90 mt-1 whitespace-pre-line">
-              {[...profileAddressLines(profile), profile.email, profile.phone].filter(Boolean).join('\n')}
+              {[...profileAddressLines(profile), profile.email, profile.phone]
+                .filter(Boolean)
+                .join('\n')}
             </p>
           </div>
           <div className="text-right shrink-0">
@@ -3219,7 +3249,9 @@ export function InvoicePreview({
               <p className="font-serif text-3xl font-bold">{inv.docTitle || 'INVOICE'}</p>
               <p className="font-semibold mt-1">{profile.businessName || 'Your Business'}</p>
               <p className="text-xs text-slate-500 whitespace-pre-line">
-                {[...profileAddressLines(profile), profile.email, profile.phone].filter(Boolean).join('\n')}
+                {[...profileAddressLines(profile), profile.email, profile.phone]
+                  .filter(Boolean)
+                  .join('\n')}
               </p>
             </div>
             {logoImg}
@@ -3235,19 +3267,22 @@ export function InvoicePreview({
           {logoImg && <div className="flex justify-center mb-2">{logoImg}</div>}
           <p className="font-bold text-lg">{profile.businessName || 'Your Business'}</p>
           <p className="text-xs text-slate-500 mt-0.5">
-            {[...profileAddressLines(profile), profile.email, profile.phone].filter(Boolean).join(' · ')}
+            {[...profileAddressLines(profile), profile.email, profile.phone]
+              .filter(Boolean)
+              .join(' · ')}
           </p>
-          <p
-            className="text-2xl font-extrabold tracking-wide mt-3"
-            style={{ color: secondary }}
-          >
+          <p className="text-2xl font-extrabold tracking-wide mt-3" style={{ color: secondary }}>
             {inv.docTitle || 'INVOICE'}
           </p>
           <p className="text-sm text-slate-500">{inv.number}</p>
         </div>
       )}
       {def.header === 'side' && (
-        <div data-region="business" {...regionTap('business')} className={`flex${flashCls('business')}`}>
+        <div
+          data-region="business"
+          {...regionTap('business')}
+          className={`flex${flashCls('business')}`}
+        >
           <div className="w-2 shrink-0" style={{ backgroundColor: brand }} />
           <div className="flex-1 px-5 pt-5 pb-4 flex items-start justify-between gap-4">
             <div>
@@ -3256,7 +3291,9 @@ export function InvoicePreview({
               </p>
               <p className="font-semibold mt-1">{profile.businessName || 'Your Business'}</p>
               <p className="text-xs text-slate-500">
-                {[...profileAddressLines(profile), profile.email, profile.phone].filter(Boolean).join(' · ')}
+                {[...profileAddressLines(profile), profile.email, profile.phone]
+                  .filter(Boolean)
+                  .join(' · ')}
               </p>
             </div>
             <div className="text-right shrink-0">
@@ -3279,7 +3316,9 @@ export function InvoicePreview({
               </p>
               <p className="font-medium mt-1">{profile.businessName || 'Your Business'}</p>
               <p className="text-xs text-slate-500">
-                {[...profileAddressLines(profile), profile.email, profile.phone].filter(Boolean).join(' · ')}
+                {[...profileAddressLines(profile), profile.email, profile.phone]
+                  .filter(Boolean)
+                  .join(' · ')}
               </p>
             </div>
             {logoImg}
@@ -3382,9 +3421,7 @@ export function InvoicePreview({
                     <span className="block text-xs text-slate-500 mt-0.5">{item.detail}</span>
                   )}
                   {item.sku.trim() && (
-                    <span className="block text-[11px] text-slate-400 mt-0.5">
-                      SKU: {item.sku}
-                    </span>
+                    <span className="block text-[11px] text-slate-400 mt-0.5">SKU: {item.sku}</span>
                   )}
                   {(totals.lines[idx]?.discount ?? 0) > 0 && (
                     <span className="block text-[11px] text-emerald-600 mt-0.5">
@@ -3482,11 +3519,12 @@ export function InvoicePreview({
               {...regionTap('payment')}
               className={`flex items-start gap-3${flashCls('payment')}`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={qrDataUrl}
                 alt="Payment QR code"
                 className="w-24 h-24 border border-slate-200 rounded"
+                width={500}
+                height={500}
               />
               <div className="text-xs text-slate-500 max-w-44">
                 <p className="font-semibold text-slate-700 text-sm">Scan to pay</p>
@@ -3514,11 +3552,12 @@ export function InvoicePreview({
               </p>
             )}
             {settings.showStamp && profile.stampDataUrl && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 src={profile.stampDataUrl}
                 alt="Business stamp or signature"
                 className="max-h-16 max-w-44 object-contain opacity-90 pt-1"
+                width={500}
+                height={500}
               />
             )}
           </div>
@@ -3650,8 +3689,8 @@ function InvoicesView({
                     {inv.number} · {inv.clientName || 'Unnamed client'}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {recurringLabel(inv.recurring!)} · next issue{' '}
-                    {inv.recurring!.nextDate} · {money(computeTotals(inv).total, inv.currency)}
+                    {recurringLabel(inv.recurring!)} · next issue {inv.recurring!.nextDate} ·{' '}
+                    {money(computeTotals(inv).total, inv.currency)}
                   </p>
                 </div>
                 <span
@@ -3863,7 +3902,13 @@ function InvoicesView({
             const t = computeTotals(shareInv);
             const eff = effectiveStatus(shareInv);
             const stamp =
-              eff === 'paid' ? 'PAID' : eff === 'overdue' ? 'OVERDUE' : eff === 'draft' ? 'DRAFT' : null;
+              eff === 'paid'
+                ? 'PAID'
+                : eff === 'overdue'
+                  ? 'OVERDUE'
+                  : eff === 'draft'
+                    ? 'DRAFT'
+                    : null;
             return buildInvoicePdf(
               shareInv,
               profile,
@@ -3896,7 +3941,10 @@ function dashRangeBounds(
   if (range === '30d') return { from: addDaysIso(today, -29), to: today };
   const now = new Date();
   if (range === 'month')
-    return { from: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`, to: today };
+    return {
+      from: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`,
+      to: today,
+    };
   if (range === 'year') return { from: `${now.getFullYear()}-01-01`, to: today };
   // lastMonth
   const firstThis = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -4009,9 +4057,9 @@ function DashboardView({ invoices, profile }: { invoices: Invoice[]; profile: Pr
         key,
         label:
           chartSpan === 12
-            ? `${d.toLocaleDateString('en-US', { month: 'short' })} ${String(
-                d.getFullYear()
-              ).slice(2)}`
+            ? `${d.toLocaleDateString('en-US', { month: 'short' })} ${String(d.getFullYear()).slice(
+                2
+              )}`
             : d.toLocaleDateString('en-US', { month: 'short' }),
         total: 0,
       });
@@ -4080,8 +4128,8 @@ function DashboardView({ invoices, profile }: { invoices: Invoice[]; profile: Pr
       <Card className="p-8 text-center">
         <p className="font-semibold">Nothing to chart yet</p>
         <p className="text-sm text-muted-foreground mt-1.5">
-          The dashboard comes alive once you have saved an invoice and marked it as sent.
-          Drafts are excluded — this page tracks money you have actually billed.
+          The dashboard comes alive once you have saved an invoice and marked it as sent. Drafts are
+          excluded — this page tracks money you have actually billed.
         </p>
       </Card>
     );
@@ -4189,9 +4237,7 @@ function DashboardView({ invoices, profile }: { invoices: Invoice[]; profile: Pr
                 Collection rate
               </p>
               <p className="text-xl font-bold mt-1">
-                {row.billed > 0
-                  ? `${Math.round((row.collectedPeriod / row.billed) * 100)}%`
-                  : '—'}
+                {row.billed > 0 ? `${Math.round((row.collectedPeriod / row.billed) * 100)}%` : '—'}
               </p>
               <p className="text-xs text-muted-foreground mt-0.5">
                 Of this period&rsquo;s billing, collected within the period
@@ -4222,8 +4268,8 @@ function DashboardView({ invoices, profile }: { invoices: Invoice[]; profile: Pr
         <Card className="p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-semibold">
-              {chartMode === 'billed' ? 'Billed' : 'Payments received'} — last {chartSpan}{' '}
-              months ({profile.currency})
+              {chartMode === 'billed' ? 'Billed' : 'Payments received'} — last {chartSpan} months (
+              {profile.currency})
             </h3>
             <div className="flex gap-1.5">
               <Button
@@ -4258,15 +4304,15 @@ function DashboardView({ invoices, profile }: { invoices: Invoice[]; profile: Pr
           </div>
           {data.multiCurrency && (
             <p className="text-xs text-muted-foreground mt-1">
-              Your invoices use more than one currency; this chart and the client ranking
-              show {profile.currency} only.
+              Your invoices use more than one currency; this chart and the client ranking show{' '}
+              {profile.currency} only.
             </p>
           )}
           {chartMax <= 0 ? (
             <p className="text-sm text-muted-foreground mt-4">
               No {profile.currency}{' '}
-              {chartMode === 'billed' ? 'invoices were issued' : 'payments were received'} in
-              the last {chartSpan} months.
+              {chartMode === 'billed' ? 'invoices were issued' : 'payments were received'} in the
+              last {chartSpan} months.
             </p>
           ) : (
             <div className="mt-5">
@@ -4337,9 +4383,7 @@ function DashboardView({ invoices, profile }: { invoices: Invoice[]; profile: Pr
           <Card className="p-5">
             <h3 className="font-semibold mb-3">Top clients ({profile.currency})</h3>
             {data.topClients.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                No {profile.currency} invoices yet.
-              </p>
+              <p className="text-sm text-muted-foreground">No {profile.currency} invoices yet.</p>
             ) : (
               <ol className="space-y-2.5">
                 {data.topClients.map((c, i) => (
@@ -4366,9 +4410,7 @@ function DashboardView({ invoices, profile }: { invoices: Invoice[]; profile: Pr
           <div className="space-y-4">
             {data.byYear.map((g) => (
               <div key={g.currency} className="text-sm">
-                {data.byYear.length > 1 && (
-                  <p className="font-semibold mb-1.5">{g.currency}</p>
-                )}
+                {data.byYear.length > 1 && <p className="font-semibold mb-1.5">{g.currency}</p>}
                 {g.years.map(([year, y]) => (
                   <p
                     key={year}
@@ -4395,7 +4437,6 @@ function DashboardView({ invoices, profile }: { invoices: Invoice[]; profile: Pr
     </div>
   );
 }
-
 
 /* ── Client statement PDF ──────────────────────────────────────────── */
 
@@ -4672,10 +4713,7 @@ function SettingsView({
     if (typeof window === 'undefined') return null;
     try {
       const keys = [PROFILE_KEY, PROFILES_KEY, CLIENTS_KEY, INVOICES_KEY, DRAFT_KEY];
-      const bytes = keys.reduce(
-        (sum, k) => sum + (window.localStorage.getItem(k)?.length ?? 0),
-        0
-      );
+      const bytes = keys.reduce((sum, k) => sum + (window.localStorage.getItem(k)?.length ?? 0), 0);
       return Math.round((bytes / 1024) * 10) / 10;
     } catch {
       return null;
@@ -4811,9 +4849,7 @@ function SettingsView({
     if (!clientForm.name?.trim()) return;
     const saved = normalizeClient({ ...clientForm, id: editingClientId ?? uid() });
     setClients((list) =>
-      editingClientId
-        ? list.map((c) => (c.id === editingClientId ? saved : c))
-        : [...list, saved]
+      editingClientId ? list.map((c) => (c.id === editingClientId ? saved : c)) : [...list, saved]
     );
     if (!editingClientId) gaEvent({ action: 'client_added', category: 'invoice' });
     setClientForm({});
@@ -4908,9 +4944,9 @@ function SettingsView({
               </Button>
             </div>
             <p className="text-xs text-muted-foreground -mt-1">
-              Run several businesses? Keep a profile for each — its own logo, currency, tax
-              defaults and payment details. Switching profiles changes the branding and defaults
-              for new invoices; saved invoices never change.
+              Run several businesses? Keep a profile for each — its own logo, currency, tax defaults
+              and payment details. Switching profiles changes the branding and defaults for new
+              invoices; saved invoices never change.
             </p>
             <Field label="Business name">
               <Input
@@ -4986,11 +5022,12 @@ function SettingsView({
                 </label>
                 {profile.logoDataUrl && (
                   <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={profile.logoDataUrl}
                       alt="Your business logo"
                       className="max-h-10 max-w-24 object-contain border border-border rounded bg-white p-1"
+                      width={500}
+                      height={500}
                     />
                     <Button
                       size="sm"
@@ -5017,11 +5054,12 @@ function SettingsView({
                 </label>
                 {profile.stampDataUrl && (
                   <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={profile.stampDataUrl}
                       alt="Your business stamp or signature"
                       className="max-h-10 max-w-24 object-contain border border-border rounded bg-white p-1"
+                      width={500}
+                      height={500}
                     />
                     <Button
                       size="sm"
@@ -5062,9 +5100,7 @@ function SettingsView({
                 <Field label="Next invoice number">
                   <NumInput
                     value={profile.nextInvoiceNumber}
-                    onChange={(n) =>
-                      patch({ nextInvoiceNumber: Math.max(1, Math.floor(n) || 1) })
-                    }
+                    onChange={(n) => patch({ nextInvoiceNumber: Math.max(1, Math.floor(n) || 1) })}
                     min={1}
                     step={1}
                   />
@@ -5149,10 +5185,7 @@ function SettingsView({
                   <Input value={profile.iban} onChange={(e) => patch({ iban: e.target.value })} />
                 </Field>
                 <Field label="SWIFT / BIC">
-                  <Input
-                    value={profile.swift}
-                    onChange={(e) => patch({ swift: e.target.value })}
-                  />
+                  <Input value={profile.swift} onChange={(e) => patch({ swift: e.target.value })} />
                 </Field>
               </div>
               <Field label="Payment details (default QR content — payment link, wallet, or bank details)">
@@ -5164,8 +5197,8 @@ function SettingsView({
                 />
               </Field>
               <p className="text-xs text-muted-foreground">
-                The QR code on an invoice simply displays these details (or opens your payment
-                link) so your client can pay you through their own bank — this app never processes
+                The QR code on an invoice simply displays these details (or opens your payment link)
+                so your client can pay you through their own bank — this app never processes
                 payments itself.
               </p>
             </Card>
@@ -5220,8 +5253,8 @@ function SettingsView({
             {clients.length === 0 ? (
               <p className="text-sm text-muted-foreground">
                 No clients saved yet. Add your first client below, or choose &ldquo;New
-                client&rdquo; while creating an invoice — they are saved here automatically when
-                you save the invoice.
+                client&rdquo; while creating an invoice — they are saved here automatically when you
+                save the invoice.
               </p>
             ) : visibleClients.length === 0 ? (
               <p className="text-sm text-muted-foreground">No clients match your search.</p>
@@ -5512,7 +5545,9 @@ function SettingsView({
             {storageKb !== null && (
               <p className="text-sm">
                 Storage used by this app in this browser:{' '}
-                <strong>{storageKb < 1024 ? `${storageKb} KB` : `${(storageKb / 1024).toFixed(2)} MB`}</strong>{' '}
+                <strong>
+                  {storageKb < 1024 ? `${storageKb} KB` : `${(storageKb / 1024).toFixed(2)} MB`}
+                </strong>{' '}
                 <span className="text-muted-foreground">
                   (browsers typically allow around 5 MB per site — large logo images use it
                   fastest.)

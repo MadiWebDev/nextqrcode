@@ -29,9 +29,7 @@ import {
 import { event as gaEvent } from '@/lib/gtag';
 
 type ViewState =
-  | { kind: 'loading' }
-  | { kind: 'error' }
-  | { kind: 'ready'; invoice: Invoice; profile: Profile };
+  { kind: 'loading' } | { kind: 'error' } | { kind: 'ready'; invoice: Invoice; profile: Profile };
 
 function subscribeToHash(onChange: () => void) {
   window.addEventListener('hashchange', onChange);
@@ -134,8 +132,8 @@ export function ViewInvoice() {
         <div className="mr-auto min-w-52">
           <h1 className="text-xl font-bold">Invoice {invoice.number}</h1>
           <p className="text-sm text-muted-foreground">
-            From {profile.businessName || 'the sender'} · shared as a read-only view — nothing
-            here can be edited.
+            From {profile.businessName || 'the sender'} · shared as a read-only view — nothing here
+            can be edited.
           </p>
         </div>
         <Button variant="outline" onClick={downloadPdf} className="gap-2">

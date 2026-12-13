@@ -130,9 +130,7 @@ function profileAddressLines(profile: PdfProfile): string[] {
     .map((x) => (x || '').trim())
     .filter(Boolean)
     .join(', ');
-  return [profile.address, cityLine, profile.country]
-    .map((x) => (x || '').trim())
-    .filter(Boolean);
+  return [profile.address, cityLine, profile.country].map((x) => (x || '').trim()).filter(Boolean);
 }
 
 function addImageSafe(
@@ -316,9 +314,7 @@ export async function buildInvoicePdf(
     doc.setFont(font, 'normal');
     doc.setFontSize(9.5);
     const lines = doc.splitTextToSize(
-      [...profileAddressLines(profile), profile.email, profile.phone]
-        .filter(Boolean)
-        .join('\n'),
+      [...profileAddressLines(profile), profile.email, profile.phone].filter(Boolean).join('\n'),
       80
     ) as string[];
     lines.forEach((line, i) => doc.text(line, 15, y + 5 + i * 4.5));
@@ -425,9 +421,7 @@ export async function buildInvoicePdf(
     doc.setFont(font, 'normal');
     doc.setFontSize(9.5);
     const lines = doc.splitTextToSize(
-      [...profileAddressLines(profile), profile.email, profile.phone]
-        .filter(Boolean)
-        .join(' · '),
+      [...profileAddressLines(profile), profile.email, profile.phone].filter(Boolean).join(' · '),
       pageW - 30
     ) as string[];
     lines.forEach((line, i) => doc.text(line, 15, y + 4.5 + i * 4.5));
@@ -504,11 +498,13 @@ export async function buildInvoicePdf(
   const rows: Array<[string, string, boolean]> = [
     ['Subtotal', moneyPdf(totals.subtotal, inv.currency), false],
     ...(totals.discountAmount > 0
-      ? [[discountLabel, `-${moneyPdf(totals.discountAmount, inv.currency)}`, false] as [
-          string,
-          string,
-          boolean,
-        ]]
+      ? [
+          [discountLabel, `-${moneyPdf(totals.discountAmount, inv.currency)}`, false] as [
+            string,
+            string,
+            boolean,
+          ],
+        ]
       : []),
     ...(totals.taxAmount > 0
       ? [
@@ -524,11 +520,11 @@ export async function buildInvoicePdf(
       : []),
     ...(totals.additionalCharges > 0
       ? [
-          [
-            'Additional charges',
-            moneyPdf(totals.additionalCharges, inv.currency),
-            false,
-          ] as [string, string, boolean],
+          ['Additional charges', moneyPdf(totals.additionalCharges, inv.currency), false] as [
+            string,
+            string,
+            boolean,
+          ],
         ]
       : []),
     ...(totals.roundingAdjustment !== 0
@@ -545,11 +541,13 @@ export async function buildInvoicePdf(
       : []),
     ['Total', moneyPdf(totals.total, inv.currency), true],
     ...(totals.totalPaid > 0
-      ? [['Total paid', moneyPdf(totals.totalPaid, inv.currency), false] as [
-          string,
-          string,
-          boolean,
-        ]]
+      ? [
+          ['Total paid', moneyPdf(totals.totalPaid, inv.currency), false] as [
+            string,
+            string,
+            boolean,
+          ],
+        ]
       : []),
     ['Balance due', moneyPdf(totals.balance, inv.currency), true],
   ];

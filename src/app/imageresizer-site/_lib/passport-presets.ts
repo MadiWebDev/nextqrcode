@@ -41,7 +41,8 @@ export const PASSPORT_PRESETS: PassportPreset[] = [
     heightMm: 50.8,
     background: 'Plain white',
     backgroundHex: '#ffffff',
-    source: 'Directorate General of Immigration & Passports (passport.gov.pk) — 2×2 inch is the commonly published requirement; confirm for your application type',
+    source:
+      'Directorate General of Immigration & Passports (passport.gov.pk) — 2×2 inch is the commonly published requirement; confirm for your application type',
     sourceUrl: 'https://www.passport.gov.pk',
     verifiedAt: '2026-11-13',
   },
@@ -66,7 +67,8 @@ export const PASSPORT_PRESETS: PassportPreset[] = [
     background: 'Plain light background',
     backgroundHex: '#eeeeee',
     source: 'EU Visa Code photo requirements (ICAO standard)',
-    sourceUrl: 'https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en',
+    sourceUrl:
+      'https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en',
     verifiedAt: '2026-11-13',
   },
   {
@@ -78,7 +80,8 @@ export const PASSPORT_PRESETS: PassportPreset[] = [
     background: 'Plain white',
     backgroundHex: '#ffffff',
     source: 'Government of Canada passport photo specifications',
-    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html',
+    sourceUrl:
+      'https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html',
     verifiedAt: '2026-11-13',
   },
   {
@@ -113,7 +116,8 @@ export const PASSPORT_PRESETS: PassportPreset[] = [
     heightMm: 55,
     background: 'Plain white',
     backgroundHex: '#ffffff',
-    source: 'UAE Federal Authority for Identity, Citizenship, Customs & Port Security (icp.gov.ae) — confirm current spec before applying',
+    source:
+      'UAE Federal Authority for Identity, Citizenship, Customs & Port Security (icp.gov.ae) — confirm current spec before applying',
     sourceUrl: 'https://icp.gov.ae',
     verifiedAt: '2026-11-13',
   },
@@ -125,7 +129,8 @@ export const PASSPORT_PRESETS: PassportPreset[] = [
     heightMm: 60,
     background: 'Plain white',
     backgroundHex: '#ffffff',
-    source: 'Commonly published 4×6 cm requirement for Saudi visa applications — confirm with the visa centre for your application',
+    source:
+      'Commonly published 4×6 cm requirement for Saudi visa applications — confirm with the visa centre for your application',
     sourceUrl: 'https://visa.mofa.gov.sa',
     verifiedAt: '2026-11-13',
   },
@@ -144,7 +149,10 @@ export const PASSPORT_PRESETS: PassportPreset[] = [
 ];
 
 /** Pixel size for a preset at a print DPI. */
-export function passportPixels(preset: PassportPreset, dpi = 300): { width: number; height: number } {
+export function passportPixels(
+  preset: PassportPreset,
+  dpi = 300
+): { width: number; height: number } {
   return {
     width: Math.round((preset.widthMm / 25.4) * dpi),
     height: Math.round((preset.heightMm / 25.4) * dpi),

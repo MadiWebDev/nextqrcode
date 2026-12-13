@@ -76,7 +76,10 @@ export default function SmallBusinessPage() {
         { href: '/invoice-for-freelancers', label: 'Invoices for freelancers' },
         { href: '/invoice-for-contractors', label: 'Invoices for contractors' },
         { href: '/vat-invoice-generator', label: 'VAT invoice generator' },
-        { href: '/blog/what-to-include-on-an-invoice', label: 'Guide: what an invoice must include' },
+        {
+          href: '/blog/what-to-include-on-an-invoice',
+          label: 'Guide: what an invoice must include',
+        },
       ]}
     />
   );

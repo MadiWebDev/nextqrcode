@@ -28,7 +28,12 @@ export const SOCIAL_PLATFORMS: SocialPlatform[] = [
     presets: [
       { label: 'Profile photo', width: 320, height: 320 },
       { label: 'Post — square', width: 1080, height: 1080 },
-      { label: 'Post — portrait', width: 1080, height: 1350, note: '4:5, the largest feed footprint' },
+      {
+        label: 'Post — portrait',
+        width: 1080,
+        height: 1350,
+        note: '4:5, the largest feed footprint',
+      },
       { label: 'Post — landscape', width: 1080, height: 566 },
       { label: 'Story / Reel cover', width: 1080, height: 1920 },
     ],
@@ -39,7 +44,12 @@ export const SOCIAL_PLATFORMS: SocialPlatform[] = [
     presets: [
       { label: 'Profile photo', width: 720, height: 720 },
       { label: 'Post / link image', width: 1200, height: 630 },
-      { label: 'Page cover', width: 1640, height: 924, note: 'Displays at 851×315 desktop; keep text centred' },
+      {
+        label: 'Page cover',
+        width: 1640,
+        height: 924,
+        note: 'Displays at 851×315 desktop; keep text centred',
+      },
       { label: 'Event cover', width: 1920, height: 1005 },
       { label: 'Group cover', width: 1640, height: 856 },
     ],
@@ -49,7 +59,12 @@ export const SOCIAL_PLATFORMS: SocialPlatform[] = [
     label: 'YouTube',
     presets: [
       { label: 'Video thumbnail', width: 1280, height: 720 },
-      { label: 'Channel banner', width: 2560, height: 1440, note: 'Keep key content in the centre 1546×423 safe area' },
+      {
+        label: 'Channel banner',
+        width: 2560,
+        height: 1440,
+        note: 'Keep key content in the centre 1546×423 safe area',
+      },
       { label: 'Channel profile', width: 800, height: 800 },
     ],
   },
@@ -135,17 +150,38 @@ export const SOCIAL_PLATFORMS: SocialPlatform[] = [
   {
     id: 'shopify',
     label: 'Shopify',
-    presets: [{ label: 'Product image', width: 2048, height: 2048, note: 'Square keeps zoom and grids consistent' }],
+    presets: [
+      {
+        label: 'Product image',
+        width: 2048,
+        height: 2048,
+        note: 'Square keeps zoom and grids consistent',
+      },
+    ],
   },
   {
     id: 'etsy',
     label: 'Etsy',
-    presets: [{ label: 'Listing image', width: 2700, height: 2025, note: '4:3; Etsy recommends at least 2000px on the short side for zoom' }],
+    presets: [
+      {
+        label: 'Listing image',
+        width: 2700,
+        height: 2025,
+        note: '4:3; Etsy recommends at least 2000px on the short side for zoom',
+      },
+    ],
   },
   {
     id: 'amazon',
     label: 'Amazon',
-    presets: [{ label: 'Product image', width: 2000, height: 2000, note: 'At least 1000px on the longest side enables zoom' }],
+    presets: [
+      {
+        label: 'Product image',
+        width: 2000,
+        height: 2000,
+        note: 'At least 1000px on the longest side enables zoom',
+      },
+    ],
   },
   {
     id: 'google-business',

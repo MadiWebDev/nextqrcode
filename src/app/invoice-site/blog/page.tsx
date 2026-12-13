@@ -142,9 +142,9 @@ export default function BlogIndexPage() {
             Put it into practice — free
           </h2>
           <p className="mt-3 text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Every guide on this blog maps to something the invoice generator does for you:
-            correct totals, saved payment details, automatic due dates, statuses and reminders
-            built on a tracked invoice list.
+            Every guide on this blog maps to something the invoice generator does for you: correct
+            totals, saved payment details, automatic due dates, statuses and reminders built on a
+            tracked invoice list.
           </p>
           <Link
             href="/#create"

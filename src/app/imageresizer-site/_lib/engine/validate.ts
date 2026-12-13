@@ -127,7 +127,8 @@ export function headerDimensions(
         if (bytes.length >= 24) return { width: dv.getUint32(16), height: dv.getUint32(20) };
         return null;
       case 'gif':
-        if (bytes.length >= 10) return { width: dv.getUint16(6, true), height: dv.getUint16(8, true) };
+        if (bytes.length >= 10)
+          return { width: dv.getUint16(6, true), height: dv.getUint16(8, true) };
         return null;
       case 'bmp':
         if (bytes.length >= 26) {

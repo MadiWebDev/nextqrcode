@@ -29,10 +29,10 @@ const CATEGORY_INTROS: Record<ToolCategory, string[]> = {
     'Bulk tools exist because the fiftieth photo deserves the same care as the first. A real queue with thumbnails, per-file status, pause/resume and retries processes whole folders on your device, then hands you a single ZIP.',
   ],
   social: [
-    'Every platform displays a few exact shapes and crops the rest. These tools encode the published sizes (reviewed against the platforms\' own documentation) as presets, compose link cards, and split grid posts in the correct posting order.',
+    "Every platform displays a few exact shapes and crops the rest. These tools encode the published sizes (reviewed against the platforms' own documentation) as presets, compose link cards, and split grid posts in the correct posting order.",
   ],
   passport: [
-    'Passport and ID photos live under strict published rules: exact sizes, backgrounds and recency. The maker here uses sourced, dated presets per country, overlays positioning guides, and generates print sheets — while saying plainly that it cannot fix lighting or backdrops, and that the issuing authority\'s decision is final.',
+    "Passport and ID photos live under strict published rules: exact sizes, backgrounds and recency. The maker here uses sourced, dated presets per country, overlays positioning guides, and generates print sheets — while saying plainly that it cannot fix lighting or backdrops, and that the issuing authority's decision is final.",
   ],
   privacy: [
     'Photos carry more than pictures: EXIF diaries with GPS coordinates, faces, plates, documents. These tools let you see exactly what is inside a file, remove metadata with proof, and cover sensitive regions before you share.',
@@ -80,10 +80,17 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
     <main className="min-w-0">
       <JsonLd graph={categoryJsonLd(key, label, tools)} />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Link href="/" className="hover:text-foreground">Home</Link>
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-1.5 text-xs text-muted-foreground"
+        >
+          <Link href="/" className="hover:text-foreground">
+            Home
+          </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-          <span aria-current="page" className="font-medium text-foreground">{label}</span>
+          <span aria-current="page" className="font-medium text-foreground">
+            {label}
+          </span>
         </nav>
         <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{label} tools</h1>
         <div className="mt-4 max-w-3xl space-y-3">
@@ -101,7 +108,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/60"
             >
               <span className="font-semibold">{tool.name}</span>
-              <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{tool.summary}</span>
+              <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                {tool.summary}
+              </span>
             </Link>
           ))}
         </div>

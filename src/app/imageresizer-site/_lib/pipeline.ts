@@ -120,11 +120,7 @@ const bool = (step: PipelineStep, key: string, fallback: boolean): boolean => {
 };
 
 /** Apply every enabled step in order. Returns a fresh canvas. */
-export function runPipeline(
-  env: CanvasEnv,
-  source: Drawable,
-  def: PipelineDef
-): CanvasSurface {
+export function runPipeline(env: CanvasEnv, source: Drawable, def: PipelineDef): CanvasSurface {
   let current: Drawable = source;
   for (const step of def.steps) {
     if (!step.enabled) continue;
@@ -151,7 +147,12 @@ export function runPipeline(
         current = rotateImage(env, current, num(step, 'angle', 0));
         break;
       case 'flip':
-        current = flipImage(env, current, bool(step, 'horizontal', false), bool(step, 'vertical', false));
+        current = flipImage(
+          env,
+          current,
+          bool(step, 'horizontal', false),
+          bool(step, 'vertical', false)
+        );
         break;
       case 'adjust':
         current = applyAdjustments(env, current, {
@@ -201,7 +202,12 @@ export const BUILTIN_PIPELINES: PipelineDef[] = [
     outputFormat: 'webp',
     quality: 0.82,
     steps: [
-      { id: 'b1', type: 'resize-exact', enabled: true, params: { width: 1600, height: 1600, fit: 'contain' } },
+      {
+        id: 'b1',
+        type: 'resize-exact',
+        enabled: true,
+        params: { width: 1600, height: 1600, fit: 'contain' },
+      },
     ],
   },
   {
@@ -210,7 +216,12 @@ export const BUILTIN_PIPELINES: PipelineDef[] = [
     quality: 0.9,
     steps: [
       { id: 'b2', type: 'crop-percent', enabled: true, params: { x: 10, y: 10, w: 80, h: 80 } },
-      { id: 'b3', type: 'resize-exact', enabled: true, params: { width: 1080, height: 1080, fit: 'contain' } },
+      {
+        id: 'b3',
+        type: 'resize-exact',
+        enabled: true,
+        params: { width: 1080, height: 1080, fit: 'contain' },
+      },
     ],
   },
   {
@@ -222,9 +233,20 @@ export const BUILTIN_PIPELINES: PipelineDef[] = [
         id: 'b4',
         type: 'watermark-text',
         enabled: true,
-        params: { text: '© My Brand', position: 'bottom-right', opacity: 60, size: 5, color: '#ffffff' },
+        params: {
+          text: '© My Brand',
+          position: 'bottom-right',
+          opacity: 60,
+          size: 5,
+          color: '#ffffff',
+        },
       },
-      { id: 'b5', type: 'resize-exact', enabled: true, params: { width: 1920, height: 1920, fit: 'contain' } },
+      {
+        id: 'b5',
+        type: 'resize-exact',
+        enabled: true,
+        params: { width: 1920, height: 1920, fit: 'contain' },
+      },
     ],
   },
 ];

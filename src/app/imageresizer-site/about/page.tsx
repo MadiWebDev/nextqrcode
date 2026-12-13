@@ -1,13 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  Building2,
-  CheckCircle2,
-  Images,
-  Lock,
-  MousePointerClick,
-  ScrollText,
-} from 'lucide-react';
+import { Building2, CheckCircle2, Images, Lock, MousePointerClick, ScrollText } from 'lucide-react';
 
 const DESCRIPTION =
   'Meet the free Image Resizer by QR Studio: why we built it, why it is free, and the principles behind it — your files stay on your device, no sign-up, no watermark.';
@@ -91,10 +84,10 @@ export default function AboutPage() {
         </p>
         <h2 className="mt-10 text-2xl font-bold tracking-tight">Why is it free?</h2>
         <p className="mt-3 text-muted-foreground leading-relaxed">
-          Because it can be. A tool that runs in your browser costs us roughly what a static
-          website costs — there are no servers chewing through your uploads and no storage bill for
-          other people&rsquo;s photos. The wider freeqrcode.tools family is supported by the main
-          site, and every tool in it follows the same rule: free to use, in full, with no account.
+          Because it can be. A tool that runs in your browser costs us roughly what a static website
+          costs — there are no servers chewing through your uploads and no storage bill for other
+          people&rsquo;s photos. The wider freeqrcode.tools family is supported by the main site,
+          and every tool in it follows the same rule: free to use, in full, with no account.
         </p>
       </section>
 
@@ -129,21 +122,23 @@ export default function AboutPage() {
             guides
           </Link>{' '}
           walk through the common jobs end to end — preparing a passport photo, getting a photo
-          under a portal&rsquo;s file-size limit, stripping location data before you share a
-          picture — using only the tools on this site.
+          under a portal&rsquo;s file-size limit, stripping location data before you share a picture
+          — using only the tools on this site.
         </p>
         <h2 className="mt-10 text-2xl font-bold tracking-tight">Who uses it</h2>
         <p className="mt-3 text-muted-foreground leading-relaxed">
           Online sellers resizing a folder of product photos to one consistent size. Job applicants
           making a passport photo and then squeezing it under an application portal&rsquo;s limit.
           Social media managers cutting one image into the sizes five platforms demand. Website
-          owners compressing page images so their sites load faster. Office staff turning scans
-          into PDFs and PDFs back into images. The jobs differ; the pattern is the same — a file
-          needs to change, and it needs to change now, without an account or an upload.
+          owners compressing page images so their sites load faster. Office staff turning scans into
+          PDFs and PDFs back into images. The jobs differ; the pattern is the same — a file needs to
+          change, and it needs to change now, without an account or an upload.
         </p>
         <div className="mt-10 rounded-3xl border border-border bg-card p-8 text-center">
           <MousePointerClick className="w-8 h-8 text-primary mx-auto" />
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">Try it — pick a tool and drop an image in</h2>
+          <h2 className="mt-3 text-2xl font-bold tracking-tight">
+            Try it — pick a tool and drop an image in
+          </h2>
           <p className="mt-2 text-muted-foreground max-w-xl mx-auto leading-relaxed">
             Every tool is free and runs in this browser tab. Your file stays on your device from
             start to finish.

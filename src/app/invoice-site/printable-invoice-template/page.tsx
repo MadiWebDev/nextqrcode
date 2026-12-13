@@ -70,7 +70,10 @@ export default function PrintablePage() {
         { href: '/invoice-template', label: 'Invoice templates — the ten designs' },
         { href: '/invoice-for-contractors', label: 'Invoices for contractors' },
         { href: '/blog/how-to-write-an-invoice', label: 'Guide: how to write an invoice' },
-        { href: '/blog/invoice-mistakes-that-delay-payment', label: 'Guide: mistakes that delay payment' },
+        {
+          href: '/blog/invoice-mistakes-that-delay-payment',
+          label: 'Guide: mistakes that delay payment',
+        },
       ]}
     />
   );

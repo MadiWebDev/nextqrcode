@@ -5,7 +5,9 @@ export const metadata: Metadata = {
   title: 'Sales Tax Invoice Generator — Free, Nexus-Aware by Design',
   description:
     'Create sales-tax invoices free: per-line taxable flags for mixed baskets, tax after discount, exemption notes and multi-state clients — with a plain guide.',
-  alternates: { canonical: 'https://invoicegenerator.freeqrcode.tools/sales-tax-invoice-generator' },
+  alternates: {
+    canonical: 'https://invoicegenerator.freeqrcode.tools/sales-tax-invoice-generator',
+  },
   openGraph: {
     title: 'Sales Tax Invoice Generator — Free, Nexus-Aware by Design',
     description:
@@ -70,7 +72,10 @@ export default function SalesTaxPage() {
         { href: '/vat-invoice-generator', label: 'VAT invoice generator' },
         { href: '/gst-invoice-generator', label: 'GST invoice generator' },
         { href: '/invoice-for-small-business', label: 'Invoices for small businesses' },
-        { href: '/blog/what-to-include-on-an-invoice', label: 'Guide: what an invoice must include' },
+        {
+          href: '/blog/what-to-include-on-an-invoice',
+          label: 'Guide: what an invoice must include',
+        },
       ]}
     />
   );

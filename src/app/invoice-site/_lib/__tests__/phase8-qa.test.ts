@@ -47,9 +47,7 @@ function makeStatusInvoice(patch: Partial<Invoice> = {}): Invoice {
 describe('effectiveStatus derivation (§18: fully paid / overdue / partial)', () => {
   it('fully paid invoice derives paid', () => {
     const inv = makeStatusInvoice({
-      payments: [
-        { id: 'p1', date: '2026-01-02', amount: 100, method: 'Bank transfer', note: '' },
-      ],
+      payments: [{ id: 'p1', date: '2026-01-02', amount: 100, method: 'Bank transfer', note: '' }],
     });
     expect(effectiveStatus(inv)).toBe('paid');
   });
