@@ -50,9 +50,9 @@ export default function PlatformSpecs() {
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Guidance compiled from public platform documentation — specifications last reviewed{' '}
-        {PLATFORM_SPECS_REVIEWED}. Platforms change their limits without notice, so treat these
-        as planning guidance, not guarantees. If your account has a different limit (for example
-        a premium tier), set a custom limit here and the editor counters will use yours.
+        {PLATFORM_SPECS_REVIEWED}. Platforms change their limits without notice, so treat these as
+        planning guidance, not guarantees. If your account has a different limit (for example a
+        premium tier), set a custom limit here and the editor counters will use yours.
       </p>
       <ul className="mt-4 divide-y divide-border">
         {PLATFORMS.map((spec) => {
@@ -81,7 +81,9 @@ export default function PlatformSpecs() {
                     up to {spec.maxHashtagsGuidance} hashtags (guidance)
                   </span>
                 </button>
-                <span className="text-xs text-muted-foreground">{open ? 'Hide details' : 'Show details'}</span>
+                <span className="text-xs text-muted-foreground">
+                  {open ? 'Hide details' : 'Show details'}
+                </span>
               </div>
               {open && (
                 <div className="mt-3 space-y-3 text-sm">
@@ -107,8 +109,8 @@ export default function PlatformSpecs() {
                       <ul className="mt-1 list-inside list-disc text-muted-foreground">
                         {spec.videoSpecs.map((s) => (
                           <li key={s.label}>
-                            {s.label}: {s.width}×{s.height}px ({aspectLabel(s.width, s.height)}), up to{' '}
-                            {s.maxDurationSec}s
+                            {s.label}: {s.width}×{s.height}px ({aspectLabel(s.width, s.height)}), up
+                            to {s.maxDurationSec}s
                           </li>
                         ))}
                       </ul>
@@ -125,7 +127,8 @@ export default function PlatformSpecs() {
                         value={config?.customCharLimit ?? ''}
                         onChange={(e) =>
                           void saveConfig(spec.id, {
-                            customCharLimit: e.target.value === '' ? undefined : Number(e.target.value),
+                            customCharLimit:
+                              e.target.value === '' ? undefined : Number(e.target.value),
                           })
                         }
                       />

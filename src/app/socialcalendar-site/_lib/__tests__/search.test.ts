@@ -55,20 +55,26 @@ describe('filterPosts', () => {
       post({ id: 'c', pillarId: 'p1', scheduledAt: '2027-01-05T00:00:00.000Z' }),
     ];
     expect(filterPosts(posts, EMPTY_FILTER)).toHaveLength(3);
-    expect(filterPosts(posts, { ...EMPTY_FILTER, platformIds: ['x'] }).map((p) => p.id)).toEqual(['b']);
-    expect(filterPosts(posts, { ...EMPTY_FILTER, statuses: ['draft'] }).map((p) => p.id)).toEqual(['b']);
+    expect(filterPosts(posts, { ...EMPTY_FILTER, platformIds: ['x'] }).map((p) => p.id)).toEqual([
+      'b',
+    ]);
+    expect(filterPosts(posts, { ...EMPTY_FILTER, statuses: ['draft'] }).map((p) => p.id)).toEqual([
+      'b',
+    ]);
     expect(filterPosts(posts, { ...EMPTY_FILTER, pillarId: 'p1' }).map((p) => p.id)).toEqual(['c']);
     expect(
-      filterPosts(posts, { ...EMPTY_FILTER, dateFrom: '2026-12-15' }).map((p) => p.id),
+      filterPosts(posts, { ...EMPTY_FILTER, dateFrom: '2026-12-15' }).map((p) => p.id)
     ).toEqual(['c']);
   });
 
   it('missing-alt filter uses the media map', () => {
     const withMedia = post({ id: 'm', mediaIds: ['img1'] });
     const alt = new Map([['img1', false]]);
-    expect(filterPosts([withMedia], { ...EMPTY_FILTER, missingAltText: true }, alt)).toHaveLength(1);
+    expect(filterPosts([withMedia], { ...EMPTY_FILTER, missingAltText: true }, alt)).toHaveLength(
+      1
+    );
     expect(
-      filterPosts([withMedia], { ...EMPTY_FILTER, missingAltText: true }, new Map([['img1', true]])),
+      filterPosts([withMedia], { ...EMPTY_FILTER, missingAltText: true }, new Map([['img1', true]]))
     ).toHaveLength(0);
   });
 });

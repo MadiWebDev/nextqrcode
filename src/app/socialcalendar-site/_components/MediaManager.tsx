@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../_lib/store';
 import { nowIso, uid, type MediaItem } from '../_lib/types';
@@ -11,7 +12,7 @@ async function imageThumbnail(file: File): Promise<Partial<MediaItem>> {
   const url = URL.createObjectURL(file);
   try {
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
-      const el = new Image();
+      const el = new window.Image();
       el.onload = () => resolve(el);
       el.onerror = reject;
       el.src = url;
@@ -24,7 +25,7 @@ async function imageThumbnail(file: File): Promise<Partial<MediaItem>> {
     if (!ctx) return { width: img.naturalWidth, height: img.naturalHeight };
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     const thumb = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob(resolve, 'image/jpeg', 0.8),
+      canvas.toBlob(resolve, 'image/jpeg', 0.8)
     );
     return {
       width: img.naturalWidth,
@@ -49,7 +50,9 @@ function useObjectUrl(blob: Blob | undefined): string | null {
 }
 
 function MediaThumb({ item }: { item: MediaItem }) {
-  const url = useObjectUrl(item.thumbnailBlob ?? (item.mimeType.startsWith('image/') ? item.blob : undefined));
+  const url = useObjectUrl(
+    item.thumbnailBlob ?? (item.mimeType.startsWith('image/') ? item.blob : undefined)
+  );
   if (item.mimeType.startsWith('video/')) {
     return (
       <span className="flex h-16 w-16 items-center justify-center rounded bg-muted text-[10px] text-muted-foreground">
@@ -60,10 +63,15 @@ function MediaThumb({ item }: { item: MediaItem }) {
     );
   }
   if (url) {
-    // eslint-disable-next-line @next/next/no-img-element -- local blob thumbnail
-    return <img src={url} alt="" className="h-16 w-16 rounded object-cover" />;
+    return (
+      <Image src={url} alt="" className="h-16 w-16 rounded object-cover" width={500} height={500} />
+    );
   }
-  return <span className="flex h-16 w-16 items-center justify-center rounded bg-muted text-[10px]">FILE</span>;
+  return (
+    <span className="flex h-16 w-16 items-center justify-center rounded bg-muted text-[10px]">
+      FILE
+    </span>
+  );
 }
 
 /**
@@ -97,7 +105,7 @@ export function MediaManager({
       }
       if (file.size > MAX_MEDIA_BYTES) {
         setError(
-          `"${file.name}" is ${(file.size / 1024 / 1024).toFixed(1)} MB — the per-file limit is 50 MB. It was skipped.`,
+          `"${file.name}" is ${(file.size / 1024 / 1024).toFixed(1)} MB — the per-file limit is 50 MB. It was skipped.`
         );
         continue;
       }
@@ -129,11 +137,12 @@ export function MediaManager({
 
   return (
     <fieldset className="text-sm">
-      <legend className="font-medium">
-        Media attachments (stored on this device only)
-      </legend>
+      <legend className="font-medium">Media attachments (stored on this device only)</legend>
       {error && (
-        <p role="alert" className="mt-1 rounded bg-amber-100 px-2 py-1 text-xs text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">
+        <p
+          role="alert"
+          className="mt-1 rounded bg-amber-100 px-2 py-1 text-xs text-amber-900 dark:bg-amber-900/40 dark:text-amber-100"
+        >
           {error}
         </p>
       )}
@@ -161,8 +170,22 @@ export function MediaManager({
               )}
             </div>
             <div className="flex flex-col gap-1">
-              <button type="button" aria-label={`Move ${item.name} earlier`} className="rounded border border-border px-1.5 text-xs" onClick={() => move(i, -1)}>↑</button>
-              <button type="button" aria-label={`Move ${item.name} later`} className="rounded border border-border px-1.5 text-xs" onClick={() => move(i, 1)}>↓</button>
+              <button
+                type="button"
+                aria-label={`Move ${item.name} earlier`}
+                className="rounded border border-border px-1.5 text-xs"
+                onClick={() => move(i, -1)}
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                aria-label={`Move ${item.name} later`}
+                className="rounded border border-border px-1.5 text-xs"
+                onClick={() => move(i, 1)}
+              >
+                ↓
+              </button>
               <button
                 type="button"
                 aria-label={`Remove ${item.name}`}
@@ -177,9 +200,7 @@ export function MediaManager({
             </div>
           </li>
         ))}
-        {items.length === 0 && (
-          <li className="text-muted-foreground">No media attached yet.</li>
-        )}
+        {items.length === 0 && <li className="text-muted-foreground">No media attached yet.</li>}
       </ul>
       <div className="mt-2 flex items-center gap-3">
         <button

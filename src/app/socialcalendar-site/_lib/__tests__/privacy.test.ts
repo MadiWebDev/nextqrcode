@@ -87,7 +87,7 @@ describe('share links', () => {
       ],
       'Acme',
       'Asia/Karachi',
-      { stripPrivate: false, fromDate: '2026-11-01', toDate: '2026-12-31' },
+      { stripPrivate: false, fromDate: '2026-11-01', toDate: '2026-12-31' }
     );
     expect(payload.posts.map((p) => p.id)).toEqual(['a']);
   });

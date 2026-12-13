@@ -121,8 +121,7 @@ function numberToWordsInternational(n: number): string {
       if (value >= scaleValue) {
         const head = Math.floor(value / scaleValue);
         const rest = value % scaleValue;
-        const headWords =
-          scaleValue === 100 ? ones[head] : convert(head);
+        const headWords = scaleValue === 100 ? ones[head] : convert(head);
         return rest === 0
           ? `${headWords} ${scaleName}`
           : `${headWords} ${scaleName} ${convert(rest)}`;
@@ -253,10 +252,7 @@ export default function SalarySlipGeneratorPage() {
 
   const totals = useMemo(() => {
     const gross = earnings.reduce((sum, row) => sum + parseAmount(row.amount), 0);
-    const totalDeductions = deductions.reduce(
-      (sum, row) => sum + parseAmount(row.amount),
-      0
-    );
+    const totalDeductions = deductions.reduce((sum, row) => sum + parseAmount(row.amount), 0);
     return { gross, totalDeductions, net: gross - totalDeductions };
   }, [earnings, deductions]);
 
@@ -277,19 +273,13 @@ export default function SalarySlipGeneratorPage() {
   const addEarning = () => {
     const id = nextEarningId.current;
     nextEarningId.current += 1;
-    setEarnings((current) => [
-      ...current,
-      { id, label: 'Other allowance', amount: '0' },
-    ]);
+    setEarnings((current) => [...current, { id, label: 'Other allowance', amount: '0' }]);
   };
 
   const addDeduction = () => {
     const id = nextDeductionId.current;
     nextDeductionId.current += 1;
-    setDeductions((current) => [
-      ...current,
-      { id, label: 'Other deduction', amount: '0' },
-    ]);
+    setDeductions((current) => [...current, { id, label: 'Other deduction', amount: '0' }]);
   };
 
   const removeEarning = (id: number) => {
@@ -431,9 +421,7 @@ export default function SalarySlipGeneratorPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-      <Breadcrumbs
-        items={[{ label: 'Salary Slip Generator', href: '/salary-slip-generator' }]}
-      />
+      <Breadcrumbs items={[{ label: 'Salary Slip Generator', href: '/salary-slip-generator' }]} />
 
       <header className="space-y-3">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary">
@@ -444,13 +432,12 @@ export default function SalarySlipGeneratorPage() {
           Free Salary Slip Generator
         </h1>
         <p className="text-muted-foreground leading-relaxed">
-          Build a clear, professional salary slip in a couple of minutes — no payroll
-          software, no spreadsheet formulas and no sign-up. Enter the employer and employee
-          details, list the earnings and deductions for the month, and this tool totals the
-          gross pay, subtracts the deductions and shows the net pay in figures and,
-          optionally, in words. Check everything in the live payslip preview, then download
-          a tidy PDF you can hand to the employee, file for your own records, or use as
-          proof of income for a loan, a visa or a rental application.
+          Build a clear, professional salary slip in a couple of minutes — no payroll software, no
+          spreadsheet formulas and no sign-up. Enter the employer and employee details, list the
+          earnings and deductions for the month, and this tool totals the gross pay, subtracts the
+          deductions and shows the net pay in figures and, optionally, in words. Check everything in
+          the live payslip preview, then download a tidy PDF you can hand to the employee, file for
+          your own records, or use as proof of income for a loan, a visa or a rental application.
         </p>
       </header>
 
@@ -619,9 +606,7 @@ export default function SalarySlipGeneratorPage() {
             <div className="border rounded-lg bg-white text-slate-900 p-5 sm:p-6 space-y-5 shadow-sm">
               <div className="text-center space-y-1">
                 <p className="text-xl font-bold">{companyName || 'Company name'}</p>
-                <p className="text-sm text-slate-600 whitespace-pre-line">
-                  {companyAddress}
-                </p>
+                <p className="text-sm text-slate-600 whitespace-pre-line">{companyAddress}</p>
                 <p className="text-lg font-bold tracking-wide pt-2">SALARY SLIP</p>
                 <p className="text-sm text-slate-600">
                   For the month of {month} {year}
@@ -661,9 +646,7 @@ export default function SalarySlipGeneratorPage() {
                       ))}
                       <tr className="font-semibold">
                         <td className="py-2 pr-3">Gross pay</td>
-                        <td className="py-2 text-right">
-                          {formatMoney(totals.gross, currency)}
-                        </td>
+                        <td className="py-2 text-right">{formatMoney(totals.gross, currency)}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -697,21 +680,15 @@ export default function SalarySlipGeneratorPage() {
               </div>
               <div className="flex flex-wrap justify-between items-center gap-2 border-2 border-slate-900 rounded-md px-4 py-3">
                 <span className="font-bold text-base">NET PAY</span>
-                <span className="font-bold text-xl">
-                  {formatMoney(totals.net, currency)}
-                </span>
+                <span className="font-bold text-xl">{formatMoney(totals.net, currency)}</span>
               </div>
               {showWords ? (
-                <p className="text-sm text-slate-700">
-                  Net pay in words: {netInWords}
-                </p>
+                <p className="text-sm text-slate-700">Net pay in words: {netInWords}</p>
               ) : null}
               <div className="flex flex-wrap justify-between items-end gap-4 pt-2 text-sm text-slate-600">
                 <p>This is a computer-generated slip.</p>
                 <div className="text-center">
-                  <div className="border-t border-slate-400 w-44 pt-1">
-                    Authorised signature
-                  </div>
+                  <div className="border-t border-slate-400 w-44 pt-1">Authorised signature</div>
                 </div>
               </div>
             </div>
@@ -728,128 +705,118 @@ export default function SalarySlipGeneratorPage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">What a salary slip is, and why employees need one</h2>
         <p className="text-muted-foreground leading-relaxed">
-          A salary slip — also called a payslip or pay stub — is the monthly statement an
-          employer gives an employee showing exactly how that month&apos;s pay was worked
-          out. It lists what was earned, what was taken off, and what was finally paid. A
-          bank transfer on its own only proves that money arrived; the slip explains the
-          money, line by line, and ties it to a named employer, a named employee and a
-          specific pay period. That explanation is why the document matters far beyond
-          payday itself.
+          A salary slip — also called a payslip or pay stub — is the monthly statement an employer
+          gives an employee showing exactly how that month&apos;s pay was worked out. It lists what
+          was earned, what was taken off, and what was finally paid. A bank transfer on its own only
+          proves that money arrived; the slip explains the money, line by line, and ties it to a
+          named employer, a named employee and a specific pay period. That explanation is why the
+          document matters far beyond payday itself.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Employees need slips as proof of income in everyday life. A bank deciding a car
-          loan or a credit card limit, a landlord checking that a tenant can afford the
-          rent, an embassy assessing a visa application, and a tax officer reviewing a
-          return all ask for the same evidence, and three to six recent slips are the
-          standard answer. Slips also protect the employee inside the job: they are the
-          first place to check that a raise was applied, that overtime was counted, and
-          that provident fund and tax deductions match what the law and the contract say.
-          Keeping every slip, month after month, builds a continuous employment and income
-          history that is very hard to reconstruct later if it was never saved.
+          Employees need slips as proof of income in everyday life. A bank deciding a car loan or a
+          credit card limit, a landlord checking that a tenant can afford the rent, an embassy
+          assessing a visa application, and a tax officer reviewing a return all ask for the same
+          evidence, and three to six recent slips are the standard answer. Slips also protect the
+          employee inside the job: they are the first place to check that a raise was applied, that
+          overtime was counted, and that provident fund and tax deductions match what the law and
+          the contract say. Keeping every slip, month after month, builds a continuous employment
+          and income history that is very hard to reconstruct later if it was never saved.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">What a payslip must show</h2>
         <p className="text-muted-foreground leading-relaxed">
-          A useful slip answers five questions without the reader having to ask anyone.
-          Who paid? The employer&apos;s full name and address belong at the top. Who was
-          paid? The employee&apos;s name, ID, designation and department identify the
-          person unambiguously, which matters in companies where two staff share a name.
-          For which period? The month and year must be printed on the slip itself, not
-          left to be guessed from a file name. What was earned and what was deducted?
-          Every component needs its own line and amount — a single lump sum teaches the
-          reader nothing and invites disputes. And finally, what was actually paid? The
-          net pay should be the most prominent number on the page, because that is the
+          A useful slip answers five questions without the reader having to ask anyone. Who paid?
+          The employer&apos;s full name and address belong at the top. Who was paid? The
+          employee&apos;s name, ID, designation and department identify the person unambiguously,
+          which matters in companies where two staff share a name. For which period? The month and
+          year must be printed on the slip itself, not left to be guessed from a file name. What was
+          earned and what was deducted? Every component needs its own line and amount — a single
+          lump sum teaches the reader nothing and invites disputes. And finally, what was actually
+          paid? The net pay should be the most prominent number on the page, because that is the
           figure that must match the bank transfer.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Writing the net pay in words, as cheque practice taught generations of clerks, is
-          a small habit with a real purpose: words are harder to alter than digits and
-          force a second reading of the amount. This generator adds that line at the tick
-          of a box. Employers who show year-to-date totals, leave balances or bank account
-          details can add those rows as extra earnings or deduction lines with zero
-          amounts, or note them on the slip — the essential structure above should always
-          stay visible and unchanged from month to month so employees can compare slips at
-          a glance.
+          Writing the net pay in words, as cheque practice taught generations of clerks, is a small
+          habit with a real purpose: words are harder to alter than digits and force a second
+          reading of the amount. This generator adds that line at the tick of a box. Employers who
+          show year-to-date totals, leave balances or bank account details can add those rows as
+          extra earnings or deduction lines with zero amounts, or note them on the slip — the
+          essential structure above should always stay visible and unchanged from month to month so
+          employees can compare slips at a glance.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Earnings and deductions, explained plainly</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Earnings start with the basic salary, the fixed core of the pay package that is
-          usually agreed in the employment contract and that many calculations key off —
-          provident fund contributions and some allowances are commonly expressed as a
-          percentage of basic. Around it sit allowances, each paying for a specific cost
-          of working life: house rent allowance towards accommodation, transport or
-          conveyance allowance towards the commute, medical allowance towards healthcare,
-          and in some packages utility, mobile or special allowances. Add basic and all
-          allowances together and you get gross pay — total earnings before anything is
-          taken away. Bonuses, overtime and arrears for a backdated raise also belong on
+          Earnings start with the basic salary, the fixed core of the pay package that is usually
+          agreed in the employment contract and that many calculations key off — provident fund
+          contributions and some allowances are commonly expressed as a percentage of basic. Around
+          it sit allowances, each paying for a specific cost of working life: house rent allowance
+          towards accommodation, transport or conveyance allowance towards the commute, medical
+          allowance towards healthcare, and in some packages utility, mobile or special allowances.
+          Add basic and all allowances together and you get gross pay — total earnings before
+          anything is taken away. Bonuses, overtime and arrears for a backdated raise also belong on
           the earnings side in the month they are paid.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Deductions are the amounts lawfully taken from gross pay before payment. Income
-          tax is withheld by the employer and paid to the tax authority on the
-          employee&apos;s behalf, at whatever slab the salary falls into. Provident fund
-          deductions are the employee&apos;s own contribution to a retirement fund, often
-          matched by an equal employer contribution that does not pass through the slip as
-          cash. Social security contributions — EOBI in Pakistan, EPF and ESI components
-          in India, National Insurance in the United Kingdom — fund pensions and benefits.
-          Other deductions, such as loan instalments, unpaid leave or a staff welfare
-          fund, should only ever appear with the employee&apos;s knowledge and a paper
-          trail. Net pay is simply gross pay minus total deductions, and it is the one
-          number every reader checks first.
+          Deductions are the amounts lawfully taken from gross pay before payment. Income tax is
+          withheld by the employer and paid to the tax authority on the employee&apos;s behalf, at
+          whatever slab the salary falls into. Provident fund deductions are the employee&apos;s own
+          contribution to a retirement fund, often matched by an equal employer contribution that
+          does not pass through the slip as cash. Social security contributions — EOBI in Pakistan,
+          EPF and ESI components in India, National Insurance in the United Kingdom — fund pensions
+          and benefits. Other deductions, such as loan instalments, unpaid leave or a staff welfare
+          fund, should only ever appear with the employee&apos;s knowledge and a paper trail. Net
+          pay is simply gross pay minus total deductions, and it is the one number every reader
+          checks first.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">How to read your own slip and spot mistakes</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Read a new slip in the same order every month and errors stand out quickly. First
-          confirm the basics: your name, employee ID and the pay period are correct, and
-          the basic salary matches your current contract, including any raise that was due
-          to start. Then add the earnings yourself — a phone calculator is enough — and
-          compare your gross with the printed gross. Do the same for deductions: tax that
-          jumps sharply in a month when nothing changed, a provident fund figure that is
-          not the usual percentage of basic, or a deduction you do not recognise all
-          deserve a polite question to payroll while the month is still fresh.
+          Read a new slip in the same order every month and errors stand out quickly. First confirm
+          the basics: your name, employee ID and the pay period are correct, and the basic salary
+          matches your current contract, including any raise that was due to start. Then add the
+          earnings yourself — a phone calculator is enough — and compare your gross with the printed
+          gross. Do the same for deductions: tax that jumps sharply in a month when nothing changed,
+          a provident fund figure that is not the usual percentage of basic, or a deduction you do
+          not recognise all deserve a polite question to payroll while the month is still fresh.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Finally, match the net pay on the slip to the amount that actually landed in your
-          bank account; they should agree to the last rupee or cent. Honest payroll
-          mistakes are common — a mis-keyed allowance, attendance marked wrong, arrears
-          paid a month late — and most are corrected in the next run when they are raised
-          promptly and in writing. Keep your question factual, attach the slip, and keep
-          the reply. If you are the employer, treat those questions as a free audit: a
-          workforce that reads its slips carefully is the best early-warning system a
-          small payroll can have.
+          Finally, match the net pay on the slip to the amount that actually landed in your bank
+          account; they should agree to the last rupee or cent. Honest payroll mistakes are common —
+          a mis-keyed allowance, attendance marked wrong, arrears paid a month late — and most are
+          corrected in the next run when they are raised promptly and in writing. Keep your question
+          factual, attach the slip, and keep the reply. If you are the employer, treat those
+          questions as a free audit: a workforce that reads its slips carefully is the best
+          early-warning system a small payroll can have.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Employer obligations and record-keeping</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Issuing a slip is not just good manners. In many countries labour law requires
-          employers to give employees a written statement of wages each pay period, and
-          tax law requires the employer to withhold tax correctly, deposit it on time and
-          be able to prove both the calculation and the deposit years later. Social
-          contributions carry the same duty: the amounts on the slip, the amounts in the
-          fund filings and the amounts actually paid over must tell one consistent story.
-          A small business that issues a proper slip every month, from its very first
-          hire, builds that story automatically instead of reconstructing it under pressure
-          during an audit or a dispute.
+          Issuing a slip is not just good manners. In many countries labour law requires employers
+          to give employees a written statement of wages each pay period, and tax law requires the
+          employer to withhold tax correctly, deposit it on time and be able to prove both the
+          calculation and the deposit years later. Social contributions carry the same duty: the
+          amounts on the slip, the amounts in the fund filings and the amounts actually paid over
+          must tell one consistent story. A small business that issues a proper slip every month,
+          from its very first hire, builds that story automatically instead of reconstructing it
+          under pressure during an audit or a dispute.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Keep a payroll register alongside the slips — one line per employee per month
-          showing gross, each deduction and net — together with the bank proof that the
-          net amounts were transferred. Retain the whole set for at least five to seven
-          years, or longer if your local rules say so, and store digital copies in two
-          places. This generator runs entirely in your browser and keeps nothing, so the
-          filing is yours to do: download each PDF, name it with the employee ID and
-          month, and save it the day it is issued. That two-minute habit is the difference
-          between payroll records and payroll archaeology.
+          Keep a payroll register alongside the slips — one line per employee per month showing
+          gross, each deduction and net — together with the bank proof that the net amounts were
+          transferred. Retain the whole set for at least five to seven years, or longer if your
+          local rules say so, and store digital copies in two places. This generator runs entirely
+          in your browser and keeps nothing, so the filing is yours to do: download each PDF, name
+          it with the employee ID and month, and save it the day it is issued. That two-minute habit
+          is the difference between payroll records and payroll archaeology.
         </p>
       </section>
 

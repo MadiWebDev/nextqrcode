@@ -3,10 +3,7 @@ import type { Repository } from './repository';
 import { uid, type BackupFile } from './types';
 
 /** Build a backup envelope from the repository (whole DB or one workspace). */
-export async function buildBackup(
-  repo: Repository,
-  workspaceId?: string,
-): Promise<BackupFile> {
+export async function buildBackup(repo: Repository, workspaceId?: string): Promise<BackupFile> {
   const all = await repo.exportAll();
   if (!workspaceId) {
     return {
@@ -24,9 +21,7 @@ export async function buildBackup(
     } else if (t === 'profiles') {
       data[t] = [];
     } else {
-      data[t] = rows.filter(
-        (r) => (r as { workspaceId?: string }).workspaceId === workspaceId,
-      );
+      data[t] = rows.filter((r) => (r as { workspaceId?: string }).workspaceId === workspaceId);
     }
   }
   return {
@@ -70,7 +65,7 @@ export function backupWorkspaceIds(backup: BackupFile): string[] {
  */
 export function findDuplicateWorkspaces(
   backup: BackupFile,
-  existingWorkspaceIds: string[],
+  existingWorkspaceIds: string[]
 ): string[] {
   const existing = new Set(existingWorkspaceIds);
   return backupWorkspaceIds(backup).filter((id) => existing.has(id));
@@ -110,7 +105,9 @@ export function remapBackupIds(backup: BackupFile): BackupFile {
   }
   return {
     ...backup,
-    workspaceId: backup.workspaceId ? (idMap.get(backup.workspaceId) ?? backup.workspaceId) : undefined,
+    workspaceId: backup.workspaceId
+      ? (idMap.get(backup.workspaceId) ?? backup.workspaceId)
+      : undefined,
     data,
   };
 }

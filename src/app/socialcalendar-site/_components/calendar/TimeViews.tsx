@@ -2,7 +2,14 @@
 
 import { Fragment } from 'react';
 import { useDroppable } from '@dnd-kit/core';
-import { addDays, monthGrid, monthLabel, parseDateStr, weekDates, weekdayOf } from '../../_lib/dates';
+import {
+  addDays,
+  monthGrid,
+  monthLabel,
+  parseDateStr,
+  weekDates,
+  weekdayOf,
+} from '../../_lib/dates';
 import { groupByDate, type PlacedPost } from '../../_lib/placed';
 import { getPlatform } from '../../_lib/platforms';
 import { toDateStrInZone } from '../../_lib/tz';
@@ -43,7 +50,14 @@ function DropCell({
 
 const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-export function MonthView({ placed, cursor, workspace, density, onOpen, onQuickCreate }: ViewProps) {
+export function MonthView({
+  placed,
+  cursor,
+  workspace,
+  density,
+  onOpen,
+  onQuickCreate,
+}: ViewProps) {
   const { y, m } = parseDateStr(cursor);
   const cells = monthGrid(y, m, workspace.weekStart);
   const byDate = groupByDate(placed);
@@ -122,7 +136,7 @@ export function WeekView({ placed, cursor, workspace, onOpen, onQuickCreate }: V
               </div>
               {days.map((date) => {
                 const cellPosts = (byDate.get(date) ?? []).filter(
-                  (p) => Number(p.localTime.slice(0, 2)) === hour,
+                  (p) => Number(p.localTime.slice(0, 2)) === hour
                 );
                 return (
                   <DropCell
@@ -141,7 +155,11 @@ export function WeekView({ placed, cursor, workspace, onOpen, onQuickCreate }: V
                     </button>
                     <div className="space-y-1">
                       {cellPosts.map((p) => (
-                        <PostChip key={`${p.post.id}:${p.scheduledAt}`} placed={p} onOpen={onOpen} />
+                        <PostChip
+                          key={`${p.post.id}:${p.scheduledAt}`}
+                          placed={p}
+                          onOpen={onOpen}
+                        />
                       ))}
                     </div>
                   </DropCell>
@@ -158,7 +176,10 @@ export function WeekView({ placed, cursor, workspace, onOpen, onQuickCreate }: V
 
 function DaySummary({ placed, days }: { placed: PlacedPost[]; days: string[] }) {
   return (
-    <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted-foreground" aria-label="Daily workload summary">
+    <div
+      className="mt-3 flex flex-wrap gap-2 text-xs text-muted-foreground"
+      aria-label="Daily workload summary"
+    >
       {days.map((date) => (
         <span key={date} className="rounded bg-muted px-2 py-1">
           {date.slice(5)}: {placed.filter((p) => p.localDate === date).length} posts
@@ -245,7 +266,9 @@ export function AgendaView({ placed, onOpen }: ViewProps) {
                   <span
                     aria-hidden
                     className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: getPlatform(p.post.platformIds[0])?.color ?? '#64748b' }}
+                    style={{
+                      backgroundColor: getPlatform(p.post.platformIds[0])?.color ?? '#64748b',
+                    }}
                   />
                   <span className="flex-1 truncate">
                     {p.post.title || p.post.caption.slice(0, 60) || 'Untitled'}
@@ -286,7 +309,7 @@ export function TimelineView({ placed, cursor, workspace, onOpen }: ViewProps) {
               </div>
               {days.map((date) => {
                 const lanePosts = placed.filter(
-                  (p) => p.localDate === date && p.post.platformIds.includes(pid),
+                  (p) => p.localDate === date && p.post.platformIds.includes(pid)
                 );
                 return (
                   <DropCell
@@ -297,7 +320,11 @@ export function TimelineView({ placed, cursor, workspace, onOpen }: ViewProps) {
                   >
                     <div className="space-y-1">
                       {lanePosts.map((p) => (
-                        <PostChip key={`${p.post.id}:${p.scheduledAt}`} placed={p} onOpen={onOpen} />
+                        <PostChip
+                          key={`${p.post.id}:${p.scheduledAt}`}
+                          placed={p}
+                          onOpen={onOpen}
+                        />
                       ))}
                     </div>
                   </DropCell>
@@ -308,7 +335,8 @@ export function TimelineView({ placed, cursor, workspace, onOpen }: ViewProps) {
         </div>
       </div>
       <p className="text-xs text-muted-foreground">
-        One lane per platform for the week of {days[0]} — drag a post to another day to reschedule it.
+        One lane per platform for the week of {days[0]} — drag a post to another day to reschedule
+        it.
       </p>
     </div>
   );

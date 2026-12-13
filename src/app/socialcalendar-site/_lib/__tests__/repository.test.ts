@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MemoryRepository } from '../repository';
-import {
-  buildBackup,
-  findDuplicateWorkspaces,
-  parseBackup,
-  remapBackupIds,
-} from '../backup';
+import { buildBackup, findDuplicateWorkspaces, parseBackup, remapBackupIds } from '../backup';
 import { validateBackup } from '../db';
 import { uid, type Post, type Workspace } from '../types';
 
@@ -97,7 +92,9 @@ describe('backup', () => {
   it('rejects corrupt and foreign files', () => {
     expect(parseBackup('{nope').ok).toBe(false);
     expect(parseBackup('{"app":"other"}').ok).toBe(false);
-    expect(validateBackup({ app: 'socialcalendar', schemaVersion: 99, exportedAt: 'x', data: {} }).length).toBeGreaterThan(0);
+    expect(
+      validateBackup({ app: 'socialcalendar', schemaVersion: 99, exportedAt: 'x', data: {} }).length
+    ).toBeGreaterThan(0);
   });
 
   it('detects duplicates and remaps ids for restore-as-copy', async () => {

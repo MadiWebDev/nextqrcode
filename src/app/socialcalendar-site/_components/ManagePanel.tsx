@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { PLATFORMS } from '../_lib/platforms';
 import { useStore } from '../_lib/store';
@@ -50,21 +51,33 @@ function Campaigns() {
           return (
             <li key={c.id} className="rounded-lg border border-border p-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span aria-hidden className="h-3 w-3 rounded-full" style={{ backgroundColor: c.color }} />
+                <span
+                  aria-hidden
+                  className="h-3 w-3 rounded-full"
+                  style={{ backgroundColor: c.color }}
+                />
                 <span className="font-semibold">{c.name}</span>
                 <span className="rounded bg-muted px-2 py-0.5 text-xs">{c.status}</span>
                 <span className="text-xs text-muted-foreground">
                   {c.startDate} → {c.endDate}
                 </span>
                 <span className="ml-auto flex gap-1">
-                  <button type="button" className="rounded border border-border px-2 py-1 text-xs" onClick={() => setForm(c)}>
+                  <button
+                    type="button"
+                    className="rounded border border-border px-2 py-1 text-xs"
+                    onClick={() => setForm(c)}
+                  >
                     Edit
                   </button>
                   <button
                     type="button"
                     className="rounded border border-red-300 px-2 py-1 text-xs text-red-600"
                     onClick={() => {
-                      if (window.confirm(`Delete campaign "${c.name}"? Posts keep existing but lose the campaign link.`)) {
+                      if (
+                        window.confirm(
+                          `Delete campaign "${c.name}"? Posts keep existing but lose the campaign link.`
+                        )
+                      ) {
                         void store.remove('campaigns', c.id);
                       }
                     }}
@@ -80,15 +93,24 @@ function Campaigns() {
                 {typeof c.budget === 'number' ? ` · Budget: ${c.budgetCurrency} ${c.budget}` : ''}
               </p>
               {posts.length > 0 && (
-                <div className="mt-2 h-2 overflow-hidden rounded bg-muted" role="img" aria-label={`${published} of ${posts.length} campaign posts published`}>
-                  <div className="h-full bg-emerald-500" style={{ width: `${Math.round((published / posts.length) * 100)}%` }} />
+                <div
+                  className="mt-2 h-2 overflow-hidden rounded bg-muted"
+                  role="img"
+                  aria-label={`${published} of ${posts.length} campaign posts published`}
+                >
+                  <div
+                    className="h-full bg-emerald-500"
+                    style={{ width: `${Math.round((published / posts.length) * 100)}%` }}
+                  />
                 </div>
               )}
             </li>
           );
         })}
         {store.data.campaigns.length === 0 && (
-          <li className="text-sm text-muted-foreground">No campaigns yet — create your first below.</li>
+          <li className="text-sm text-muted-foreground">
+            No campaigns yet — create your first below.
+          </li>
         )}
       </ul>
 
@@ -99,57 +121,121 @@ function Campaigns() {
           void save();
         }}
       >
-        <h3 className="font-semibold sm:col-span-2">{editing ? `Edit campaign` : 'New campaign'}</h3>
+        <h3 className="font-semibold sm:col-span-2">
+          {editing ? `Edit campaign` : 'New campaign'}
+        </h3>
         <label className={labelCls}>
           <span className={spanCls}>Name *</span>
-          <input required value={form.name ?? ''} onChange={(e) => setForm({ ...form, name: e.target.value })} className={inputCls} />
+          <input
+            required
+            value={form.name ?? ''}
+            onChange={(e) => setForm({ ...form, name: e.target.value })}
+            className={inputCls}
+          />
         </label>
         <label className={labelCls}>
           <span className={spanCls}>Goal</span>
-          <input value={form.goal ?? ''} onChange={(e) => setForm({ ...form, goal: e.target.value })} className={inputCls} placeholder="e.g. 500 new followers" />
+          <input
+            value={form.goal ?? ''}
+            onChange={(e) => setForm({ ...form, goal: e.target.value })}
+            className={inputCls}
+            placeholder="e.g. 500 new followers"
+          />
         </label>
         <label className={labelCls}>
           <span className={spanCls}>Start date *</span>
-          <input required type="date" value={form.startDate ?? ''} onChange={(e) => setForm({ ...form, startDate: e.target.value })} className={inputCls} />
+          <input
+            required
+            type="date"
+            value={form.startDate ?? ''}
+            onChange={(e) => setForm({ ...form, startDate: e.target.value })}
+            className={inputCls}
+          />
         </label>
         <label className={labelCls}>
           <span className={spanCls}>End date *</span>
-          <input required type="date" value={form.endDate ?? ''} onChange={(e) => setForm({ ...form, endDate: e.target.value })} className={inputCls} />
+          <input
+            required
+            type="date"
+            value={form.endDate ?? ''}
+            onChange={(e) => setForm({ ...form, endDate: e.target.value })}
+            className={inputCls}
+          />
         </label>
         <label className={labelCls}>
           <span className={spanCls}>Status</span>
-          <select value={form.status ?? 'planned'} onChange={(e) => setForm({ ...form, status: e.target.value as Campaign['status'] })} className={inputCls}>
+          <select
+            value={form.status ?? 'planned'}
+            onChange={(e) => setForm({ ...form, status: e.target.value as Campaign['status'] })}
+            className={inputCls}
+          >
             {['planned', 'active', 'paused', 'completed'].map((s) => (
-              <option key={s} value={s}>{s}</option>
+              <option key={s} value={s}>
+                {s}
+              </option>
             ))}
           </select>
         </label>
         <label className={labelCls}>
           <span className={spanCls}>Color</span>
-          <input type="color" value={form.color ?? '#0ea5e9'} onChange={(e) => setForm({ ...form, color: e.target.value })} className="h-10 w-full rounded-md border border-input bg-background" />
+          <input
+            type="color"
+            value={form.color ?? '#0ea5e9'}
+            onChange={(e) => setForm({ ...form, color: e.target.value })}
+            className="h-10 w-full rounded-md border border-input bg-background"
+          />
         </label>
         <label className={labelCls}>
           <span className={spanCls}>Budget (optional)</span>
-          <input type="number" min={0} value={form.budget ?? ''} onChange={(e) => setForm({ ...form, budget: e.target.value ? Number(e.target.value) : undefined })} className={inputCls} />
+          <input
+            type="number"
+            min={0}
+            value={form.budget ?? ''}
+            onChange={(e) =>
+              setForm({ ...form, budget: e.target.value ? Number(e.target.value) : undefined })
+            }
+            className={inputCls}
+          />
         </label>
         <label className={labelCls}>
           <span className={spanCls}>Currency</span>
-          <input value={form.budgetCurrency ?? 'USD'} onChange={(e) => setForm({ ...form, budgetCurrency: e.target.value })} className={inputCls} />
+          <input
+            value={form.budgetCurrency ?? 'USD'}
+            onChange={(e) => setForm({ ...form, budgetCurrency: e.target.value })}
+            className={inputCls}
+          />
         </label>
         <label className={`${labelCls} sm:col-span-2`}>
           <span className={spanCls}>Description</span>
-          <textarea value={form.description ?? ''} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={2} className={inputCls} />
+          <textarea
+            value={form.description ?? ''}
+            onChange={(e) => setForm({ ...form, description: e.target.value })}
+            rows={2}
+            className={inputCls}
+          />
         </label>
         <label className={`${labelCls} sm:col-span-2`}>
           <span className={spanCls}>Target audience notes</span>
-          <textarea value={form.audienceNotes ?? ''} onChange={(e) => setForm({ ...form, audienceNotes: e.target.value })} rows={2} className={inputCls} />
+          <textarea
+            value={form.audienceNotes ?? ''}
+            onChange={(e) => setForm({ ...form, audienceNotes: e.target.value })}
+            rows={2}
+            className={inputCls}
+          />
         </label>
         <div className="flex gap-2 sm:col-span-2">
-          <button type="submit" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
+          <button
+            type="submit"
+            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          >
             {editing ? 'Save campaign' : 'Create campaign'}
           </button>
           {editing && (
-            <button type="button" className="rounded-md border border-border px-4 py-2 text-sm" onClick={() => setForm({ status: 'planned', color: '#0ea5e9' })}>
+            <button
+              type="button"
+              className="rounded-md border border-border px-4 py-2 text-sm"
+              onClick={() => setForm({ status: 'planned', color: '#0ea5e9' })}
+            >
               Cancel edit
             </button>
           )}
@@ -177,8 +263,15 @@ function Pillars() {
           const count = scheduled.filter((post) => post.pillarId === p.id).length;
           const actual = scheduled.length ? Math.round((count / scheduled.length) * 100) : 0;
           return (
-            <li key={p.id} className="flex flex-wrap items-center gap-3 rounded-lg border border-border p-3">
-              <span aria-hidden className="h-3 w-3 rounded-full" style={{ backgroundColor: p.color }} />
+            <li
+              key={p.id}
+              className="flex flex-wrap items-center gap-3 rounded-lg border border-border p-3"
+            >
+              <span
+                aria-hidden
+                className="h-3 w-3 rounded-full"
+                style={{ backgroundColor: p.color }}
+              />
               <span className="font-medium">{p.name}</span>
               <span className="text-sm text-muted-foreground">
                 Target {p.targetPercent}% · Actual {actual}% ({count} posts)
@@ -197,7 +290,9 @@ function Pillars() {
                   max={100}
                   value={p.targetPercent}
                   aria-label={`Target percent for ${p.name}`}
-                  onChange={(e) => void store.put('pillars', { ...p, targetPercent: Number(e.target.value) || 0 })}
+                  onChange={(e) =>
+                    void store.put('pillars', { ...p, targetPercent: Number(e.target.value) || 0 })
+                  }
                   className="w-16 rounded-md border border-input bg-background px-2 py-1 text-sm"
                 />
                 <button
@@ -213,8 +308,8 @@ function Pillars() {
         })}
         {store.data.pillars.length === 0 && (
           <li className="text-sm text-muted-foreground">
-            No pillars yet. Common starting set: Educational, Promotional, Entertainment,
-            Community, Behind the Scenes, Testimonials.
+            No pillars yet. Common starting set: Educational, Promotional, Entertainment, Community,
+            Behind the Scenes, Testimonials.
           </li>
         )}
       </ul>
@@ -236,13 +331,28 @@ function Pillars() {
       >
         <label className={labelCls}>
           <span className={spanCls}>New pillar</span>
-          <input value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder="e.g. Educational" />
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className={inputCls}
+            placeholder="e.g. Educational"
+          />
         </label>
         <label className={labelCls}>
           <span className={spanCls}>Target %</span>
-          <input type="number" min={0} max={100} value={target} onChange={(e) => setTarget(Number(e.target.value) || 0)} className="w-20 rounded-md border border-input bg-background px-2 py-2" />
+          <input
+            type="number"
+            min={0}
+            max={100}
+            value={target}
+            onChange={(e) => setTarget(Number(e.target.value) || 0)}
+            className="w-20 rounded-md border border-input bg-background px-2 py-2"
+          />
         </label>
-        <button type="submit" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
+        <button
+          type="submit"
+          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+        >
           Add pillar
         </button>
       </form>
@@ -260,11 +370,20 @@ function BrandKit() {
     <div className="grid gap-3 sm:grid-cols-2">
       <label className={labelCls}>
         <span className={spanCls}>Brand name</span>
-        <input value={brand.brandName} onChange={(e) => set({ brandName: e.target.value })} className={inputCls} />
+        <input
+          value={brand.brandName}
+          onChange={(e) => set({ brandName: e.target.value })}
+          className={inputCls}
+        />
       </label>
       <label className={labelCls}>
         <span className={spanCls}>Website</span>
-        <input value={brand.website} onChange={(e) => set({ website: e.target.value })} className={inputCls} placeholder="https://…" />
+        <input
+          value={brand.website}
+          onChange={(e) => set({ website: e.target.value })}
+          className={inputCls}
+          placeholder="https://…"
+        />
       </label>
       <label className={labelCls}>
         <span className={spanCls}>Logo (stored locally)</span>
@@ -286,9 +405,19 @@ function BrandKit() {
         />
         {brand.logoDataUrl && (
           <span className="mt-2 flex items-center gap-2">
-            {/* eslint-disable-next-line @next/next/no-img-element -- local data URL */}
-            <img src={brand.logoDataUrl} alt="Brand logo" className="h-10 w-10 rounded object-contain" />
-            <button type="button" className="text-xs underline" onClick={() => set({ logoDataUrl: undefined })}>
+            {}
+            <Image
+              src={brand.logoDataUrl}
+              alt="Brand logo"
+              className="h-10 w-10 rounded object-contain"
+              width={500}
+              height={500}
+            />
+            <button
+              type="button"
+              className="text-xs underline"
+              onClick={() => set({ logoDataUrl: undefined })}
+            >
               Remove logo
             </button>
           </span>
@@ -296,32 +425,63 @@ function BrandKit() {
       </label>
       <label className={labelCls}>
         <span className={spanCls}>Typography preference</span>
-        <input value={brand.fontPreference} onChange={(e) => set({ fontPreference: e.target.value })} className={inputCls} placeholder="e.g. Clean sans-serif, bold headlines" />
+        <input
+          value={brand.fontPreference}
+          onChange={(e) => set({ fontPreference: e.target.value })}
+          className={inputCls}
+          placeholder="e.g. Clean sans-serif, bold headlines"
+        />
       </label>
       {(['primaryColor', 'secondaryColor', 'accentColor'] as const).map((key) => (
         <label key={key} className={labelCls}>
           <span className={spanCls}>{key.replace('Color', ' color')}</span>
-          <input type="color" value={brand[key]} onChange={(e) => set({ [key]: e.target.value })} className="h-10 w-full rounded-md border border-input bg-background" />
+          <input
+            type="color"
+            value={brand[key]}
+            onChange={(e) => set({ [key]: e.target.value })}
+            className="h-10 w-full rounded-md border border-input bg-background"
+          />
         </label>
       ))}
       <label className={labelCls}>
         <span className={spanCls}>Brand tone</span>
-        <input value={brand.tone} onChange={(e) => set({ tone: e.target.value })} className={inputCls} placeholder="e.g. Friendly, expert, never salesy" />
+        <input
+          value={brand.tone}
+          onChange={(e) => set({ tone: e.target.value })}
+          className={inputCls}
+          placeholder="e.g. Friendly, expert, never salesy"
+        />
       </label>
       <label className={`${labelCls} sm:col-span-2`}>
         <span className={spanCls}>Brand description</span>
-        <textarea value={brand.description} onChange={(e) => set({ description: e.target.value })} rows={2} className={inputCls} />
+        <textarea
+          value={brand.description}
+          onChange={(e) => set({ description: e.target.value })}
+          rows={2}
+          className={inputCls}
+        />
       </label>
       <label className={`${labelCls} sm:col-span-2`}>
         <span className={spanCls}>Content guidelines</span>
-        <textarea value={brand.guidelines} onChange={(e) => set({ guidelines: e.target.value })} rows={3} className={inputCls} placeholder="Rules every post should follow…" />
+        <textarea
+          value={brand.guidelines}
+          onChange={(e) => set({ guidelines: e.target.value })}
+          rows={3}
+          className={inputCls}
+          placeholder="Rules every post should follow…"
+        />
       </label>
       <label className={`${labelCls} sm:col-span-2`}>
         <span className={spanCls}>Preferred hashtags (comma separated)</span>
         <input
           value={brand.hashtagPreferences.join(', ')}
           onChange={(e) =>
-            set({ hashtagPreferences: e.target.value.split(',').map((s) => s.trim()).filter(Boolean) })
+            set({
+              hashtagPreferences: e.target.value
+                .split(',')
+                .map((s) => s.trim())
+                .filter(Boolean),
+            })
           }
           className={inputCls}
         />

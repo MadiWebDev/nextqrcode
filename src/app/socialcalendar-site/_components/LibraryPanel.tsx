@@ -6,12 +6,7 @@ import { BUILTIN_TEMPLATES, applyTemplate, extractPlaceholders } from '../_data/
 import { getKv, setKv } from '../_lib/kv';
 import { getPlatform } from '../_lib/platforms';
 import { useStore } from '../_lib/store';
-import {
-  buildUtmUrl,
-  findDuplicateTags,
-  parseHashtagInput,
-  slugifyCampaign,
-} from '../_lib/utm';
+import { buildUtmUrl, findDuplicateTags, parseHashtagInput, slugifyCampaign } from '../_lib/utm';
 import {
   nowIso,
   uid,
@@ -49,7 +44,7 @@ function Templates({ openEditor }: { openEditor: (seed: EditorSeed) => void }) {
       })),
       ...store.data.templates,
     ],
-    [store.data.templates],
+    [store.data.templates]
   );
   const active = all.find((t) => t.id === activeId) ?? null;
 
@@ -96,7 +91,11 @@ function Templates({ openEditor }: { openEditor: (seed: EditorSeed) => void }) {
             </p>
             <p className="mt-1 line-clamp-3 text-sm text-muted-foreground">{t.caption}</p>
             <div className="mt-2 flex flex-wrap gap-1">
-              <button type="button" className="rounded bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground" onClick={() => setActiveId(t.id)}>
+              <button
+                type="button"
+                className="rounded bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground"
+                onClick={() => setActiveId(t.id)}
+              >
                 Use template
               </button>
               {t.workspaceId === null && (
@@ -117,10 +116,18 @@ function Templates({ openEditor }: { openEditor: (seed: EditorSeed) => void }) {
               )}
               {t.workspaceId !== null && (
                 <>
-                  <button type="button" className="rounded border border-border px-2.5 py-1 text-xs" onClick={() => setForm(t)}>
+                  <button
+                    type="button"
+                    className="rounded border border-border px-2.5 py-1 text-xs"
+                    onClick={() => setForm(t)}
+                  >
                     Edit
                   </button>
-                  <button type="button" className="rounded border border-red-300 px-2.5 py-1 text-xs text-red-600" onClick={() => void store.remove('templates', t.id)}>
+                  <button
+                    type="button"
+                    className="rounded border border-red-300 px-2.5 py-1 text-xs text-red-600"
+                    onClick={() => void store.remove('templates', t.id)}
+                  >
                     Delete
                   </button>
                 </>
@@ -150,10 +157,18 @@ function Templates({ openEditor }: { openEditor: (seed: EditorSeed) => void }) {
             <p className="mt-1 text-sm text-muted-foreground">This template has no placeholders.</p>
           )}
           <div className="mt-3 flex gap-2">
-            <button type="button" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" onClick={() => void applyAndOpen(active)}>
+            <button
+              type="button"
+              className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+              onClick={() => void applyAndOpen(active)}
+            >
               Create draft post from template
             </button>
-            <button type="button" className="rounded-md border border-border px-4 py-2 text-sm" onClick={() => setActiveId(null)}>
+            <button
+              type="button"
+              className="rounded-md border border-border px-4 py-2 text-sm"
+              onClick={() => setActiveId(null)}
+            >
               Cancel
             </button>
           </div>
@@ -179,21 +194,39 @@ function Templates({ openEditor }: { openEditor: (seed: EditorSeed) => void }) {
           setForm({ contentType: 'image' });
         }}
       >
-        <h3 className="font-semibold sm:col-span-2">{form.id ? 'Edit custom template' : 'New custom template'}</h3>
+        <h3 className="font-semibold sm:col-span-2">
+          {form.id ? 'Edit custom template' : 'New custom template'}
+        </h3>
         <label className={labelCls}>
           <span className={spanCls}>Name</span>
-          <input value={form.name ?? ''} onChange={(e) => setForm({ ...form, name: e.target.value })} className={inputCls} />
+          <input
+            value={form.name ?? ''}
+            onChange={(e) => setForm({ ...form, name: e.target.value })}
+            className={inputCls}
+          />
         </label>
         <label className={labelCls}>
           <span className={spanCls}>Category</span>
-          <input value={form.category ?? ''} onChange={(e) => setForm({ ...form, category: e.target.value })} className={inputCls} />
+          <input
+            value={form.category ?? ''}
+            onChange={(e) => setForm({ ...form, category: e.target.value })}
+            className={inputCls}
+          />
         </label>
         <label className={`${labelCls} sm:col-span-2`}>
           <span className={spanCls}>Caption (use {'{{placeholders}}'} for fill-ins)</span>
-          <textarea value={form.caption ?? ''} onChange={(e) => setForm({ ...form, caption: e.target.value })} rows={4} className={inputCls} />
+          <textarea
+            value={form.caption ?? ''}
+            onChange={(e) => setForm({ ...form, caption: e.target.value })}
+            rows={4}
+            className={inputCls}
+          />
         </label>
         <div className="sm:col-span-2">
-          <button type="submit" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
+          <button
+            type="submit"
+            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          >
             {form.id ? 'Save template' : 'Create template'}
           </button>
         </div>
@@ -209,14 +242,21 @@ function Ideas({ openEditor }: { openEditor: (seed: EditorSeed) => void }) {
   const [custom, setCustom] = useState({ title: '', description: '' });
   const library = LIBRARY_IDEAS.filter((i) => i.industry === industry);
 
-  const planIdea = (idea: Pick<Idea, 'title' | 'description' | 'platformId' | 'hashtags' | 'hook' | 'cta'>) => {
+  const planIdea = (
+    idea: Pick<Idea, 'title' | 'description' | 'platformId' | 'hashtags' | 'hook' | 'cta'>
+  ) => {
     openEditor({
       post: {
         id: uid(),
         workspaceId: ws.id,
         calendarId: store.data.calendars[0]?.id ?? '',
         title: idea.title,
-        caption: [idea.hook, idea.description, idea.cta, idea.hashtags?.map((h) => `#${h}`).join(' ')]
+        caption: [
+          idea.hook,
+          idea.description,
+          idea.cta,
+          idea.hashtags?.map((h) => `#${h}`).join(' '),
+        ]
           .filter(Boolean)
           .join('\n\n'),
         description: idea.description,
@@ -243,9 +283,15 @@ function Ideas({ openEditor }: { openEditor: (seed: EditorSeed) => void }) {
       <div>
         <label className={labelCls}>
           <span className={spanCls}>Idea library — industry</span>
-          <select value={industry} onChange={(e) => setIndustry(e.target.value)} className="rounded-md border border-input bg-background px-2 py-2">
+          <select
+            value={industry}
+            onChange={(e) => setIndustry(e.target.value)}
+            className="rounded-md border border-input bg-background px-2 py-2"
+          >
             {INDUSTRIES.map((i) => (
-              <option key={i} value={i}>{i}</option>
+              <option key={i} value={i}>
+                {i}
+              </option>
             ))}
           </select>
         </label>
@@ -254,7 +300,8 @@ function Ideas({ openEditor }: { openEditor: (seed: EditorSeed) => void }) {
             <article key={idea.id} className="rounded-lg border border-border p-3">
               <p className="font-medium">{idea.title}</p>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                {getPlatform(idea.platformId)?.name ?? idea.platformId} · {idea.pillar} · {idea.format} · {idea.difficulty}
+                {getPlatform(idea.platformId)?.name ?? idea.platformId} · {idea.pillar} ·{' '}
+                {idea.format} · {idea.difficulty}
               </p>
               <p className="mt-1 text-sm text-muted-foreground">{idea.description}</p>
               <p className="mt-1 text-sm">
@@ -283,7 +330,11 @@ function Ideas({ openEditor }: { openEditor: (seed: EditorSeed) => void }) {
                 >
                   Save to idea bank
                 </button>
-                <button type="button" className="rounded bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground" onClick={() => planIdea(idea)}>
+                <button
+                  type="button"
+                  className="rounded bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground"
+                  onClick={() => planIdea(idea)}
+                >
                   Plan it
                 </button>
               </div>
@@ -298,16 +349,26 @@ function Ideas({ openEditor }: { openEditor: (seed: EditorSeed) => void }) {
           {store.data.ideas.map((idea) => (
             <li key={idea.id} className="flex items-center gap-2 px-3 py-2 text-sm">
               <span className="flex-1 truncate font-medium">{idea.title}</span>
-              <button type="button" className="rounded bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground" onClick={() => planIdea(idea)}>
+              <button
+                type="button"
+                className="rounded bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground"
+                onClick={() => planIdea(idea)}
+              >
                 Plan it
               </button>
-              <button type="button" className="rounded border border-red-300 px-2.5 py-1 text-xs text-red-600" onClick={() => void store.remove('ideas', idea.id)}>
+              <button
+                type="button"
+                className="rounded border border-red-300 px-2.5 py-1 text-xs text-red-600"
+                onClick={() => void store.remove('ideas', idea.id)}
+              >
                 Delete
               </button>
             </li>
           ))}
           {store.data.ideas.length === 0 && (
-            <li className="px-3 py-2 text-sm text-muted-foreground">Empty — save ideas from the library or add your own below.</li>
+            <li className="px-3 py-2 text-sm text-muted-foreground">
+              Empty — save ideas from the library or add your own below.
+            </li>
           )}
         </ul>
         <form
@@ -329,13 +390,26 @@ function Ideas({ openEditor }: { openEditor: (seed: EditorSeed) => void }) {
         >
           <label className={labelCls}>
             <span className={spanCls}>Your idea</span>
-            <input value={custom.title} onChange={(e) => setCustom({ ...custom, title: e.target.value })} className={inputCls} placeholder="Title" />
+            <input
+              value={custom.title}
+              onChange={(e) => setCustom({ ...custom, title: e.target.value })}
+              className={inputCls}
+              placeholder="Title"
+            />
           </label>
           <label className={labelCls}>
             <span className={spanCls}>Notes</span>
-            <input value={custom.description} onChange={(e) => setCustom({ ...custom, description: e.target.value })} className={inputCls} placeholder="Optional details" />
+            <input
+              value={custom.description}
+              onChange={(e) => setCustom({ ...custom, description: e.target.value })}
+              className={inputCls}
+              placeholder="Optional details"
+            />
           </label>
-          <button type="submit" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
+          <button
+            type="submit"
+            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          >
             Add idea
           </button>
         </form>
@@ -354,20 +428,24 @@ function Hashtags() {
   useEffect(() => {
     if (!store.repo) return;
     void getKv<string[]>(store.repo, ws.id, 'banned-words').then((words) =>
-      setBannedText((words ?? []).join(', ')),
+      setBannedText((words ?? []).join(', '))
     );
   }, [store.repo, ws.id]);
 
   const duplicates = useMemo(
     () => findDuplicateTags(store.data.hashtagGroups),
-    [store.data.hashtagGroups],
+    [store.data.hashtagGroups]
   );
 
   return (
     <div className="space-y-5">
       {duplicates.length > 0 && (
-        <p className="rounded bg-amber-100 px-3 py-2 text-sm text-amber-900 dark:bg-amber-900/40 dark:text-amber-100" role="status">
-          Duplicate hashtags across groups: {duplicates.map((d) => `#${d.tag} (${d.groups.join(', ')})`).join(' · ')}
+        <p
+          className="rounded bg-amber-100 px-3 py-2 text-sm text-amber-900 dark:bg-amber-900/40 dark:text-amber-100"
+          role="status"
+        >
+          Duplicate hashtags across groups:{' '}
+          {duplicates.map((d) => `#${d.tag} (${d.groups.join(', ')})`).join(' · ')}
         </p>
       )}
       <div className="grid gap-2 sm:grid-cols-2">
@@ -376,7 +454,9 @@ function Hashtags() {
             <p className="font-medium">
               {g.name} <span className="text-xs text-muted-foreground">{g.category}</span>
             </p>
-            <p className="mt-1 text-sm text-muted-foreground">{g.tags.map((t) => `#${t}`).join(' ')}</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {g.tags.map((t) => `#${t}`).join(' ')}
+            </p>
             <div className="mt-2 flex gap-1">
               <button
                 type="button"
@@ -388,7 +468,11 @@ function Hashtags() {
               >
                 {copied === g.id ? 'Copied!' : 'Copy hashtags'}
               </button>
-              <button type="button" className="rounded border border-red-300 px-2.5 py-1 text-xs text-red-600" onClick={() => void store.remove('hashtagGroups', g.id)}>
+              <button
+                type="button"
+                className="rounded border border-red-300 px-2.5 py-1 text-xs text-red-600"
+                onClick={() => void store.remove('hashtagGroups', g.id)}
+              >
                 Delete
               </button>
             </div>
@@ -413,18 +497,35 @@ function Hashtags() {
         <h3 className="font-semibold sm:col-span-2">New hashtag group</h3>
         <label className={labelCls}>
           <span className={spanCls}>Name</span>
-          <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={inputCls} />
+          <input
+            value={form.name}
+            onChange={(e) => setForm({ ...form, name: e.target.value })}
+            className={inputCls}
+          />
         </label>
         <label className={labelCls}>
           <span className={spanCls}>Category</span>
-          <input value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className={inputCls} placeholder="e.g. Food, Travel, Brand" />
+          <input
+            value={form.category}
+            onChange={(e) => setForm({ ...form, category: e.target.value })}
+            className={inputCls}
+            placeholder="e.g. Food, Travel, Brand"
+          />
         </label>
         <label className={`${labelCls} sm:col-span-2`}>
           <span className={spanCls}>Hashtags (comma or space separated)</span>
-          <textarea value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} rows={2} className={inputCls} />
+          <textarea
+            value={form.tags}
+            onChange={(e) => setForm({ ...form, tags: e.target.value })}
+            rows={2}
+            className={inputCls}
+          />
         </label>
         <div className="sm:col-span-2">
-          <button type="submit" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
+          <button
+            type="submit"
+            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          >
             Save group
           </button>
         </div>
@@ -447,7 +548,12 @@ function Hashtags() {
             className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
             onClick={async () => {
               if (!store.repo) return;
-              await setKv(store.repo, ws.id, 'banned-words', parseHashtagInput(bannedText.replace(/#/g, '')));
+              await setKv(
+                store.repo,
+                ws.id,
+                'banned-words',
+                parseHashtagInput(bannedText.replace(/#/g, ''))
+              );
             }}
           >
             Save banned words
@@ -485,7 +591,9 @@ function UtmTool() {
     void getKv<UtmPreset[]>(store.repo, ws.id, 'utm-presets').then((p) => setPresets(p ?? []));
   }, [store.repo, ws.id]);
 
-  const customRecord = Object.fromEntries(custom.filter((c) => c.key.trim()).map((c) => [c.key, c.value]));
+  const customRecord = Object.fromEntries(
+    custom.filter((c) => c.key.trim()).map((c) => [c.key, c.value])
+  );
   const result = buildUtmUrl(base, { source, medium, campaign, term, content }, customRecord);
 
   const savePresets = async (next: UtmPreset[]) => {
@@ -502,8 +610,15 @@ function UtmTool() {
         </label>
         <label className={labelCls}>
           <span className={spanCls}>Campaign (auto-slugified)</span>
-          <input value={campaign} onChange={(e) => setCampaign(e.target.value)} className={inputCls} placeholder="Spring Sale 2027" />
-          {campaign && <span className="text-xs text-muted-foreground">→ {slugifyCampaign(campaign)}</span>}
+          <input
+            value={campaign}
+            onChange={(e) => setCampaign(e.target.value)}
+            className={inputCls}
+            placeholder="Spring Sale 2027"
+          />
+          {campaign && (
+            <span className="text-xs text-muted-foreground">→ {slugifyCampaign(campaign)}</span>
+          )}
         </label>
         <label className={labelCls}>
           <span className={spanCls}>Source (utm_source)</span>
@@ -519,19 +634,49 @@ function UtmTool() {
         </label>
         <label className={labelCls}>
           <span className={spanCls}>Content (utm_content, optional)</span>
-          <input value={content} onChange={(e) => setContent(e.target.value)} className={inputCls} />
+          <input
+            value={content}
+            onChange={(e) => setContent(e.target.value)}
+            className={inputCls}
+          />
         </label>
       </div>
       <div>
         <span className="mb-1 block text-sm font-medium">Custom parameters</span>
         {custom.map((c, i) => (
           <div key={i} className="mb-1 flex gap-2">
-            <input value={c.key} onChange={(e) => setCustom(custom.map((x, j) => (j === i ? { ...x, key: e.target.value } : x)))} placeholder="key" className="w-36 rounded-md border border-input bg-background px-2 py-1.5 text-sm" aria-label="Custom parameter key" />
-            <input value={c.value} onChange={(e) => setCustom(custom.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)))} placeholder="value" className="flex-1 rounded-md border border-input bg-background px-2 py-1.5 text-sm" aria-label="Custom parameter value" />
-            <button type="button" className="rounded border border-border px-2 text-sm" onClick={() => setCustom(custom.filter((_, j) => j !== i))}>✕</button>
+            <input
+              value={c.key}
+              onChange={(e) =>
+                setCustom(custom.map((x, j) => (j === i ? { ...x, key: e.target.value } : x)))
+              }
+              placeholder="key"
+              className="w-36 rounded-md border border-input bg-background px-2 py-1.5 text-sm"
+              aria-label="Custom parameter key"
+            />
+            <input
+              value={c.value}
+              onChange={(e) =>
+                setCustom(custom.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)))
+              }
+              placeholder="value"
+              className="flex-1 rounded-md border border-input bg-background px-2 py-1.5 text-sm"
+              aria-label="Custom parameter value"
+            />
+            <button
+              type="button"
+              className="rounded border border-border px-2 text-sm"
+              onClick={() => setCustom(custom.filter((_, j) => j !== i))}
+            >
+              ✕
+            </button>
           </div>
         ))}
-        <button type="button" className="text-sm underline" onClick={() => setCustom([...custom, { key: '', value: '' }])}>
+        <button
+          type="button"
+          className="text-sm underline"
+          onClick={() => setCustom([...custom, { key: '', value: '' }])}
+        >
           + Add parameter
         </button>
       </div>
@@ -539,7 +684,9 @@ function UtmTool() {
         <h3 className="font-semibold">Tracking link</h3>
         {result.ok ? (
           <>
-            <p className="mt-1 break-all rounded bg-muted px-2 py-1.5 font-mono text-xs">{result.url}</p>
+            <p className="mt-1 break-all rounded bg-muted px-2 py-1.5 font-mono text-xs">
+              {result.url}
+            </p>
             <div className="mt-2 flex flex-wrap gap-2">
               <button
                 type="button"
@@ -562,7 +709,9 @@ function UtmTool() {
             </div>
           </>
         ) : (
-          <p className="mt-1 text-sm text-amber-700 dark:text-amber-300">{result.errors.join(' ')}</p>
+          <p className="mt-1 text-sm text-amber-700 dark:text-amber-300">
+            {result.errors.join(' ')}
+          </p>
         )}
       </div>
       <div className="rounded-lg border border-border p-4">
@@ -583,20 +732,37 @@ function UtmTool() {
               >
                 Apply
               </button>
-              <button type="button" className="rounded border border-red-300 px-2 py-1 text-xs text-red-600" onClick={() => void savePresets(presets.filter((x) => x.name !== p.name))}>
+              <button
+                type="button"
+                className="rounded border border-red-300 px-2 py-1 text-xs text-red-600"
+                onClick={() => void savePresets(presets.filter((x) => x.name !== p.name))}
+              >
                 Delete
               </button>
             </li>
           ))}
-          {presets.length === 0 && <li className="text-sm text-muted-foreground">No presets saved yet.</li>}
+          {presets.length === 0 && (
+            <li className="text-sm text-muted-foreground">No presets saved yet.</li>
+          )}
         </ul>
         <div className="mt-2 flex gap-2">
-          <input value={presetName} onChange={(e) => setPresetName(e.target.value)} placeholder="Preset name" aria-label="Preset name" className="rounded-md border border-input bg-background px-2 py-1.5 text-sm" />
+          <input
+            value={presetName}
+            onChange={(e) => setPresetName(e.target.value)}
+            placeholder="Preset name"
+            aria-label="Preset name"
+            className="rounded-md border border-input bg-background px-2 py-1.5 text-sm"
+          />
           <button
             type="button"
             disabled={!presetName.trim()}
             className="rounded-md border border-border px-3 py-1.5 text-sm disabled:opacity-40"
-            onClick={() => void savePresets([...presets, { name: presetName.trim(), base, source, medium, campaign }])}
+            onClick={() =>
+              void savePresets([
+                ...presets,
+                { name: presetName.trim(), base, source, medium, campaign },
+              ])
+            }
           >
             Save current as preset
           </button>
@@ -618,7 +784,11 @@ function Checklists() {
           <li key={t.id} className="rounded-lg border border-border p-3">
             <div className="flex items-center gap-2">
               <span className="font-medium">{t.name}</span>
-              <button type="button" className="ml-auto rounded border border-red-300 px-2 py-1 text-xs text-red-600" onClick={() => void store.remove('checklistTemplates', t.id)}>
+              <button
+                type="button"
+                className="ml-auto rounded border border-red-300 px-2 py-1 text-xs text-red-600"
+                onClick={() => void store.remove('checklistTemplates', t.id)}
+              >
                 Delete
               </button>
             </div>
@@ -631,8 +801,8 @@ function Checklists() {
         ))}
         {store.data.checklistTemplates.length === 0 && (
           <li className="text-sm text-muted-foreground">
-            No checklist templates yet. Example: “Caption proofread · Image optimized · Alt
-            text added · Hashtags checked · Link verified · Approval completed”.
+            No checklist templates yet. Example: “Caption proofread · Image optimized · Alt text
+            added · Hashtags checked · Link verified · Approval completed”.
           </li>
         )}
       </ul>
@@ -645,7 +815,10 @@ function Checklists() {
             id: uid(),
             workspaceId: ws.id,
             name: name.trim(),
-            items: itemsText.split('\n').map((s) => s.trim()).filter(Boolean),
+            items: itemsText
+              .split('\n')
+              .map((s) => s.trim())
+              .filter(Boolean),
           } satisfies ChecklistTemplate);
           setName('');
           setItemsText('');
@@ -658,10 +831,18 @@ function Checklists() {
         </label>
         <label className={labelCls}>
           <span className={spanCls}>Items (one per line)</span>
-          <textarea value={itemsText} onChange={(e) => setItemsText(e.target.value)} rows={5} className={inputCls} />
+          <textarea
+            value={itemsText}
+            onChange={(e) => setItemsText(e.target.value)}
+            rows={5}
+            className={inputCls}
+          />
         </label>
         <div>
-          <button type="submit" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
+          <button
+            type="submit"
+            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          >
             Save checklist template
           </button>
         </div>

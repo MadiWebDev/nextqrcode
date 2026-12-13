@@ -32,12 +32,11 @@
  */
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/config/site';
-import { ARTICLE_SITEMAP_META } from '@/lib/articles-sitemap-meta.generated';
+import { getAllArticleMeta } from '@/lib/articles';
 import { getAllCountries } from '@/data/countries';
 import { getAllPaymentSchemes } from '@/data/payments';
 import { getAllLabelSheets } from '@/data/labels';
 import { isIndexable } from '@/lib/seo/indexing-policy';
-import { isFutureDate } from '@/lib/article-dates';
 import { publishedSeoPages } from './resumebuilder-site/_lib/seo-pages';
 
 const BASE = siteConfig.url;
@@ -450,7 +449,7 @@ function suiteEntries(): MetadataRoute.Sitemap {
 
 async function blogEntries(): Promise<MetadataRoute.Sitemap> {
   try {
-    const articles = ARTICLE_SITEMAP_META;
+    const articles = getAllArticleMeta();
     const seen = new Set<string>();
     const out: MetadataRoute.Sitemap = [];
     for (const art of articles) {
@@ -463,8 +462,7 @@ async function blogEntries(): Promise<MetadataRoute.Sitemap> {
       // never a fabricated shared fallback date. Omit lastmod when the
       // article carries no valid stored date.
       const stored = art.updatedAt || art.publishedAt;
-      // Never emit a future lastmod (future Published dates are suppressed).
-      const parsed = stored && !isFutureDate(stored) ? new Date(stored) : undefined;
+      const parsed = stored ? new Date(stored) : undefined;
       const lastModified = parsed && !Number.isNaN(parsed.getTime()) ? parsed : undefined;
       out.push(
         entry(path, {

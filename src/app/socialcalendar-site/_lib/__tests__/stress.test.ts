@@ -27,7 +27,9 @@ function makePosts(count: number): Post[] {
       caption: `Caption for post ${i} with some realistic text about launches and lessons.`,
       description: '',
       platformCaptions: {},
-      platformIds: ['instagram', 'x', 'linkedin'][i % 3] ? [['instagram', 'x', 'linkedin'][i % 3]] : ['instagram'],
+      platformIds: ['instagram', 'x', 'linkedin'][i % 3]
+        ? [['instagram', 'x', 'linkedin'][i % 3]]
+        : ['instagram'],
       scheduledAt: `2026-11-${String(day).padStart(2, '0')}T${String(hour).padStart(2, '0')}:00:00.000Z`,
       timezone: 'Asia/Karachi',
       status: ['draft', 'scheduled', 'published', 'in-review'][i % 4] as Post['status'],

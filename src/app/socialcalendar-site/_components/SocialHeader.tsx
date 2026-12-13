@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
@@ -18,15 +19,30 @@ export function SocialHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center gap-4">
-          <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Social Media Calendar — home">
-            {/* eslint-disable-next-line @next/next/no-img-element -- SVG brand mark served from /public */}
-            <img src="/socialcalendar-logo.svg" alt="" width={40} height={40} className="h-10 w-10" />
+          <Link
+            href="/"
+            className="flex shrink-0 items-center gap-3"
+            aria-label="Social Media Calendar — home"
+          >
+            {}
+            <Image
+              src="/socialcalendar-logo.svg"
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10"
+            />
             <span className="leading-tight">
               <span className="block text-base font-bold sm:text-lg">Social Media Calendar</span>
-              <span className="block text-[11px] text-muted-foreground">Private, local-first content planning</span>
+              <span className="block text-[11px] text-muted-foreground">
+                Private, local-first content planning
+              </span>
             </span>
           </Link>
-          <nav aria-label="Social Media Calendar site" className="ml-6 hidden items-center gap-6 text-sm lg:flex">
+          <nav
+            aria-label="Social Media Calendar site"
+            className="ml-6 hidden items-center gap-6 text-sm lg:flex"
+          >
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href + link.label}

@@ -31,7 +31,7 @@ function draftPost(
   workspaceId: string,
   calendarId: string,
   timezone: string,
-  patch: Partial<Post>,
+  patch: Partial<Post>
 ): Post {
   return {
     id: uid(),
@@ -63,17 +63,17 @@ export default function IntelligencePanel({ openEditor }: { openEditor: OpenEdit
   const ws = store.activeWorkspace!;
   const wsPosts = useMemo(
     () => store.data.posts.filter((p) => p.workspaceId === ws.id),
-    [store.data.posts, ws.id],
+    [store.data.posts, ws.id]
   );
   const pillars = store.data.pillars.filter((p) => p.workspaceId === ws.id);
   const campaigns = store.data.campaigns.filter((c) => c.workspaceId === ws.id);
   const mediaAlt = useMemo(
     () => new Map(store.data.media.map((m) => [m.id, Boolean(m.altText.trim())])),
-    [store.data.media],
+    [store.data.media]
   );
   const gaps = useMemo(
     () => detectGaps(wsPosts, ws, pillars, campaigns, mediaAlt),
-    [wsPosts, ws, pillars, campaigns, mediaAlt],
+    [wsPosts, ws, pillars, campaigns, mediaAlt]
   );
   const today = todayInZone(ws.timezone);
   const balances = useMemo(
@@ -82,9 +82,9 @@ export default function IntelligencePanel({ openEditor }: { openEditor: OpenEdit
         wsPosts,
         pillars,
         new Date(`${today}T00:00:00.000Z`).toISOString(),
-        new Date(`${addDays(today, 30)}T23:59:59.999Z`).toISOString(),
+        new Date(`${addDays(today, 30)}T23:59:59.999Z`).toISOString()
       ),
-    [wsPosts, pillars, today],
+    [wsPosts, pillars, today]
   );
 
   return (
@@ -138,8 +138,14 @@ export default function IntelligencePanel({ openEditor }: { openEditor: OpenEdit
                   role="img"
                   aria-label={`${b.name}: ${b.actual}% actual against ${b.target}% target`}
                 >
-                  <div className="rounded bg-primary" style={{ width: `${Math.min(100, b.actual)}%` }} />
-                  <div className="rounded bg-muted" style={{ width: `${Math.max(0, 100 - b.actual)}%` }} />
+                  <div
+                    className="rounded bg-primary"
+                    style={{ width: `${Math.min(100, b.actual)}%` }}
+                  />
+                  <div
+                    className="rounded bg-muted"
+                    style={{ width: `${Math.max(0, 100 - b.actual)}%` }}
+                  />
                 </div>
               </div>
             ))}
@@ -198,7 +204,7 @@ function NaturalLanguageComposer() {
   const [done, setDone] = useState('');
   const parsed = useMemo(
     () => (phrase.trim() ? parseScheduleText(phrase, ws.timezone) : null),
-    [phrase, ws.timezone],
+    [phrase, ws.timezone]
   );
 
   const create = async () => {
@@ -252,7 +258,10 @@ function NaturalLanguageComposer() {
               Understood: <strong>{parsed.preview}</strong>. Nothing is saved until you confirm.
             </>
           ) : (
-            <>Couldn&rsquo;t find a date or time in that phrase yet — try “tomorrow at 9 AM” or “Friday 18:00”.</>
+            <>
+              Couldn&rsquo;t find a date or time in that phrase yet — try “tomorrow at 9 AM” or
+              “Friday 18:00”.
+            </>
           )}
         </p>
       )}
@@ -289,7 +298,7 @@ function AutoSchedule() {
       p.workspaceId === ws.id &&
       !p.scheduledAt &&
       p.status !== 'published' &&
-      p.status !== 'archived',
+      p.status !== 'archived'
   );
   const pillars = store.data.pillars.filter((p) => p.workspaceId === ws.id);
 
@@ -303,7 +312,7 @@ function AutoSchedule() {
         fromDate: addDays(todayInZone(ws.timezone), 1),
         weeks,
         maxPerDay: 2,
-      }),
+      })
     );
     setRejected(new Set());
     setApplied('');
@@ -319,7 +328,7 @@ function AutoSchedule() {
         status: 'scheduled',
         updatedAt: nowIso(),
       },
-      'Auto-schedule proposal accepted',
+      'Auto-schedule proposal accepted'
     );
     setProposals((prev) => prev?.filter((p) => p.postId !== proposal.postId) ?? null);
   };
@@ -337,9 +346,9 @@ function AutoSchedule() {
         Auto-schedule assistant
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Proposes slots for your {unscheduled.length} unscheduled post{unscheduled.length === 1 ? '' : 's'} using
-        your preferred days and time. Each proposal explains itself; you accept or reject every
-        one. Existing posts are never moved.
+        Proposes slots for your {unscheduled.length} unscheduled post
+        {unscheduled.length === 1 ? '' : 's'} using your preferred days and time. Each proposal
+        explains itself; you accept or reject every one. Existing posts are never moved.
       </p>
       <div className="mt-3 flex flex-wrap items-end gap-4">
         <label className="text-sm font-medium">
@@ -366,7 +375,12 @@ function AutoSchedule() {
         </label>
         <label className="text-sm font-medium">
           Time
-          <input type="time" className={`${inputCls} mt-1 w-32`} value={time} onChange={(e) => setTime(e.target.value)} />
+          <input
+            type="time"
+            className={`${inputCls} mt-1 w-32`}
+            value={time}
+            onChange={(e) => setTime(e.target.value)}
+          />
         </label>
         <fieldset>
           <legend className="text-sm font-medium">Preferred days</legend>
@@ -406,10 +420,14 @@ function AutoSchedule() {
               const post = store.data.posts.find((x) => x.id === p.postId);
               const isRejected = rejected.has(p.postId);
               return (
-                <li key={p.postId} className={`rounded-lg border border-border p-3 ${isRejected ? 'opacity-50' : ''}`}>
+                <li
+                  key={p.postId}
+                  className={`rounded-lg border border-border p-3 ${isRejected ? 'opacity-50' : ''}`}
+                >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-sm font-medium">
-                      {post?.title || 'Untitled'} → {WEEKDAY_FULL[weekdayOf(p.date)]}, {p.date} at {p.time}
+                      {post?.title || 'Untitled'} → {WEEKDAY_FULL[weekdayOf(p.date)]}, {p.date} at{' '}
+                      {p.time}
                     </p>
                     <div className="flex gap-2">
                       <button
@@ -472,7 +490,11 @@ function RepurposePlanner({ openEditor }: { openEditor: OpenEditor }) {
       </p>
       <label className="mt-3 block max-w-md text-sm font-medium">
         Source post
-        <select className={`${inputCls} mt-1`} value={sourceId} onChange={(e) => setSourceId(e.target.value)}>
+        <select
+          className={`${inputCls} mt-1`}
+          value={sourceId}
+          onChange={(e) => setSourceId(e.target.value)}
+        >
           <option value="">Choose a post…</option>
           {posts.map((p) => (
             <option key={p.id} value={p.id}>
@@ -489,7 +511,8 @@ function RepurposePlanner({ openEditor }: { openEditor: OpenEditor }) {
               className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3"
             >
               <p className="text-sm">
-                <span className="font-medium">{getPlatform(t.platformId)?.name}</span> · {t.contentType} — {t.note}
+                <span className="font-medium">{getPlatform(t.platformId)?.name}</span> ·{' '}
+                {t.contentType} — {t.note}
               </p>
               <button
                 type="button"
@@ -532,10 +555,14 @@ function EvergreenQueue({ openEditor }: { openEditor: OpenEditor }) {
     await store.savePost(
       {
         ...post,
-        evergreen: { ...post.evergreen, reuseCount: post.evergreen.reuseCount + 1, lastUsedAt: nowIso() },
+        evergreen: {
+          ...post.evergreen,
+          reuseCount: post.evergreen.reuseCount + 1,
+          lastUsedAt: nowIso(),
+        },
         updatedAt: nowIso(),
       },
-      'Evergreen reuse counted',
+      'Evergreen reuse counted'
     );
     openEditor({
       post: draftPost(ws.id, store.data.calendars[0]?.id ?? '', ws.timezone, {
@@ -570,8 +597,9 @@ function EvergreenQueue({ openEditor }: { openEditor: OpenEditor }) {
             className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3"
           >
             <p className="text-sm">
-              <span className="font-medium">{post.title || 'Untitled'}</span> — published {daysSince} days ago,
-              reused {post.evergreen?.reuseCount ?? 0} of {post.evergreen?.maxReuse ?? 0} times.
+              <span className="font-medium">{post.title || 'Untitled'}</span> — published{' '}
+              {daysSince} days ago, reused {post.evergreen?.reuseCount ?? 0} of{' '}
+              {post.evergreen?.maxReuse ?? 0} times.
             </p>
             <button
               type="button"
@@ -622,7 +650,9 @@ function SeriesManager() {
         const mm = m + i;
         const yy = y + Math.floor((mm - 1) / 12);
         const mo = ((mm - 1) % 12) + 1;
-        dates.push(`${yy}-${String(mo).padStart(2, '0')}-${String(Math.min(d, 28)).padStart(2, '0')}`);
+        dates.push(
+          `${yy}-${String(mo).padStart(2, '0')}-${String(Math.min(d, 28)).padStart(2, '0')}`
+        );
       }
     } else {
       const step = s.frequency === 'weekly' ? 7 : 14;
@@ -637,7 +667,7 @@ function SeriesManager() {
     let seq =
       Math.max(
         0,
-        ...store.data.posts.filter((p) => p.seriesId === s.id).map((p) => p.seriesSeq ?? 0),
+        ...store.data.posts.filter((p) => p.seriesId === s.id).map((p) => p.seriesSeq ?? 0)
       ) + 1;
     for (const date of dates) {
       await store.savePost(
@@ -649,11 +679,13 @@ function SeriesManager() {
           scheduledAt: wallTimeToUtc(ws.timezone, date, genTime).toISOString(),
           status: 'scheduled',
         }),
-        `Series "${s.name}" installment generated`,
+        `Series "${s.name}" installment generated`
       );
       seq += 1;
     }
-    setMessage(`Created 4 scheduled drafts for "${s.name}". Open each on the calendar to add its content.`);
+    setMessage(
+      `Created 4 scheduled drafts for "${s.name}". Open each on the calendar to add its content.`
+    );
   };
 
   return (
@@ -664,11 +696,20 @@ function SeriesManager() {
       <div className="mt-3 flex flex-wrap items-end gap-3">
         <label className="text-sm font-medium">
           Series name
-          <input className={`${inputCls} mt-1`} value={name} onChange={(e) => setName(e.target.value)} placeholder="Monday Motivation" />
+          <input
+            className={`${inputCls} mt-1`}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Monday Motivation"
+          />
         </label>
         <label className="text-sm font-medium">
           Frequency
-          <select className={`${inputCls} mt-1`} value={frequency} onChange={(e) => setFrequency(e.target.value as Series['frequency'])}>
+          <select
+            className={`${inputCls} mt-1`}
+            value={frequency}
+            onChange={(e) => setFrequency(e.target.value as Series['frequency'])}
+          >
             <option value="weekly">Weekly</option>
             <option value="biweekly">Every 2 weeks</option>
             <option value="monthly">Monthly</option>
@@ -677,7 +718,11 @@ function SeriesManager() {
         {frequency !== 'monthly' && (
           <label className="text-sm font-medium">
             Weekday
-            <select className={`${inputCls} mt-1`} value={weekday} onChange={(e) => setWeekday(Number(e.target.value))}>
+            <select
+              className={`${inputCls} mt-1`}
+              value={weekday}
+              onChange={(e) => setWeekday(Number(e.target.value))}
+            >
               {WEEKDAY_FULL.map((label, i) => (
                 <option key={label} value={i}>
                   {label}
@@ -688,7 +733,11 @@ function SeriesManager() {
         )}
         <label className="text-sm font-medium">
           Platform (optional)
-          <select className={`${inputCls} mt-1`} value={platformId} onChange={(e) => setPlatformId(e.target.value)}>
+          <select
+            className={`${inputCls} mt-1`}
+            value={platformId}
+            onChange={(e) => setPlatformId(e.target.value)}
+          >
             <option value="">All workspace platforms</option>
             {ws.platformIds.map((pid) => (
               <option key={pid} value={pid}>
@@ -697,14 +746,21 @@ function SeriesManager() {
             ))}
           </select>
         </label>
-        <button type="button" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" onClick={() => void create()}>
+        <button
+          type="button"
+          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          onClick={() => void create()}
+        >
           Add series
         </button>
       </div>
       {series.length > 0 && (
         <ul className="mt-4 space-y-2">
           {series.map((s) => (
-            <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3">
+            <li
+              key={s.id}
+              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3"
+            >
               <p className="text-sm">
                 <span className="font-medium">{s.name}</span> · {s.frequency}
                 {s.weekday !== undefined ? ` on ${WEEKDAY_FULL[s.weekday]}` : ''} ·{' '}
@@ -713,9 +769,18 @@ function SeriesManager() {
               <div className="flex items-center gap-2">
                 <label className="text-xs text-muted-foreground">
                   at{' '}
-                  <input type="time" className="rounded-md border border-input bg-background px-2 py-1 text-xs" value={genTime} onChange={(e) => setGenTime(e.target.value)} />
+                  <input
+                    type="time"
+                    className="rounded-md border border-input bg-background px-2 py-1 text-xs"
+                    value={genTime}
+                    onChange={(e) => setGenTime(e.target.value)}
+                  />
                 </label>
-                <button type="button" className="rounded-md border border-input px-3 py-1.5 text-sm font-medium hover:bg-accent" onClick={() => void generate(s)}>
+                <button
+                  type="button"
+                  className="rounded-md border border-input px-3 py-1.5 text-sm font-medium hover:bg-accent"
+                  onClick={() => void generate(s)}
+                >
                   Generate next 4
                 </button>
                 <button
@@ -746,9 +811,9 @@ function BestTimes() {
     () =>
       computeBestTimes(
         store.data.posts.filter((p) => p.workspaceId === ws.id),
-        store.data.performance.filter((e) => e.workspaceId === ws.id),
+        store.data.performance.filter((e) => e.workspaceId === ws.id)
       ),
-    [store.data.posts, store.data.performance, ws.id],
+    [store.data.posts, store.data.performance, ws.id]
   );
   const mySlots = store.data.bestTimeSlots.filter((s) => s.workspaceId === ws.id);
   const [slotPlatform, setSlotPlatform] = useState(ws.platformIds[0] ?? 'instagram');
@@ -783,14 +848,17 @@ function BestTimes() {
               <p className="text-sm font-semibold">{getPlatform(pid)?.name}</p>
               {mine ? (
                 <p className="mt-1 text-sm">
-                  From <strong>your data</strong>: {WEEKDAYS[mine.weekday]} at {String(mine.hour).padStart(2, '0')}:00
-                  (avg engagement {mine.avgEngagement}, {mine.samples} posts)
+                  From <strong>your data</strong>: {WEEKDAYS[mine.weekday]} at{' '}
+                  {String(mine.hour).padStart(2, '0')}:00 (avg engagement {mine.avgEngagement},{' '}
+                  {mine.samples} posts)
                 </p>
               ) : (
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Log performance for at least 2 posts in the same slot to unlock your personal
-                  best time. Guidance for today:{' '}
-                  {guide ? guide.hours.map((h) => `${String(h).padStart(2, '0')}:00`).join(', ') : '—'}
+                  Log performance for at least 2 posts in the same slot to unlock your personal best
+                  time. Guidance for today:{' '}
+                  {guide
+                    ? guide.hours.map((h) => `${String(h).padStart(2, '0')}:00`).join(', ')
+                    : '—'}
                 </p>
               )}
               {manual.length > 0 && (
@@ -819,7 +887,11 @@ function BestTimes() {
       <div className="mt-4 flex flex-wrap items-end gap-3">
         <label className="text-sm font-medium">
           Platform
-          <select className={`${inputCls} mt-1`} value={slotPlatform} onChange={(e) => setSlotPlatform(e.target.value)}>
+          <select
+            className={`${inputCls} mt-1`}
+            value={slotPlatform}
+            onChange={(e) => setSlotPlatform(e.target.value)}
+          >
             {ws.platformIds.map((pid) => (
               <option key={pid} value={pid}>
                 {getPlatform(pid)?.name ?? pid}
@@ -829,7 +901,11 @@ function BestTimes() {
         </label>
         <label className="text-sm font-medium">
           Weekday
-          <select className={`${inputCls} mt-1`} value={slotWeekday} onChange={(e) => setSlotWeekday(Number(e.target.value))}>
+          <select
+            className={`${inputCls} mt-1`}
+            value={slotWeekday}
+            onChange={(e) => setSlotWeekday(Number(e.target.value))}
+          >
             {WEEKDAY_FULL.map((label, i) => (
               <option key={label} value={i}>
                 {label}
@@ -839,9 +915,20 @@ function BestTimes() {
         </label>
         <label className="text-sm font-medium">
           Hour
-          <input type="number" min={0} max={23} className={`${inputCls} mt-1 w-20`} value={slotHour} onChange={(e) => setSlotHour(Number(e.target.value))} />
+          <input
+            type="number"
+            min={0}
+            max={23}
+            className={`${inputCls} mt-1 w-20`}
+            value={slotHour}
+            onChange={(e) => setSlotHour(Number(e.target.value))}
+          />
         </label>
-        <button type="button" className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent" onClick={() => void addSlot()}>
+        <button
+          type="button"
+          className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
+          onClick={() => void addSlot()}
+        >
           Add my slot
         </button>
       </div>

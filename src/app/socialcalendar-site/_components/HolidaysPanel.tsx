@@ -17,11 +17,7 @@ import type { EditorSeed } from './calendar/PostEditor';
 const inputCls =
   'w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground';
 
-export default function HolidaysPanel({
-  openEditor,
-}: {
-  openEditor: (seed: EditorSeed) => void;
-}) {
+export default function HolidaysPanel({ openEditor }: { openEditor: (seed: EditorSeed) => void }) {
   const store = useStore();
   const ws = store.activeWorkspace!;
   const [country, setCountry] = useState('PK');
@@ -29,7 +25,7 @@ export default function HolidaysPanel({
   const today = todayInZone(ws.timezone);
   const upcoming = useMemo(
     () => holidaysInRange(today, addDays(today, 120), [country, INTL_CODE]).slice(0, 30),
-    [today, country],
+    [today, country]
   );
   const anyLunar = upcoming.some((h) => h.lunar);
 
@@ -64,9 +60,11 @@ export default function HolidaysPanel({
     await store.savePost(mk(`${h.name} — on the day`, h.date, ''), 'Holiday plan (day-of)');
     await store.savePost(
       mk(`${h.name} — follow-up`, followUp, 'Share highlights and thank your audience.'),
-      'Holiday plan (follow-up)',
+      'Holiday plan (follow-up)'
     );
-    setMessage(`Planned 3 posts around ${h.name}: teaser ${teaser}, day-of ${h.date}, follow-up ${followUp}. Find them on the calendar to add media and captions.`);
+    setMessage(
+      `Planned 3 posts around ${h.name}: teaser ${teaser}, day-of ${h.date}, follow-up ${followUp}. Find them on the calendar to add media and captions.`
+    );
   };
 
   const planOne = (h: Holiday) => {
@@ -107,7 +105,11 @@ export default function HolidaysPanel({
       </p>
       <label className="mt-3 block max-w-xs text-sm font-medium">
         Country
-        <select className={`${inputCls} mt-1`} value={country} onChange={(e) => setCountry(e.target.value)}>
+        <select
+          className={`${inputCls} mt-1`}
+          value={country}
+          onChange={(e) => setCountry(e.target.value)}
+        >
           {COUNTRIES.map((c) => (
             <option key={c.code} value={c.code}>
               {c.name}
@@ -116,7 +118,10 @@ export default function HolidaysPanel({
         </select>
       </label>
       {anyLunar && (
-        <p className="mt-3 rounded-md border border-amber-400 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100" role="note">
+        <p
+          className="mt-3 rounded-md border border-amber-400 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100"
+          role="note"
+        >
           {MOON_SIGHTING_DISCLAIMER}
         </p>
       )}
@@ -136,8 +141,14 @@ export default function HolidaysPanel({
                 <p className="mt-0.5 text-sm text-muted-foreground">{h.suggestion}</p>
                 <p className="mt-1 flex flex-wrap gap-1.5 text-xs">
                   <span className="rounded-full bg-muted px-2 py-0.5 capitalize">{h.category}</span>
-                  {h.country === INTL_CODE && <span className="rounded-full bg-muted px-2 py-0.5">Worldwide</span>}
-                  {h.lunar && <span className="rounded-full bg-muted px-2 py-0.5">Expected date — moon sighting</span>}
+                  {h.country === INTL_CODE && (
+                    <span className="rounded-full bg-muted px-2 py-0.5">Worldwide</span>
+                  )}
+                  {h.lunar && (
+                    <span className="rounded-full bg-muted px-2 py-0.5">
+                      Expected date — moon sighting
+                    </span>
+                  )}
                   {h.solemn && (
                     <span className="rounded-full bg-red-100 px-2 py-0.5 text-red-900 dark:bg-red-950 dark:text-red-100">
                       Solemn day — avoid promotions
@@ -164,14 +175,16 @@ export default function HolidaysPanel({
             </div>
             {h.solemn && (
               <p className="mt-2 text-xs text-red-700 dark:text-red-300" role="note">
-                This is a solemn observance. Schedule respectful, non-promotional content only —
-                no offers, sales or celebratory framing.
+                This is a solemn observance. Schedule respectful, non-promotional content only — no
+                offers, sales or celebratory framing.
               </p>
             )}
           </li>
         ))}
         {upcoming.length === 0 && (
-          <li className="text-sm text-muted-foreground">No dates in the next 120 days for this selection.</li>
+          <li className="text-sm text-muted-foreground">
+            No dates in the next 120 days for this selection.
+          </li>
         )}
       </ul>
     </section>

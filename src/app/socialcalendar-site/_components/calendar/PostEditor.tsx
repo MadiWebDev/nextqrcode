@@ -51,13 +51,7 @@ function blankPost(workspaceId: string, calendarId: string, timezone: string): P
   };
 }
 
-export function PostEditor({
-  seed,
-  onClose,
-}: {
-  seed: EditorSeed;
-  onClose: () => void;
-}) {
+export function PostEditor({ seed, onClose }: { seed: EditorSeed; onClose: () => void }) {
   const store = useStore();
   const ws = store.activeWorkspace!;
   const [draft, setDraft] = useState<Post>(() => {
@@ -71,10 +65,10 @@ export function PostEditor({
     return base;
   });
   const [dateStr, setDateStr] = useState<string>(() =>
-    draft.scheduledAt ? toDateStrInZone(draft.timezone, new Date(draft.scheduledAt)) : '',
+    draft.scheduledAt ? toDateStrInZone(draft.timezone, new Date(draft.scheduledAt)) : ''
   );
   const [timeStr, setTimeStr] = useState<string>(() =>
-    draft.scheduledAt ? toTimeStrInZone(draft.timezone, new Date(draft.scheduledAt)) : '09:00',
+    draft.scheduledAt ? toTimeStrInZone(draft.timezone, new Date(draft.scheduledAt)) : '09:00'
   );
   const [tagInput, setTagInput] = useState('');
   const [activeCaptionPlatform, setActiveCaptionPlatform] = useState<string>('');
@@ -86,14 +80,14 @@ export function PostEditor({
       store.data.revisions
         .filter((r) => r.postId === draft.id)
         .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1)),
-    [store.data.revisions, draft.id],
+    [store.data.revisions, draft.id]
   );
   const comments = useMemo(
     () =>
       store.data.comments
         .filter((c) => c.postId === draft.id)
         .sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1)),
-    [store.data.comments, draft.id],
+    [store.data.comments, draft.id]
   );
   const [commentBody, setCommentBody] = useState('');
   const [commentAuthor, setCommentAuthor] = useState('');
@@ -102,7 +96,7 @@ export function PostEditor({
   useEffect(() => {
     if (!store.repo) return;
     void getKv<string[]>(store.repo, ws.id, 'banned-words').then((words) =>
-      setBannedWords(words ?? []),
+      setBannedWords(words ?? [])
     );
   }, [store.repo, ws.id]);
 
@@ -191,8 +185,7 @@ export function PostEditor({
     onClose();
   };
 
-  const captionFor = (platformId: string) =>
-    draft.platformCaptions[platformId] ?? draft.caption;
+  const captionFor = (platformId: string) => draft.platformCaptions[platformId] ?? draft.caption;
 
   return (
     <div
@@ -204,17 +197,24 @@ export function PostEditor({
       <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-background p-4 shadow-xl sm:rounded-2xl sm:p-6">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold">{isNew ? 'Create post' : 'Edit post'}</h2>
-          <button type="button" onClick={onClose} aria-label="Close editor" className="rounded-md border border-border px-2 py-1">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close editor"
+            className="rounded-md border border-border px-2 py-1"
+          >
             ✕
           </button>
         </div>
 
         {recovered && (
-          <div className="mt-2 rounded bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100" role="status">
+          <div
+            className="mt-2 rounded bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100"
+            role="status"
+          >
             <p>
               <strong>Recovered an unsaved draft</strong> from a previous session (
-              {new Date(recovered.updatedAt).toLocaleString()}). It was kept only in this
-              browser.
+              {new Date(recovered.updatedAt).toLocaleString()}). It was kept only in this browser.
             </p>
             <div className="mt-1.5 flex gap-2">
               <button
@@ -242,12 +242,15 @@ export function PostEditor({
         )}
         {draft.recurrence && (
           <p className="mt-2 rounded bg-muted px-3 py-2 text-xs text-muted-foreground">
-            This is a recurring series. Editing here updates the series master; every
-            occurrence follows. Occurrence-level exceptions are not supported.
+            This is a recurring series. Editing here updates the series master; every occurrence
+            follows. Occurrence-level exceptions are not supported.
           </p>
         )}
         {error && (
-          <p role="alert" className="mt-2 rounded bg-red-100 px-3 py-2 text-sm text-red-900 dark:bg-red-900/40 dark:text-red-100">
+          <p
+            role="alert"
+            className="mt-2 rounded bg-red-100 px-3 py-2 text-sm text-red-900 dark:bg-red-900/40 dark:text-red-100"
+          >
             {error}
           </p>
         )}
@@ -266,7 +269,11 @@ export function PostEditor({
           <div>
             <span className="mb-1 block text-sm font-medium">Caption</span>
             {draft.platformIds.length > 0 && (
-              <div className="mb-2 flex flex-wrap gap-1" role="tablist" aria-label="Caption per platform">
+              <div
+                className="mb-2 flex flex-wrap gap-1"
+                role="tablist"
+                aria-label="Caption per platform"
+              >
                 <button
                   type="button"
                   role="tab"
@@ -304,7 +311,11 @@ export function PostEditor({
               rows={5}
               className="w-full rounded-md border border-input bg-background px-3 py-2"
               placeholder="Write the caption…"
-              aria-label={activeCaptionPlatform ? `Caption for ${getPlatform(activeCaptionPlatform)?.name}` : 'Master caption'}
+              aria-label={
+                activeCaptionPlatform
+                  ? `Caption for ${getPlatform(activeCaptionPlatform)?.name}`
+                  : 'Master caption'
+              }
             />
             {activeCaptionPlatform &&
               (() => {
@@ -313,7 +324,7 @@ export function PostEditor({
                 // Per-workspace custom limit (Platform specs panel) wins
                 // over the registry guidance when the user set one.
                 const customLimit = store.data.platformConfigs.find(
-                  (c) => c.workspaceId === ws.id && c.platformId === activeCaptionPlatform,
+                  (c) => c.workspaceId === ws.id && c.platformId === activeCaptionPlatform
                 )?.customCharLimit;
                 const spec =
                   customLimit !== undefined
@@ -323,16 +334,24 @@ export function PostEditor({
                 const validation = validateCaption(captionFor(activeCaptionPlatform), spec);
                 return (
                   <div className="mt-1 text-xs text-muted-foreground" aria-live="polite">
-                    <span className={counts.overLimit ? 'font-semibold text-red-600 dark:text-red-400' : ''}>
+                    <span
+                      className={
+                        counts.overLimit ? 'font-semibold text-red-600 dark:text-red-400' : ''
+                      }
+                    >
                       {counts.weighted} / {spec.charLimit || '—'} characters
                       {customLimit !== undefined ? ' (your custom limit)' : ''}
                     </span>{' '}
                     · {counts.hashtags} hashtags · {counts.urls} links · {counts.emojis} emoji
                     {validation.warnings.map((w) => (
-                      <span key={w} className="block text-amber-600 dark:text-amber-400">{w}</span>
+                      <span key={w} className="block text-amber-600 dark:text-amber-400">
+                        {w}
+                      </span>
                     ))}
                     {validation.errors.map((w) => (
-                      <span key={w} className="block text-red-600 dark:text-red-400">{w}</span>
+                      <span key={w} className="block text-red-600 dark:text-red-400">
+                        {w}
+                      </span>
                     ))}
                     {draft.platformCaptions[activeCaptionPlatform] !== undefined && (
                       <button
@@ -361,7 +380,9 @@ export function PostEditor({
                 className="w-full rounded-md border border-input bg-background px-2 py-2"
               >
                 {POST_STATUSES.map((s) => (
-                  <option key={s} value={s}>{s}</option>
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
                 ))}
               </select>
             </label>
@@ -373,7 +394,9 @@ export function PostEditor({
                 className="w-full rounded-md border border-input bg-background px-2 py-2"
               >
                 {CONTENT_TYPES.map((t) => (
-                  <option key={t} value={t}>{t}</option>
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
                 ))}
               </select>
             </label>
@@ -404,7 +427,9 @@ export function PostEditor({
               >
                 <option value="">None</option>
                 {store.data.campaigns.map((c) => (
-                  <option key={c.id} value={c.id}>{c.name}</option>
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
                 ))}
               </select>
             </label>
@@ -417,7 +442,9 @@ export function PostEditor({
               >
                 <option value="">None</option>
                 {store.data.pillars.map((p) => (
-                  <option key={p.id} value={p.id}>{p.name}</option>
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                  </option>
                 ))}
               </select>
             </label>
@@ -429,7 +456,9 @@ export function PostEditor({
                 className="w-full rounded-md border border-input bg-background px-2 py-2"
               >
                 {PRIORITIES.map((p) => (
-                  <option key={p} value={p}>{p}</option>
+                  <option key={p} value={p}>
+                    {p}
+                  </option>
                 ))}
               </select>
             </label>
@@ -445,9 +474,12 @@ export function PostEditor({
           </div>
 
           {bannedHits.length > 0 && (
-            <p role="alert" className="rounded bg-amber-100 px-3 py-2 text-sm text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">
-              This caption contains word{bannedHits.length > 1 ? 's' : ''} from your banned
-              list: {bannedHits.join(', ')}. Review before publishing.
+            <p
+              role="alert"
+              className="rounded bg-amber-100 px-3 py-2 text-sm text-amber-900 dark:bg-amber-900/40 dark:text-amber-100"
+            >
+              This caption contains word{bannedHits.length > 1 ? 's' : ''} from your banned list:{' '}
+              {bannedHits.join(', ')}. Review before publishing.
             </p>
           )}
 
@@ -468,9 +500,7 @@ export function PostEditor({
                       } else {
                         set('platformCaptions', {
                           ...draft.platformCaptions,
-                          [target]: captionFor(target)
-                            ? `${captionFor(target)}\n${tags}`
-                            : tags,
+                          [target]: captionFor(target) ? `${captionFor(target)}\n${tags}` : tags,
                         });
                       }
                     }}
@@ -499,7 +529,7 @@ export function PostEditor({
                         'platformIds',
                         on
                           ? draft.platformIds.filter((x) => x !== pid)
-                          : [...draft.platformIds, pid],
+                          : [...draft.platformIds, pid]
                       )
                     }
                     className={`rounded-full border px-2.5 py-1 text-xs ${on ? 'border-primary bg-primary/10 font-medium' : 'border-border text-muted-foreground'}`}
@@ -519,7 +549,12 @@ export function PostEditor({
                   key={t}
                   type="button"
                   className="rounded-full bg-muted px-2 py-0.5 text-xs"
-                  onClick={() => set('tags', draft.tags.filter((x) => x !== t))}
+                  onClick={() =>
+                    set(
+                      'tags',
+                      draft.tags.filter((x) => x !== t)
+                    )
+                  }
                   aria-label={`Remove tag ${t}`}
                 >
                   {t} ✕
@@ -550,7 +585,7 @@ export function PostEditor({
                   const freq = e.target.value as RecurrenceRule['freq'] | '';
                   set(
                     'recurrence',
-                    freq ? { freq, interval: draft.recurrence?.interval ?? 1 } : undefined,
+                    freq ? { freq, interval: draft.recurrence?.interval ?? 1 } : undefined
                   );
                 }}
                 className="rounded-md border border-input bg-background px-2 py-2"
@@ -598,10 +633,7 @@ export function PostEditor({
             </div>
           </fieldset>
 
-          <ChecklistEditor
-            items={draft.checklist}
-            onChange={(items) => set('checklist', items)}
-          />
+          <ChecklistEditor items={draft.checklist} onChange={(items) => set('checklist', items)} />
 
           <label className="block text-sm">
             <span className="mb-1 block font-medium">Internal notes (never shared by default)</span>
@@ -619,7 +651,10 @@ export function PostEditor({
           </section>
 
           {!isNew && (
-            <section aria-label="Review and history" className="space-y-3 border-t border-border pt-3">
+            <section
+              aria-label="Review and history"
+              className="space-y-3 border-t border-border pt-3"
+            >
               <div>
                 <h3 className="text-sm font-semibold">Reviewer notes (local workspace only)</h3>
                 <ul className="mt-2 space-y-2">
@@ -778,7 +813,11 @@ export function PostEditor({
                 </button>
               </>
             )}
-            <button type="button" onClick={onClose} className="rounded-md border border-border px-4 py-2.5">
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-md border border-border px-4 py-2.5"
+            >
               Cancel
             </button>
           </div>

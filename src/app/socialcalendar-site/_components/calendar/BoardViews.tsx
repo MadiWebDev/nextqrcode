@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import { monthGrid, parseDateStr } from '../../_lib/dates';
@@ -9,13 +10,7 @@ import { useStore } from '../../_lib/store';
 import { PIPELINE_STATUSES, type Post, type PostStatus } from '../../_lib/types';
 import type { ViewProps } from './TimeViews';
 
-function KanbanCard({
-  post,
-  onOpenPost,
-}: {
-  post: Post;
-  onOpenPost: (post: Post) => void;
-}) {
+function KanbanCard({ post, onOpenPost }: { post: Post; onOpenPost: (post: Post) => void }) {
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
     id: `kanban:${post.id}`,
     data: { post },
@@ -96,9 +91,7 @@ export function KanbanView({
   onOpenPost: (post: Post) => void;
 }) {
   const { activeWorkspace } = useStore();
-  const pipeline = activeWorkspace?.pipeline?.length
-    ? activeWorkspace.pipeline
-    : PIPELINE_STATUSES;
+  const pipeline = activeWorkspace?.pipeline?.length ? activeWorkspace.pipeline : PIPELINE_STATUSES;
   return (
     <div className="flex gap-3 overflow-x-auto pb-2">
       {pipeline.map((status) => (
@@ -127,8 +120,8 @@ export function FeedPreview({
     <div>
       <h2 className="mb-2 text-lg font-semibold">Feed preview</h2>
       <p className="mb-3 text-sm text-muted-foreground">
-        Your next {upcoming.length} planned posts in posting order — a planning preview
-        of visual rhythm, not a connection to any platform.
+        Your next {upcoming.length} planned posts in posting order — a planning preview of visual
+        rhythm, not a connection to any platform.
       </p>
       {upcoming.length === 0 ? (
         <p className="rounded-lg border border-border p-6 text-center text-muted-foreground">
@@ -150,8 +143,13 @@ export function FeedPreview({
                 aria-label={`${p.post.title || 'Untitled'}, ${p.localDate}`}
               >
                 {thumbUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- local blob preview
-                  <img src={thumbUrl} alt={media?.altText ?? ''} className="h-full w-full object-cover" />
+                  <Image
+                    src={thumbUrl}
+                    alt={media?.altText ?? ''}
+                    className="h-full w-full object-cover"
+                    width={500}
+                    height={500}
+                  />
                 ) : (
                   <span className="flex h-full items-center justify-center p-2 text-center text-[11px] text-muted-foreground">
                     {p.post.contentType}
@@ -176,7 +174,9 @@ export function PlanningBoard({ placed, onOpen }: ViewProps) {
   const campaignName = new Map(data.campaigns.map((c) => [c.id, c.name]));
   const groups = new Map<string, PlacedPost[]>();
   for (const p of placed) {
-    const key = p.post.campaignId ? (campaignName.get(p.post.campaignId) ?? 'Campaign') : 'No campaign';
+    const key = p.post.campaignId
+      ? (campaignName.get(p.post.campaignId) ?? 'Campaign')
+      : 'No campaign';
     groups.set(key, [...(groups.get(key) ?? []), p]);
   }
   if (placed.length === 0) {
@@ -231,7 +231,11 @@ export function CampaignCalendar({ placed, cursor, workspace, onOpen }: ViewProp
           <ul className="mb-3 flex flex-wrap gap-2 text-xs">
             {data.campaigns.map((c) => (
               <li key={c.id} className="flex items-center gap-1 rounded bg-muted px-2 py-1">
-                <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: c.color }} />
+                <span
+                  aria-hidden
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{ backgroundColor: c.color }}
+                />
                 {c.name} ({c.startDate} → {c.endDate})
               </li>
             ))}
@@ -267,14 +271,22 @@ export function EditorialOverview({ placed }: ViewProps) {
   const byPillar = new Map<string, number>();
   const byStatus = new Map<string, number>();
   for (const p of placed) {
-    byPillar.set(p.post.pillarId ? (pillarName.get(p.post.pillarId) ?? 'Unknown') : 'No pillar', (byPillar.get(p.post.pillarId ? (pillarName.get(p.post.pillarId) ?? 'Unknown') : 'No pillar') ?? 0) + 1);
+    byPillar.set(
+      p.post.pillarId ? (pillarName.get(p.post.pillarId) ?? 'Unknown') : 'No pillar',
+      (byPillar.get(
+        p.post.pillarId ? (pillarName.get(p.post.pillarId) ?? 'Unknown') : 'No pillar'
+      ) ?? 0) + 1
+    );
     byStatus.set(p.post.status, (byStatus.get(p.post.status) ?? 0) + 1);
   }
   const Row = ({ label, n }: { label: string; n: number }) => (
     <div className="flex items-center gap-2 text-sm">
       <span className="w-36 shrink-0 truncate">{label}</span>
       <span className="h-3 flex-1 overflow-hidden rounded bg-muted">
-        <span className="block h-full bg-primary" style={{ width: `${Math.round((n / total) * 100)}%` }} />
+        <span
+          className="block h-full bg-primary"
+          style={{ width: `${Math.round((n / total) * 100)}%` }}
+        />
       </span>
       <span className="w-14 text-right text-muted-foreground">
         {n} · {Math.round((n / total) * 100)}%
@@ -289,7 +301,9 @@ export function EditorialOverview({ placed }: ViewProps) {
           {[...byPillar.entries()].map(([label, n]) => (
             <Row key={label} label={label} n={n} />
           ))}
-          {byPillar.size === 0 && <p className="text-sm text-muted-foreground">No posts in range.</p>}
+          {byPillar.size === 0 && (
+            <p className="text-sm text-muted-foreground">No posts in range.</p>
+          )}
         </div>
       </section>
       <section aria-label="Posts by status" className="rounded-lg border border-border p-4">
@@ -298,7 +312,9 @@ export function EditorialOverview({ placed }: ViewProps) {
           {[...byStatus.entries()].map(([label, n]) => (
             <Row key={label} label={label} n={n} />
           ))}
-          {byStatus.size === 0 && <p className="text-sm text-muted-foreground">No posts in range.</p>}
+          {byStatus.size === 0 && (
+            <p className="text-sm text-muted-foreground">No posts in range.</p>
+          )}
         </div>
       </section>
     </div>

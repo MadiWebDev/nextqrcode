@@ -75,7 +75,7 @@ function rangeFor(
   view: CalendarView,
   cursor: string,
   weekStart: number,
-  today: string,
+  today: string
 ): { from: string; to: string } {
   switch (view) {
     case 'month':
@@ -158,38 +158,33 @@ export function CalendarApp({
       window.history.replaceState(
         null,
         '',
-        query ? `${window.location.pathname}?${query}` : window.location.pathname,
+        query ? `${window.location.pathname}?${query}` : window.location.pathname
       );
     }, 400);
     return () => clearTimeout(timer);
   }, [filter]);
 
-
-
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 180, tolerance: 6 } }),
-    useSensor(KeyboardSensor),
+    useSensor(KeyboardSensor)
   );
 
   const mediaAlt = useMemo(
     () => new Map(store.data.media.map((m) => [m.id, Boolean(m.altText.trim())])),
-    [store.data.media],
+    [store.data.media]
   );
   const filteredPosts = useMemo(
     () => filterPosts(store.data.posts, filter, mediaAlt),
-    [store.data.posts, filter, mediaAlt],
+    [store.data.posts, filter, mediaAlt]
   );
 
   const range = rangeFor(view, cursor, ws.weekStart, today);
   const placed = useMemo(
     () => placePosts(filteredPosts, ws.timezone, range.from, range.to),
-    [filteredPosts, ws.timezone, range.from, range.to],
+    [filteredPosts, ws.timezone, range.from, range.to]
   );
-  const unscheduled = useMemo(
-    () => filteredPosts.filter((p) => !p.scheduledAt),
-    [filteredPosts],
-  );
+  const unscheduled = useMemo(() => filteredPosts.filter((p) => !p.scheduledAt), [filteredPosts]);
 
   const openPlaced = (p: PlacedPost) => setEditorSeed({ post: p.post });
   const openPost = (post: Post) => setEditorSeed({ post });
@@ -261,9 +256,7 @@ export function CalendarApp({
             hourCycle: 'h23',
           }).format(new Date(post.scheduledAt))
         : '09:00';
-      const [h, mi] = hourStr
-        ? [hourStr.padStart(2, '0'), '00']
-        : currentLocal.split(':');
+      const [h, mi] = hourStr ? [hourStr.padStart(2, '0'), '00'] : currentLocal.split(':');
       const instant = wallTimeToUtc(ws.timezone, date, `${h}:${mi}`).toISOString();
       if (instant !== post.scheduledAt) {
         await store.savePost(
@@ -273,7 +266,7 @@ export function CalendarApp({
             status: post.status === 'idea' || post.status === 'draft' ? 'scheduled' : post.status,
             updatedAt: nowIso(),
           },
-          'Reschedule',
+          'Reschedule'
         );
         await store.logActivity('post', post.id, 'reschedule', `Moved to ${date} ${h}:${mi}`);
       }
@@ -300,7 +293,12 @@ export function CalendarApp({
           ))}
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-1">
-          <button type="button" className="rounded-md border border-border px-2.5 py-1.5 text-sm" onClick={() => navigate(-1)} aria-label="Previous period">
+          <button
+            type="button"
+            className="rounded-md border border-border px-2.5 py-1.5 text-sm"
+            onClick={() => navigate(-1)}
+            aria-label="Previous period"
+          >
             ←
           </button>
           <button
@@ -310,7 +308,12 @@ export function CalendarApp({
           >
             Today
           </button>
-          <button type="button" className="rounded-md border border-border px-2.5 py-1.5 text-sm" onClick={() => navigate(1)} aria-label="Next period">
+          <button
+            type="button"
+            className="rounded-md border border-border px-2.5 py-1.5 text-sm"
+            onClick={() => navigate(1)}
+            aria-label="Next period"
+          >
             →
           </button>
           <button
@@ -397,9 +400,7 @@ export function CalendarApp({
                 onClick={() =>
                   setFilter((f) => ({
                     ...f,
-                    statuses: on
-                      ? f.statuses.filter((x) => x !== status)
-                      : [...f.statuses, status],
+                    statuses: on ? f.statuses.filter((x) => x !== status) : [...f.statuses, status],
                   }))
                 }
                 className={`rounded-full border px-2 py-0.5 capitalize ${on ? 'border-primary bg-primary/10 font-medium' : 'border-border text-muted-foreground'}`}
@@ -429,7 +430,9 @@ export function CalendarApp({
             Campaign{' '}
             <select
               value={filter.campaignId ?? ''}
-              onChange={(e) => setFilter((f) => ({ ...f, campaignId: e.target.value || undefined }))}
+              onChange={(e) =>
+                setFilter((f) => ({ ...f, campaignId: e.target.value || undefined }))
+              }
               className="rounded-md border border-input bg-background px-2 py-1"
             >
               <option value="">Any</option>
@@ -485,7 +488,10 @@ export function CalendarApp({
           {store.data.savedFilters
             .filter((s) => s.workspaceId === ws.id)
             .map((s) => (
-              <span key={s.id} className="flex items-center gap-1 rounded-full border border-border px-2 py-0.5">
+              <span
+                key={s.id}
+                className="flex items-center gap-1 rounded-full border border-border px-2 py-0.5"
+              >
                 <button type="button" className="font-medium" onClick={() => setFilter(s.filter)}>
                   {s.name}
                 </button>
@@ -542,7 +548,10 @@ export function CalendarApp({
         {view === 'editorial' && <EditorialOverview {...viewProps} />}
 
         {unscheduled.length > 0 && view !== 'kanban' && (
-          <section aria-label="Unscheduled posts" className="mt-4 rounded-lg border border-dashed border-border p-3">
+          <section
+            aria-label="Unscheduled posts"
+            className="mt-4 rounded-lg border border-dashed border-border p-3"
+          >
             <h3 className="mb-2 text-sm font-semibold">
               Unscheduled ({unscheduled.length}) — drag onto a day to schedule
             </h3>

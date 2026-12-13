@@ -72,7 +72,7 @@ export const GUIDES: Guide[] = [
         heading: 'Step 5: Batch creation, review monthly',
         paragraphs: [
           'Create in batches: one session for all photos, one for captions, one for video. Batching is two to three times faster than making posts one at a time because you stop paying the context-switching cost between camera, writer and editor mindsets.',
-          'Close the month with a 30-minute review: which three posts earned the most saves, shares or replies, and which pillar produced them? Feed that answer into next month\'s mix. Planning without this loop is just scheduling; with it, the calendar gets smarter every month.',
+          "Close the month with a 30-minute review: which three posts earned the most saves, shares or replies, and which pillar produced them? Feed that answer into next month's mix. Planning without this loop is just scheduling; with it, the calendar gets smarter every month.",
         ],
       },
     ],
@@ -102,7 +102,11 @@ export const GUIDES: Guide[] = [
         a: 'No. The method matters more than the tool: paper, spreadsheets and free planners all work. A dedicated calendar tool earns its place when you need drag-and-drop planning, per-platform previews, approvals or exports — not before.',
       },
     ],
-    related: ['content-pillars-strategy', 'social-media-calendar-for-small-business', 'content-calendar-vs-spreadsheet'],
+    related: [
+      'content-pillars-strategy',
+      'social-media-calendar-for-small-business',
+      'content-calendar-vs-spreadsheet',
+    ],
     updatedAt: '2026-11-17',
   },
   {
@@ -113,13 +117,13 @@ export const GUIDES: Guide[] = [
       'What content pillars are, how to choose yours, the percentages that keep a feed balanced, and worked pillar sets for six kinds of business.',
     intro: [
       'Content pillars are the small set of themes an account returns to again and again. They are the difference between an account that feels like a coherent publication and one that feels like a noticeboard. If your last ten posts could belong to ten different businesses, you do not have a pillar problem of quantity — you have no pillars at all.',
-      'This guide explains how to derive pillars from your audience\'s real questions, how to weight them, and how to use them as a weekly planning system. It ends with worked examples you can adapt rather than copy.',
+      "This guide explains how to derive pillars from your audience's real questions, how to weight them, and how to use them as a weekly planning system. It ends with worked examples you can adapt rather than copy.",
     ],
     sections: [
       {
         heading: 'Where pillars actually come from',
         paragraphs: [
-          'Good pillars come from three sources: the questions customers ask before buying, the work you do that nobody sees, and the outcomes your product creates. List your last twenty customer questions — from DMs, emails, sales calls, reviews. Group them. The groups are draft pillars, written in your audience\'s language rather than your marketing department\'s.',
+          "Good pillars come from three sources: the questions customers ask before buying, the work you do that nobody sees, and the outcomes your product creates. List your last twenty customer questions — from DMs, emails, sales calls, reviews. Group them. The groups are draft pillars, written in your audience's language rather than your marketing department's.",
           'Test each candidate pillar with one question: "Could we publish on this theme twice a month for a year without repeating ourselves?" If not, it is a campaign, not a pillar. Campaigns are fine — they just live on top of pillars for a few weeks and then end.',
         ],
       },
@@ -173,7 +177,11 @@ export const GUIDES: Guide[] = [
         a: 'Review them quarterly. A pillar should survive at least a full quarter of consistent execution before you judge it — most "failing" pillars were simply under-posted.',
       },
     ],
-    related: ['how-to-plan-a-social-media-content-calendar', 'how-to-repurpose-content', 'social-media-calendar-for-small-business'],
+    related: [
+      'how-to-plan-a-social-media-content-calendar',
+      'how-to-repurpose-content',
+      'social-media-calendar-for-small-business',
+    ],
     updatedAt: '2026-11-17',
   },
   {
@@ -181,7 +189,7 @@ export const GUIDES: Guide[] = [
     title: 'Best Times to Post on Social Media: Guidance, Not Gospel',
     h1: 'Best Times to Post on Social Media',
     description:
-      'General best-time guidance for Instagram, TikTok, LinkedIn, Facebook, X and more — plus how to find your own audience\'s real best time from your data.',
+      "General best-time guidance for Instagram, TikTok, LinkedIn, Facebook, X and more — plus how to find your own audience's real best time from your data.",
     intro: [
       'Every "best time to post" chart on the internet is an average of millions of accounts that are not yours. Those averages are a reasonable place to start and a terrible place to stop. This guide gives you the commonly published guidance for each major platform — clearly labelled as general guidance — and then shows you the simple method to replace it with your own numbers within a month.',
       'Timing is a multiplier, not a foundation: it can lift a good post by a modest margin, and it cannot rescue a weak one. Get the content right first, then tune the clock.',
@@ -191,7 +199,7 @@ export const GUIDES: Guide[] = [
         heading: 'General guidance by platform',
         paragraphs: [
           'Instagram: weekday mornings (7–9), lunch (12) and early evening (19) are the most consistent windows; weekends favour late morning. Facebook: mid-morning to mid-afternoon on weekdays. TikTok: early morning and evening, with late slots (22) often outperforming for younger audiences. LinkedIn: Tuesday to Thursday at the start of the workday and at lunch. X: weekday mornings ride the news cycle. Pinterest: evenings and weekends, when project planning happens.',
-          'Treat these as hypotheses. They were compiled from other people\'s audiences, in other time zones, in other niches. Your audience of night-shift nurses or early-rising farmers will not behave like the average of everyone.',
+          "Treat these as hypotheses. They were compiled from other people's audiences, in other time zones, in other niches. Your audience of night-shift nurses or early-rising farmers will not behave like the average of everyone.",
         ],
       },
       {
@@ -211,21 +219,21 @@ export const GUIDES: Guide[] = [
         heading: 'Time zones: the silent timing killer',
         paragraphs: [
           'If your audience spans time zones, "post at 9" is meaningless until you say whose 9. Plan in the zone where most of your audience lives, and check what your chosen hour looks like for the second-largest group. A 9:00 post for London lands at 4:00 in New York and 13:00 in Karachi — one of those audiences is asleep.',
-          'Tools that schedule in your browser\'s local zone while your audience lives elsewhere are a common source of mysteriously dead posts. Always confirm which zone a scheduling time refers to before trusting it.',
+          "Tools that schedule in your browser's local zone while your audience lives elsewhere are a common source of mysteriously dead posts. Always confirm which zone a scheduling time refers to before trusting it.",
         ],
       },
     ],
     faqs: [
       {
         q: 'What is the single best time to post on Instagram?',
-        a: 'There is no universal answer, but weekday 7–9am and 7pm in your audience\'s time zone are the most reliable starting windows. Test them against your own results for a month and keep the winner.',
+        a: "There is no universal answer, but weekday 7–9am and 7pm in your audience's time zone are the most reliable starting windows. Test them against your own results for a month and keep the winner.",
       },
       {
         q: 'Do posting times actually matter?',
         a: 'Yes, modestly. Timing affects how much early engagement a post gets, which influences distribution. But content quality and consistency matter far more — a great post at an average time beats an average post at the "perfect" time.',
       },
       {
-        q: 'How do I find my audience\'s best time?',
+        q: "How do I find my audience's best time?",
         a: 'Vary your posting times for four weeks, log reach and engagement per post, and group by weekday and hour. Slots with three or more posts give a usable signal. Repeat the test twice a year.',
       },
       {
@@ -237,7 +245,11 @@ export const GUIDES: Guide[] = [
         a: 'The zone where the largest share of your audience lives. If your audience is split, choose the zone of your highest-value segment and accept the compromise for the rest.',
       },
     ],
-    related: ['how-to-plan-a-social-media-content-calendar', 'content-pillars-strategy', 'how-to-repurpose-content'],
+    related: [
+      'how-to-plan-a-social-media-content-calendar',
+      'content-pillars-strategy',
+      'how-to-repurpose-content',
+    ],
     updatedAt: '2026-11-17',
   },
   {
@@ -261,7 +273,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'The derivative map',
         paragraphs: [
-          'From a video: cut the strongest 30 seconds into a Short, a TikTok and a Reel (new hook each time — the first two seconds are platform-specific), and turn the transcript\'s key point into a LinkedIn text post. From a carousel: export the slides as a LinkedIn document post, narrate them as a slideshow video, and tease slide one as a Story. From a text post: split it into an X thread, expand it with a personal example for LinkedIn, and design its key line as an Instagram quote graphic.',
+          "From a video: cut the strongest 30 seconds into a Short, a TikTok and a Reel (new hook each time — the first two seconds are platform-specific), and turn the transcript's key point into a LinkedIn text post. From a carousel: export the slides as a LinkedIn document post, narrate them as a slideshow video, and tease slide one as a Story. From a text post: split it into an X thread, expand it with a personal example for LinkedIn, and design its key line as an Instagram quote graphic.",
           'Space derivatives at least three days apart and never let two versions of the same idea run on the same day. Staggering makes each one feel like its own post that happens to rhyme with something familiar.',
         ],
         bullets: [
@@ -294,14 +306,18 @@ export const GUIDES: Guide[] = [
       },
       {
         q: 'Will my audience notice the repetition?',
-        a: 'Most will not encounter every version — each platform\'s audience barely overlaps, and algorithms show any single post to a minority of followers. Those who do notice usually experience it as a theme, not a repeat, when the format genuinely changes.',
+        a: "Most will not encounter every version — each platform's audience barely overlaps, and algorithms show any single post to a minority of followers. Those who do notice usually experience it as a theme, not a repeat, when the format genuinely changes.",
       },
       {
         q: 'How do I keep track of derivatives?',
         a: 'Link each derivative to its source post in your planner, and note which format each version used. When the source is corrected or retired, you can find and update the whole family instead of hunting.',
       },
     ],
-    related: ['content-pillars-strategy', 'how-to-plan-a-social-media-content-calendar', 'best-times-to-post-on-social-media'],
+    related: [
+      'content-pillars-strategy',
+      'how-to-plan-a-social-media-content-calendar',
+      'best-times-to-post-on-social-media',
+    ],
     updatedAt: '2026-11-17',
   },
   {
@@ -325,7 +341,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'The two-hour weekly rhythm',
         paragraphs: [
-          'Thirty minutes planning: choose this week\'s three posts from your pillar idea list and assign slots. Sixty minutes creating: shoot all visuals in one block (same light, same setup), then write all captions in one block. Thirty minutes scheduling and engaging: load everything into the calendar, then reply to comments and messages from the week.',
+          "Thirty minutes planning: choose this week's three posts from your pillar idea list and assign slots. Sixty minutes creating: shoot all visuals in one block (same light, same setup), then write all captions in one block. Thirty minutes scheduling and engaging: load everything into the calendar, then reply to comments and messages from the week.",
           'Protect the slot like a supplier meeting — same time weekly, phone on silent. The rhythm matters more than the exact hours; a mediocre plan executed weekly beats a brilliant one executed in bursts.',
         ],
         bullets: [
@@ -371,7 +387,11 @@ export const GUIDES: Guide[] = [
         a: 'Expect leading signals (saves, shares, profile visits, first mentions in enquiries) within four to eight consistent weeks. Revenue effects typically lag a quarter. Judge the system quarterly, not weekly.',
       },
     ],
-    related: ['how-to-plan-a-social-media-content-calendar', 'content-pillars-strategy', 'content-calendar-vs-spreadsheet'],
+    related: [
+      'how-to-plan-a-social-media-content-calendar',
+      'content-pillars-strategy',
+      'content-calendar-vs-spreadsheet',
+    ],
     updatedAt: '2026-11-17',
   },
   {
@@ -414,7 +434,7 @@ export const GUIDES: Guide[] = [
       {
         heading: 'Migrating without the big-bang rewrite',
         paragraphs: [
-          'Do not migrate history. Export next month\'s planned rows as CSV, import them into the calendar, and run both systems in parallel for exactly one planning cycle. The spreadsheet retires the day the calendar produces its first monthly review — by then the habit, not the file format, has changed.',
+          "Do not migrate history. Export next month's planned rows as CSV, import them into the calendar, and run both systems in parallel for exactly one planning cycle. The spreadsheet retires the day the calendar produces its first monthly review — by then the habit, not the file format, has changed.",
           'This calendar imports CSV with column mapping and a dry-run preview precisely because that is how real migrations happen: cautiously, reversibly, and with the old system still standing until the new one proves itself.',
         ],
       },
@@ -441,7 +461,11 @@ export const GUIDES: Guide[] = [
         a: 'When two or more of these are true: three or more platforms, an approval step, recurring series, surprise empty weeks, or no easy way to measure your content mix. At that point the spreadsheet is costing more time than the switch.',
       },
     ],
-    related: ['how-to-plan-a-social-media-content-calendar', 'social-media-calendar-for-small-business', 'content-pillars-strategy'],
+    related: [
+      'how-to-plan-a-social-media-content-calendar',
+      'social-media-calendar-for-small-business',
+      'content-pillars-strategy',
+    ],
     updatedAt: '2026-11-17',
   },
 ];

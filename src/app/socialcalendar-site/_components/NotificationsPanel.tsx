@@ -41,7 +41,7 @@ export function ReminderEngine() {
           const fireAt = start - offset * 60_000;
           if (now < fireAt) continue;
           const existing = s.data.reminders.find(
-            (r) => r.postId === post.id && r.offsetMinutes === offset,
+            (r) => r.postId === post.id && r.offsetMinutes === offset
           );
           if (existing?.dismissed) continue;
           if (existing?.snoozedUntil && new Date(existing.snoozedUntil).getTime() > now) continue;
@@ -57,10 +57,7 @@ export function ReminderEngine() {
                 createdAt: nowIso(),
               };
           await s.put('reminders', reminder);
-          if (
-            typeof Notification !== 'undefined' &&
-            Notification.permission === 'granted'
-          ) {
+          if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
             new Notification(`Upcoming post: ${post.title || 'Untitled'}`, {
               body: `Scheduled for ${new Date(post.scheduledAt).toLocaleString()} (${post.timezone}).`,
               icon: '/socialcalendar-icon-192.png',
@@ -82,7 +79,7 @@ export default function NotificationsPanel() {
   const ws = store.activeWorkspace!;
   const settings = store.data.notificationSettings;
   const [permission, setPermission] = useState<string>(
-    typeof Notification !== 'undefined' ? Notification.permission : 'unsupported',
+    typeof Notification !== 'undefined' ? Notification.permission : 'unsupported'
   );
   const reminders = store.data.reminders
     .filter((r) => r.workspaceId === ws.id)
@@ -192,7 +189,8 @@ export default function NotificationsPanel() {
                 >
                   <span>
                     <span className="font-medium">{post?.title || '(deleted post)'}</span> —{' '}
-                    {r.offsetMinutes >= 60 ? `${r.offsetMinutes / 60}h` : `${r.offsetMinutes}m`} before
+                    {r.offsetMinutes >= 60 ? `${r.offsetMinutes / 60}h` : `${r.offsetMinutes}m`}{' '}
+                    before
                     {r.firedAt ? ` · fired ${new Date(r.firedAt).toLocaleString()}` : ''}
                     {r.snoozedUntil && new Date(r.snoozedUntil).getTime() > new Date().getTime()
                       ? ` · snoozed until ${new Date(r.snoozedUntil).toLocaleTimeString()}`
@@ -201,10 +199,18 @@ export default function NotificationsPanel() {
                   </span>
                   {!r.dismissed && (
                     <span className="flex gap-2">
-                      <button type="button" className="rounded-md border border-input px-2.5 py-1 text-xs font-medium hover:bg-accent" onClick={() => void snooze(r)}>
+                      <button
+                        type="button"
+                        className="rounded-md border border-input px-2.5 py-1 text-xs font-medium hover:bg-accent"
+                        onClick={() => void snooze(r)}
+                      >
                         Snooze 10 min
                       </button>
-                      <button type="button" className="rounded-md border border-input px-2.5 py-1 text-xs font-medium hover:bg-accent" onClick={() => void dismiss(r)}>
+                      <button
+                        type="button"
+                        className="rounded-md border border-input px-2.5 py-1 text-xs font-medium hover:bg-accent"
+                        onClick={() => void dismiss(r)}
+                      >
                         Dismiss
                       </button>
                     </span>

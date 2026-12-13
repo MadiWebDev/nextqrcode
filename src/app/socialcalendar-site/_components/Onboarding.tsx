@@ -100,34 +100,107 @@ export default function Onboarding({
       ...patch,
     });
     const education: Pillar = {
-      id: uid(), workspaceId: ws.id, name: 'Education', color: '#0ea5e9', targetPercent: 40,
+      id: uid(),
+      workspaceId: ws.id,
+      name: 'Education',
+      color: '#0ea5e9',
+      targetPercent: 40,
       description: 'Teach something useful.',
     };
     const promotion: Pillar = {
-      id: uid(), workspaceId: ws.id, name: 'Promotion', color: '#f59e0b', targetPercent: 30,
+      id: uid(),
+      workspaceId: ws.id,
+      name: 'Promotion',
+      color: '#f59e0b',
+      targetPercent: 30,
       description: 'Products, offers and launches.',
     };
     await store.put('pillars', education);
     await store.put('pillars', promotion);
     ids.push(education.id, promotion.id);
     const campaign: Campaign = {
-      id: uid(), workspaceId: ws.id, name: 'Sample: Launch Week', description: 'A one-week product launch arc.',
-      goal: 'Announce the new product and drive first sales.', startDate: addDays(today, 1), endDate: addDays(today, 7),
-      status: 'planned', color: '#0ea5e9', audienceNotes: 'Existing followers + warm leads.',
+      id: uid(),
+      workspaceId: ws.id,
+      name: 'Sample: Launch Week',
+      description: 'A one-week product launch arc.',
+      goal: 'Announce the new product and drive first sales.',
+      startDate: addDays(today, 1),
+      endDate: addDays(today, 7),
+      status: 'planned',
+      color: '#0ea5e9',
+      audienceNotes: 'Existing followers + warm leads.',
       utmDefaults: { source: 'social', medium: 'organic', campaign: 'launch-week' },
-      createdAt: nowIso(), updatedAt: nowIso(),
+      createdAt: nowIso(),
+      updatedAt: nowIso(),
     };
     await store.put('campaigns', campaign);
     ids.push(campaign.id);
     const samples: Partial<Post>[] = [
-      { title: '3 mistakes to avoid this week', caption: 'Most people get #2 wrong. Here is what to do instead — save this for later.', pillarId: education.id, scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 1), '09:00').toISOString(), status: 'scheduled', contentType: 'carousel' },
-      { title: 'Launch teaser', caption: 'Something new is coming on Friday. Any guesses?', campaignId: campaign.id, scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 2), '12:00').toISOString(), status: 'scheduled', contentType: 'image' },
-      { title: 'How it works (60s demo)', caption: 'A quick walkthrough of the one feature everyone asks about.', pillarId: education.id, scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 3), '18:00').toISOString(), status: 'scheduled', contentType: 'video' },
-      { title: 'Customer story', caption: '"It saved us two hours a week." — a real result from a real customer. Full story on the blog.', scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 4), '10:00').toISOString(), status: 'draft', contentType: 'image' },
-      { title: 'Launch day', caption: 'It is live. Link in bio — launch-week pricing ends Sunday.', campaignId: campaign.id, pillarId: promotion.id, scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 5), '09:00').toISOString(), status: 'scheduled', contentType: 'image' },
-      { title: 'FAQ Friday', caption: 'You asked, we answer: the five questions from this week, in one thread.', pillarId: education.id, scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 6), '13:00').toISOString(), status: 'draft', contentType: 'text' },
-      { title: 'Weekend community question', caption: 'What is one thing you wish more brands would stop doing? Best answers featured Monday.', scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 7), '11:00').toISOString(), status: 'idea', contentType: 'text' },
-      { title: 'Launch recap + thank you', caption: 'Launch week by the numbers — and a thank-you to everyone who shared it.', campaignId: campaign.id, scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 8), '17:00').toISOString(), status: 'idea', contentType: 'carousel' },
+      {
+        title: '3 mistakes to avoid this week',
+        caption: 'Most people get #2 wrong. Here is what to do instead — save this for later.',
+        pillarId: education.id,
+        scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 1), '09:00').toISOString(),
+        status: 'scheduled',
+        contentType: 'carousel',
+      },
+      {
+        title: 'Launch teaser',
+        caption: 'Something new is coming on Friday. Any guesses?',
+        campaignId: campaign.id,
+        scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 2), '12:00').toISOString(),
+        status: 'scheduled',
+        contentType: 'image',
+      },
+      {
+        title: 'How it works (60s demo)',
+        caption: 'A quick walkthrough of the one feature everyone asks about.',
+        pillarId: education.id,
+        scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 3), '18:00').toISOString(),
+        status: 'scheduled',
+        contentType: 'video',
+      },
+      {
+        title: 'Customer story',
+        caption:
+          '"It saved us two hours a week." — a real result from a real customer. Full story on the blog.',
+        scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 4), '10:00').toISOString(),
+        status: 'draft',
+        contentType: 'image',
+      },
+      {
+        title: 'Launch day',
+        caption: 'It is live. Link in bio — launch-week pricing ends Sunday.',
+        campaignId: campaign.id,
+        pillarId: promotion.id,
+        scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 5), '09:00').toISOString(),
+        status: 'scheduled',
+        contentType: 'image',
+      },
+      {
+        title: 'FAQ Friday',
+        caption: 'You asked, we answer: the five questions from this week, in one thread.',
+        pillarId: education.id,
+        scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 6), '13:00').toISOString(),
+        status: 'draft',
+        contentType: 'text',
+      },
+      {
+        title: 'Weekend community question',
+        caption:
+          'What is one thing you wish more brands would stop doing? Best answers featured Monday.',
+        scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 7), '11:00').toISOString(),
+        status: 'idea',
+        contentType: 'text',
+      },
+      {
+        title: 'Launch recap + thank you',
+        caption: 'Launch week by the numbers — and a thank-you to everyone who shared it.',
+        campaignId: campaign.id,
+        scheduledAt: wallTimeToUtc(ws.timezone, addDays(today, 8), '17:00').toISOString(),
+        status: 'idea',
+        contentType: 'carousel',
+      },
     ];
     for (const s of samples) {
       const post = mk(s);
@@ -157,7 +230,10 @@ export default function Onboarding({
   };
 
   return (
-    <section aria-labelledby="onboarding-h" className="mb-6 rounded-xl border border-primary/40 bg-card p-5">
+    <section
+      aria-labelledby="onboarding-h"
+      className="mb-6 rounded-xl border border-primary/40 bg-card p-5"
+    >
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
@@ -171,7 +247,11 @@ export default function Onboarding({
             {step === 4 && 'You are set'}
           </h2>
         </div>
-        <button type="button" className="rounded-md border border-input px-3 py-1.5 text-sm font-medium hover:bg-accent" onClick={dismiss}>
+        <button
+          type="button"
+          className="rounded-md border border-input px-3 py-1.5 text-sm font-medium hover:bg-accent"
+          onClick={dismiss}
+        >
           Dismiss
         </button>
       </div>
@@ -192,7 +272,12 @@ export default function Onboarding({
       {step === 1 && (
         <label className="mt-2 block max-w-sm text-sm font-medium">
           Workspace name
-          <input className={`${inputCls} mt-1`} value={name} onChange={(e) => setName(e.target.value)} onBlur={() => void saveWorkspaceBasics()} />
+          <input
+            className={`${inputCls} mt-1`}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            onBlur={() => void saveWorkspaceBasics()}
+          />
           <span className="mt-1 block text-xs font-normal text-muted-foreground">
             Timezone is set to {ws.timezone} — change it any time in the Workspaces tab.
           </span>
@@ -218,15 +303,29 @@ export default function Onboarding({
       )}
       {step === 3 && (
         <div className="mt-2 space-y-3 text-sm">
-          <p className="text-muted-foreground">Start however you like — you can change everything later.</p>
+          <p className="text-muted-foreground">
+            Start however you like — you can change everything later.
+          </p>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" onClick={() => openEditor({})}>
+            <button
+              type="button"
+              className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+              onClick={() => openEditor({})}
+            >
               Create your first post
             </button>
-            <button type="button" className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent" onClick={() => void loadSample()}>
+            <button
+              type="button"
+              className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
+              onClick={() => void loadSample()}
+            >
               Load realistic sample content
             </button>
-            <button type="button" className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent" onClick={() => goTab('analytics')}>
+            <button
+              type="button"
+              className="rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-accent"
+              onClick={() => goTab('analytics')}
+            >
               Import a CSV instead
             </button>
           </div>
@@ -243,9 +342,9 @@ export default function Onboarding({
       {step === 4 && (
         <div className="mt-2 space-y-2 text-sm text-muted-foreground">
           <p>
-            Tip: press <kbd className="rounded border border-border px-1">Ctrl/⌘ K</kbd> anywhere for
-            the command palette, and <kbd className="rounded border border-border px-1">?</kbd> for
-            all keyboard shortcuts.
+            Tip: press <kbd className="rounded border border-border px-1">Ctrl/⌘ K</kbd> anywhere
+            for the command palette, and <kbd className="rounded border border-border px-1">?</kbd>{' '}
+            for all keyboard shortcuts.
           </p>
           <p>Your data never leaves this browser unless you export or share it. Happy planning!</p>
         </div>
@@ -261,11 +360,19 @@ export default function Onboarding({
           Back
         </button>
         {step < STEPS.length - 1 ? (
-          <button type="button" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" onClick={() => setStep((s) => s + 1)}>
+          <button
+            type="button"
+            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+            onClick={() => setStep((s) => s + 1)}
+          >
             Next
           </button>
         ) : (
-          <button type="button" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" onClick={dismiss}>
+          <button
+            type="button"
+            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+            onClick={dismiss}
+          >
             Start planning
           </button>
         )}

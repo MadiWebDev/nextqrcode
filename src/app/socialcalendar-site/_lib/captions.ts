@@ -84,10 +84,7 @@ export function countCaption(text: string, spec: PlatformSpec): CaptionCounts {
   // real code-point length), and price the rest per code point except
   // that each emoji cluster costs spec.emojiWeight instead of the code
   // points it occupies.
-  const urlCost = urls.reduce(
-    (sum, u) => sum + (spec.urlCountsAs ?? [...u].length),
-    0,
-  );
+  const urlCost = urls.reduce((sum, u) => sum + (spec.urlCountsAs ?? [...u].length), 0);
   const rest = urls.reduce((acc, u) => acc.replace(u, ''), text);
   const clusters = emojiClusters(rest);
   const clusterCodePoints = clusters.reduce((sum, c) => sum + [...c].length, 0);
@@ -148,7 +145,9 @@ export function trimSuggestion(text: string, spec: PlatformSpec): string {
 
   // Keep the hashtag block only if it leaves room for some body text.
   const suffix =
-    hashtagBlock && fits(hashtagBlock, spec) && countCaption(hashtagBlock, spec).weighted < spec.charLimit
+    hashtagBlock &&
+    fits(hashtagBlock, spec) &&
+    countCaption(hashtagBlock, spec).weighted < spec.charLimit
       ? ` ${hashtagBlock}`
       : '';
 
@@ -182,7 +181,7 @@ export function trimSuggestion(text: string, spec: PlatformSpec): string {
 
 export function validateCaption(
   text: string,
-  spec: PlatformSpec,
+  spec: PlatformSpec
 ): { ok: boolean; errors: string[]; warnings: string[] } {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -190,12 +189,12 @@ export function validateCaption(
 
   if (spec.charLimit > 0 && counts.overLimit) {
     errors.push(
-      `Caption is ${counts.weighted} weighted characters, over the ${spec.name} guidance limit of ${spec.charLimit}.`,
+      `Caption is ${counts.weighted} weighted characters, over the ${spec.name} guidance limit of ${spec.charLimit}.`
     );
   }
   if (counts.hashtags > spec.maxHashtagsGuidance) {
     warnings.push(
-      `${counts.hashtags} hashtags exceeds the ${spec.name} guidance of at most ${spec.maxHashtagsGuidance}.`,
+      `${counts.hashtags} hashtags exceeds the ${spec.name} guidance of at most ${spec.maxHashtagsGuidance}.`
     );
   }
   if (spec.charLimit > 0 && text.trim() === '') {

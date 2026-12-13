@@ -10,8 +10,23 @@ import {
 
 const YEARS = [2026, 2027, 2028];
 const EXPECTED_CODES = [
-  'PK', 'IN', 'AE', 'SA', 'GB', 'US', 'CA', 'AU', 'BD',
-  'ID', 'MY', 'NG', 'ZA', 'DE', 'FR', 'TR', 'EG',
+  'PK',
+  'IN',
+  'AE',
+  'SA',
+  'GB',
+  'US',
+  'CA',
+  'AU',
+  'BD',
+  'ID',
+  'MY',
+  'NG',
+  'ZA',
+  'DE',
+  'FR',
+  'TR',
+  'EG',
 ];
 
 const ISLAMIC_NAME =
@@ -60,9 +75,7 @@ describe('HOLIDAYS data integrity', () => {
   it('covers every country in every year', () => {
     for (const code of EXPECTED_CODES) {
       for (const year of YEARS) {
-        const entries = HOLIDAYS.filter(
-          (h) => h.country === code && h.date.startsWith(`${year}-`),
-        );
+        const entries = HOLIDAYS.filter((h) => h.country === code && h.date.startsWith(`${year}-`));
         expect(entries.length, `${code} ${year}`).toBeGreaterThan(0);
       }
     }
@@ -90,7 +103,7 @@ describe('HOLIDAYS data integrity', () => {
       expect(entries.length, `INTL ${year}`).toBeGreaterThanOrEqual(20);
       expect(
         entries.filter((h) => h.category === 'awareness').length,
-        `INTL awareness ${year}`,
+        `INTL awareness ${year}`
       ).toBeGreaterThanOrEqual(20);
     }
   });

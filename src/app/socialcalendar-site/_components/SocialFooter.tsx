@@ -13,27 +13,63 @@ export function SocialFooter() {
         <div>
           <p className="font-semibold">Social Media Calendar</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Plan, organize and analyze your social media content. Your calendar lives in
-            your browser — no account, no uploads, no tracking of your content.
+            Plan, organize and analyze your social media content. Your calendar lives in your
+            browser — no account, no uploads, no tracking of your content.
           </p>
         </div>
         <nav aria-label="Social Media Calendar">
           <p className="font-semibold">Product</p>
           <ul className="mt-2 space-y-1 text-sm">
-            <li><Link className="text-muted-foreground hover:text-foreground" href="/app">Workspace</Link></li>
-            <li><Link className="text-muted-foreground hover:text-foreground" href="/guides">Guides</Link></li>
-            <li><Link className="text-muted-foreground hover:text-foreground" href="/#features">Features</Link></li>
-            <li><Link className="text-muted-foreground hover:text-foreground" href="/#privacy">Privacy</Link></li>
-            <li><Link className="text-muted-foreground hover:text-foreground" href="/#faq">FAQ</Link></li>
+            <li>
+              <Link className="text-muted-foreground hover:text-foreground" href="/app">
+                Workspace
+              </Link>
+            </li>
+            <li>
+              <Link className="text-muted-foreground hover:text-foreground" href="/guides">
+                Guides
+              </Link>
+            </li>
+            <li>
+              <Link className="text-muted-foreground hover:text-foreground" href="/#features">
+                Features
+              </Link>
+            </li>
+            <li>
+              <Link className="text-muted-foreground hover:text-foreground" href="/#privacy">
+                Privacy
+              </Link>
+            </li>
+            <li>
+              <Link className="text-muted-foreground hover:text-foreground" href="/#faq">
+                FAQ
+              </Link>
+            </li>
           </ul>
         </nav>
         <nav aria-label="Company">
           <p className="font-semibold">Company</p>
           <ul className="mt-2 space-y-1 text-sm">
-            <li><Link className="text-muted-foreground hover:text-foreground" href="/about">About</Link></li>
-            <li><Link className="text-muted-foreground hover:text-foreground" href="/contact">Contact</Link></li>
-            <li><Link className="text-muted-foreground hover:text-foreground" href="/privacy">Privacy</Link></li>
-            <li><Link className="text-muted-foreground hover:text-foreground" href="/terms">Terms</Link></li>
+            <li>
+              <Link className="text-muted-foreground hover:text-foreground" href="/about">
+                About
+              </Link>
+            </li>
+            <li>
+              <Link className="text-muted-foreground hover:text-foreground" href="/contact">
+                Contact
+              </Link>
+            </li>
+            <li>
+              <Link className="text-muted-foreground hover:text-foreground" href="/privacy">
+                Privacy
+              </Link>
+            </li>
+            <li>
+              <Link className="text-muted-foreground hover:text-foreground" href="/terms">
+                Terms
+              </Link>
+            </li>
           </ul>
         </nav>
         <nav aria-label="Family of free tools">

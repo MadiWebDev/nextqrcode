@@ -40,7 +40,11 @@ export interface AnalyticsSummary {
   weeklyCadence: { weekStart: string; count: number }[];
 }
 
-export function summarize(posts: Post[], timeZone: string, pillarName: (id: string) => string): AnalyticsSummary {
+export function summarize(
+  posts: Post[],
+  timeZone: string,
+  pillarName: (id: string) => string
+): AnalyticsSummary {
   const today = toDateStrInZone(timeZone, new Date());
   const inDays = (p: Post, from: string, to: string) => {
     if (!p.scheduledAt) return false;
@@ -53,7 +57,7 @@ export function summarize(posts: Post[], timeZone: string, pillarName: (id: stri
   const busyDays = new Set(
     posts
       .filter((p) => p.scheduledAt)
-      .map((p) => toDateStrInZone(timeZone, new Date(p.scheduledAt!))),
+      .map((p) => toDateStrInZone(timeZone, new Date(p.scheduledAt!)))
   );
   let busyLast28 = 0;
   for (let i = 0; i < 28; i++) {
@@ -86,12 +90,16 @@ export function summarize(posts: Post[], timeZone: string, pillarName: (id: stri
     scheduledNext30,
     published: posts.filter((p) => p.status === 'published').length,
     drafts: posts.filter((p) => p.status === 'draft' || p.status === 'idea').length,
-    inReview: posts.filter((p) => p.status === 'in-review' || p.status === 'changes-requested').length,
+    inReview: posts.filter((p) => p.status === 'in-review' || p.status === 'changes-requested')
+      .length,
     unscheduled: posts.filter((p) => !p.scheduledAt).length,
     byStatus: countBy(posts, (p) => [p.status]),
     byPlatform: countBy(posts, (p) => p.platformIds),
     byContentType: countBy(posts, (p) => [p.contentType]),
-    byPillar: countBy(posts.filter((p) => p.pillarId), (p) => [pillarName(p.pillarId!)]),
+    byPillar: countBy(
+      posts.filter((p) => p.pillarId),
+      (p) => [pillarName(p.pillarId!)]
+    ),
     consistencyPct: Math.round((busyLast28 / 28) * 100),
     longestUpcomingGap,
     weeklyCadence,
@@ -100,13 +108,34 @@ export function summarize(posts: Post[], timeZone: string, pillarName: (id: stri
 
 export interface PerformanceSummary {
   entries: number;
-  totals: { reach: number; impressions: number; likes: number; comments: number; shares: number; saves: number; clicks: number; conversions: number };
+  totals: {
+    reach: number;
+    impressions: number;
+    likes: number;
+    comments: number;
+    shares: number;
+    saves: number;
+    clicks: number;
+    conversions: number;
+  };
   byPlatform: { platformId: string; entries: number; engagement: number }[];
   topPosts: { postId: string; title: string; engagement: number }[];
 }
 
-export function summarizePerformance(posts: Post[], entries: PerformanceEntry[]): PerformanceSummary {
-  const totals = { reach: 0, impressions: 0, likes: 0, comments: 0, shares: 0, saves: 0, clicks: 0, conversions: 0 };
+export function summarizePerformance(
+  posts: Post[],
+  entries: PerformanceEntry[]
+): PerformanceSummary {
+  const totals = {
+    reach: 0,
+    impressions: 0,
+    likes: 0,
+    comments: 0,
+    shares: 0,
+    saves: 0,
+    clicks: 0,
+    conversions: 0,
+  };
   const perPlatform = new Map<string, { entries: number; engagement: number }>();
   const perPost = new Map<string, number>();
   for (const e of entries) {
@@ -134,7 +163,11 @@ export function summarizePerformance(posts: Post[], entries: PerformanceEntry[])
       .map(([platformId, v]) => ({ platformId, ...v }))
       .sort((a, b) => b.engagement - a.engagement),
     topPosts: [...perPost.entries()]
-      .map(([postId, engagement]) => ({ postId, title: titleOf.get(postId) ?? '(deleted post)', engagement }))
+      .map(([postId, engagement]) => ({
+        postId,
+        title: titleOf.get(postId) ?? '(deleted post)',
+        engagement,
+      }))
       .sort((a, b) => b.engagement - a.engagement)
       .slice(0, 5),
   };

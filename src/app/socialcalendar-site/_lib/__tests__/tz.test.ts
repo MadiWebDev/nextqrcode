@@ -19,10 +19,10 @@ describe('timezone engine', () => {
   it('America/New_York spring forward: post-gap time uses EDT', () => {
     // 2026-03-08: clocks jump 02:00 → 03:00.
     expect(zonedTimeToUtc('America/New_York', 2026, 3, 8, 1, 30).toISOString()).toBe(
-      '2026-03-08T06:30:00.000Z',
+      '2026-03-08T06:30:00.000Z'
     );
     expect(zonedTimeToUtc('America/New_York', 2026, 3, 8, 3, 30).toISOString()).toBe(
-      '2026-03-08T07:30:00.000Z',
+      '2026-03-08T07:30:00.000Z'
     );
   });
 
@@ -37,19 +37,19 @@ describe('timezone engine', () => {
 
   it('Europe/London BST vs GMT', () => {
     expect(zonedTimeToUtc('Europe/London', 2026, 6, 15, 12, 0).toISOString()).toBe(
-      '2026-06-15T11:00:00.000Z',
+      '2026-06-15T11:00:00.000Z'
     );
     expect(zonedTimeToUtc('Europe/London', 2026, 1, 15, 12, 0).toISOString()).toBe(
-      '2026-01-15T12:00:00.000Z',
+      '2026-01-15T12:00:00.000Z'
     );
   });
 
   it('Australia/Lord_Howe has a 30-minute DST shift (+11 / +10:30)', () => {
     expect(zonedTimeToUtc('Australia/Lord_Howe', 2026, 1, 15, 9, 0).toISOString()).toBe(
-      '2026-01-14T22:00:00.000Z',
+      '2026-01-14T22:00:00.000Z'
     );
     expect(zonedTimeToUtc('Australia/Lord_Howe', 2026, 7, 15, 9, 0).toISOString()).toBe(
-      '2026-07-14T22:30:00.000Z',
+      '2026-07-14T22:30:00.000Z'
     );
   });
 
@@ -72,7 +72,7 @@ describe('timezone engine', () => {
 
   it('wallTimeToUtc parses date + time strings', () => {
     expect(wallTimeToUtc('Asia/Karachi', '2026-02-01', '18:30').toISOString()).toBe(
-      '2026-02-01T13:30:00.000Z',
+      '2026-02-01T13:30:00.000Z'
     );
   });
 });
@@ -111,7 +111,7 @@ describe('recurrence', () => {
     const occ = expandRecurrence(
       { ...base, recurrence: { freq: 'weekly', interval: 1, count: 3 } },
       new Date('2026-03-01T00:00:00Z'),
-      new Date('2026-04-01T00:00:00Z'),
+      new Date('2026-04-01T00:00:00Z')
     );
     expect(occ.map((o) => o.localDate)).toEqual(['2026-03-02', '2026-03-09', '2026-03-16']);
     // After 2026-03-08 the zone is EDT (UTC-4): 09:00 local = 13:00Z.
@@ -127,7 +127,7 @@ describe('recurrence', () => {
         recurrence: { freq: 'daily', interval: 2, until: '2026-01-07' },
       },
       new Date('2025-12-31T00:00:00Z'),
-      new Date('2026-02-01T00:00:00Z'),
+      new Date('2026-02-01T00:00:00Z')
     );
     expect(occ.map((o) => o.localDate)).toEqual([
       '2026-01-01',
@@ -145,7 +145,7 @@ describe('recurrence', () => {
         recurrence: { freq: 'monthly', interval: 1, count: 3 },
       },
       new Date('2026-01-01T00:00:00Z'),
-      new Date('2026-06-01T00:00:00Z'),
+      new Date('2026-06-01T00:00:00Z')
     );
     expect(occ.map((o) => o.localDate)).toEqual(['2026-01-31', '2026-02-28', '2026-03-31']);
   });
@@ -154,11 +154,11 @@ describe('recurrence', () => {
     const occ = expandRecurrence(
       base,
       new Date('2026-03-01T00:00:00Z'),
-      new Date('2026-03-31T00:00:00Z'),
+      new Date('2026-03-31T00:00:00Z')
     );
     expect(occ).toHaveLength(1);
     expect(
-      expandRecurrence(base, new Date('2026-05-01T00:00:00Z'), new Date('2026-05-31T00:00:00Z')),
+      expandRecurrence(base, new Date('2026-05-01T00:00:00Z'), new Date('2026-05-31T00:00:00Z'))
     ).toHaveLength(0);
   });
 });

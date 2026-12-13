@@ -90,10 +90,18 @@ export default function CommandPalette({
           <CommandItem value="new post create" onSelect={run(onNewPost)}>
             {t('action.newPost')}
           </CommandItem>
-          <CommandItem value="undo" disabled={!store.canUndo} onSelect={run(() => void store.undo())}>
+          <CommandItem
+            value="undo"
+            disabled={!store.canUndo}
+            onSelect={run(() => void store.undo())}
+          >
             Undo
           </CommandItem>
-          <CommandItem value="redo" disabled={!store.canRedo} onSelect={run(() => void store.redo())}>
+          <CommandItem
+            value="redo"
+            disabled={!store.canRedo}
+            onSelect={run(() => void store.redo())}
+          >
             Redo
           </CommandItem>
         </CommandGroup>

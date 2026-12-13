@@ -29,6 +29,6 @@ export function GET() {
         'Content-Type': 'application/manifest+json',
         'Cache-Control': 'public, max-age=3600',
       },
-    },
+    }
   );
 }

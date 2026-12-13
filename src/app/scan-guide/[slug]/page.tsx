@@ -6,7 +6,6 @@ import { auditVerdict } from '@/content/audit';
 import { loadScanGuide } from '@/content/families/scan-guide';
 import type { ContentEntry } from '@/content/schema';
 import { BreadcrumbJsonLd, JsonLd, WebPageJsonLd } from '@/lib/seo/jsonld';
-import { isRemoved } from '@/lib/seo/indexing-policy';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/ads/AdSlot';
 
@@ -64,7 +63,7 @@ function renderInline(s: string): string {
   out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   out = out.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
   out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
-  out = out.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/(?!\/))[^\s)]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
+  out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
   return out;
 }
 
@@ -145,7 +144,6 @@ export default async function ScanGuidePage({ params }: { params: Promise<{ slug
   const all = loadScanGuide();
   const related = entry.internalLinks
     .filter((link) => link.startsWith('/scan-guide/'))
-    .filter((link) => !isRemoved(link))
     .map((link) => all.find((e) => `/scan-guide/${e.slug}` === link))
     .filter((e): e is ContentEntry => e !== undefined)
     .slice(0, 4);
@@ -182,11 +180,7 @@ export default async function ScanGuidePage({ params }: { params: Promise<{ slug
           { label: entry.h1, href: `/scan-guide/${entry.slug}` },
         ]}
       />
-      <AdSlot
-        slot={`scan-guide-${slug}-top`}
-        format="leaderboard"
-        eligible={verdict.passed}
-      />
+      <AdSlot slot={`scan-guide-${slug}-top`} format="leaderboard" eligible={verdict.passed} />
 
       <article>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{entry.h1}</h1>
@@ -242,11 +236,11 @@ export default async function ScanGuidePage({ params }: { params: Promise<{ slug
           </section>
         )}
 
-      <AdSlot
-        slot={`scan-guide-${slug}-pre-related`}
-        format="leaderboard"
-        eligible={verdict.passed}
-      />
+        <AdSlot
+          slot={`scan-guide-${slug}-pre-related`}
+          format="leaderboard"
+          eligible={verdict.passed}
+        />
         {related.length > 0 && (
           <section className="mt-12" aria-labelledby="related-heading">
             <h2 id="related-heading" className="text-2xl font-semibold">
@@ -267,11 +261,7 @@ export default async function ScanGuidePage({ params }: { params: Promise<{ slug
           </section>
         )}
       </article>
-      <AdSlot
-        slot={`scan-guide-${slug}-bottom`}
-        format="leaderboard"
-        eligible={verdict.passed}
-      />
+      <AdSlot slot={`scan-guide-${slug}-bottom`} format="leaderboard" eligible={verdict.passed} />
     </main>
   );
 }

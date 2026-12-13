@@ -141,7 +141,9 @@ export default function SalePosterMakerPage() {
     clone.setAttribute('width', String(POSTER_W * scale));
     clone.setAttribute('height', String(POSTER_H * scale));
     const markup = new XMLSerializer().serializeToString(clone);
-    const blobUrl = URL.createObjectURL(new Blob([markup], { type: 'image/svg+xml;charset=utf-8' }));
+    const blobUrl = URL.createObjectURL(
+      new Blob([markup], { type: 'image/svg+xml;charset=utf-8' })
+    );
     const img = new Image();
     await new Promise<void>((resolve, reject) => {
       img.onload = () => resolve();
@@ -193,12 +195,12 @@ export default function SalePosterMakerPage() {
           Sale Poster Maker
         </h1>
         <p className="text-muted-foreground max-w-3xl">
-          A good shop-window poster has one job: make a passer-by understand the offer in under three
-          seconds. This maker keeps you to the six lines that matter — headline, discount, a short
-          subheading, your store name, the dates and one honest footer line — and lays them out at
-          true A4 size in a colour theme matched to your kind of shop. Preview it live, download a
-          print-ready PNG, and tape it in the window tonight. Everything happens in your browser;
-          nothing is uploaded anywhere.
+          A good shop-window poster has one job: make a passer-by understand the offer in under
+          three seconds. This maker keeps you to the six lines that matter — headline, discount, a
+          short subheading, your store name, the dates and one honest footer line — and lays them
+          out at true A4 size in a colour theme matched to your kind of shop. Preview it live,
+          download a print-ready PNG, and tape it in the window tonight. Everything happens in your
+          browser; nothing is uploaded anywhere.
         </p>
       </header>
 
@@ -462,7 +464,9 @@ export default function SalePosterMakerPage() {
       <AdSlot id="sale-poster-maker-after-tool" format="horizontal-banner" />
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-tight">How to make a sale poster that gets read</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          How to make a sale poster that gets read
+        </h2>
         <ol className="list-decimal pl-6 space-y-2 text-muted-foreground">
           <li>
             <strong className="text-foreground">Choose one headline word.</strong> SALE, CLEARANCE,
@@ -471,15 +475,17 @@ export default function SalePosterMakerPage() {
           </li>
           <li>
             <strong className="text-foreground">State the best honest number.</strong> &ldquo;UP TO
-            50% OFF&rdquo; only works if a real share of stock is genuinely at 50%. Shoppers forgive a
-            modest discount; they do not forgive a fake one, and in many countries an untrue
+            50% OFF&rdquo; only works if a real share of stock is genuinely at 50%. Shoppers forgive
+            a modest discount; they do not forgive a fake one, and in many countries an untrue
             &ldquo;up to&rdquo; claim breaks advertising rules.
           </li>
           <li>
-            <strong className="text-foreground">Pick the theme that matches the shop, not the
-            season.</strong> Red retail for supermarkets and value stores, black and gold for
-            boutiques, jewellers and salons, teal for pharmacies, grocery and fresh food, navy for
-            electronics, services and anything bought on trust.
+            <strong className="text-foreground">
+              Pick the theme that matches the shop, not the season.
+            </strong>{' '}
+            Red retail for supermarkets and value stores, black and gold for boutiques, jewellers
+            and salons, teal for pharmacies, grocery and fresh food, navy for electronics, services
+            and anything bought on trust.
           </li>
           <li>
             <strong className="text-foreground">Dates create the urgency.</strong> A poster without
@@ -490,13 +496,16 @@ export default function SalePosterMakerPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-tight">Posters for every kind of promotion</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          Posters for every kind of promotion
+        </h2>
         <div className="grid sm:grid-cols-2 gap-4 text-muted-foreground">
           <p>
             <strong className="text-foreground">Seasonal sales.</strong> Eid, Diwali, Christmas,
             back-to-school and end-of-season clearances all follow the same anatomy: event headline,
-            strongest discount, the departments included in the subheading, and the exact date range.
-            Swap the theme colour and the same layout carries you through the whole retail calendar.
+            strongest discount, the departments included in the subheading, and the exact date
+            range. Swap the theme colour and the same layout carries you through the whole retail
+            calendar.
           </p>
           <p>
             <strong className="text-foreground">Grand openings.</strong> Replace SALE with
@@ -506,9 +515,9 @@ export default function SalePosterMakerPage() {
           </p>
           <p>
             <strong className="text-foreground">Clearance and closing-down.</strong> The diagonal
-            band in retail red is the classic clearance look worldwide. Keep the subheading factual —
-            &ldquo;All remaining stock must go&rdquo; — and update the discount weekly by reprinting
-            rather than crossing out numbers by hand, which destroys trust.
+            band in retail red is the classic clearance look worldwide. Keep the subheading factual
+            — &ldquo;All remaining stock must go&rdquo; — and update the discount weekly by
+            reprinting rather than crossing out numbers by hand, which destroys trust.
           </p>
           <p>
             <strong className="text-foreground">Cafés, salons and services.</strong> Posters are not
@@ -539,7 +548,9 @@ export default function SalePosterMakerPage() {
               <tr className="border-t border-border">
                 <td className="p-3">Download size</td>
                 <td className="p-3">1588 x 2246 px PNG</td>
-                <td className="p-3">About 200 dpi at A4 — sharp text, and clean when enlarged to A3</td>
+                <td className="p-3">
+                  About 200 dpi at A4 — sharp text, and clean when enlarged to A3
+                </td>
               </tr>
               <tr className="border-t border-border">
                 <td className="p-3">Headline height</td>
@@ -563,12 +574,14 @@ export default function SalePosterMakerPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-tight">Design tips that separate offers from noise</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          Design tips that separate offers from noise
+        </h2>
         <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
           <li>
             <strong className="text-foreground">One poster, one message.</strong> Two offers on one
-            sheet halve the power of both. If you run a sale and a new arrival, print two posters and
-            hang them side by side.
+            sheet halve the power of both. If you run a sale and a new arrival, print two posters
+            and hang them side by side.
           </li>
           <li>
             <strong className="text-foreground">Odd numbers feel honest.</strong> &ldquo;37%
@@ -582,7 +595,9 @@ export default function SalePosterMakerPage() {
             at once read as clutter from three metres away.
           </li>
           <li>
-            <strong className="text-foreground">Refresh before it fades into the background.</strong>{' '}
+            <strong className="text-foreground">
+              Refresh before it fades into the background.
+            </strong>{' '}
             Regulars stop seeing a poster after about ten days even if the sale still runs. Changing
             the theme colour while keeping the same offer resets attention for the cost of one sheet
             of paper.

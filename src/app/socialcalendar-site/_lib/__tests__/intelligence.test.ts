@@ -9,13 +9,7 @@ import {
 import { proposeSchedule } from '../autoschedule';
 import { evaluateRule } from '../rules';
 import { extractPlatformIds, parseScheduleText } from '../nl';
-import type {
-  AutomationRule,
-  PerformanceEntry,
-  Pillar,
-  Post,
-  Workspace,
-} from '../types';
+import type { AutomationRule, PerformanceEntry, Pillar, Post, Workspace } from '../types';
 
 const pillar = (id: string, target: number): Pillar => ({
   id,
@@ -181,7 +175,14 @@ describe('evaluateRule', () => {
     const ready = post({ id: 'r1', status: 'approved', scheduledAt: '2026-12-01T04:00:00.000Z' });
     const action = evaluateRule(rule, [ready], workspace, [], [], new Map());
     expect(action.patches).toEqual([{ postId: 'r1', patch: { status: 'scheduled' } }]);
-    const suggest = evaluateRule({ ...rule, suggestionOnly: true }, [ready], workspace, [], [], new Map());
+    const suggest = evaluateRule(
+      { ...rule, suggestionOnly: true },
+      [ready],
+      workspace,
+      [],
+      [],
+      new Map()
+    );
     expect(suggest.patches).toHaveLength(0);
     expect(suggest.findings.length).toBe(1);
   });
@@ -190,7 +191,7 @@ describe('evaluateRule', () => {
 describe('natural language scheduling', () => {
   it('extracts platform aliases', () => {
     expect(extractPlatformIds('post this on IG and fb please')).toEqual(
-      expect.arrayContaining(['instagram', 'facebook']),
+      expect.arrayContaining(['instagram', 'facebook'])
     );
   });
 
@@ -198,7 +199,7 @@ describe('natural language scheduling', () => {
     const parsed = parseScheduleText(
       'Schedule for Instagram tomorrow at 6 PM',
       'Asia/Karachi',
-      new Date('2026-11-17T00:00:00.000Z'),
+      new Date('2026-11-17T00:00:00.000Z')
     );
     expect(parsed).not.toBeNull();
     expect(parsed!.time).toBe('18:00');
@@ -211,7 +212,7 @@ describe('natural language scheduling', () => {
     const parsed = parseScheduleText(
       'Post every Monday at 9 AM',
       'Asia/Karachi',
-      new Date('2026-11-17T00:00:00.000Z'),
+      new Date('2026-11-17T00:00:00.000Z')
     );
     expect(parsed?.recurrence?.freq).toBe('weekly');
     expect(parsed?.recurrence?.weekdays).toEqual([1]);

@@ -18,38 +18,52 @@ const PanelLoading = () => (
     Loading…
   </p>
 );
-const LibraryPanel = dynamic(
-  () => import('./LibraryPanel').then((m) => m.LibraryPanel),
-  { ssr: false, loading: PanelLoading },
-);
-const ManagePanel = dynamic(
-  () => import('./ManagePanel').then((m) => m.ManagePanel),
-  { ssr: false, loading: PanelLoading },
-);
-const PlatformSpecs = dynamic(() => import('./PlatformSpecs'), { ssr: false, loading: PanelLoading });
-const IntelligencePanel = dynamic(() => import('./IntelligencePanel'), { ssr: false, loading: PanelLoading });
-const HolidaysPanel = dynamic(() => import('./HolidaysPanel'), { ssr: false, loading: PanelLoading });
+const LibraryPanel = dynamic(() => import('./LibraryPanel').then((m) => m.LibraryPanel), {
+  ssr: false,
+  loading: PanelLoading,
+});
+const ManagePanel = dynamic(() => import('./ManagePanel').then((m) => m.ManagePanel), {
+  ssr: false,
+  loading: PanelLoading,
+});
+const PlatformSpecs = dynamic(() => import('./PlatformSpecs'), {
+  ssr: false,
+  loading: PanelLoading,
+});
+const IntelligencePanel = dynamic(() => import('./IntelligencePanel'), {
+  ssr: false,
+  loading: PanelLoading,
+});
+const HolidaysPanel = dynamic(() => import('./HolidaysPanel'), {
+  ssr: false,
+  loading: PanelLoading,
+});
 const RulesPanel = dynamic(() => import('./RulesPanel'), { ssr: false, loading: PanelLoading });
-const AnalyticsPanel = dynamic(() => import('./AnalyticsPanel'), { ssr: false, loading: PanelLoading });
+const AnalyticsPanel = dynamic(() => import('./AnalyticsPanel'), {
+  ssr: false,
+  loading: PanelLoading,
+});
 const SharePanel = dynamic(() => import('./SharePanel'), { ssr: false, loading: PanelLoading });
 const CommandPalette = dynamic(() => import('./CommandPalette'), { ssr: false });
 const Onboarding = dynamic(() => import('./Onboarding'), { ssr: false });
-const PostEditor = dynamic(
-  () => import('./calendar/PostEditor').then((m) => m.PostEditor),
-  { ssr: false },
-);
+const PostEditor = dynamic(() => import('./calendar/PostEditor').then((m) => m.PostEditor), {
+  ssr: false,
+});
 import { LOCALES, type Locale } from '../_lib/i18n';
 import { useStore } from '../_lib/store';
 import { PLATFORMS } from '../_lib/platforms';
-import {
-  buildBackup,
-  findDuplicateWorkspaces,
-  parseBackup,
-  remapBackupIds,
-} from '../_lib/backup';
+import { buildBackup, findDuplicateWorkspaces, parseBackup, remapBackupIds } from '../_lib/backup';
 import type { BackupFile, Workspace } from '../_lib/types';
 
-type Tab = 'calendar' | 'manage' | 'library' | 'intelligence' | 'analytics' | 'overview' | 'workspaces' | 'data';
+type Tab =
+  | 'calendar'
+  | 'manage'
+  | 'library'
+  | 'intelligence'
+  | 'analytics'
+  | 'overview'
+  | 'workspaces'
+  | 'data';
 
 function allTimeZones(): string[] {
   try {
@@ -108,7 +122,7 @@ function Overview() {
         .filter((p) => p.scheduledAt && p.scheduledAt >= new Date().toISOString())
         .sort((a, b) => (a.scheduledAt! < b.scheduledAt! ? -1 : 1))
         .slice(0, 8),
-    [data.posts],
+    [data.posts]
   );
   const byStatus = useMemo(() => {
     const counts = new Map<string, number>();
@@ -148,8 +162,8 @@ function Overview() {
         <h3 className="font-semibold">Coming up</h3>
         {upcoming.length === 0 ? (
           <p className="mt-2 text-sm text-muted-foreground">
-            Nothing scheduled yet. Import a backup or a CSV plan, or wait for the
-            calendar editor — posts you create will appear here.
+            Nothing scheduled yet. Import a backup or a CSV plan, or wait for the calendar editor —
+            posts you create will appear here.
           </p>
         ) : (
           <ul className="mt-2 divide-y divide-border rounded-lg border border-border">
@@ -221,9 +235,7 @@ function WorkspaceManager() {
               <input
                 value={w.name}
                 aria-label={`Name of workspace ${w.name}`}
-                onChange={(e) =>
-                  void store.updateWorkspace({ ...w, name: e.target.value })
-                }
+                onChange={(e) => void store.updateWorkspace({ ...w, name: e.target.value })}
                 className="min-w-40 flex-1 rounded-md border border-input bg-background px-3 py-2 font-medium"
               />
               {w.id === ws.id ? (
@@ -281,13 +293,19 @@ function WorkspaceManager() {
                   }
                   className="w-full rounded-md border border-input bg-background px-2 py-2"
                 >
-                  {['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map(
-                    (d, i) => (
-                      <option key={d} value={i}>
-                        {d}
-                      </option>
-                    ),
-                  )}
+                  {[
+                    'Sunday',
+                    'Monday',
+                    'Tuesday',
+                    'Wednesday',
+                    'Thursday',
+                    'Friday',
+                    'Saturday',
+                  ].map((d, i) => (
+                    <option key={d} value={i}>
+                      {d}
+                    </option>
+                  ))}
                 </select>
               </label>
               <div className="text-sm">
@@ -301,7 +319,9 @@ function WorkspaceManager() {
                         type="button"
                         aria-pressed={on}
                         className={`rounded-full border px-2 py-0.5 text-xs ${
-                          on ? 'border-primary bg-primary/10 font-medium' : 'border-border text-muted-foreground'
+                          on
+                            ? 'border-primary bg-primary/10 font-medium'
+                            : 'border-border text-muted-foreground'
                         }`}
                         onClick={() =>
                           void store.updateWorkspace({
@@ -342,7 +362,7 @@ function DataPanel() {
     const backup = await buildBackup(store.repo, workspaceOnly ? ws?.id : undefined);
     download(
       `socialcalendar-backup-${new Date().toISOString().slice(0, 10)}.json`,
-      JSON.stringify(backup, null, 2),
+      JSON.stringify(backup, null, 2)
     );
     setMessage('Backup downloaded. Keep it somewhere safe — it contains your full calendar.');
   };
@@ -362,7 +382,7 @@ function DataPanel() {
     setMessage(
       dups.length
         ? 'This backup contains a workspace that already exists here. Restore it as a copy to keep both.'
-        : 'Backup is valid. Choose how to restore it.',
+        : 'Backup is valid. Choose how to restore it.'
     );
   };
 
@@ -380,17 +400,29 @@ function DataPanel() {
       <section>
         <h3 className="font-semibold">Backup &amp; restore</h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Your calendar lives only in this browser. Export a backup regularly — it is
-          the only copy that exists.
+          Your calendar lives only in this browser. Export a backup regularly — it is the only copy
+          that exists.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" onClick={() => void exportBackup(false)}>
+          <button
+            type="button"
+            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+            onClick={() => void exportBackup(false)}
+          >
             Export full backup (JSON)
           </button>
-          <button type="button" className="rounded-md border border-border px-4 py-2 text-sm" onClick={() => void exportBackup(true)}>
+          <button
+            type="button"
+            className="rounded-md border border-border px-4 py-2 text-sm"
+            onClick={() => void exportBackup(true)}
+          >
             Export this workspace only
           </button>
-          <button type="button" className="rounded-md border border-border px-4 py-2 text-sm" onClick={() => fileRef.current?.click()}>
+          <button
+            type="button"
+            className="rounded-md border border-border px-4 py-2 text-sm"
+            onClick={() => fileRef.current?.click()}
+          >
             Restore from backup…
           </button>
           <input
@@ -408,15 +440,27 @@ function DataPanel() {
         </div>
         {pending && (
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" onClick={() => void doRestore('merge')}>
+            <button
+              type="button"
+              className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+              onClick={() => void doRestore('merge')}
+            >
               Restore (merge)
             </button>
             {duplicates.length > 0 && (
-              <button type="button" className="rounded-md border border-border px-4 py-2 text-sm" onClick={() => void doRestore('copy')}>
+              <button
+                type="button"
+                className="rounded-md border border-border px-4 py-2 text-sm"
+                onClick={() => void doRestore('copy')}
+              >
                 Restore as a copy
               </button>
             )}
-            <button type="button" className="rounded-md border border-border px-4 py-2 text-sm" onClick={() => setPending(null)}>
+            <button
+              type="button"
+              className="rounded-md border border-border px-4 py-2 text-sm"
+              onClick={() => setPending(null)}
+            >
               Cancel
             </button>
           </div>
@@ -445,8 +489,8 @@ function DataPanel() {
         )}
         {!store.persistent && (
           <p className="mt-2 text-sm text-amber-700 dark:text-amber-300">
-            IndexedDB is unavailable in this browser session, so data is kept in memory
-            only. Export a backup before closing the tab.
+            IndexedDB is unavailable in this browser session, so data is kept in memory only. Export
+            a backup before closing the tab.
           </p>
         )}
       </section>
@@ -454,8 +498,8 @@ function DataPanel() {
       <section className="rounded-lg border border-red-300 p-4 dark:border-red-800">
         <h3 className="font-semibold text-red-700 dark:text-red-300">Delete all data</h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Permanently deletes every workspace, post and backup stored in this browser.
-          This cannot be undone. Type DELETE to confirm.
+          Permanently deletes every workspace, post and backup stored in this browser. This cannot
+          be undone. Type DELETE to confirm.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <input
@@ -561,11 +605,13 @@ function WorkspaceShell() {
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
       <ReminderEngine />
       {!store.persistent && (
-        <div className="mb-4 rounded-lg border border-amber-400 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100" role="alert">
-          <strong>Temporary storage is active.</strong> This browser would not provide
-          persistent local storage (private browsing can cause this), so your calendar
-          is held in memory only and will be lost when the tab closes. Export a backup
-          from the Data tab to keep your work.
+        <div
+          className="mb-4 rounded-lg border border-amber-400 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100"
+          role="alert"
+        >
+          <strong>Temporary storage is active.</strong> This browser would not provide persistent
+          local storage (private browsing can cause this), so your calendar is held in memory only
+          and will be lost when the tab closes. Export a backup from the Data tab to keep your work.
         </div>
       )}
       <div className="flex flex-wrap items-center gap-3">
@@ -703,7 +749,12 @@ function WorkspaceShell() {
           >
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold">{t('action.shortcuts')}</h2>
-              <button type="button" onClick={() => setHelpOpen(false)} aria-label="Close" className="rounded-md border border-border px-2 py-1">
+              <button
+                type="button"
+                onClick={() => setHelpOpen(false)}
+                aria-label="Close"
+                className="rounded-md border border-border px-2 py-1"
+              >
                 ✕
               </button>
             </div>
@@ -719,7 +770,9 @@ function WorkspaceShell() {
               ].map(([keys, what]) => (
                 <div key={keys} className="flex justify-between gap-4">
                   <dt>
-                    <kbd className="rounded border border-border px-1.5 py-0.5 font-mono text-xs">{keys}</kbd>
+                    <kbd className="rounded border border-border px-1.5 py-0.5 font-mono text-xs">
+                      {keys}
+                    </kbd>
                   </dt>
                   <dd className="text-muted-foreground">{what}</dd>
                 </div>

@@ -42,7 +42,7 @@ export default function SharePanel() {
       store.data.posts.filter((p) => p.workspaceId === ws.id),
       ws.name,
       ws.timezone,
-      { stripPrivate, fromDate: fromDate || undefined, toDate: toDate || undefined },
+      { stripPrivate, fromDate: fromDate || undefined, toDate: toDate || undefined }
     );
     if (payload.posts.length === 0) {
       setShareError('No scheduled posts fall in that range — nothing to share.');
@@ -57,7 +57,7 @@ export default function SharePanel() {
       setShareError(
         err instanceof Error
           ? err.message
-          : 'Could not create the link. Export a backup file instead.',
+          : 'Could not create the link. Export a backup file instead.'
       );
     }
   };
@@ -70,10 +70,10 @@ export default function SharePanel() {
       downloadText(
         `socialcalendar-backup-encrypted-${new Date().toISOString().slice(0, 10)}.json`,
         JSON.stringify(envelope, null, 2),
-        'application/json',
+        'application/json'
       );
       setMessage(
-        'Encrypted backup downloaded. There is no recovery if you forget the password — store it in your password manager.',
+        'Encrypted backup downloaded. There is no recovery if you forget the password — store it in your password manager.'
       );
     } catch (err) {
       setMessage(err instanceof Error ? err.message : 'Encryption failed.');
@@ -84,7 +84,9 @@ export default function SharePanel() {
     try {
       const parsed: unknown = JSON.parse(await file.text());
       if (!isEncryptedEnvelope(parsed)) {
-        setMessage('That file is not an encrypted Social Media Calendar backup. Use the plain restore above for regular backups.');
+        setMessage(
+          'That file is not an encrypted Social Media Calendar backup. Use the plain restore above for regular backups.'
+        );
         return;
       }
       const json = await decryptJson(parsed, restorePassword);
@@ -95,7 +97,9 @@ export default function SharePanel() {
       }
       await store.repo.importAll(backup.backup.data, 'merge');
       await store.reload();
-      setMessage('Encrypted backup restored (merged by id — existing records with the same id were updated).');
+      setMessage(
+        'Encrypted backup restored (merged by id — existing records with the same id were updated).'
+      );
     } catch (err) {
       setMessage(err instanceof Error ? err.message : 'Restore failed.');
     }
@@ -114,19 +118,37 @@ export default function SharePanel() {
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           <label className="text-sm font-medium">
             From
-            <input type="date" className={`${inputCls} mt-1`} value={fromDate} onChange={(e) => setFromDate(e.target.value)} />
+            <input
+              type="date"
+              className={`${inputCls} mt-1`}
+              value={fromDate}
+              onChange={(e) => setFromDate(e.target.value)}
+            />
           </label>
           <label className="text-sm font-medium">
             To
-            <input type="date" className={`${inputCls} mt-1`} value={toDate} onChange={(e) => setToDate(e.target.value)} />
+            <input
+              type="date"
+              className={`${inputCls} mt-1`}
+              value={toDate}
+              onChange={(e) => setToDate(e.target.value)}
+            />
           </label>
           <label className="flex items-end gap-2 pb-2 text-sm">
-            <input type="checkbox" checked={stripPrivate} onChange={(e) => setStripPrivate(e.target.checked)} />
+            <input
+              type="checkbox"
+              checked={stripPrivate}
+              onChange={(e) => setStripPrivate(e.target.checked)}
+            />
             Hide internal notes, assignees &amp; checklists
           </label>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" onClick={() => void createLink(false)}>
+          <button
+            type="button"
+            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+            onClick={() => void createLink(false)}
+          >
             Create share link
           </button>
           <label className="flex items-center gap-2 text-sm">
@@ -157,7 +179,12 @@ export default function SharePanel() {
             <label className="text-sm font-medium">
               Your link
               <span className="mt-1 flex gap-2">
-                <input readOnly className={inputCls} value={link} onFocus={(e) => e.target.select()} />
+                <input
+                  readOnly
+                  className={inputCls}
+                  value={link}
+                  onFocus={(e) => e.target.select()}
+                />
                 <button
                   type="button"
                   className="shrink-0 rounded-md border border-input px-3 py-2 text-sm font-medium hover:bg-accent"
@@ -174,9 +201,9 @@ export default function SharePanel() {
       <section>
         <h3 className="font-semibold">Encrypted backup (AES-GCM)</h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Password-protect a full backup with AES-GCM-256 encryption (PBKDF2 key derivation,
-          210,000 rounds) before you store it anywhere. The password never leaves your browser and
-          is never stored — there is no reset.
+          Password-protect a full backup with AES-GCM-256 encryption (PBKDF2 key derivation, 210,000
+          rounds) before you store it anywhere. The password never leaves your browser and is never
+          stored — there is no reset.
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <input

@@ -15,9 +15,9 @@ export default function TemplatesPage() {
       <p className="mt-3 max-w-3xl text-muted-foreground">
         Every template below is a real, working design — the previews are rendered live from each
         template&apos;s own fictional sample resume, not screenshots. ATS-safe templates use a
-        single column and standard headings that applicant tracking systems parse reliably;
-        designed templates add photos, sidebars and timelines for human readers. Your content
-        moves between templates without retyping.
+        single column and standard headings that applicant tracking systems parse reliably; designed
+        templates add photos, sidebars and timelines for human readers. Your content moves between
+        templates without retyping.
       </p>
       <Gallery />
     </main>

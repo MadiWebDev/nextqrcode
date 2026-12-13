@@ -1,18 +1,7 @@
 'use client';
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from 'react';
-import {
-  RTL_LOCALES,
-  translate,
-  type Locale,
-  type MessageKey,
-} from '../_lib/i18n';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { RTL_LOCALES, translate, type Locale, type MessageKey } from '../_lib/i18n';
 
 interface LocaleValue {
   locale: Locale;
@@ -64,9 +53,7 @@ export default function LocaleProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <LocaleContext.Provider
-      value={{ locale, setLocale, t: (key) => translate(locale, key) }}
-    >
+    <LocaleContext.Provider value={{ locale, setLocale, t: (key) => translate(locale, key) }}>
       {children}
     </LocaleContext.Provider>
   );

@@ -1,17 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-  csvEscape,
-  neutralizeFormula,
-  postsToCsv,
-  postsToIcs,
-  monthSheetSvg,
-} from '../exporters';
-import {
-  buildPerformanceFromRows,
-  buildPostsFromRows,
-  detectMapping,
-  parseCsv,
-} from '../importer';
+import { csvEscape, neutralizeFormula, postsToCsv, postsToIcs, monthSheetSvg } from '../exporters';
+import { buildPerformanceFromRows, buildPostsFromRows, detectMapping, parseCsv } from '../importer';
 import type { Post } from '../types';
 
 const post = (patch: Partial<Post>): Post => ({
@@ -71,7 +60,7 @@ describe('postsToIcs', () => {
   it('escapes summary punctuation and skips unscheduled posts', () => {
     const ics = postsToIcs(
       [post({ title: 'Launch; big, day' }), post({ id: 'p2', scheduledAt: null })],
-      'My Cal',
+      'My Cal'
     );
     expect(ics).toContain('BEGIN:VCALENDAR');
     expect(ics).toContain('SUMMARY:Launch\\; big\\, day');
@@ -100,7 +89,7 @@ describe('monthSheetSvg', () => {
         hashtagPreferences: [],
         guidelines: '',
       },
-      'Asia/Karachi',
+      'Asia/Karachi'
     );
     expect(svg).toContain('<svg');
     expect(svg).toContain('Acme');
@@ -154,7 +143,7 @@ describe('buildPerformanceFromRows', () => {
     const preview = buildPerformanceFromRows(
       [['Launch', 'Instagram', '2026-12-02', '120', '15']],
       ['Title', 'Platform', 'Date', 'Likes', 'Comments'],
-      { workspaceId: 'w', posts: [post({ id: 'p9', title: 'Launch' })] },
+      { workspaceId: 'w', posts: [post({ id: 'p9', title: 'Launch' })] }
     );
     expect(preview.entries).toHaveLength(1);
     expect(preview.entries[0].metrics).toEqual({ likes: 120, comments: 15 });
@@ -162,10 +151,14 @@ describe('buildPerformanceFromRows', () => {
   });
 
   it('reports unmatched rows', () => {
-    const preview = buildPerformanceFromRows([['Nope', 'Instagram', '2026-12-02', '1']], ['Title', 'Platform', 'Date', 'Likes'], {
-      workspaceId: 'w',
-      posts: [],
-    });
+    const preview = buildPerformanceFromRows(
+      [['Nope', 'Instagram', '2026-12-02', '1']],
+      ['Title', 'Platform', 'Date', 'Likes'],
+      {
+        workspaceId: 'w',
+        posts: [],
+      }
+    );
     expect(preview.entries).toHaveLength(0);
     expect(preview.errors).toHaveLength(1);
   });

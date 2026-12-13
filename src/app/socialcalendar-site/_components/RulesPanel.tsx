@@ -71,7 +71,7 @@ export default function RulesPanel() {
       ws,
       pillars,
       campaigns,
-      mediaAlt,
+      mediaAlt
     );
     setResults([evaluation]);
     await store.put('ruleRuns', {
@@ -106,17 +106,26 @@ export default function RulesPanel() {
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Rules run only when you click Run — never in the background. Suggestion rules only report;
-        the single action rule (mark-ready) does exactly one labelled thing, and every run is
-        logged below.
+        the single action rule (mark-ready) does exactly one labelled thing, and every run is logged
+        below.
       </p>
       <div className="mt-3 flex flex-wrap items-end gap-3">
         <label className="text-sm font-medium">
           Rule name
-          <input className={`${inputCls} mt-1`} value={name} onChange={(e) => setName(e.target.value)} placeholder="Weekly alt-text check" />
+          <input
+            className={`${inputCls} mt-1`}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Weekly alt-text check"
+          />
         </label>
         <label className="text-sm font-medium">
           What it does
-          <select className={`${inputCls} mt-1`} value={action} onChange={(e) => setAction(e.target.value as AutomationRule['action'])}>
+          <select
+            className={`${inputCls} mt-1`}
+            value={action}
+            onChange={(e) => setAction(e.target.value as AutomationRule['action'])}
+          >
             {Object.entries(ACTION_LABELS).map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
@@ -126,11 +135,19 @@ export default function RulesPanel() {
         </label>
         {action === 'mark-ready' && (
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={suggestionOnly} onChange={(e) => setSuggestionOnly(e.target.checked)} />
+            <input
+              type="checkbox"
+              checked={suggestionOnly}
+              onChange={(e) => setSuggestionOnly(e.target.checked)}
+            />
             Suggestion only (don&rsquo;t change posts)
           </label>
         )}
-        <button type="button" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" onClick={() => void create()}>
+        <button
+          type="button"
+          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          onClick={() => void create()}
+        >
           Add rule
         </button>
         <button
@@ -146,7 +163,10 @@ export default function RulesPanel() {
       {rules.length > 0 && (
         <ul className="mt-4 space-y-2">
           {rules.map((r) => (
-            <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3">
+            <li
+              key={r.id}
+              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3"
+            >
               <div>
                 <p className="text-sm font-medium">
                   {r.name}{' '}
@@ -157,7 +177,11 @@ export default function RulesPanel() {
                 <p className="text-xs text-muted-foreground">{ACTION_LABELS[r.action]}</p>
               </div>
               <div className="flex gap-2">
-                <button type="button" className="rounded-md border border-input px-3 py-1.5 text-xs font-medium hover:bg-accent" onClick={() => void testRule(r)}>
+                <button
+                  type="button"
+                  className="rounded-md border border-input px-3 py-1.5 text-xs font-medium hover:bg-accent"
+                  onClick={() => void testRule(r)}
+                >
                   Test (no changes)
                 </button>
                 <button

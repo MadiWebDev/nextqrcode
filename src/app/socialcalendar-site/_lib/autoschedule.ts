@@ -33,7 +33,7 @@ export function proposeSchedule(
   unscheduled: Post[],
   existing: Post[],
   pillars: Pillar[],
-  prefs: SchedulePreferences,
+  prefs: SchedulePreferences
 ): ScheduleProposal[] {
   const proposals: ScheduleProposal[] = [];
   const queue = [...unscheduled];
@@ -87,7 +87,7 @@ export function proposeSchedule(
       ];
       if (post.pillarId && (deficit.get(post.pillarId) ?? 0) < 0) {
         reasons.push(
-          `"${pillarName.get(post.pillarId)}" content is under its target, so this post goes early.`,
+          `"${pillarName.get(post.pillarId)}" content is under its target, so this post goes early.`
         );
       }
       if ((loadByDate.get(date) ?? 0) === 0) {
