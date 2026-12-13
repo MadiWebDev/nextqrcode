@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
@@ -24,8 +23,8 @@ export function SocialHeader() {
             className="flex shrink-0 items-center gap-3"
             aria-label="Social Media Calendar — home"
           >
-            {}
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element -- SVG brand mark served from /public */}
+            <img
               src="/socialcalendar-logo.svg"
               alt=""
               width={40}

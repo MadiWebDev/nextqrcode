@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useState, useRef, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -179,12 +178,11 @@ export function MediaViewClient() {
                 className="block w-full rounded-2xl overflow-hidden cursor-pointer group"
                 title="Open image website"
               >
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={url}
                   alt={title}
                   className="w-full h-auto object-cover rounded-2xl shadow-lg transition-transform duration-300 group-hover:scale-[1.02]"
-                  width={500}
-                  height={500}
                 />
                 {/* Hover overlay hint */}
                 <div className="absolute inset-0 rounded-2xl bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 pointer-events-none">

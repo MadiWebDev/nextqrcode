@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useMemo } from 'react';
 import { countCaption } from '../_lib/captions';
 import { getPlatform, PLATFORM_SPECS_REVIEWED } from '../_lib/platforms';
@@ -67,12 +66,11 @@ export function PlatformPreviews({ post }: { post: Post }) {
                 </span>
               </header>
               {thumbUrl ? (
-                <Image
+                // eslint-disable-next-line @next/next/no-img-element -- local blob preview
+                <img
                   src={thumbUrl}
                   alt={firstMedia?.altText ?? ''}
                   className="aspect-video w-full object-cover"
-                  width={500}
-                  height={500}
                 />
               ) : (
                 <div className="flex aspect-video items-center justify-center bg-muted/40 px-3 text-center text-xs text-muted-foreground">

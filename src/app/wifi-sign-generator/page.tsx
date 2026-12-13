@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import React, { useState, useEffect, useRef } from 'react';
 import QRCode from 'qrcode';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -267,13 +266,7 @@ export default function WifiSignGeneratorPage() {
 
               {qrDataUrl && (
                 <div className="my-4 p-3 bg-white border border-slate-200 rounded-2xl shadow-xs">
-                  <Image
-                    src={qrDataUrl}
-                    alt="WiFi QR"
-                    className="w-48 h-48"
-                    width={500}
-                    height={500}
-                  />
+                  <img src={qrDataUrl} alt="WiFi QR" className="w-48 h-48" />
                 </div>
               )}
 

@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
 import { PLATFORMS } from '../_lib/platforms';
 import { useStore } from '../_lib/store';
@@ -405,13 +404,11 @@ function BrandKit() {
         />
         {brand.logoDataUrl && (
           <span className="mt-2 flex items-center gap-2">
-            {}
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element -- local data URL */}
+            <img
               src={brand.logoDataUrl}
               alt="Brand logo"
               className="h-10 w-10 rounded object-contain"
-              width={500}
-              height={500}
             />
             <button
               type="button"

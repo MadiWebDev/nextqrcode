@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Camera, ImagePlus, RotateCw, FlipHorizontal2, Trash2 } from 'lucide-react';
 import type { PhotoRef } from '../../_lib/schema';
@@ -427,7 +426,8 @@ export function PhotoStudio(props: {
           }}
         >
           {previewUrl && srcDims ? (
-            <Image
+            // eslint-disable-next-line @next/next/no-img-element -- local object URL of the user's own photo
+            <img
               src={previewUrl}
               alt=""
               draggable={false}
@@ -439,8 +439,6 @@ export function PhotoStudio(props: {
                 top: frameH / 2 - imgH / 2 + crop.y,
                 maxWidth: 'none',
               }}
-              width={500}
-              height={500}
             />
           ) : (
             <span className="flex h-full items-center justify-center px-4 text-center text-xs text-muted-foreground">

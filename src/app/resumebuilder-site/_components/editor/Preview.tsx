@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import type { ResumeDoc, RichText, Section } from '../../_lib/schema';
 import { rt } from '../../_lib/schema';
 import { formatDateRange } from '../../_lib/dates';
@@ -232,7 +231,8 @@ export function ResumePreview(props: { doc: ResumeDoc; photoUrl?: string }) {
           ) : null}
         </div>
         {doc.photo.show && props.photoUrl ? (
-          <Image
+          // eslint-disable-next-line @next/next/no-img-element -- local object URL of the user's own photo
+          <img
             src={props.photoUrl}
             alt="Profile"
             className={
@@ -242,8 +242,6 @@ export function ResumePreview(props: { doc: ResumeDoc; photoUrl?: string }) {
                   ? 'h-28 w-24 shrink-0 rounded object-cover'
                   : 'h-24 w-24 shrink-0 rounded-lg object-cover'
             }
-            width={500}
-            height={500}
           />
         ) : null}
       </header>

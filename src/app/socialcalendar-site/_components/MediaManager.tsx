@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../_lib/store';
 import { nowIso, uid, type MediaItem } from '../_lib/types';
@@ -12,7 +11,7 @@ async function imageThumbnail(file: File): Promise<Partial<MediaItem>> {
   const url = URL.createObjectURL(file);
   try {
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
-      const el = new window.Image();
+      const el = new Image();
       el.onload = () => resolve(el);
       el.onerror = reject;
       el.src = url;
@@ -63,9 +62,8 @@ function MediaThumb({ item }: { item: MediaItem }) {
     );
   }
   if (url) {
-    return (
-      <Image src={url} alt="" className="h-16 w-16 rounded object-cover" width={500} height={500} />
-    );
+    // eslint-disable-next-line @next/next/no-img-element -- local blob thumbnail
+    return <img src={url} alt="" className="h-16 w-16 rounded object-cover" />;
   }
   return (
     <span className="flex h-16 w-16 items-center justify-center rounded bg-muted text-[10px]">

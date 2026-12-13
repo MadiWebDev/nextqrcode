@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import { monthGrid, parseDateStr } from '../../_lib/dates';
@@ -143,12 +142,11 @@ export function FeedPreview({
                 aria-label={`${p.post.title || 'Untitled'}, ${p.localDate}`}
               >
                 {thumbUrl ? (
-                  <Image
+                  // eslint-disable-next-line @next/next/no-img-element -- local blob preview
+                  <img
                     src={thumbUrl}
                     alt={media?.altText ?? ''}
                     className="h-full w-full object-cover"
-                    width={500}
-                    height={500}
                   />
                 ) : (
                   <span className="flex h-full items-center justify-center p-2 text-center text-[11px] text-muted-foreground">

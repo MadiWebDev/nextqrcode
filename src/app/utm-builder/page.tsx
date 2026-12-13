@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import React, { useState, useEffect, useMemo } from 'react';
 import QRCode from 'qrcode';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -261,13 +260,7 @@ export default function UTMBuilderPage() {
             {qrDataUrl && (
               <div className="flex flex-col items-center">
                 <div className="p-4 bg-white rounded-2xl border border-border shadow-xs">
-                  <Image
-                    src={qrDataUrl}
-                    alt="Campaign QR"
-                    className="w-56 h-56"
-                    width={500}
-                    height={500}
-                  />
+                  <img src={qrDataUrl} alt="Campaign QR" className="w-56 h-56" />
                 </div>
                 <div className="mt-2 text-xs font-semibold text-muted-foreground">
                   Source: <span className="text-foreground">{source}</span> | Medium:{' '}

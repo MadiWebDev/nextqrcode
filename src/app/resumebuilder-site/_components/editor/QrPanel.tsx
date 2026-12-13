@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 /**
  * QR panel (spec §9): configure the resume's QR code, preview it,
  * run the in-browser scan self-test, and download the vCard file or
@@ -34,7 +33,6 @@ export function QrPanel({
   const [scanState, setScanState] = useState<'idle' | 'testing' | 'pass' | 'fail'>('idle');
   const cardRef = useRef<HTMLDivElement>(null);
   const qrConfig = doc.qr;
-  const vcardFieldsKey = qrConfig.vcardFields.join(',');
 
   useEffect(() => {
     let cancelled = false;
@@ -60,7 +58,7 @@ export function QrPanel({
     qrConfig.enabled,
     qrConfig.target,
     qrConfig.url,
-    vcardFieldsKey,
+    qrConfig.vcardFields.join(','),
     doc.basics.name,
     doc.basics.email,
     doc.basics.phone,
@@ -171,12 +169,11 @@ export function QrPanel({
           </label>
           {qr?.dataUrl ? (
             <div className="flex flex-wrap items-start gap-4">
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={qr.dataUrl}
                 alt="QR code preview"
                 className="h-32 w-32 rounded border bg-white p-1"
-                width={500}
-                height={500}
               />
               <div className="min-w-48 flex-1 space-y-2">
                 {qr.warnings.map((w) => (
@@ -257,13 +254,8 @@ export function QrPanel({
                 fontFamily: 'Arial, sans-serif',
               }}
             >
-              <Image
-                src={qr.dataUrl}
-                alt=""
-                style={{ width: 110, height: 110 }}
-                width={500}
-                height={500}
-              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={qr.dataUrl} alt="" style={{ width: 110, height: 110 }} />
               <div>
                 <p style={{ fontSize: 20, fontWeight: 700, margin: 0 }}>{doc.basics.name}</p>
                 <p style={{ fontSize: 14, margin: '2px 0', color: '#374151' }}>
