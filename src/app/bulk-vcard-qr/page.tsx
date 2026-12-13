@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import React, { useState, useRef } from 'react';
 import QRCode from 'qrcode';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -9,7 +8,15 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { Users, Upload, Download, FileSpreadsheet, Printer, Sparkles } from 'lucide-react';
+import {
+  Users,
+  Upload,
+  Download,
+  FileSpreadsheet,
+  Printer,
+  Sparkles,
+  CheckCircle2,
+} from 'lucide-react';
 
 import { JsonLd } from '@/lib/seo/jsonld';
 interface VCardRow {
@@ -239,15 +246,7 @@ END:VCARD`;
                   >
                     <div className="flex items-start gap-3">
                       {card.qrUrl && (
-                        <>
-                          <Image
-                            src={card.qrUrl}
-                            alt={card.firstName}
-                            className="w-20 h-20 shrink-0"
-                            width={500}
-                            height={500}
-                          />
-                        </>
+                        <img src={card.qrUrl} alt={card.firstName} className="w-20 h-20 shrink-0" />
                       )}
                       <div className="min-w-0">
                         <div className="font-bold text-sm text-foreground truncate">

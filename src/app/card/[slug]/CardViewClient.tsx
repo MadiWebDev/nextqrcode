@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
 import Link from 'next/link';
 import {
@@ -183,12 +182,11 @@ export function CardViewClient({ card }: CardViewClientProps) {
               className={`w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 ${theme.border} p-1 shadow-2xl`}
             >
               {card.avatarUrl ? (
-                <Image
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
                   src={card.avatarUrl}
                   alt={card.name}
                   className="w-full h-full object-cover rounded-full"
-                  width={500}
-                  height={500}
                 />
               ) : (
                 <div className="w-full h-full rounded-full bg-gradient-to-tr from-neutral-800 to-neutral-700 flex items-center justify-center text-3xl font-bold text-white">
@@ -422,14 +420,13 @@ export function CardViewClient({ card }: CardViewClientProps) {
             </p>
 
             <div className="mt-6 flex justify-center p-4 bg-white rounded-2xl shadow-inner inline-block mx-auto">
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(
                   typeof window !== 'undefined' ? window.location.href : ''
                 )}`}
                 alt="QR Code"
                 className="w-48 h-48"
-                width={500}
-                height={500}
               />
             </div>
 

@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -54,6 +53,14 @@ const faqs = [
       'Yes, if your attendance system accepts a scanned student ID. Test with your actual scanners first, and keep a manual fallback for students who forget their cards.',
   },
 ];
+
+function kindOf(name: string): string {
+  const n = name.toLowerCase();
+  if (n.includes('url')) return 'url';
+  if (n.includes('email')) return 'email';
+  if (n.includes('phone')) return 'phone';
+  return 'text';
+}
 
 function splitLine(line: string): string[] {
   const delim = line.includes('|')
@@ -117,9 +124,15 @@ export default function BulkStudentIdQrGeneratorPage() {
         errs.push(`Line ${i + 1}: ${bad}. Expected columns: Name, Student ID, Class (optional).`);
         continue;
       }
-      const payload = `STUDENT|${f[1]}|${f[0]}|${f[2] || ''}`;
-      const label = `${f[0]} - ${f[1]}${f[2] ? ' (' + f[2] + ')' : ''}`;
-      const fileName = `student-${f[1].toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+      const serial = `STU-${String(i + 1).padStart(4, '0')}`;
+      const payload = ((f, i, serial) => `STUDENT|${f[1]}|${f[0]}|${f[2] || ''}`)(f, i, serial);
+      const label = ((f, i, serial) => `${f[0]} - ${f[1]}${f[2] ? ' (' + f[2] + ')' : ''}`)(
+        f,
+        i,
+        serial
+      );
+      const fileName = ((f, i, serial) =>
+        `student-${f[1].toLowerCase().replace(/[^a-z0-9]+/g, '-')}`)(f, i, serial);
       try {
         const dataUrl = await QRCodeLib.toDataURL(payload, {
           width: size,
@@ -337,12 +350,10 @@ export default function BulkStudentIdQrGeneratorPage() {
                   key={item.fileName}
                   className="rounded-xl border border-border/70 bg-card p-3 text-center"
                 >
-                  <Image
+                  <img
                     src={item.dataUrl}
                     alt={`QR code for ${item.label}`}
                     className="w-full h-auto rounded-md bg-white p-1"
-                    width={500}
-                    height={500}
                   />
                   <p className="text-xs font-medium mt-2 break-words">{item.label}</p>
                   <p className="text-[11px] text-muted-foreground break-all mt-1">{item.payload}</p>
