@@ -45,19 +45,47 @@ export default defineTemplate({
           location: 'Nairobi',
           start: [2017, 3],
           end: [2020, 4],
-          bullets: ['Reconciled 14 bank accounts and 300 supplier statements monthly', 'Prepared VAT returns and supported two clean external audits'],
+          bullets: [
+            'Reconciled 14 bank accounts and 300 supplier statements monthly',
+            'Prepared VAT returns and supported two clean external audits',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Accounting & Finance', studyType: 'BCom', start: [2013], end: [2017], score: 'Second Class Upper' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Accounting & Finance',
+          studyType: 'BCom',
+          start: [2013],
+          end: [2017],
+          score: 'Second Class Upper',
+        },
       ],
       skillGroups: [
-        { name: 'Accounting', skills: ['Month-end close', 'Budgeting & forecasting', 'Variance analysis', 'IFRS', 'VAT & payroll taxes'] },
-        { name: 'Systems', skills: ['SAP Business One', 'QuickBooks', 'Advanced Excel (Power Query)'] },
+        {
+          name: 'Accounting',
+          skills: [
+            'Month-end close',
+            'Budgeting & forecasting',
+            'Variance analysis',
+            'IFRS',
+            'VAT & payroll taxes',
+          ],
+        },
+        {
+          name: 'Systems',
+          skills: ['SAP Business One', 'QuickBooks', 'Advanced Excel (Power Query)'],
+        },
       ],
       extraSections: [
         extraSection('certifications', 'Professional Qualifications', {
-          certifications: [{ id: 'a1', name: 'CPA (Part III)', issuer: 'Example Institute of Accountants (fictional)' }],
+          certifications: [
+            {
+              id: 'a1',
+              name: 'CPA (Part III)',
+              issuer: 'Example Institute of Accountants (fictional)',
+            },
+          ],
         }),
       ],
     }),

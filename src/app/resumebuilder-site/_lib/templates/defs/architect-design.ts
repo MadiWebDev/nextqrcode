@@ -46,24 +46,49 @@ export default defineTemplate({
           location: 'Hamburg',
           start: [2016, 8],
           end: [2020, 4],
-          bullets: ['Produced planning and tender packages for education projects', 'Ran the office BIM template used across 4 teams'],
+          bullets: [
+            'Produced planning and tender packages for education projects',
+            'Ran the office BIM template used across 4 teams',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Architecture', studyType: 'MArch', start: [2011], end: [2016], score: 'With Merit' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Architecture',
+          studyType: 'MArch',
+          start: [2011],
+          end: [2016],
+          score: 'With Merit',
+        },
       ],
       skillGroups: [
-        { name: 'Design', skills: ['Concept design', 'Planning submissions', 'Detailing', 'Timber construction'] },
+        {
+          name: 'Design',
+          skills: ['Concept design', 'Planning submissions', 'Detailing', 'Timber construction'],
+        },
         { name: 'Software', skills: ['Revit', 'ArchiCAD', 'Rhino', 'Adobe Suite'] },
       ],
       extraSections: [
         extraSection('projects', 'Selected Projects', {
           entries: [
-            { id: 'ar1', title: 'Timber Housing, District North (fictional)', organization: 'Studio Nord Beispiel', bullets: bulletsOf(['24 units, mass-timber frame, on site 2025–2026']) },
+            {
+              id: 'ar1',
+              title: 'Timber Housing, District North (fictional)',
+              organization: 'Studio Nord Beispiel',
+              bullets: bulletsOf(['24 units, mass-timber frame, on site 2025–2026']),
+            },
           ],
         }),
         extraSection('certifications', 'Registration', {
-          certifications: [{ id: 'ac1', name: 'Registered Architect', issuer: 'Chamber of Architects (fictional)', credentialId: 'AR-00000' }],
+          certifications: [
+            {
+              id: 'ac1',
+              name: 'Registered Architect',
+              issuer: 'Chamber of Architects (fictional)',
+              credentialId: 'AR-00000',
+            },
+          ],
         }),
       ],
     }),

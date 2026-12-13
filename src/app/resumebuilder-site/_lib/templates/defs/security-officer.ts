@@ -45,21 +45,50 @@ export default defineTemplate({
           location: 'Plovdiv',
           start: [2017, 6],
           end: [2019, 12],
-          bullets: ['Loss-prevention duties in a flagship store; shrinkage down 18% year on year', 'De-escalated confrontations calmly with no injuries recorded'],
+          bullets: [
+            'Loss-prevention duties in a flagship store; shrinkage down 18% year on year',
+            'De-escalated confrontations calmly with no injuries recorded',
+          ],
         },
       ],
       education: [
-        { institution: 'Example Vocational School (fictional)', area: 'General', studyType: 'Certificate', start: [2011], end: [2015], score: 'Completed' },
+        {
+          institution: 'Example Vocational School (fictional)',
+          area: 'General',
+          studyType: 'Certificate',
+          start: [2011],
+          end: [2015],
+          score: 'Completed',
+        },
       ],
       skillGroups: [
-        { name: 'Security', skills: ['CCTV monitoring', 'Access control', 'Patrolling', 'Incident reporting', 'De-escalation', 'Keyholding'] },
+        {
+          name: 'Security',
+          skills: [
+            'CCTV monitoring',
+            'Access control',
+            'Patrolling',
+            'Incident reporting',
+            'De-escalation',
+            'Keyholding',
+          ],
+        },
         { name: 'Readiness', skills: ['First aid at work', 'Fire marshal', 'Radio procedure'] },
       ],
       extraSections: [
         extraSection('certifications', 'Licences', {
           certifications: [
-            { id: 'so1', name: 'Security Guard Licence', issuer: 'National Licensing Authority (fictional)', credentialId: 'SG-000000' },
-            { id: 'so2', name: 'First Aid at Work', issuer: 'Example First Aid Council (fictional)' },
+            {
+              id: 'so1',
+              name: 'Security Guard Licence',
+              issuer: 'National Licensing Authority (fictional)',
+              credentialId: 'SG-000000',
+            },
+            {
+              id: 'so2',
+              name: 'First Aid at Work',
+              issuer: 'Example First Aid Council (fictional)',
+            },
           ],
         }),
       ],

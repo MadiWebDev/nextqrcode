@@ -12,7 +12,12 @@ export default defineTemplate({
   layout: 'single',
   header: 'centered',
   heading: 'overline',
-  tokens: { accent: '#7c2d12', headingFont: 'Georgia, "Times New Roman", serif', bodyFont: 'Georgia, "Times New Roman", serif', palettes: ['#7c2d12', '#1e3a5f', '#334155', '#14532d'] },
+  tokens: {
+    accent: '#7c2d12',
+    headingFont: 'Georgia, "Times New Roman", serif',
+    bodyFont: 'Georgia, "Times New Roman", serif',
+    palettes: ['#7c2d12', '#1e3a5f', '#334155', '#14532d'],
+  },
   sectionOrder: ['summary', 'experience', 'education', 'memberships', 'awards', 'skills'],
   why: 'Senior appointments are read by people, not parsers alone — but the file still has to survive the parser. A centred serif presentation with a strict single column gives presence without sacrificing machine readability.',
   sample: () =>
@@ -51,11 +56,23 @@ export default defineTemplate({
         },
       ],
       education: [
-        { institution: 'Example Business School (fictional)', area: 'Business Administration', studyType: 'MBA', start: [2009], end: [2011] },
+        {
+          institution: 'Example Business School (fictional)',
+          area: 'Business Administration',
+          studyType: 'MBA',
+          start: [2009],
+          end: [2011],
+        },
       ],
       skillGroups: [
-        { name: 'Leadership', skills: ['P&L ownership', 'Turnaround & growth', 'Board reporting', 'M&A integration'] },
-        { name: 'Operations', skills: ['Multi-site operations', 'Workforce planning', 'Supplier strategy'] },
+        {
+          name: 'Leadership',
+          skills: ['P&L ownership', 'Turnaround & growth', 'Board reporting', 'M&A integration'],
+        },
+        {
+          name: 'Operations',
+          skills: ['Multi-site operations', 'Workforce planning', 'Supplier strategy'],
+        },
       ],
     }),
 });

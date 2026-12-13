@@ -45,14 +45,27 @@ export default defineTemplate({
           location: 'Istanbul',
           start: [2016, 9],
           end: [2018, 4],
-          bullets: ['Translated medical device documentation under ISO 17100 workflows', 'Built the agency\u2019s Turkish legal glossary (1,900 terms)'],
+          bullets: [
+            'Translated medical device documentation under ISO 17100 workflows',
+            'Built the agency\u2019s Turkish legal glossary (1,900 terms)',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Translation Studies', studyType: 'BA', start: [2012], end: [2016], score: 'Honours' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Translation Studies',
+          studyType: 'BA',
+          start: [2012],
+          end: [2016],
+          score: 'Honours',
+        },
       ],
       skillGroups: [
-        { name: 'Domains', skills: ['Legal', 'Medical devices', 'Software localisation', 'Marketing transcreation'] },
+        {
+          name: 'Domains',
+          skills: ['Legal', 'Medical devices', 'Software localisation', 'Marketing transcreation'],
+        },
         { name: 'Tools', skills: ['Trados Studio', 'memoQ', 'Phrase', 'QA checks (Xbench)'] },
       ],
       extraSections: [
@@ -64,7 +77,9 @@ export default defineTemplate({
           ],
         }),
         extraSection('certifications', 'Credentials', {
-          certifications: [{ id: 'tc1', name: 'Sworn Translator', issuer: 'Notary & Courts Registry (fictional)' }],
+          certifications: [
+            { id: 'tc1', name: 'Sworn Translator', issuer: 'Notary & Courts Registry (fictional)' },
+          ],
         }),
       ],
     }),

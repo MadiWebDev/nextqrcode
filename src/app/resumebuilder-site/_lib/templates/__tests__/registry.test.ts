@@ -69,7 +69,11 @@ describe('template registry', () => {
           exp.experience.push({
             ...exp.experience[0],
             id: `extra-${i}`,
-            bullets: [rt.bullets(['Delivered measurable results across a long programme of work with multiple stakeholders and a multi-year timeline that required careful planning, steady communication and consistent delivery against agreed milestones and quality standards.'])],
+            bullets: [
+              rt.bullets([
+                'Delivered measurable results across a long programme of work with multiple stakeholders and a multi-year timeline that required careful planning, steady communication and consistent delivery against agreed milestones and quality standards.',
+              ]),
+            ],
           });
         }
       }
@@ -82,7 +86,14 @@ describe('template registry', () => {
   it('paginate keeps headings with the following block', () => {
     const blocks = [
       { id: 'a', kind: 'rich' as const, height: 900, column: 'main' as const, payload: {} },
-      { id: 't', kind: 'section-title' as const, height: 30, keepWithNext: true, column: 'main' as const, payload: {} },
+      {
+        id: 't',
+        kind: 'section-title' as const,
+        height: 30,
+        keepWithNext: true,
+        column: 'main' as const,
+        payload: {},
+      },
       { id: 'b', kind: 'rich' as const, height: 100, column: 'main' as const, payload: {} },
     ];
     const pages = paginate(blocks, 1000);

@@ -45,21 +45,56 @@ export default defineTemplate({
           location: 'Porto',
           start: [2016, 9],
           end: [2020, 1],
-          bullets: ['Completed apprenticeship across domestic rewires and new builds', 'First-fix containment and cable pulling for teams of 4'],
+          bullets: [
+            'Completed apprenticeship across domestic rewires and new builds',
+            'First-fix containment and cable pulling for teams of 4',
+          ],
         },
       ],
       education: [
-        { institution: 'Example Training Centre (fictional)', area: 'Electrical Installation', studyType: 'Vocational Diploma', start: [2014], end: [2016], score: 'Completed' },
+        {
+          institution: 'Example Training Centre (fictional)',
+          area: 'Electrical Installation',
+          studyType: 'Vocational Diploma',
+          start: [2014],
+          end: [2016],
+          score: 'Completed',
+        },
       ],
       skillGroups: [
-        { name: 'Work', skills: ['Fault finding', 'Consumer unit replacement', 'EICR testing', 'Three-phase systems', 'EV charger installation'] },
-        { name: 'Compliance', skills: ['Wiring regulations (current edition)', 'Safe isolation', 'Certification paperwork'] },
+        {
+          name: 'Work',
+          skills: [
+            'Fault finding',
+            'Consumer unit replacement',
+            'EICR testing',
+            'Three-phase systems',
+            'EV charger installation',
+          ],
+        },
+        {
+          name: 'Compliance',
+          skills: [
+            'Wiring regulations (current edition)',
+            'Safe isolation',
+            'Certification paperwork',
+          ],
+        },
       ],
       extraSections: [
         extraSection('certifications', 'Licences & Tickets', {
           certifications: [
-            { id: 'el1', name: 'Licensed Electrician', issuer: 'National Energy Authority (fictional)', credentialId: 'EL-00000' },
-            { id: 'el2', name: 'Inspection & Testing Certificate', issuer: 'Example Awards Body (fictional)' },
+            {
+              id: 'el1',
+              name: 'Licensed Electrician',
+              issuer: 'National Energy Authority (fictional)',
+              credentialId: 'EL-00000',
+            },
+            {
+              id: 'el2',
+              name: 'Inspection & Testing Certificate',
+              issuer: 'Example Awards Body (fictional)',
+            },
           ],
         }),
       ],

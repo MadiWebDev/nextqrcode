@@ -29,7 +29,10 @@ export function isSafeLink(url: string): boolean {
 /** Return a copy of the rich text with unsafe link marks removed and text clamped. */
 export function sanitiseRichText(blocks: RichText, maxChars = 20_000): RichText {
   let used = 0;
-  const cleanSpan = (span: { text: string; marks?: { bold?: boolean; italic?: boolean; link?: string } }) => {
+  const cleanSpan = (span: {
+    text: string;
+    marks?: { bold?: boolean; italic?: boolean; link?: string };
+  }) => {
     const room = Math.max(0, maxChars - used);
     const text = span.text.slice(0, room);
     used += text.length;
@@ -45,7 +48,7 @@ export function sanitiseRichText(blocks: RichText, maxChars = 20_000): RichText 
   return blocks.map((b) =>
     b.type === 'paragraph'
       ? { type: 'paragraph' as const, spans: b.spans.map(cleanSpan) }
-      : { type: 'bullets' as const, items: b.items.map((item) => item.map(cleanSpan)) },
+      : { type: 'bullets' as const, items: b.items.map((item) => item.map(cleanSpan)) }
   );
 }
 
@@ -54,7 +57,7 @@ export function resumeFilename(
   name: string,
   role: string,
   ext: string,
-  fallback = 'Resume',
+  fallback = 'Resume'
 ): string {
   const parts = [name, role]
     .map((p) => p.trim())

@@ -46,20 +46,43 @@ export default defineTemplate({
           location: 'Singapore',
           start: [2016, 6],
           end: [2019, 12],
-          bullets: ['Art directed integrated campaigns for retail and travel clients', 'Won 2 regional effectiveness awards as part of the core team'],
+          bullets: [
+            'Art directed integrated campaigns for retail and travel clients',
+            'Won 2 regional effectiveness awards as part of the core team',
+          ],
         },
       ],
       education: [
-        { institution: 'Example Art Institute (fictional)', area: 'Visual Communication', studyType: 'BA', start: [2009], end: [2013], score: 'First Class' },
+        {
+          institution: 'Example Art Institute (fictional)',
+          area: 'Visual Communication',
+          studyType: 'BA',
+          start: [2009],
+          end: [2013],
+          score: 'First Class',
+        },
       ],
       skillGroups: [
-        { name: 'Direction', skills: ['Brand systems', 'Campaign concepts', 'Team leadership', 'Client presentation'] },
-        { name: 'Craft', skills: ['Art direction', 'Typography', 'Motion briefs', 'Photography direction'] },
+        {
+          name: 'Direction',
+          skills: ['Brand systems', 'Campaign concepts', 'Team leadership', 'Client presentation'],
+        },
+        {
+          name: 'Craft',
+          skills: ['Art direction', 'Typography', 'Motion briefs', 'Photography direction'],
+        },
       ],
       extraSections: [
         extraSection('projects', 'Signature Work', {
           entries: [
-            { id: 'cd1', title: 'Rebrand — Regional Fintech (fictional client)', organization: 'Studio Kencana', bullets: bulletsOf(['Identity, campaign and product design language across 3 markets']) },
+            {
+              id: 'cd1',
+              title: 'Rebrand — Regional Fintech (fictional client)',
+              organization: 'Studio Kencana',
+              bullets: bulletsOf([
+                'Identity, campaign and product design language across 3 markets',
+              ]),
+            },
           ],
         }),
       ],

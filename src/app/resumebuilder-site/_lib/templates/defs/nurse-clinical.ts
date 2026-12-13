@@ -52,17 +52,50 @@ export default defineTemplate({
         },
       ],
       education: [
-        { institution: 'Example School of Nursing (fictional)', area: 'General Nursing', studyType: 'BS Nursing', start: [2014], end: [2018], score: 'Registered Nurse (RN)' },
+        {
+          institution: 'Example School of Nursing (fictional)',
+          area: 'General Nursing',
+          studyType: 'BS Nursing',
+          start: [2014],
+          end: [2018],
+          score: 'Registered Nurse (RN)',
+        },
       ],
       skillGroups: [
-        { name: 'Clinical', skills: ['IV cannulation & therapy', 'Wound care', 'Catheterisation', 'ECG monitoring', 'Infection control'] },
-        { name: 'Ward practice', skills: ['Medication administration', 'Care planning', 'Handover (SBAR)', 'Discharge planning'] },
+        {
+          name: 'Clinical',
+          skills: [
+            'IV cannulation & therapy',
+            'Wound care',
+            'Catheterisation',
+            'ECG monitoring',
+            'Infection control',
+          ],
+        },
+        {
+          name: 'Ward practice',
+          skills: [
+            'Medication administration',
+            'Care planning',
+            'Handover (SBAR)',
+            'Discharge planning',
+          ],
+        },
       ],
       extraSections: [
         extraSection('certifications', 'Registration & Certifications', {
           certifications: [
-            { id: 'n1', name: 'Nursing Council Registration', issuer: 'National Nursing Council (fictional)', credentialId: 'RN-000000' },
-            { id: 'n2', name: 'Basic Life Support (BLS)', issuer: 'Example Resuscitation Council (fictional)' },
+            {
+              id: 'n1',
+              name: 'Nursing Council Registration',
+              issuer: 'National Nursing Council (fictional)',
+              credentialId: 'RN-000000',
+            },
+            {
+              id: 'n2',
+              name: 'Basic Life Support (BLS)',
+              issuer: 'Example Resuscitation Council (fictional)',
+            },
           ],
         }),
       ],

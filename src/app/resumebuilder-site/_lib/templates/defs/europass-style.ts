@@ -49,11 +49,23 @@ export default defineTemplate({
         },
       ],
       education: [
-        { institution: 'Example Tourism Institute (fictional)', area: 'Hospitality & Tourism', studyType: 'Diploma', start: [2016], end: [2019] },
+        {
+          institution: 'Example Tourism Institute (fictional)',
+          area: 'Hospitality & Tourism',
+          studyType: 'Diploma',
+          start: [2016],
+          end: [2019],
+        },
       ],
       skillGroups: [
-        { name: 'Front office', skills: ['PMS (example system)', 'Night audit', 'OTA extranets', 'Cash & card billing'] },
-        { name: 'Digital', skills: ['Office suite', 'Email & messaging etiquette', 'Basic revenue reports'] },
+        {
+          name: 'Front office',
+          skills: ['PMS (example system)', 'Night audit', 'OTA extranets', 'Cash & card billing'],
+        },
+        {
+          name: 'Digital',
+          skills: ['Office suite', 'Email & messaging etiquette', 'Basic revenue reports'],
+        },
       ],
       extraSections: [
         extraSection('languages', 'Languages', {

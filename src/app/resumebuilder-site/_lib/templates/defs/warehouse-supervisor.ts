@@ -46,19 +46,51 @@ export default defineTemplate({
           location: 'Lagos',
           start: [2017, 5],
           end: [2020, 7],
-          bullets: ['Led a team of 8 on goods-in and putaway', 'Ran monthly stock counts with variance below 0.3%'],
+          bullets: [
+            'Led a team of 8 on goods-in and putaway',
+            'Ran monthly stock counts with variance below 0.3%',
+          ],
         },
       ],
       education: [
-        { institution: 'Example Polytechnic (fictional)', area: 'Supply Chain Management', studyType: 'Diploma', start: [2014], end: [2017], score: 'Upper Credit' },
+        {
+          institution: 'Example Polytechnic (fictional)',
+          area: 'Supply Chain Management',
+          studyType: 'Diploma',
+          start: [2014],
+          end: [2017],
+          score: 'Upper Credit',
+        },
       ],
       skillGroups: [
-        { name: 'Operations', skills: ['Shift management', 'Pick & pack optimisation', 'Stock control', 'Health & safety briefings'] },
-        { name: 'Systems & MHE', skills: ['WMS (Manhattan basics)', 'Forklift licence (counterbalance)', 'Reach truck', 'RF scanners'] },
+        {
+          name: 'Operations',
+          skills: [
+            'Shift management',
+            'Pick & pack optimisation',
+            'Stock control',
+            'Health & safety briefings',
+          ],
+        },
+        {
+          name: 'Systems & MHE',
+          skills: [
+            'WMS (Manhattan basics)',
+            'Forklift licence (counterbalance)',
+            'Reach truck',
+            'RF scanners',
+          ],
+        },
       ],
       extraSections: [
         extraSection('certifications', 'Certifications', {
-          certifications: [{ id: 'w1', name: 'Forklift Operator Licence', issuer: 'Example Safety Council (fictional)' }],
+          certifications: [
+            {
+              id: 'w1',
+              name: 'Forklift Operator Licence',
+              issuer: 'Example Safety Council (fictional)',
+            },
+          ],
         }),
       ],
     }),

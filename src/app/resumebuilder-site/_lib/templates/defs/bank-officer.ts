@@ -45,19 +45,43 @@ export default defineTemplate({
           location: 'Delhi',
           start: [2019, 4],
           end: [2021, 5],
-          bullets: ['Served 80+ counter customers a day across deposits, withdrawals and drafts', 'Trained 3 new assistants on core banking software'],
+          bullets: [
+            'Served 80+ counter customers a day across deposits, withdrawals and drafts',
+            'Trained 3 new assistants on core banking software',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Commerce', studyType: 'BCom (Hons)', start: [2015], end: [2018], score: 'First Division' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Commerce',
+          studyType: 'BCom (Hons)',
+          start: [2015],
+          end: [2018],
+          score: 'First Division',
+        },
       ],
       skillGroups: [
-        { name: 'Banking', skills: ['KYC / AML checks', 'Account opening', 'Cash & vault operations', 'Loan documentation support'] },
+        {
+          name: 'Banking',
+          skills: [
+            'KYC / AML checks',
+            'Account opening',
+            'Cash & vault operations',
+            'Loan documentation support',
+          ],
+        },
         { name: 'Systems', skills: ['Core banking (Finacle)', 'CRM', 'MS Office'] },
       ],
       extraSections: [
         extraSection('certifications', 'Certifications', {
-          certifications: [{ id: 'b1', name: 'Certified AML Associate', issuer: 'Example Banking Institute (fictional)' }],
+          certifications: [
+            {
+              id: 'b1',
+              name: 'Certified AML Associate',
+              issuer: 'Example Banking Institute (fictional)',
+            },
+          ],
         }),
       ],
     }),

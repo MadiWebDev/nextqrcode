@@ -45,14 +45,32 @@ export default defineTemplate({
           location: 'Abuja',
           start: [2017, 8],
           end: [2020, 1],
-          bullets: ['Digitised 4 years of correspondence records', 'Supported payroll data entry for 300 staff with zero errors at audit'],
+          bullets: [
+            'Digitised 4 years of correspondence records',
+            'Supported payroll data entry for 300 staff with zero errors at audit',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Public Administration', studyType: 'BSc', start: [2012], end: [2016], score: 'Second Class Upper' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Public Administration',
+          studyType: 'BSc',
+          start: [2012],
+          end: [2016],
+          score: 'Second Class Upper',
+        },
       ],
       skillGroups: [
-        { name: 'Administration', skills: ['Registry & records', 'Minutes & drafting', 'Committee support', 'Data entry accuracy'] },
+        {
+          name: 'Administration',
+          skills: [
+            'Registry & records',
+            'Minutes & drafting',
+            'Committee support',
+            'Data entry accuracy',
+          ],
+        },
         { name: 'Systems', skills: ['MS Office', 'EDRMS basics', 'Typing 55 wpm'] },
       ],
     }),

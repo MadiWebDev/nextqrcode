@@ -55,10 +55,24 @@ export default defineTemplate({
         },
       ],
       education: [
-        { institution: 'Example Secondary Technical School (fictional)', area: 'Logistics', studyType: 'Certificate', start: [2011], end: [2015] },
+        {
+          institution: 'Example Secondary Technical School (fictional)',
+          area: 'Logistics',
+          studyType: 'Certificate',
+          start: [2011],
+          end: [2015],
+        },
       ],
       skillGroups: [
-        { name: 'Operations', skills: ['WMS (example system)', 'Forklift — counterbalance & reach', 'Stock control', 'Shift planning'] },
+        {
+          name: 'Operations',
+          skills: [
+            'WMS (example system)',
+            'Forklift — counterbalance & reach',
+            'Stock control',
+            'Shift planning',
+          ],
+        },
         { name: 'Safety', skills: ['Manual handling trainer', 'First aider', 'Fire marshal'] },
       ],
     }),

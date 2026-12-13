@@ -85,7 +85,11 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
   const cplSide = Math.max(16, Math.floor(sideWidth / (effBase * 0.52)));
   const lh = effBase * t.lineHeight * (doc.theme.lineHeight / 1.45);
   const spacingMult =
-    doc.theme.sectionSpacing === 'compact' ? 0.75 : doc.theme.sectionSpacing === 'relaxed' ? 1.3 : 1;
+    doc.theme.sectionSpacing === 'compact'
+      ? 0.75
+      : doc.theme.sectionSpacing === 'relaxed'
+        ? 1.3
+        : 1;
   const sideKinds = new Set(template.sideSections ?? []);
   const columnFor = (s: Section): 'main' | 'side' =>
     template.columns === 2 && sideKinds.has(s.kind) ? 'side' : 'main';
@@ -177,7 +181,7 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
           body: e.bullets,
           meta: Object.values(e.extras ?? {}).filter(Boolean),
         },
-        e.bullets,
+        e.bullets
       );
     }
     for (const e of s.education ?? []) {
@@ -190,7 +194,7 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
           body: e.bullets,
           meta: e.score ? [`Result: ${e.score}`] : undefined,
         },
-        e.bullets,
+        e.bullets
       );
     }
     for (const p of s.projects ?? []) {
@@ -201,7 +205,7 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
           body: p.description,
           meta: p.stack.length ? [p.stack.join(' · ')] : undefined,
         },
-        p.description,
+        p.description
       );
     }
     for (const e of s.entries ?? []) {
@@ -213,7 +217,7 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
           location: e.location,
           body: e.bullets,
         },
-        e.bullets,
+        e.bullets
       );
     }
     for (const c of s.certifications ?? []) {
@@ -236,7 +240,11 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
         sectionId: s.id,
         height: lh * (a.summary ? 2 : 1) + entryGap / 2,
         column,
-        payload: { text: [a.title, a.awarder].filter(Boolean).join(' — '), strong: a.title, sub: a.summary },
+        payload: {
+          text: [a.title, a.awarder].filter(Boolean).join(' — '),
+          strong: a.title,
+          sub: a.summary,
+        },
       });
     }
     for (const l of s.languages ?? []) {
@@ -263,7 +271,7 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
       const groups = s.skillGroups.filter((g) => g.skills.length > 0);
       const textLen = groups.reduce(
         (n, g) => n + g.name.length + g.skills.reduce((m, sk) => m + sk.name.length + 3, 0),
-        0,
+        0
       );
       blocks.push({
         id: `skills-${s.id}`,
@@ -312,7 +320,11 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
           sectionId: s.id,
           height: lh * 1.6 + entryGap / 2,
           column,
-          payload: { text: [r.name, r.role].filter(Boolean).join(' — '), strong: r.name, sub: r.contact },
+          payload: {
+            text: [r.name, r.role].filter(Boolean).join(' — '),
+            strong: r.name,
+            sub: r.contact,
+          },
         });
       }
     }

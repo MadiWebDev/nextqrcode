@@ -45,14 +45,33 @@ export default defineTemplate({
           location: 'São Paulo',
           start: [2020, 6],
           end: [2021, 12],
-          bullets: ['Resolved billing and connectivity cases on phone and email', 'Met quality scores of 95%+ across 6 consecutive reviews'],
+          bullets: [
+            'Resolved billing and connectivity cases on phone and email',
+            'Met quality scores of 95%+ across 6 consecutive reviews',
+          ],
         },
       ],
       education: [
-        { institution: 'Example Technical College (fictional)', area: 'Business Administration', studyType: 'Diploma', start: [2018], end: [2020], score: 'Completed' },
+        {
+          institution: 'Example Technical College (fictional)',
+          area: 'Business Administration',
+          studyType: 'Diploma',
+          start: [2018],
+          end: [2020],
+          score: 'Completed',
+        },
       ],
       skillGroups: [
-        { name: 'Support', skills: ['Live chat', 'Email support', 'De-escalation', 'Knowledge-base writing', 'QA reviews'] },
+        {
+          name: 'Support',
+          skills: [
+            'Live chat',
+            'Email support',
+            'De-escalation',
+            'Knowledge-base writing',
+            'QA reviews',
+          ],
+        },
         { name: 'Tools', skills: ['Zendesk', 'Intercom', 'Slack', 'Notion'] },
       ],
       extraSections: [

@@ -33,21 +33,46 @@ export default defineTemplate({
           location: 'Faisalabad',
           start: [2023, 6],
           current: true,
-          bullets: ['Serve customers and run the till during weekend shifts', 'Trusted with opening, closing and cashing-up'],
+          bullets: [
+            'Serve customers and run the till during weekend shifts',
+            'Trusted with opening, closing and cashing-up',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Computer Science', studyType: 'BS', start: [2022], end: [2026], score: 'CGPA 3.7 / 4.0 (current)' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Computer Science',
+          studyType: 'BS',
+          start: [2022],
+          end: [2026],
+          score: 'CGPA 3.7 / 4.0 (current)',
+        },
       ],
       skillGroups: [
         { name: 'Technical', skills: ['JavaScript', 'Python', 'HTML & CSS', 'Git', 'SQL basics'] },
-        { name: 'General', skills: ['Customer service', 'Cash handling', 'Teamwork', 'Urdu & English'] },
+        {
+          name: 'General',
+          skills: ['Customer service', 'Cash handling', 'Teamwork', 'Urdu & English'],
+        },
       ],
       extraSections: [
         extraSection('projects', 'Projects', {
           entries: [
-            { id: 'si1', title: 'Study Group Finder (course project)', organization: 'Personal project', bullets: bulletsOf(['Web app matching students into study groups; built with JavaScript and a small Python API']) },
-            { id: 'si2', title: 'Library Book Tracker', organization: 'University computing society', bullets: bulletsOf(['Tracks society library loans for 120 members']) },
+            {
+              id: 'si1',
+              title: 'Study Group Finder (course project)',
+              organization: 'Personal project',
+              bullets: bulletsOf([
+                'Web app matching students into study groups; built with JavaScript and a small Python API',
+              ]),
+            },
+            {
+              id: 'si2',
+              title: 'Library Book Tracker',
+              organization: 'University computing society',
+              bullets: bulletsOf(['Tracks society library loans for 120 members']),
+            },
           ],
         }),
       ],

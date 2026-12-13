@@ -46,14 +46,27 @@ export default defineTemplate({
           location: 'Berlin',
           start: [2018, 7],
           end: [2021, 1],
-          bullets: ['Achieved 105–118% of quota in 8 consecutive quarters', 'Ran discovery and demos for inbound and partner-sourced pipeline'],
+          bullets: [
+            'Achieved 105–118% of quota in 8 consecutive quarters',
+            'Ran discovery and demos for inbound and partner-sourced pipeline',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Business Administration', studyType: 'BA', start: [2014], end: [2018], score: '2.1 equivalent' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Business Administration',
+          studyType: 'BA',
+          start: [2014],
+          end: [2018],
+          score: '2.1 equivalent',
+        },
       ],
       skillGroups: [
-        { name: 'Selling', skills: ['MEDDICC discovery', 'Multi-threading', 'Negotiation', 'Forecasting'] },
+        {
+          name: 'Selling',
+          skills: ['MEDDICC discovery', 'Multi-threading', 'Negotiation', 'Forecasting'],
+        },
         { name: 'Tools', skills: ['Salesforce', 'Outreach', 'LinkedIn Sales Navigator', 'Gong'] },
       ],
     }),

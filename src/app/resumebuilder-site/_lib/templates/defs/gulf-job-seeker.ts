@@ -53,10 +53,19 @@ export default defineTemplate({
         },
       ],
       education: [
-        { institution: 'Example Technical Institute (fictional)', area: 'Civil Technology', studyType: 'Diploma (DAE)', start: [2013], end: [2016] },
+        {
+          institution: 'Example Technical Institute (fictional)',
+          area: 'Civil Technology',
+          studyType: 'Diploma (DAE)',
+          start: [2013],
+          end: [2016],
+        },
       ],
       skillGroups: [
-        { name: 'Site skills', skills: ['Drawing reading', 'Setting out', 'Finishing works', 'Safety toolbox talks'] },
+        {
+          name: 'Site skills',
+          skills: ['Drawing reading', 'Setting out', 'Finishing works', 'Safety toolbox talks'],
+        },
         { name: 'Documents', skills: ['Daily reports', 'Snag lists', 'Material requests'] },
       ],
       extraSections: [
@@ -71,7 +80,11 @@ export default defineTemplate({
         extraSection('certifications', 'Certifications & Licences', {
           certifications: [
             { id: 'c1', name: 'First Aid at Work', issuer: 'Example Safety Institute (fictional)' },
-            { id: 'c2', name: 'Driving Licence — Light Vehicle', issuer: 'Example Licensing Authority (fictional)' },
+            {
+              id: 'c2',
+              name: 'Driving Licence — Light Vehicle',
+              issuer: 'Example Licensing Authority (fictional)',
+            },
           ],
         }),
       ],

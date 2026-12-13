@@ -46,14 +46,33 @@ export default defineTemplate({
           location: 'Prague',
           start: [2017, 4],
           end: [2020, 8],
-          bullets: ['Owned visual merchandising resets for seasonal launches', 'Trained 10 new supervisors across the region'],
+          bullets: [
+            'Owned visual merchandising resets for seasonal launches',
+            'Trained 10 new supervisors across the region',
+          ],
         },
       ],
       education: [
-        { institution: 'Example Business Academy (fictional)', area: 'Retail Management', studyType: 'Diploma', start: [2014], end: [2016], score: 'Completed' },
+        {
+          institution: 'Example Business Academy (fictional)',
+          area: 'Retail Management',
+          studyType: 'Diploma',
+          start: [2014],
+          end: [2016],
+          score: 'Completed',
+        },
       ],
       skillGroups: [
-        { name: 'Retail', skills: ['Sales coaching', 'Visual merchandising', 'Stock & shrinkage control', 'Rostering', 'KPI reporting'] },
+        {
+          name: 'Retail',
+          skills: [
+            'Sales coaching',
+            'Visual merchandising',
+            'Stock & shrinkage control',
+            'Rostering',
+            'KPI reporting',
+          ],
+        },
         { name: 'Systems', skills: ['POS & back-office', 'Workforce planning tools', 'Excel'] },
       ],
     }),

@@ -46,15 +46,36 @@ export default defineTemplate({
           location: 'Aqaba',
           start: [2018, 3],
           end: [2021, 6],
-          bullets: ['Handled guest escalations and overnight operations for 180 rooms', 'Coordinated VIP and group arrivals of up to 120 guests'],
+          bullets: [
+            'Handled guest escalations and overnight operations for 180 rooms',
+            'Coordinated VIP and group arrivals of up to 120 guests',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Hospitality Management', studyType: 'BA', start: [2013], end: [2017], score: 'Very Good' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Hospitality Management',
+          studyType: 'BA',
+          start: [2013],
+          end: [2017],
+          score: 'Very Good',
+        },
       ],
       skillGroups: [
-        { name: 'Operations', skills: ['Front office leadership', 'Revenue & upselling', 'Complaint recovery', 'Rostering'] },
-        { name: 'Systems', skills: ['Opera PMS', 'Guest messaging platforms', 'Channel manager basics'] },
+        {
+          name: 'Operations',
+          skills: [
+            'Front office leadership',
+            'Revenue & upselling',
+            'Complaint recovery',
+            'Rostering',
+          ],
+        },
+        {
+          name: 'Systems',
+          skills: ['Opera PMS', 'Guest messaging platforms', 'Channel manager basics'],
+        },
       ],
     }),
 });

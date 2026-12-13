@@ -46,21 +46,49 @@ export default defineTemplate({
           location: 'Warsaw',
           start: [2019, 2],
           end: [2021, 5],
-          bullets: ['Designed appointment booking used by 200 clinics', 'Built the accessibility checklist now standard in design reviews'],
+          bullets: [
+            'Designed appointment booking used by 200 clinics',
+            'Built the accessibility checklist now standard in design reviews',
+          ],
         },
       ],
       education: [
-        { institution: 'Academy of Example Arts (fictional)', area: 'Communication Design', studyType: 'BA', start: [2014], end: [2018], score: 'With Distinction' },
+        {
+          institution: 'Academy of Example Arts (fictional)',
+          area: 'Communication Design',
+          studyType: 'BA',
+          start: [2014],
+          end: [2018],
+          score: 'With Distinction',
+        },
       ],
       skillGroups: [
-        { name: 'Design', skills: ['Interaction design', 'Design systems', 'Prototyping', 'Accessibility (WCAG 2.2)'] },
-        { name: 'Research', skills: ['Usability testing', 'Interviews', 'Journey mapping', 'Survey design'] },
+        {
+          name: 'Design',
+          skills: [
+            'Interaction design',
+            'Design systems',
+            'Prototyping',
+            'Accessibility (WCAG 2.2)',
+          ],
+        },
+        {
+          name: 'Research',
+          skills: ['Usability testing', 'Interviews', 'Journey mapping', 'Survey design'],
+        },
         { name: 'Tools', skills: ['Figma', 'FigJam', 'Maze', 'Notion'] },
       ],
       extraSections: [
         extraSection('projects', 'Case Studies', {
           entries: [
-            { id: 'ux1', title: 'Onboarding Redesign — Finch Bank App', organization: 'Portfolio case study', bullets: bulletsOf(['Problem framing, 3 tested directions, shipped flow and measured results']) },
+            {
+              id: 'ux1',
+              title: 'Onboarding Redesign — Finch Bank App',
+              organization: 'Portfolio case study',
+              bullets: bulletsOf([
+                'Problem framing, 3 tested directions, shipped flow and measured results',
+              ]),
+            },
           ],
         }),
       ],

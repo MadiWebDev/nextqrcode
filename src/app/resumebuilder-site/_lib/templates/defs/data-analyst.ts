@@ -45,20 +45,45 @@ export default defineTemplate({
           location: 'Singapore',
           start: [2019, 7],
           end: [2021, 2],
-          bullets: ['Cleaned and modelled delivery data for route optimisation pilots', 'Maintained data quality checks across 14 source tables'],
+          bullets: [
+            'Cleaned and modelled delivery data for route optimisation pilots',
+            'Maintained data quality checks across 14 source tables',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Statistics', studyType: 'BSc', start: [2015], end: [2019], score: 'Second Class Upper' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Statistics',
+          studyType: 'BSc',
+          start: [2015],
+          end: [2019],
+          score: 'Second Class Upper',
+        },
       ],
       skillGroups: [
-        { name: 'Analysis', skills: ['SQL (advanced)', 'Python (pandas)', 'A/B test analysis', 'Cohort & funnel analysis'] },
+        {
+          name: 'Analysis',
+          skills: [
+            'SQL (advanced)',
+            'Python (pandas)',
+            'A/B test analysis',
+            'Cohort & funnel analysis',
+          ],
+        },
         { name: 'Reporting', skills: ['Looker', 'Tableau', 'dbt', 'Excel / Sheets'] },
       ],
       extraSections: [
         extraSection('projects', 'Selected Analyses', {
           entries: [
-            { id: 'da1', title: 'SKU Margin Leak Analysis', organization: 'Meridian Retail Group (fictional)', bullets: bulletsOf(['Traced margin loss to a promotion-stacking rule; fix recovered margin within one quarter']) },
+            {
+              id: 'da1',
+              title: 'SKU Margin Leak Analysis',
+              organization: 'Meridian Retail Group (fictional)',
+              bullets: bulletsOf([
+                'Traced margin loss to a promotion-stacking rule; fix recovered margin within one quarter',
+              ]),
+            },
           ],
         }),
       ],

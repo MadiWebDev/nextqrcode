@@ -13,7 +13,15 @@ export default defineTemplate({
   header: 'underline-accent',
   heading: 'boxed',
   tokens: { accent: '#2563eb', palettes: ['#2563eb', '#0f766e', '#db2777', '#334155'] },
-  sectionOrder: ['summary', 'education', 'projects', 'skills', 'experience', 'certifications', 'awards'],
+  sectionOrder: [
+    'summary',
+    'education',
+    'projects',
+    'skills',
+    'experience',
+    'certifications',
+    'awards',
+  ],
   why: 'With little work history, education and projects are the evidence. This layout leads with qualifications, gives projects full entry treatment, and moves internships and volunteering into a supporting position instead of hiding them.',
   sample: () =>
     makeSample({
@@ -40,10 +48,25 @@ export default defineTemplate({
         },
       ],
       education: [
-        { institution: 'Example University (fictional)', area: 'Computer Science', studyType: 'BSc', start: [2021], end: [2025], score: 'CGPA 8.7/10' },
+        {
+          institution: 'Example University (fictional)',
+          area: 'Computer Science',
+          studyType: 'BSc',
+          start: [2021],
+          end: [2025],
+          score: 'CGPA 8.7/10',
+        },
       ],
       skillGroups: [
-        { name: 'Data', skills: ['SQL', 'Python (pandas)', 'Excel — pivot tables & lookups', 'Power BI (example tool)'] },
+        {
+          name: 'Data',
+          skills: [
+            'SQL',
+            'Python (pandas)',
+            'Excel — pivot tables & lookups',
+            'Power BI (example tool)',
+          ],
+        },
         { name: 'Foundations', skills: ['Statistics', 'Data cleaning', 'Written documentation'] },
       ],
       extraSections: [

@@ -75,12 +75,24 @@ const FEATURES = [
 
 const TEMPLATE_FAMILIES = [
   { name: 'Education', examples: 'Teacher, Professor, Early-Childhood Educator, School Principal' },
-  { name: 'Engineering', examples: 'Software, Civil, Mechanical, Electrical, Chemical, Site Engineer' },
+  {
+    name: 'Engineering',
+    examples: 'Software, Civil, Mechanical, Electrical, Chemical, Site Engineer',
+  },
   { name: 'Medical', examples: 'Physician, Surgeon, Nurse, Pharmacist, Dentist, Lab Technician' },
-  { name: 'Skilled trades', examples: 'Mechanic, Electrician, Plumber/HVAC, Welder, Driver, Carpenter' },
-  { name: 'Business', examples: 'Accountant, Executive, Sales, Marketing, HR, Project Manager, Lawyer, Banker' },
+  {
+    name: 'Skilled trades',
+    examples: 'Mechanic, Electrician, Plumber/HVAC, Welder, Driver, Carpenter',
+  },
+  {
+    name: 'Business',
+    examples: 'Accountant, Executive, Sales, Marketing, HR, Project Manager, Lawyer, Banker',
+  },
   { name: 'Tech & creative', examples: 'Designer/UX, Data Analyst, IT Support, Writer' },
-  { name: 'General', examples: 'Fresher, Hospitality, Customer Service, Gulf Job Seeker, Minimal ATS, Timeline' },
+  {
+    name: 'General',
+    examples: 'Fresher, Hospitality, Customer Service, Gulf Job Seeker, Minimal ATS, Timeline',
+  },
 ];
 
 export default function ResumeBuilderHomePage() {
@@ -117,10 +129,10 @@ export default function ResumeBuilderHomePage() {
             Free resume builder &amp; CV maker — no sign-up, no watermark
           </h1>
           <p className="mt-5 text-lg text-muted-foreground">
-            Pick from 47 templates designed for real professions, add your photo and an optional
-            QR code, check your resume against an explainable ATS checklist, and download a real
-            PDF or editable Word file. Everything happens in your browser: your data never leaves
-            your device.
+            Pick from 47 templates designed for real professions, add your photo and an optional QR
+            code, check your resume against an explainable ATS checklist, and download a real PDF or
+            editable Word file. Everything happens in your browser: your data never leaves your
+            device.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
@@ -144,7 +156,8 @@ export default function ResumeBuilderHomePage() {
           </div>
           <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
             <HardDriveDownload className="h-4 w-4" aria-hidden />
-            Saved automatically in this browser — come back any time and continue where you left off.
+            Saved automatically in this browser — come back any time and continue where you left
+            off.
           </p>
         </div>
       </section>
@@ -196,7 +209,12 @@ export default function ResumeBuilderHomePage() {
         </p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {publishedSeoPages().map((p) => {
-            const segment = p.type === 'role' ? 'resume-templates' : p.type === 'country' ? 'cv-templates' : 'guides';
+            const segment =
+              p.type === 'role'
+                ? 'resume-templates'
+                : p.type === 'country'
+                  ? 'cv-templates'
+                  : 'guides';
             return (
               <li key={p.slug}>
                 <Link
@@ -204,7 +222,9 @@ export default function ResumeBuilderHomePage() {
                   className="block rounded-lg border border-border p-4 font-medium hover:bg-muted"
                 >
                   {p.h1}
-                  <span className="mt-1 block text-sm font-normal text-muted-foreground">{p.description}</span>
+                  <span className="mt-1 block text-sm font-normal text-muted-foreground">
+                    {p.description}
+                  </span>
                 </Link>
               </li>
             );
@@ -216,16 +236,16 @@ export default function ResumeBuilderHomePage() {
         <h2 className="text-2xl font-bold tracking-tight">Your data stays on your device</h2>
         <div className="mt-4 max-w-3xl space-y-3 text-muted-foreground">
           <p>
-            The builder has no account system and no server copy of your resume. Your details,
-            photo and documents are stored in your browser&apos;s local database and every export
-            — PDF, Word, images — is produced on your device. Share links, when you choose to
-            create one, carry the data inside the link itself (in the part after the # symbol,
-            which browsers never send to a server) and never include your photo.
+            The builder has no account system and no server copy of your resume. Your details, photo
+            and documents are stored in your browser&apos;s local database and every export — PDF,
+            Word, images — is produced on your device. Share links, when you choose to create one,
+            carry the data inside the link itself (in the part after the # symbol, which browsers
+            never send to a server) and never include your photo.
           </p>
           <p>
             The trade-off is honest: if you clear this browser&apos;s data, your saved resumes go
-            with it. The builder offers one-click backups (optionally protected with a password
-            only you know) so you can keep your own copy.
+            with it. The builder offers one-click backups (optionally protected with a password only
+            you know) so you can keep your own copy.
           </p>
         </div>
       </section>

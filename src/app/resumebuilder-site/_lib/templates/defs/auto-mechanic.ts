@@ -50,17 +50,47 @@ export default defineTemplate({
         },
       ],
       education: [
-        { institution: 'Example Technical College (fictional)', area: 'Automotive Technology', studyType: 'Diploma', start: [2014], end: [2016] },
+        {
+          institution: 'Example Technical College (fictional)',
+          area: 'Automotive Technology',
+          studyType: 'Diploma',
+          start: [2014],
+          end: [2016],
+        },
       ],
       skillGroups: [
-        { name: 'Diagnostics', skills: ['OBD scan tools', 'Oscilloscope testing', 'CAN-bus faults', 'Parasitic drain tracing'] },
-        { name: 'Repairs', skills: ['Engine rebuilds', 'Automatic gearboxes', 'Hybrid battery service', 'Air conditioning'] },
-        { name: 'Tools owned', skills: ['Full hand-tool set', 'Torque wrenches', 'Compression & leak-down testers'] },
+        {
+          name: 'Diagnostics',
+          skills: [
+            'OBD scan tools',
+            'Oscilloscope testing',
+            'CAN-bus faults',
+            'Parasitic drain tracing',
+          ],
+        },
+        {
+          name: 'Repairs',
+          skills: [
+            'Engine rebuilds',
+            'Automatic gearboxes',
+            'Hybrid battery service',
+            'Air conditioning',
+          ],
+        },
+        {
+          name: 'Tools owned',
+          skills: ['Full hand-tool set', 'Torque wrenches', 'Compression & leak-down testers'],
+        },
       ],
       extraSections: [
         extraSection('certifications', 'Certifications & Licences', {
           certifications: [
-            { id: 'c1', name: 'ASE-style Master Technician (example entry)', issuer: 'Example Certification Institute (fictional)', credentialId: 'CERT-000000' },
+            {
+              id: 'c1',
+              name: 'ASE-style Master Technician (example entry)',
+              issuer: 'Example Certification Institute (fictional)',
+              credentialId: 'CERT-000000',
+            },
             { id: 'c2', name: 'Driving Licence — Category B', issuer: 'State DMV (example entry)' },
           ],
         }),

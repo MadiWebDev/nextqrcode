@@ -14,7 +14,15 @@ export default defineTemplate({
   heading: 'numbered',
   fontPair: 'georgia-arial',
   tokens: { accent: '#44403c', palettes: ['#44403c', '#7c2d12', '#1d4ed8', '#166534'] },
-  sectionOrder: ['summary', 'education', 'experience', 'publications', 'projects', 'awards', 'skills'],
+  sectionOrder: [
+    'summary',
+    'education',
+    'experience',
+    'publications',
+    'projects',
+    'awards',
+    'skills',
+  ],
   why: 'Academic CVs are long by design: committees expect education first, then posts, publications and funding in full. Numbered sections and generous spacing keep a six-page record readable and citable.',
   sample: () =>
     makeSample({
@@ -45,27 +53,60 @@ export default defineTemplate({
           location: 'Vienna',
           start: [2017, 10],
           end: [2020, 8],
-          bullets: ['Led the quantitative workstream of a 5-country household survey (n = 6,200)', 'Published 5 articles from the project, 2 as first author'],
+          bullets: [
+            'Led the quantitative workstream of a 5-country household survey (n = 6,200)',
+            'Published 5 articles from the project, 2 as first author',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Economics', studyType: 'PhD', start: [2013], end: [2017], score: 'Thesis: Pricing Water for Equity and Efficiency' },
-        { institution: 'University of Example (fictional)', area: 'Economics', studyType: 'MSc', start: [2011], end: [2013], score: 'Distinction' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Economics',
+          studyType: 'PhD',
+          start: [2013],
+          end: [2017],
+          score: 'Thesis: Pricing Water for Equity and Efficiency',
+        },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Economics',
+          studyType: 'MSc',
+          start: [2011],
+          end: [2013],
+          score: 'Distinction',
+        },
       ],
       skillGroups: [
         { name: 'Methods', skills: ['Econometrics', 'Survey design', 'Stata', 'R', 'LaTeX'] },
-        { name: 'Languages', skills: ['Bulgarian (native)', 'English (fluent)', 'German (intermediate)'] },
+        {
+          name: 'Languages',
+          skills: ['Bulgarian (native)', 'English (fluent)', 'German (intermediate)'],
+        },
       ],
       extraSections: [
         extraSection('publications', 'Selected Publications', {
           publications: [
-            { id: 'ap1', title: 'Pricing Water for Equity and Efficiency', publisher: 'Journal of Example Studies (fictional), 2023 — first author' },
-            { id: 'ap2', title: 'Rural Households and Tariff Reform', publisher: 'Example Policy Review (fictional), 2021 — co-author' },
+            {
+              id: 'ap1',
+              title: 'Pricing Water for Equity and Efficiency',
+              publisher: 'Journal of Example Studies (fictional), 2023 — first author',
+            },
+            {
+              id: 'ap2',
+              title: 'Rural Households and Tariff Reform',
+              publisher: 'Example Policy Review (fictional), 2021 — co-author',
+            },
           ],
         }),
         extraSection('awards', 'Awards & Funding', {
           awards: [
-            { id: 'aa1', title: 'Early Career Research Grant', awarder: 'Example Research Council (fictional), 2021', summary: 'Principal investigator' },
+            {
+              id: 'aa1',
+              title: 'Early Career Research Grant',
+              awarder: 'Example Research Council (fictional), 2021',
+              summary: 'Principal investigator',
+            },
           ],
         }),
       ],

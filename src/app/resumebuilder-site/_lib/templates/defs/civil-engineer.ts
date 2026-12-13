@@ -46,24 +46,59 @@ export default defineTemplate({
           location: 'Rawalpindi',
           start: [2017, 2],
           end: [2021, 3],
-          bullets: ['Set out and supervised 6 reinforced-concrete culverts and 2 retaining walls', 'Maintained site diaries, QA checklists and as-built records for audit'],
+          bullets: [
+            'Set out and supervised 6 reinforced-concrete culverts and 2 retaining walls',
+            'Maintained site diaries, QA checklists and as-built records for audit',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Civil Engineering', studyType: 'BSc (Hons)', start: [2012], end: [2016], score: 'First Class' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Civil Engineering',
+          studyType: 'BSc (Hons)',
+          start: [2012],
+          end: [2016],
+          score: 'First Class',
+        },
       ],
       skillGroups: [
-        { name: 'Software', skills: ['AutoCAD Civil 3D', 'MS Project', 'Primavera P6 (basic)', 'Excel (quantities)'] },
-        { name: 'Site', skills: ['Setting out (total station)', 'Quantity surveying', 'QA/QC documentation', 'Site safety supervision'] },
+        {
+          name: 'Software',
+          skills: ['AutoCAD Civil 3D', 'MS Project', 'Primavera P6 (basic)', 'Excel (quantities)'],
+        },
+        {
+          name: 'Site',
+          skills: [
+            'Setting out (total station)',
+            'Quantity surveying',
+            'QA/QC documentation',
+            'Site safety supervision',
+          ],
+        },
       ],
       extraSections: [
         extraSection('projects', 'Selected Projects', {
           entries: [
-            { id: 'cp1', title: 'Urban Road Upgrade — Phase 2', organization: 'BuildRight Contracting (fictional)', bullets: bulletsOf(['14 km dual carriageway, 2 signalised junctions, storm drainage throughout']) },
+            {
+              id: 'cp1',
+              title: 'Urban Road Upgrade — Phase 2',
+              organization: 'BuildRight Contracting (fictional)',
+              bullets: bulletsOf([
+                '14 km dual carriageway, 2 signalised junctions, storm drainage throughout',
+              ]),
+            },
           ],
         }),
         extraSection('certifications', 'Certifications', {
-          certifications: [{ id: 'cc1', name: 'Professional Engineer (PE)', issuer: 'Engineering Council (fictional)', credentialId: 'PE-000000' }],
+          certifications: [
+            {
+              id: 'cc1',
+              name: 'Professional Engineer (PE)',
+              issuer: 'Engineering Council (fictional)',
+              credentialId: 'PE-000000',
+            },
+          ],
         }),
       ],
     }),

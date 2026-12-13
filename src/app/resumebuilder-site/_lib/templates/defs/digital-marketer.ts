@@ -46,15 +46,31 @@ export default defineTemplate({
           location: 'Rome',
           start: [2019, 5],
           end: [2021, 3],
-          bullets: ['Ran Google and Meta campaigns for 3 European markets', 'Introduced UTM governance and weekly performance reporting'],
+          bullets: [
+            'Ran Google and Meta campaigns for 3 European markets',
+            'Introduced UTM governance and weekly performance reporting',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Marketing & Communications', studyType: 'BA', start: [2015], end: [2019], score: 'Cum Laude' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Marketing & Communications',
+          studyType: 'BA',
+          start: [2015],
+          end: [2019],
+          score: 'Cum Laude',
+        },
       ],
       skillGroups: [
-        { name: 'Channels', skills: ['Meta Ads', 'Google Ads', 'SEO', 'Email lifecycle', 'TikTok organic'] },
-        { name: 'Analytics', skills: ['GA4', 'Looker Studio', 'A/B testing', 'Attribution basics'] },
+        {
+          name: 'Channels',
+          skills: ['Meta Ads', 'Google Ads', 'SEO', 'Email lifecycle', 'TikTok organic'],
+        },
+        {
+          name: 'Analytics',
+          skills: ['GA4', 'Looker Studio', 'A/B testing', 'Attribution basics'],
+        },
       ],
     }),
 });

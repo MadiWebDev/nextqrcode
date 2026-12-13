@@ -16,13 +16,29 @@ import { ResumeFooter } from './_components/ResumeFooter';
 // Self-hosted resume fonts (spec §7): loaded once for this site only,
 // referenced by the font pairs in _lib/fonts.ts. Arabic-script pairs
 // are first-class: Nastaliq for Urdu, Naskh for Arabic.
-const sourceSerif = Source_Serif_4({ subsets: ['latin'], weight: ['400', '600', '700'], display: 'swap' });
+const sourceSerif = Source_Serif_4({
+  subsets: ['latin'],
+  weight: ['400', '600', '700'],
+  display: 'swap',
+});
 const playfair = Playfair_Display({ subsets: ['latin'], weight: ['500', '700'], display: 'swap' });
 const lora = Lora({ subsets: ['latin'], weight: ['400', '600', '700'], display: 'swap' });
 const workSans = Work_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], display: 'swap' });
-const plexSans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], display: 'swap' });
-const naskh = Noto_Naskh_Arabic({ subsets: ['arabic'], weight: ['400', '600', '700'], display: 'swap' });
-const nastaliq = Noto_Nastaliq_Urdu({ subsets: ['arabic'], weight: ['400', '600', '700'], display: 'swap' });
+const plexSans = IBM_Plex_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+});
+const naskh = Noto_Naskh_Arabic({
+  subsets: ['arabic'],
+  weight: ['400', '600', '700'],
+  display: 'swap',
+});
+const nastaliq = Noto_Nastaliq_Urdu({
+  subsets: ['arabic'],
+  weight: ['400', '600', '700'],
+  display: 'swap',
+});
 
 const RESUME_FONT_CLASSES = [
   sourceSerif.className,

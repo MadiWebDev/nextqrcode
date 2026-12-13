@@ -7,10 +7,16 @@ const TYPE = 'country' as const;
 const SEGMENT = 'cv-templates';
 
 export function generateStaticParams() {
-  return publishedSeoPages().filter((p) => p.type === TYPE).map((p) => ({ slug: p.slug }));
+  return publishedSeoPages()
+    .filter((p) => p.type === TYPE)
+    .map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const page = publishedSeoPages().find((p) => p.type === TYPE && p.slug === slug);
   if (!page) return {};

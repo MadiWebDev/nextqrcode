@@ -12,7 +12,13 @@ export default defineTemplate({
   layout: 'single',
   header: 'rule-double',
   heading: 'dot-leader',
-  tokens: { accent: '#111827', baseSize: 12.5, sectionGap: 10, entryGap: 5, palettes: ['#111827', '#1d4ed8', '#166534'] },
+  tokens: {
+    accent: '#111827',
+    baseSize: 12.5,
+    sectionGap: 10,
+    entryGap: 5,
+    palettes: ['#111827', '#1d4ed8', '#166534'],
+  },
   sectionOrder: ['summary', 'experience', 'skills', 'education'],
   why: 'For early-career and high-volume applications where one page is the expectation. Type and spacing are tightened honestly — nothing is shrunk below a legible size; if content cannot fit, the builder warns instead of squeezing.',
   sample: () =>
@@ -47,11 +53,20 @@ export default defineTemplate({
         },
       ],
       education: [
-        { institution: 'Example Commercial School (fictional)', area: 'Business & Retail', studyType: 'Certificate', start: [2019], end: [2021] },
+        {
+          institution: 'Example Commercial School (fictional)',
+          area: 'Business & Retail',
+          studyType: 'Certificate',
+          start: [2019],
+          end: [2021],
+        },
       ],
       skillGroups: [
         { name: 'Service', skills: ['De-escalation', 'Order systems', 'Written German & English'] },
-        { name: 'Tools', skills: ['Helpdesk software (example)', 'Office suite', 'Fast, accurate typing'] },
+        {
+          name: 'Tools',
+          skills: ['Helpdesk software (example)', 'Office suite', 'Fast, accurate typing'],
+        },
       ],
     }),
 });

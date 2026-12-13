@@ -46,19 +46,42 @@ export default defineTemplate({
           location: 'Dubai',
           start: [2019, 1],
           end: [2021, 2],
-          bullets: ['Leased and sold villas across two master communities', 'Hosted weekend open houses averaging 18 visiting families'],
+          bullets: [
+            'Leased and sold villas across two master communities',
+            'Hosted weekend open houses averaging 18 visiting families',
+          ],
         },
       ],
       education: [
-        { institution: 'Example Business School (fictional)', area: 'Marketing', studyType: 'Diploma', start: [2016], end: [2018], score: 'Completed' },
+        {
+          institution: 'Example Business School (fictional)',
+          area: 'Marketing',
+          studyType: 'Diploma',
+          start: [2016],
+          end: [2018],
+          score: 'Completed',
+        },
       ],
       skillGroups: [
-        { name: 'Selling', skills: ['Valuation & pricing', 'Negotiation', 'Listing marketing', 'Off-plan sales'] },
-        { name: 'Tools', skills: ['CRM (Property Monitor)', 'Bayut & Dubizzle listings', 'Photography briefs'] },
+        {
+          name: 'Selling',
+          skills: ['Valuation & pricing', 'Negotiation', 'Listing marketing', 'Off-plan sales'],
+        },
+        {
+          name: 'Tools',
+          skills: ['CRM (Property Monitor)', 'Bayut & Dubizzle listings', 'Photography briefs'],
+        },
       ],
       extraSections: [
         extraSection('certifications', 'Licence', {
-          certifications: [{ id: 'r1', name: 'Real Estate Regulatory Licence', issuer: 'Land Department (fictional)', credentialId: 'BRN-00000' }],
+          certifications: [
+            {
+              id: 'r1',
+              name: 'Real Estate Regulatory Licence',
+              issuer: 'Land Department (fictional)',
+              credentialId: 'BRN-00000',
+            },
+          ],
         }),
       ],
     }),

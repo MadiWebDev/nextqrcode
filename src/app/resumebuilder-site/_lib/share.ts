@@ -27,7 +27,9 @@ function fromBase64Url(text: string): Uint8Array {
 async function deflate(data: Uint8Array): Promise<Uint8Array | null> {
   if (typeof CompressionStream === 'undefined') return null;
   try {
-    const stream = new Blob([data as BlobPart]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    const stream = new Blob([data as BlobPart])
+      .stream()
+      .pipeThrough(new CompressionStream('deflate-raw'));
     return new Uint8Array(await new Response(stream).arrayBuffer());
   } catch {
     return null;
@@ -35,7 +37,9 @@ async function deflate(data: Uint8Array): Promise<Uint8Array | null> {
 }
 
 async function inflate(data: Uint8Array): Promise<Uint8Array> {
-  const stream = new Blob([data as BlobPart]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  const stream = new Blob([data as BlobPart])
+    .stream()
+    .pipeThrough(new DecompressionStream('deflate-raw'));
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
@@ -46,11 +50,17 @@ export function shareableDoc(doc: ResumeDoc, includeSensitive: boolean): ResumeD
     photo: { ...doc.photo, originalId: undefined, croppedId: undefined, show: false },
     sensitive: includeSensitive
       ? doc.sensitive
-      : Object.fromEntries(Object.entries(doc.sensitive).map(([k, v]) => [k, v ? { ...v, include: false } : v])),
+      : Object.fromEntries(
+          Object.entries(doc.sensitive).map(([k, v]) => [k, v ? { ...v, include: false } : v])
+        ),
   };
 }
 
-export async function encodeShareLink(doc: ResumeDoc, includeSensitive: boolean, origin: string): Promise<string> {
+export async function encodeShareLink(
+  doc: ResumeDoc,
+  includeSensitive: boolean,
+  origin: string
+): Promise<string> {
   const clean = shareableDoc(doc, includeSensitive);
   const json = JSON.stringify(clean);
   const raw = new TextEncoder().encode(json);

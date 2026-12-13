@@ -96,15 +96,7 @@ export function uniquenessKey(t: TemplateDef): string {
  */
 export interface Block {
   id: string;
-  kind:
-    | 'header'
-    | 'section-title'
-    | 'entry-head'
-    | 'rich'
-    | 'skills'
-    | 'tags'
-    | 'table'
-    | 'line';
+  kind: 'header' | 'section-title' | 'entry-head' | 'rich' | 'skills' | 'tags' | 'table' | 'line';
   sectionId?: string;
   /** Measured or estimated height in px at the template's base size. */
   height: number;
@@ -156,13 +148,19 @@ export function paginate(blocks: Block[], pageHeight: number): Page[] {
 }
 
 /** Usable height (px @96dpi) for a page size + margin preset. */
-export function usableHeight(pageSize: 'a4' | 'letter', margin: 'narrow' | 'normal' | 'wide'): number {
+export function usableHeight(
+  pageSize: 'a4' | 'letter',
+  margin: 'narrow' | 'normal' | 'wide'
+): number {
   const total = pageSize === 'a4' ? 1123 : 1056;
   const m = margin === 'narrow' ? 28 : margin === 'wide' ? 56 : 40;
   return total - m * 2;
 }
 
-export function usableWidth(pageSize: 'a4' | 'letter', margin: 'narrow' | 'normal' | 'wide'): number {
+export function usableWidth(
+  pageSize: 'a4' | 'letter',
+  margin: 'narrow' | 'normal' | 'wide'
+): number {
   const total = pageSize === 'a4' ? 794 : 816;
   const m = margin === 'narrow' ? 28 : margin === 'wide' ? 56 : 40;
   return total - m * 2;

@@ -52,7 +52,7 @@ export const rt = {
       .map((b) =>
         b.type === 'paragraph'
           ? b.spans.map((s) => s.text).join('')
-          : b.items.map((item) => item.map((s) => s.text).join('')).join('\n'),
+          : b.items.map((item) => item.map((s) => s.text).join('')).join('\n')
       )
       .join('\n'),
 };
@@ -421,8 +421,7 @@ export function toJsonResume(doc: ResumeDoc): Record<string, unknown> {
   const awards = find('awards');
   const langs = find('languages');
   const pubs = find('publications');
-  const fmt = (d?: ResumeDate) =>
-    d ? `${d.y}-${String(d.m ?? 1).padStart(2, '0')}` : undefined;
+  const fmt = (d?: ResumeDate) => (d ? `${d.y}-${String(d.m ?? 1).padStart(2, '0')}` : undefined);
   return {
     $schema: 'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json',
     basics: {
@@ -442,7 +441,9 @@ export function toJsonResume(doc: ResumeDoc): Record<string, unknown> {
       endDate: e.current ? undefined : fmt(e.end),
       highlights: (e.bullets ?? [])
         .filter((b) => b.type === 'bullets')
-        .flatMap((b) => (b.type === 'bullets' ? b.items.map((i) => i.map((s) => s.text).join('')) : [])),
+        .flatMap((b) =>
+          b.type === 'bullets' ? b.items.map((i) => i.map((s) => s.text).join('')) : []
+        ),
     })),
     education: (edu?.education ?? []).map((e) => ({
       institution: e.institution,
@@ -453,7 +454,7 @@ export function toJsonResume(doc: ResumeDoc): Record<string, unknown> {
       score: e.score,
     })),
     skills: (skills?.skillGroups ?? []).flatMap((g) =>
-      g.skills.map((s) => ({ name: s.name, keywords: [g.name].filter(Boolean) })),
+      g.skills.map((s) => ({ name: s.name, keywords: [g.name].filter(Boolean) }))
     ),
     projects: (projects?.projects ?? []).map((p) => ({
       name: p.name,

@@ -45,14 +45,32 @@ export default defineTemplate({
           location: 'Austin, TX',
           start: [2019, 5],
           end: [2021, 1],
-          bullets: ['Managed appointments and records for 3 practitioners', 'Trained 4 new assistants on office systems'],
+          bullets: [
+            'Managed appointments and records for 3 practitioners',
+            'Trained 4 new assistants on office systems',
+          ],
         },
       ],
       education: [
-        { institution: 'Example Community College (fictional)', area: 'Business Administration', studyType: 'Associate Degree', start: [2017], end: [2019], score: 'Completed' },
+        {
+          institution: 'Example Community College (fictional)',
+          area: 'Business Administration',
+          studyType: 'Associate Degree',
+          start: [2017],
+          end: [2019],
+          score: 'Completed',
+        },
       ],
       skillGroups: [
-        { name: 'Operations', skills: ['Scheduling', 'Vendor coordination', 'Records management', 'Process improvement'] },
+        {
+          name: 'Operations',
+          skills: [
+            'Scheduling',
+            'Vendor coordination',
+            'Records management',
+            'Process improvement',
+          ],
+        },
         { name: 'Tools', skills: ['Microsoft 365', 'Google Workspace', 'QuickBooks basics'] },
       ],
     }),

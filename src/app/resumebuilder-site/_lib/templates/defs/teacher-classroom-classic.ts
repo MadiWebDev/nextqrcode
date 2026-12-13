@@ -62,23 +62,48 @@ export default defineTemplate({
         },
       ],
       skillGroups: [
-        { name: 'Subjects', skills: ['Mathematics (Grades 6–10)', 'Statistics', 'Further Mathematics (introductory)'] },
-        { name: 'Classroom', skills: ['Lesson planning', 'Formative assessment', 'Behaviour management', 'Differentiation'] },
+        {
+          name: 'Subjects',
+          skills: ['Mathematics (Grades 6–10)', 'Statistics', 'Further Mathematics (introductory)'],
+        },
+        {
+          name: 'Classroom',
+          skills: [
+            'Lesson planning',
+            'Formative assessment',
+            'Behaviour management',
+            'Differentiation',
+          ],
+        },
         { name: 'Technology', skills: ['Google Classroom', 'GeoGebra', 'Interactive whiteboard'] },
       ],
       extraSections: [
         extraSection('certifications', 'Certifications & Licences', {
           certifications: [
-            { id: 'c1', name: 'Teaching Licence — Secondary Mathematics', issuer: 'Provincial Education Board (fictional)', credentialId: 'LIC-000000' },
+            {
+              id: 'c1',
+              name: 'Teaching Licence — Secondary Mathematics',
+              issuer: 'Provincial Education Board (fictional)',
+              credentialId: 'LIC-000000',
+            },
           ],
         }),
         extraSection('custom', 'Teaching Philosophy', {
           customType: 'text',
-          text: [rt.p('I believe students learn mathematics by doing it daily in small, successful steps. My classroom pairs worked examples with frequent low-stakes practice, so every learner experiences progress they can see.')],
+          text: [
+            rt.p(
+              'I believe students learn mathematics by doing it daily in small, successful steps. My classroom pairs worked examples with frequent low-stakes practice, so every learner experiences progress they can see.'
+            ),
+          ],
         }),
         extraSection('courses', 'Courses & Training', {
           entries: [
-            { id: 't1', title: 'Formative Assessment in Practice', organization: 'Example CPD Institute (fictional)', bullets: bulletsOf(['16-hour certificate course']) },
+            {
+              id: 't1',
+              title: 'Formative Assessment in Practice',
+              organization: 'Example CPD Institute (fictional)',
+              bullets: bulletsOf(['16-hour certificate course']),
+            },
           ],
         }),
       ],

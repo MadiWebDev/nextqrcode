@@ -115,11 +115,21 @@ export function makeSample(spec: SampleSpec): ResumeDoc {
       pageSize: 'a4',
       dateFormat: 'mmm-yyyy',
     },
-    qr: { enabled: false, target: 'url', placement: 'header', sizeMm: 22, vcardFields: ['name', 'email', 'phone'] },
+    qr: {
+      enabled: false,
+      target: 'url',
+      placement: 'header',
+      sizeMm: 22,
+      vcardFields: ['name', 'email', 'phone'],
+    },
   };
 }
 
-export function extraSection(kind: Section['kind'], title: string, fill: Partial<Section>): Section {
+export function extraSection(
+  kind: Section['kind'],
+  title: string,
+  fill: Partial<Section>
+): Section {
   return { ...makeSection(kind, title), ...fill };
 }
 

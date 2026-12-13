@@ -46,19 +46,48 @@ export default defineTemplate({
           location: 'Borås',
           start: [2016, 8],
           end: [2019, 1],
-          bullets: ['Ran school screening sessions for 2,000 children a year', 'Completed 300+ endodontic treatments with documented outcomes'],
+          bullets: [
+            'Ran school screening sessions for 2,000 children a year',
+            'Completed 300+ endodontic treatments with documented outcomes',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Dentistry', studyType: 'MSc Dentistry', start: [2011], end: [2016], score: 'With Distinction' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Dentistry',
+          studyType: 'MSc Dentistry',
+          start: [2011],
+          end: [2016],
+          score: 'With Distinction',
+        },
       ],
       skillGroups: [
-        { name: 'Procedures', skills: ['Restorative dentistry', 'Endodontics', 'Crowns & bridges', 'Paediatric dentistry', 'Extractions'] },
-        { name: 'Practice', skills: ['Treatment planning', 'Digital radiography', 'Infection control lead'] },
+        {
+          name: 'Procedures',
+          skills: [
+            'Restorative dentistry',
+            'Endodontics',
+            'Crowns & bridges',
+            'Paediatric dentistry',
+            'Extractions',
+          ],
+        },
+        {
+          name: 'Practice',
+          skills: ['Treatment planning', 'Digital radiography', 'Infection control lead'],
+        },
       ],
       extraSections: [
         extraSection('certifications', 'Registration', {
-          certifications: [{ id: 'd1', name: 'Dental Council Registration', issuer: 'National Dental Board (fictional)', credentialId: 'DC-000000' }],
+          certifications: [
+            {
+              id: 'd1',
+              name: 'Dental Council Registration',
+              issuer: 'National Dental Board (fictional)',
+              credentialId: 'DC-000000',
+            },
+          ],
         }),
       ],
     }),

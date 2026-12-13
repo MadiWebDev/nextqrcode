@@ -45,21 +45,52 @@ export default defineTemplate({
           location: 'Gdańsk',
           start: [2016, 1],
           end: [2019, 3],
-          bullets: ['Delivered parcels and pallets on fixed rounds of 60+ drops', 'Maintained vehicle defect reports with no missed defects at audit'],
+          bullets: [
+            'Delivered parcels and pallets on fixed rounds of 60+ drops',
+            'Maintained vehicle defect reports with no missed defects at audit',
+          ],
         },
       ],
       education: [
-        { institution: 'Example Secondary School (fictional)', area: 'General', studyType: 'Certificate', start: [2010], end: [2014], score: 'Completed' },
+        {
+          institution: 'Example Secondary School (fictional)',
+          area: 'General',
+          studyType: 'Certificate',
+          start: [2010],
+          end: [2014],
+          score: 'Completed',
+        },
       ],
       skillGroups: [
-        { name: 'Driving', skills: ['Category CE (articulated)', 'Multi-drop planning', 'Load securing', 'Tachograph compliance', 'Vehicle checks'] },
-        { name: 'Work habits', skills: ['POD paperwork', 'Customer handover', 'Route apps & scanners'] },
+        {
+          name: 'Driving',
+          skills: [
+            'Category CE (articulated)',
+            'Multi-drop planning',
+            'Load securing',
+            'Tachograph compliance',
+            'Vehicle checks',
+          ],
+        },
+        {
+          name: 'Work habits',
+          skills: ['POD paperwork', 'Customer handover', 'Route apps & scanners'],
+        },
       ],
       extraSections: [
         extraSection('certifications', 'Licences', {
           certifications: [
-            { id: 'dr1', name: 'Driving Licence — Categories B, C, CE', issuer: 'National Licensing Authority (fictional)', credentialId: 'DL-000000' },
-            { id: 'dr2', name: 'Driver CPC (current)', issuer: 'Example Transport Institute (fictional)' },
+            {
+              id: 'dr1',
+              name: 'Driving Licence — Categories B, C, CE',
+              issuer: 'National Licensing Authority (fictional)',
+              credentialId: 'DL-000000',
+            },
+            {
+              id: 'dr2',
+              name: 'Driver CPC (current)',
+              issuer: 'Example Transport Institute (fictional)',
+            },
           ],
         }),
       ],

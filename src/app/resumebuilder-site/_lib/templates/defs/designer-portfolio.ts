@@ -13,7 +13,11 @@ export default defineTemplate({
   header: 'monogram',
   heading: 'boxed',
   sideSections: ['skills'],
-  tokens: { accent: '#db2777', headingFont: 'Arial, Helvetica, sans-serif', palettes: ['#db2777', '#111827', '#2563eb', '#0f766e'] },
+  tokens: {
+    accent: '#db2777',
+    headingFont: 'Arial, Helvetica, sans-serif',
+    palettes: ['#db2777', '#111827', '#2563eb', '#0f766e'],
+  },
   sectionOrder: ['summary', 'projects', 'experience', 'skills', 'education'],
   why: 'Design hiring starts with the portfolio. Projects get grid treatment with links up front, while experience stays complete for the recruiter who reads second. Marked Designed: the two-column flow is for human eyes first.',
   sample: () =>
@@ -49,18 +53,45 @@ export default defineTemplate({
         },
       ],
       education: [
-        { institution: 'Example Design School (fictional)', area: 'Interaction Design', studyType: 'BFA', start: [2015], end: [2019] },
+        {
+          institution: 'Example Design School (fictional)',
+          area: 'Interaction Design',
+          studyType: 'BFA',
+          start: [2015],
+          end: [2019],
+        },
       ],
       skillGroups: [
-        { name: 'Design', skills: ['UX research', 'Wireframing', 'Design systems', 'Accessibility (WCAG)'] },
+        {
+          name: 'Design',
+          skills: ['UX research', 'Wireframing', 'Design systems', 'Accessibility (WCAG)'],
+        },
         { name: 'Tools', skills: ['Figma', 'FigJam', 'Maze (example tool)', 'Basic HTML/CSS'] },
       ],
       extraSections: [
         extraSection('projects', 'Selected Work', {
           projects: [
-            { id: 'p1', name: 'Onboarding redesign — case study', description: [], stack: ['UX', 'Mobile'], url: 'https://example.com/work/onboarding' },
-            { id: 'p2', name: 'Design system v2 — case study', description: [], stack: ['Systems', 'Web'], url: 'https://example.com/work/ds' },
-            { id: 'p3', name: 'Patient booking flow — case study', description: [], stack: ['UX', 'Health'], url: 'https://example.com/work/booking' },
+            {
+              id: 'p1',
+              name: 'Onboarding redesign — case study',
+              description: [],
+              stack: ['UX', 'Mobile'],
+              url: 'https://example.com/work/onboarding',
+            },
+            {
+              id: 'p2',
+              name: 'Design system v2 — case study',
+              description: [],
+              stack: ['Systems', 'Web'],
+              url: 'https://example.com/work/ds',
+            },
+            {
+              id: 'p3',
+              name: 'Patient booking flow — case study',
+              description: [],
+              stack: ['UX', 'Health'],
+              url: 'https://example.com/work/booking',
+            },
           ],
         }),
       ],

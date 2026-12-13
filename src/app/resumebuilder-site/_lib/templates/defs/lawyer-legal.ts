@@ -45,20 +45,55 @@ export default defineTemplate({
           location: 'Bucharest',
           start: [2019, 2],
           end: [2021, 3],
-          bullets: ['Prepared court filings and attended hearings in civil matters', 'Maintained the precedent bank for the corporate team'],
+          bullets: [
+            'Prepared court filings and attended hearings in civil matters',
+            'Maintained the precedent bank for the corporate team',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Law', studyType: 'LLB', start: [2014], end: [2018], score: '9.2 / 10' },
-        { institution: 'University of Example (fictional)', area: 'Business Law', studyType: 'LLM', start: [2018], end: [2019], score: 'Distinction' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Law',
+          studyType: 'LLB',
+          start: [2014],
+          end: [2018],
+          score: '9.2 / 10',
+        },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Business Law',
+          studyType: 'LLM',
+          start: [2018],
+          end: [2019],
+          score: 'Distinction',
+        },
       ],
       skillGroups: [
-        { name: 'Practice', skills: ['Commercial contracts', 'Corporate governance', 'Due diligence', 'Legal drafting (RO/EN)'] },
-        { name: 'Tools', skills: ['Legal research databases', 'Document automation basics', 'MS Office'] },
+        {
+          name: 'Practice',
+          skills: [
+            'Commercial contracts',
+            'Corporate governance',
+            'Due diligence',
+            'Legal drafting (RO/EN)',
+          ],
+        },
+        {
+          name: 'Tools',
+          skills: ['Legal research databases', 'Document automation basics', 'MS Office'],
+        },
       ],
       extraSections: [
         extraSection('certifications', 'Admissions', {
-          certifications: [{ id: 'lw1', name: 'Admitted to the Bar', issuer: 'National Bar Association (fictional)', credentialId: 'BAR-0000' }],
+          certifications: [
+            {
+              id: 'lw1',
+              name: 'Admitted to the Bar',
+              issuer: 'National Bar Association (fictional)',
+              credentialId: 'BAR-0000',
+            },
+          ],
         }),
       ],
     }),

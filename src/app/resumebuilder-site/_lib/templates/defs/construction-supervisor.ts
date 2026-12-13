@@ -46,19 +46,47 @@ export default defineTemplate({
           location: 'Limerick',
           start: [2016, 3],
           end: [2020, 5],
-          bullets: ['Ran groundworks and frame packages for a team of 18', 'Kept daily records, permits and delivery schedules audit-ready'],
+          bullets: [
+            'Ran groundworks and frame packages for a team of 18',
+            'Kept daily records, permits and delivery schedules audit-ready',
+          ],
         },
       ],
       education: [
-        { institution: 'Example Institute of Technology (fictional)', area: 'Construction Management', studyType: 'Higher Certificate', start: [2013], end: [2015], score: 'Completed' },
+        {
+          institution: 'Example Institute of Technology (fictional)',
+          area: 'Construction Management',
+          studyType: 'Higher Certificate',
+          start: [2013],
+          end: [2015],
+          score: 'Completed',
+        },
       ],
       skillGroups: [
-        { name: 'Site', skills: ['Site supervision', 'Health & safety management', 'Programme tracking', 'Quality inspections', 'Subcontractor coordination'] },
-        { name: 'Plant & tickets', skills: ['Telehandler licence', 'MEWP', 'First aid at work', 'Temporary works awareness'] },
+        {
+          name: 'Site',
+          skills: [
+            'Site supervision',
+            'Health & safety management',
+            'Programme tracking',
+            'Quality inspections',
+            'Subcontractor coordination',
+          ],
+        },
+        {
+          name: 'Plant & tickets',
+          skills: ['Telehandler licence', 'MEWP', 'First aid at work', 'Temporary works awareness'],
+        },
       ],
       extraSections: [
         extraSection('certifications', 'Certifications', {
-          certifications: [{ id: 'cs1', name: 'Site Management Safety Certificate', issuer: 'Example Safety Board (fictional)' }],
+          certifications: [
+            {
+              id: 'cs1',
+              name: 'Site Management Safety Certificate',
+              issuer: 'Example Safety Board (fictional)',
+            },
+          ],
         }),
       ],
     }),

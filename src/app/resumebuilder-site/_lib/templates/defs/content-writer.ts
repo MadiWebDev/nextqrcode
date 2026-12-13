@@ -45,20 +45,44 @@ export default defineTemplate({
           location: 'Leeds',
           start: [2018, 9],
           end: [2020, 12],
-          bullets: ['Produced blogs, white papers and email campaigns for 9 client accounts', 'Introduced a fact-check checklist adopted agency-wide'],
+          bullets: [
+            'Produced blogs, white papers and email campaigns for 9 client accounts',
+            'Introduced a fact-check checklist adopted agency-wide',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'English Language', studyType: 'BA', start: [2014], end: [2017], score: 'Upper Second' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'English Language',
+          studyType: 'BA',
+          start: [2014],
+          end: [2017],
+          score: 'Upper Second',
+        },
       ],
       skillGroups: [
-        { name: 'Writing', skills: ['Long-form articles', 'White papers', 'Interview-based features', 'Editing & proofreading', 'SEO briefs'] },
+        {
+          name: 'Writing',
+          skills: [
+            'Long-form articles',
+            'White papers',
+            'Interview-based features',
+            'Editing & proofreading',
+            'SEO briefs',
+          ],
+        },
         { name: 'Tools', skills: ['WordPress', 'Google Docs', 'Ahrefs (basics)', 'Grammarly'] },
       ],
       extraSections: [
         extraSection('projects', 'Selected Published Work', {
           entries: [
-            { id: 'cw1', title: 'The Hidden Cost of Manual Reporting', organization: 'Northbeam blog (fictional)', bullets: bulletsOf(['Ranks top 3 for its target term; 4,100 monthly reads']) },
+            {
+              id: 'cw1',
+              title: 'The Hidden Cost of Manual Reporting',
+              organization: 'Northbeam blog (fictional)',
+              bullets: bulletsOf(['Ranks top 3 for its target term; 4,100 monthly reads']),
+            },
           ],
         }),
       ],

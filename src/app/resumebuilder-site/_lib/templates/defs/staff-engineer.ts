@@ -45,20 +45,45 @@ export default defineTemplate({
           location: 'Stockholm',
           start: [2017, 3],
           end: [2021, 4],
-          bullets: ['Built the checkout API handling peak traffic of 9,000 requests/minute', 'Introduced contract testing, cutting integration defects by half'],
+          bullets: [
+            'Built the checkout API handling peak traffic of 9,000 requests/minute',
+            'Introduced contract testing, cutting integration defects by half',
+          ],
         },
       ],
       education: [
-        { institution: 'Example Institute of Technology (fictional)', area: 'Computer Science', studyType: 'MSc', start: [2011], end: [2016], score: 'With Honours' },
+        {
+          institution: 'Example Institute of Technology (fictional)',
+          area: 'Computer Science',
+          studyType: 'MSc',
+          start: [2011],
+          end: [2016],
+          score: 'With Honours',
+        },
       ],
       skillGroups: [
         { name: 'Languages', skills: ['TypeScript', 'Go', 'Kotlin', 'SQL'] },
-        { name: 'Platform', skills: ['Kubernetes', 'Kafka', 'PostgreSQL', 'AWS', 'Terraform', 'Observability (Grafana/OTel)'] },
+        {
+          name: 'Platform',
+          skills: [
+            'Kubernetes',
+            'Kafka',
+            'PostgreSQL',
+            'AWS',
+            'Terraform',
+            'Observability (Grafana/OTel)',
+          ],
+        },
       ],
       extraSections: [
         extraSection('projects', 'Selected Projects', {
           entries: [
-            { id: 'sp1', title: 'Payments Idempotency Framework', organization: 'NorthPay (fictional)', bullets: bulletsOf(['Eliminated duplicate-charge incidents across all payment APIs']) },
+            {
+              id: 'sp1',
+              title: 'Payments Idempotency Framework',
+              organization: 'NorthPay (fictional)',
+              bullets: bulletsOf(['Eliminated duplicate-charge incidents across all payment APIs']),
+            },
           ],
         }),
       ],

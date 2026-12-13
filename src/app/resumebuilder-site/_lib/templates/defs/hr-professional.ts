@@ -46,19 +46,43 @@ export default defineTemplate({
           location: 'Incheon',
           start: [2017, 1],
           end: [2020, 3],
-          bullets: ['Ran end-to-end recruitment for 120 hires a year', 'Introduced structured onboarding, lifting 90-day retention by 9 points'],
+          bullets: [
+            'Ran end-to-end recruitment for 120 hires a year',
+            'Introduced structured onboarding, lifting 90-day retention by 9 points',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Psychology', studyType: 'BA', start: [2012], end: [2016], score: 'First Class' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Psychology',
+          studyType: 'BA',
+          start: [2012],
+          end: [2016],
+          score: 'First Class',
+        },
       ],
       skillGroups: [
-        { name: 'HR practice', skills: ['Employee relations', 'Recruitment', 'Performance cycles', 'Policy writing', 'Compensation bands'] },
-        { name: 'Systems', skills: ['HRIS (Workday)', 'ATS (Greenhouse)', 'People analytics (Excel/Tableau)'] },
+        {
+          name: 'HR practice',
+          skills: [
+            'Employee relations',
+            'Recruitment',
+            'Performance cycles',
+            'Policy writing',
+            'Compensation bands',
+          ],
+        },
+        {
+          name: 'Systems',
+          skills: ['HRIS (Workday)', 'ATS (Greenhouse)', 'People analytics (Excel/Tableau)'],
+        },
       ],
       extraSections: [
         extraSection('certifications', 'Certifications', {
-          certifications: [{ id: 'h1', name: 'SHRM-CP', issuer: 'Example HR Institute (fictional)' }],
+          certifications: [
+            { id: 'h1', name: 'SHRM-CP', issuer: 'Example HR Institute (fictional)' },
+          ],
         }),
       ],
     }),

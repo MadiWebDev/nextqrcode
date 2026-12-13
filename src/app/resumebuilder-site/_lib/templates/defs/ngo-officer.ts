@@ -45,20 +45,46 @@ export default defineTemplate({
           location: 'Turkana',
           start: [2018, 7],
           end: [2021, 2],
-          bullets: ['Ran hygiene promotion in 26 communities and 40 schools', 'Conducted baseline and endline surveys with Kobo Toolbox'],
+          bullets: [
+            'Ran hygiene promotion in 26 communities and 40 schools',
+            'Conducted baseline and endline surveys with Kobo Toolbox',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Development Studies', studyType: 'BA', start: [2014], end: [2018], score: 'Second Class Upper' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Development Studies',
+          studyType: 'BA',
+          start: [2014],
+          end: [2018],
+          score: 'Second Class Upper',
+        },
       ],
       skillGroups: [
-        { name: 'Programme', skills: ['Grant management', 'M&E and logframes', 'Donor reporting', 'Community mobilisation', 'Budget tracking'] },
+        {
+          name: 'Programme',
+          skills: [
+            'Grant management',
+            'M&E and logframes',
+            'Donor reporting',
+            'Community mobilisation',
+            'Budget tracking',
+          ],
+        },
         { name: 'Tools', skills: ['Kobo Toolbox', 'Excel', 'CommCare basics'] },
       ],
       extraSections: [
         extraSection('projects', 'Key Programmes', {
           entries: [
-            { id: 'ng1', title: 'Safe Water for Schools', organization: 'ClearWater Initiative (fictional)', bullets: bulletsOf(['40 schools, 18,000 pupils reached with handwashing stations and water treatment']) },
+            {
+              id: 'ng1',
+              title: 'Safe Water for Schools',
+              organization: 'ClearWater Initiative (fictional)',
+              bullets: bulletsOf([
+                '40 schools, 18,000 pupils reached with handwashing stations and water treatment',
+              ]),
+            },
           ],
         }),
       ],

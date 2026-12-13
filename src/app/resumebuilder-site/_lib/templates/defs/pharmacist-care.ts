@@ -45,19 +45,47 @@ export default defineTemplate({
           location: 'Accra',
           start: [2019, 7],
           end: [2020, 12],
-          bullets: ['Rotated through dispensary, wards and aseptic services', 'Completed medicines reconciliation for 15 patients a week'],
+          bullets: [
+            'Rotated through dispensary, wards and aseptic services',
+            'Completed medicines reconciliation for 15 patients a week',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Pharmacy', studyType: 'MPharm', start: [2015], end: [2019], score: 'Second Class Upper' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Pharmacy',
+          studyType: 'MPharm',
+          start: [2015],
+          end: [2019],
+          score: 'Second Class Upper',
+        },
       ],
       skillGroups: [
-        { name: 'Practice', skills: ['Dispensing & final check', 'Patient counselling', 'Medicines reconciliation', 'Controlled drugs governance'] },
-        { name: 'Systems', skills: ['Pharmacy dispensing software', 'Stock control', 'EPS workflows'] },
+        {
+          name: 'Practice',
+          skills: [
+            'Dispensing & final check',
+            'Patient counselling',
+            'Medicines reconciliation',
+            'Controlled drugs governance',
+          ],
+        },
+        {
+          name: 'Systems',
+          skills: ['Pharmacy dispensing software', 'Stock control', 'EPS workflows'],
+        },
       ],
       extraSections: [
         extraSection('certifications', 'Registration', {
-          certifications: [{ id: 'p1', name: 'Pharmacy Council Registration', issuer: 'Pharmacy Council (fictional)', credentialId: 'PC-000000' }],
+          certifications: [
+            {
+              id: 'p1',
+              name: 'Pharmacy Council Registration',
+              issuer: 'Pharmacy Council (fictional)',
+              credentialId: 'PC-000000',
+            },
+          ],
         }),
       ],
     }),

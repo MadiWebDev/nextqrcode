@@ -12,7 +12,11 @@ export default defineTemplate({
   layout: 'single',
   header: 'left',
   heading: 'plain-caps',
-  tokens: { accent: '#1d4ed8', headingFont: 'Arial, Helvetica, sans-serif', palettes: ['#1d4ed8', '#0f766e', '#111827', '#7c3aed'] },
+  tokens: {
+    accent: '#1d4ed8',
+    headingFont: 'Arial, Helvetica, sans-serif',
+    palettes: ['#1d4ed8', '#0f766e', '#111827', '#7c3aed'],
+  },
   sectionOrder: ['summary', 'skills', 'experience', 'projects', 'education', 'certifications'],
   why: 'Software hiring runs through parsers before people. This layout puts a scannable skills block directly under the summary, keeps every heading standard, and orders projects by evidence rather than decoration.',
   sample: () =>
@@ -50,12 +54,21 @@ export default defineTemplate({
         },
       ],
       education: [
-        { institution: 'State University of Example (fictional)', area: 'Computer Science', studyType: 'BSc', start: [2016], end: [2020] },
+        {
+          institution: 'State University of Example (fictional)',
+          area: 'Computer Science',
+          studyType: 'BSc',
+          start: [2016],
+          end: [2020],
+        },
       ],
       skillGroups: [
         { name: 'Languages', skills: ['TypeScript', 'Python', 'SQL', 'Go (working knowledge)'] },
         { name: 'Systems', skills: ['PostgreSQL', 'Redis', 'Kafka', 'Docker', 'AWS'] },
-        { name: 'Practice', skills: ['API design', 'Observability', 'Incident response', 'Code review'] },
+        {
+          name: 'Practice',
+          skills: ['API design', 'Observability', 'Incident response', 'Code review'],
+        },
       ],
       extraSections: [
         extraSection('projects', 'Projects', {

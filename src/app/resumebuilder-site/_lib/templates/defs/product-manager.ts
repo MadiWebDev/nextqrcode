@@ -45,14 +45,33 @@ export default defineTemplate({
           location: 'Barcelona',
           start: [2018, 6],
           end: [2021, 8],
-          bullets: ['Shipped instant payments feature adopted by 61% of active users in 3 months', 'Ran discovery with 40+ customers per quarter across 3 segments'],
+          bullets: [
+            'Shipped instant payments feature adopted by 61% of active users in 3 months',
+            'Ran discovery with 40+ customers per quarter across 3 segments',
+          ],
         },
       ],
       education: [
-        { institution: 'University of Example (fictional)', area: 'Industrial Engineering', studyType: 'BSc', start: [2012], end: [2017], score: 'Notable' },
+        {
+          institution: 'University of Example (fictional)',
+          area: 'Industrial Engineering',
+          studyType: 'BSc',
+          start: [2012],
+          end: [2017],
+          score: 'Notable',
+        },
       ],
       skillGroups: [
-        { name: 'Product', skills: ['Roadmapping', 'Experiment design', 'User discovery', 'Pricing tests', 'Funnel analytics'] },
+        {
+          name: 'Product',
+          skills: [
+            'Roadmapping',
+            'Experiment design',
+            'User discovery',
+            'Pricing tests',
+            'Funnel analytics',
+          ],
+        },
         { name: 'Tools', skills: ['Amplitude', 'Figma', 'SQL (intermediate)', 'Jira', 'Notion'] },
       ],
     }),

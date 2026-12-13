@@ -45,19 +45,46 @@ export default defineTemplate({
           location: 'Mumbai',
           start: [2018, 5],
           end: [2020, 7],
-          bullets: ['Tested and commissioned LV switchgear and protection relays on 9 client sites', 'Produced single-line diagrams and cable schedules in AutoCAD Electrical'],
+          bullets: [
+            'Tested and commissioned LV switchgear and protection relays on 9 client sites',
+            'Produced single-line diagrams and cable schedules in AutoCAD Electrical',
+          ],
         },
       ],
       education: [
-        { institution: 'Institute of Example Technology (fictional)', area: 'Electrical Engineering', studyType: 'BTech', start: [2014], end: [2018], score: '8.9 CGPA' },
+        {
+          institution: 'Institute of Example Technology (fictional)',
+          area: 'Electrical Engineering',
+          studyType: 'BTech',
+          start: [2014],
+          end: [2018],
+          score: '8.9 CGPA',
+        },
       ],
       skillGroups: [
-        { name: 'Power', skills: ['11 kV distribution', 'Protection relays', 'Load flow studies (ETAP)', 'Earthing & lightning protection'] },
-        { name: 'Controls', skills: ['PLC (Siemens S7)', 'VFD commissioning', 'SCADA basics', 'AutoCAD Electrical'] },
+        {
+          name: 'Power',
+          skills: [
+            '11 kV distribution',
+            'Protection relays',
+            'Load flow studies (ETAP)',
+            'Earthing & lightning protection',
+          ],
+        },
+        {
+          name: 'Controls',
+          skills: ['PLC (Siemens S7)', 'VFD commissioning', 'SCADA basics', 'AutoCAD Electrical'],
+        },
       ],
       extraSections: [
         extraSection('certifications', 'Certifications', {
-          certifications: [{ id: 'e1', name: 'Certified Energy Auditor', issuer: 'Example Energy Bureau (fictional)' }],
+          certifications: [
+            {
+              id: 'e1',
+              name: 'Certified Energy Auditor',
+              issuer: 'Example Energy Bureau (fictional)',
+            },
+          ],
         }),
       ],
     }),

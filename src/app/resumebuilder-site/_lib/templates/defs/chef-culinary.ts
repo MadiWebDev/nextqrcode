@@ -45,19 +45,44 @@ export default defineTemplate({
           location: 'Lyon',
           start: [2018, 2],
           end: [2021, 4],
-          bullets: ['Ran the sauce section solo during service for 120-cover lunches', 'Trained 4 commis chefs to section standard'],
+          bullets: [
+            'Ran the sauce section solo during service for 120-cover lunches',
+            'Trained 4 commis chefs to section standard',
+          ],
         },
       ],
       education: [
-        { institution: 'Example Culinary School (fictional)', area: 'Professional Cookery', studyType: 'Diploma', start: [2015], end: [2017], score: 'With Merit' },
+        {
+          institution: 'Example Culinary School (fictional)',
+          area: 'Professional Cookery',
+          studyType: 'Diploma',
+          start: [2015],
+          end: [2017],
+          score: 'With Merit',
+        },
       ],
       skillGroups: [
-        { name: 'Kitchen', skills: ['Sauce & larder sections', 'Menu development', 'Stock & ordering', 'Brigade training', 'Allergen management'] },
+        {
+          name: 'Kitchen',
+          skills: [
+            'Sauce & larder sections',
+            'Menu development',
+            'Stock & ordering',
+            'Brigade training',
+            'Allergen management',
+          ],
+        },
         { name: 'Standards', skills: ['HACCP', 'Food hygiene level 3', 'Costing & GP control'] },
       ],
       extraSections: [
         extraSection('certifications', 'Certifications', {
-          certifications: [{ id: 'ch1', name: 'Food Hygiene & Safety Level 3', issuer: 'Example Hygiene Institute (fictional)' }],
+          certifications: [
+            {
+              id: 'ch1',
+              name: 'Food Hygiene & Safety Level 3',
+              issuer: 'Example Hygiene Institute (fictional)',
+            },
+          ],
         }),
       ],
     }),

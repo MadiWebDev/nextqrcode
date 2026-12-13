@@ -52,7 +52,13 @@ export default defineTemplate({
         },
       ],
       education: [
-        { institution: 'Example Polytechnic (fictional)', area: 'Mechanical Engineering', studyType: 'MEng', start: [2012], end: [2017] },
+        {
+          institution: 'Example Polytechnic (fictional)',
+          area: 'Mechanical Engineering',
+          studyType: 'MEng',
+          start: [2012],
+          end: [2017],
+        },
       ],
       skillGroups: [
         { name: 'CAD/CAE', skills: ['SolidWorks', 'Inventor', 'ANSYS Mechanical', 'GD&T'] },
@@ -62,7 +68,12 @@ export default defineTemplate({
       extraSections: [
         extraSection('certifications', 'Certifications & Licences', {
           certifications: [
-            { id: 'c1', name: 'CSWP — Certified SolidWorks Professional', issuer: 'Dassault Systemes (example entry)', credentialId: 'C-000000' },
+            {
+              id: 'c1',
+              name: 'CSWP — Certified SolidWorks Professional',
+              issuer: 'Dassault Systemes (example entry)',
+              credentialId: 'C-000000',
+            },
           ],
         }),
       ],
