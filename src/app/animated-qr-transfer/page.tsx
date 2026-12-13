@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import QRCode from 'qrcode';
 import jsQR from 'jsqr';
@@ -332,12 +331,10 @@ export default function AnimatedQRTransferPage() {
               {senderQRDataUrls[currentFrameIndex] ? (
                 <div className="flex flex-col items-center">
                   <div className="p-4 bg-white rounded-2xl border border-border shadow-xs">
-                    <Image
+                    <img
                       src={senderQRDataUrls[currentFrameIndex]}
                       alt="Animated QR Stream"
                       className="w-64 h-64"
-                      width={500}
-                      height={500}
                     />
                   </div>
                   {/* Progress dots */}

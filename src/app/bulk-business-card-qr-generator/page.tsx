@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -353,12 +352,10 @@ export default function BulkBusinessCardQrGeneratorPage() {
                   key={item.fileName}
                   className="rounded-xl border border-border/70 bg-card p-3 text-center"
                 >
-                  <Image
+                  <img
                     src={item.dataUrl}
                     alt={`QR code for ${item.label}`}
                     className="w-full h-auto rounded-md bg-white p-1"
-                    width={500}
-                    height={500}
                   />
                   <p className="text-xs font-medium mt-2 break-words">{item.label}</p>
                   <p className="text-[11px] text-muted-foreground break-all mt-1">{item.payload}</p>

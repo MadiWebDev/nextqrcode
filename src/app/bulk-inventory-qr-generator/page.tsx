@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -54,6 +53,14 @@ const faqs = [
       'Yes, if your system can accept a scanned SKU. The payload starts with the SKU, so most barcode and QR scanners will deliver it as typed input. Test one label with your system before printing the full run.',
   },
 ];
+
+function kindOf(name: string): string {
+  const n = name.toLowerCase();
+  if (n.includes('url')) return 'url';
+  if (n.includes('email')) return 'email';
+  if (n.includes('phone')) return 'phone';
+  return 'text';
+}
 
 function splitLine(line: string): string[] {
   const delim = line.includes('|')
@@ -117,9 +124,19 @@ export default function BulkInventoryQrGeneratorPage() {
         errs.push(`Line ${i + 1}: ${bad}. Expected columns: SKU, Item Name, Location (optional).`);
         continue;
       }
-      const payload = `SKU:${f[0]} | ${f[1]} | Loc: ${f[2] || 'Unassigned'}`;
-      const label = `${f[0]} - ${f[1]}${f[2] ? ' (' + f[2] + ')' : ''}`;
-      const fileName = `inventory-${f[0].toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+      const serial = `INV-${String(i + 1).padStart(4, '0')}`;
+      const payload = ((f, i, serial) => `SKU:${f[0]} | ${f[1]} | Loc: ${f[2] || 'Unassigned'}`)(
+        f,
+        i,
+        serial
+      );
+      const label = ((f, i, serial) => `${f[0]} - ${f[1]}${f[2] ? ' (' + f[2] + ')' : ''}`)(
+        f,
+        i,
+        serial
+      );
+      const fileName = ((f, i, serial) =>
+        `inventory-${f[0].toLowerCase().replace(/[^a-z0-9]+/g, '-')}`)(f, i, serial);
       try {
         const dataUrl = await QRCodeLib.toDataURL(payload, {
           width: size,
@@ -337,12 +354,10 @@ export default function BulkInventoryQrGeneratorPage() {
                   key={item.fileName}
                   className="rounded-xl border border-border/70 bg-card p-3 text-center"
                 >
-                  <Image
+                  <img
                     src={item.dataUrl}
                     alt={`QR code for ${item.label}`}
                     className="w-full h-auto rounded-md bg-white p-1"
-                    width={500}
-                    height={500}
                   />
                   <p className="text-xs font-medium mt-2 break-words">{item.label}</p>
                   <p className="text-[11px] text-muted-foreground break-all mt-1">{item.payload}</p>

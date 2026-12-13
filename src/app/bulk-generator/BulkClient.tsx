@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import JSZip from 'jszip';
 import { Button } from '@/components/ui/button';
@@ -269,11 +268,11 @@ function loadSettings(): Settings {
 
 export function BulkClient() {
   const [inputText, setInputText] = useState('');
-  const [mode, setMode] = useState<InputMode>(() => loadSettings().mode);
-  const [format, setFormat] = useState<BulkFormat>(() => loadSettings().format);
-  const [size, setSize] = useState(() => loadSettings().size);
-  const [ecLevel, setEcLevel] = useState<BulkErrorCorrectionLevel>(() => loadSettings().ecLevel);
-  const [manifest, setManifest] = useState(() => loadSettings().manifest);
+  const [mode, setMode] = useState<InputMode>(DEFAULT_SETTINGS.mode);
+  const [format, setFormat] = useState<BulkFormat>(DEFAULT_SETTINGS.format);
+  const [size, setSize] = useState(DEFAULT_SETTINGS.size);
+  const [ecLevel, setEcLevel] = useState<BulkErrorCorrectionLevel>(DEFAULT_SETTINGS.ecLevel);
+  const [manifest, setManifest] = useState(DEFAULT_SETTINGS.manifest);
 
   const [status, setStatus] = useState<RunStatus>('idle');
   const [progress, setProgress] = useState(0);
@@ -293,10 +292,25 @@ export function BulkClient() {
   const processedRef = useRef(0);
   const zipUrlRef = useRef<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const settingsLoadedRef = useRef(false);
+
   const running = status === 'running' || status === 'zipping';
 
   /* ---- settings persistence ---- */
   useEffect(() => {
+    const s = loadSettings();
+    queueMicrotask(() => {
+      setFormat(s.format);
+      setSize(s.size);
+      setEcLevel(s.ecLevel);
+      setMode(s.mode);
+      setManifest(s.manifest);
+      settingsLoadedRef.current = true;
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!settingsLoadedRef.current) return;
     try {
       localStorage.setItem(
         SETTINGS_KEY,
@@ -887,13 +901,12 @@ export function BulkClient() {
                 <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
                   {thumbs.map((t, i) => (
                     <li key={`${t.label}-${i}`} className="space-y-1">
-                      <Image
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={t.src}
                         alt={`QR code for ${t.label}`}
                         className="aspect-square w-full rounded border bg-white object-contain p-1"
                         loading="lazy"
-                        width={500}
-                        height={500}
                       />
                       <p className="truncate text-xs text-muted-foreground" title={t.label}>
                         {t.label}

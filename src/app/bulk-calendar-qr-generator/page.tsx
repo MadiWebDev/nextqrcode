@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import React, { useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -296,13 +295,7 @@ export default function BulkCalendarQRGeneratorPage() {
                 <div className="grid grid-cols-3 gap-2">
                   {items.slice(0, 12).map((it, i) => (
                     <div key={i} className="rounded-lg border p-2 text-center">
-                      <Image
-                        src={it.dataUrl}
-                        alt={it.label}
-                        className="w-full h-auto"
-                        width={500}
-                        height={500}
-                      />
+                      <img src={it.dataUrl} alt={it.label} className="w-full h-auto" />
                       <p className="text-[10px] text-muted-foreground truncate mt-1">{it.label}</p>
                       <button
                         type="button"

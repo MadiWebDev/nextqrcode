@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import React, { useState, useRef } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -382,12 +381,11 @@ export default function BulkSeatQrGeneratorPage() {
                     className="border border-border rounded-xl p-3 bg-card shadow-2xs flex flex-col justify-between"
                   >
                     <div className="flex items-start gap-3">
-                      <Image
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={row.dataUrl}
                         alt={row.label}
                         className="w-20 h-20 shrink-0 bg-white"
-                        width={500}
-                        height={500}
                       />
                       <div className="min-w-0">
                         <div className="font-bold text-sm text-foreground break-words">

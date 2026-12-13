@@ -12,7 +12,7 @@
  *  3. Writes src/content/__generated__/audit-manifest.json mapping each page
  *     URL to { passed, reasons }. Page components read this to set noindex;
  *     the sitemap excludes failing URLs.
- *  4. Writes docs/CONTENT_AUDIT.md with the full failure list.
+ *  4. Writes content-audit-report.txt with the full failure list.
  *
  * Exit codes: 1 on corrupt data (schema violations, duplicate slugs) — the
  * build must not ship those. Quality failures do NOT fail the build; they
