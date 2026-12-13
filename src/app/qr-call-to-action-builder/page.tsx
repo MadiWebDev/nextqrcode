@@ -1,5 +1,6 @@
 'use client';
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import Image from 'next/image';
+import React, { useState, useEffect } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -34,7 +35,8 @@ const FAQS = [
 ];
 
 export default function QrCallToActionBuilderPage() {
-  function downloadBlob(blob: Blob | null, filename: string): void {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  function _downloadBlob(blob: Blob | null, filename: string): void {
     if (!blob) return;
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -47,13 +49,14 @@ export default function QrCallToActionBuilderPage() {
   }
   function loadImage(src: string): Promise<HTMLImageElement> {
     return new Promise((resolve, reject) => {
-      const img = new Image();
+      const img = new window.Image();
       img.onload = () => resolve(img);
       img.onerror = () => reject(new Error('Could not load image'));
       img.src = src;
     });
   }
-  function fileToDataUrl(file: File): Promise<string> {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  function _fileToDataUrl(file: File): Promise<string> {
     return new Promise((resolve, reject) => {
       const r = new FileReader();
       r.onload = () => resolve(String(r.result));
@@ -80,7 +83,8 @@ export default function QrCallToActionBuilderPage() {
     });
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   }
-  function contrastRatio(a: string, b: string): number {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  function _contrastRatio(a: string, b: string): number {
     const l1 = luminance(a);
     const l2 = luminance(b);
     const hi = Math.max(l1, l2);
@@ -130,6 +134,7 @@ export default function QrCallToActionBuilderPage() {
   useEffect(() => {
     const id = requestAnimationFrame(() => render());
     return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text, cta, arrow, urgency, ctaColor, bgColor, size]);
   function downloadPNG() {
     if (!preview) return;
@@ -258,10 +263,12 @@ export default function QrCallToActionBuilderPage() {
             Live preview card
           </p>
           {preview ? (
-            <img
+            <Image
               src={preview}
               alt="QR code with call to action"
               className="w-full max-w-sm mx-auto rounded border"
+              width={500}
+              height={500}
             />
           ) : (
             <p className="text-sm text-muted-foreground">Preview will appear here.</p>

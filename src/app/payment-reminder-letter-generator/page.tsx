@@ -15,15 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import {
-  Bell,
-  Check,
-  Copy,
-  Download,
-  FileText,
-  Mail,
-  MessageCircle,
-} from 'lucide-react';
+import { Bell, Check, Copy, Download, FileText, Mail, MessageCircle } from 'lucide-react';
 import JsPDF from 'jspdf';
 
 const currencies = ['PKR', 'USD', 'EUR', 'GBP', 'INR', 'AED'];
@@ -121,9 +113,7 @@ function signOffLines(data: LetterData, closing: string): string {
 }
 
 function paymentBlock(data: LetterData): string {
-  return data.paymentInstructions.trim()
-    ? `How to pay:\n${data.paymentInstructions.trim()}`
-    : '';
+  return data.paymentInstructions.trim() ? `How to pay:\n${data.paymentInstructions.trim()}` : '';
 }
 
 function friendlyLetter(data: LetterData): { subject: string; body: string } {
@@ -402,12 +392,12 @@ export default function PaymentReminderLetterGeneratorPage() {
           Free Payment Reminder Letter Generator
         </h1>
         <p className="text-muted-foreground leading-relaxed">
-          Chasing an unpaid invoice is awkward, and writing the chase-up letter from a blank
-          page makes it worse. This generator does the wording for you: enter the invoice
-          details once, pick a tone — friendly, firm or final notice — and it calculates how
-          many days the invoice is overdue, writes a complete, correctly worded letter with
-          the exact amount, dates and payment instructions, and lets you copy it, download it
-          as a PDF, or send it straight away by email or WhatsApp.
+          Chasing an unpaid invoice is awkward, and writing the chase-up letter from a blank page
+          makes it worse. This generator does the wording for you: enter the invoice details once,
+          pick a tone — friendly, firm or final notice — and it calculates how many days the invoice
+          is overdue, writes a complete, correctly worded letter with the exact amount, dates and
+          payment instructions, and lets you copy it, download it as a PDF, or send it straight away
+          by email or WhatsApp.
         </p>
       </header>
 
@@ -565,8 +555,8 @@ export default function PaymentReminderLetterGeneratorPage() {
               <strong className="text-foreground">
                 {letterData.daysOverdue} {letterData.daysOverdue === 1 ? 'day' : 'days'} overdue
               </strong>{' '}
-              as of today ({todayLabel}). If the due date is today or still ahead, the count is
-              zero and the letter uses “due” wording instead of “overdue”.
+              as of today ({todayLabel}). If the due date is today or still ahead, the count is zero
+              and the letter uses “due” wording instead of “overdue”.
             </p>
           </section>
 
@@ -584,8 +574,8 @@ export default function PaymentReminderLetterGeneratorPage() {
               />
               <p className="text-xs text-muted-foreground">
                 These lines are printed in the letter exactly as written. A reminder that makes
-                paying take effort rarely gets paid quickly, so include the bank, the account
-                number or IBAN, and the reference the client should quote.
+                paying take effort rarely gets paid quickly, so include the bank, the account number
+                or IBAN, and the reference the client should quote.
               </p>
             </div>
           </section>
@@ -645,56 +635,57 @@ export default function PaymentReminderLetterGeneratorPage() {
       <AdSlot id="payment-reminder-letter-generator-after-tool" format="horizontal-banner" />
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold">The polite escalation ladder: which reminder, and when</h2>
+        <h2 className="text-2xl font-bold">
+          The polite escalation ladder: which reminder, and when
+        </h2>
         <p className="text-muted-foreground leading-relaxed">
-          Good credit control is a ladder, not a single angry letter. Each step is a little
-          firmer than the one before, and each step gives the client a fresh, easy chance to
-          pay before things become formal. Jumping straight to threats over a three-day delay
-          burns a relationship over what is usually a lost email; staying friendly at ninety
-          days overdue teaches the client that your invoices can wait forever. The ladder
-          below is the rhythm most freelancers and small businesses settle on, and the three
-          tones in this generator are built to match its middle steps exactly.
+          Good credit control is a ladder, not a single angry letter. Each step is a little firmer
+          than the one before, and each step gives the client a fresh, easy chance to pay before
+          things become formal. Jumping straight to threats over a three-day delay burns a
+          relationship over what is usually a lost email; staying friendly at ninety days overdue
+          teaches the client that your invoices can wait forever. The ladder below is the rhythm
+          most freelancers and small businesses settle on, and the three tones in this generator are
+          built to match its middle steps exactly.
         </p>
         <ol className="list-decimal pl-6 space-y-3 text-muted-foreground leading-relaxed">
           <li>
-            <strong className="text-foreground">Before the due date (day −3 to −1).</strong>{' '}
-            A courtesy note, not a reminder at all: confirm the invoice arrived, name the due
-            date, and ask if anything else is needed for payment to be processed. Half of all
-            “late” payments are actually paperwork problems discovered on the due date itself;
-            this message finds them while there is still time to fix them.
+            <strong className="text-foreground">Before the due date (day −3 to −1).</strong> A
+            courtesy note, not a reminder at all: confirm the invoice arrived, name the due date,
+            and ask if anything else is needed for payment to be processed. Half of all “late”
+            payments are actually paperwork problems discovered on the due date itself; this message
+            finds them while there is still time to fix them.
           </li>
           <li>
-            <strong className="text-foreground">Friendly (day 1 to 7 overdue).</strong>{' '}
-            Assume an honest oversight, because it usually is. Keep the tone warm, restate the
-            amount and the invoice number, attach the invoice again, and offer help — a fresh
-            copy, a different format, a named person to talk to. Most invoices are paid at
-            this step, and the relationship comes out of it undamaged, often stronger.
+            <strong className="text-foreground">Friendly (day 1 to 7 overdue).</strong> Assume an
+            honest oversight, because it usually is. Keep the tone warm, restate the amount and the
+            invoice number, attach the invoice again, and offer help — a fresh copy, a different
+            format, a named person to talk to. Most invoices are paid at this step, and the
+            relationship comes out of it undamaged, often stronger.
           </li>
           <li>
-            <strong className="text-foreground">Firm (day 14 to 30 overdue).</strong>{' '}
-            The goodwill assumption is replaced by a deadline. State exactly how many days
-            overdue the invoice is, name the date payment must arrive by, mention any late fee
-            your agreed terms allow, and say what changes if the date is missed — for most
-            service businesses, pausing work. Everything is still polite, but nothing is
-            vague, and the letter is addressed as a business communication, not a favour.
+            <strong className="text-foreground">Firm (day 14 to 30 overdue).</strong> The goodwill
+            assumption is replaced by a deadline. State exactly how many days overdue the invoice
+            is, name the date payment must arrive by, mention any late fee your agreed terms allow,
+            and say what changes if the date is missed — for most service businesses, pausing work.
+            Everything is still polite, but nothing is vague, and the letter is addressed as a
+            business communication, not a favour.
           </li>
           <li>
-            <strong className="text-foreground">Final notice (day 30+ overdue).</strong>{' '}
-            Short, formal and on the record. State that this is the last reminder before the
-            debt is escalated to a collection agency or legal recovery, give a short final
-            deadline, and leave one door open: a written payment plan agreed before that date.
-            Send it by a channel that proves delivery where you can, and keep it with the
-            earlier letters — together they show a court or agency that you behaved reasonably
-            at every step.
+            <strong className="text-foreground">Final notice (day 30+ overdue).</strong> Short,
+            formal and on the record. State that this is the last reminder before the debt is
+            escalated to a collection agency or legal recovery, give a short final deadline, and
+            leave one door open: a written payment plan agreed before that date. Send it by a
+            channel that proves delivery where you can, and keep it with the earlier letters —
+            together they show a court or agency that you behaved reasonably at every step.
           </li>
         </ol>
         <p className="text-muted-foreground leading-relaxed">
-          Whatever step you are on, one rule never changes: only move up the ladder when the
-          step below has actually been sent and its deadline has actually passed. A final
-          notice that follows no earlier reminder reads as panic, and a firm letter sent while
-          a friendly one is still within its deadline reads as disorganisation. The ladder
-          works because it is predictable — the client learns that your dates mean what they
-          say, which is precisely the lesson that gets the next invoice paid on time.
+          Whatever step you are on, one rule never changes: only move up the ladder when the step
+          below has actually been sent and its deadline has actually passed. A final notice that
+          follows no earlier reminder reads as panic, and a firm letter sent while a friendly one is
+          still within its deadline reads as disorganisation. The ladder works because it is
+          predictable — the client learns that your dates mean what they say, which is precisely the
+          lesson that gets the next invoice paid on time.
         </p>
       </section>
 
@@ -702,76 +693,73 @@ export default function PaymentReminderLetterGeneratorPage() {
         <h2 className="text-2xl font-bold">Anatomy of a reminder that actually gets paid</h2>
         <p className="text-muted-foreground leading-relaxed">
           Compare the reminders you have received yourself: the ones you acted on were short,
-          specific and easy to comply with. Four ingredients do almost all of the work. First,
-          a subject line that carries information on its own — the invoice number and the
-          amount — because accounts staff triage by subject line, and “Invoice INV-1042 for
-          USD 1,200.00, now 14 days overdue” survives triage in a way “Payment reminder” does
-          not. Second, the exact facts in the first paragraph: invoice number, the date the
-          invoice was issued, the date it was due, the exact amount, and how many days overdue
-          it now is. A reader should never have to open another document to verify that the
-          letter is about a real, correctly stated debt.
+          specific and easy to comply with. Four ingredients do almost all of the work. First, a
+          subject line that carries information on its own — the invoice number and the amount —
+          because accounts staff triage by subject line, and “Invoice INV-1042 for USD 1,200.00, now
+          14 days overdue” survives triage in a way “Payment reminder” does not. Second, the exact
+          facts in the first paragraph: invoice number, the date the invoice was issued, the date it
+          was due, the exact amount, and how many days overdue it now is. A reader should never have
+          to open another document to verify that the letter is about a real, correctly stated debt.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Third, an easy payment route inside the letter itself: bank name, account number or
-          IBAN, the reference to quote, or a direct payment link. Every step you remove between
-          reading the letter and making the payment raises the chance it happens today rather
-          than next week. Fourth, a single clear ask. One letter should ask for one thing —
-          pay in full by a named date, or reply proposing a plan — not three things at once.
-          Letters that ask for payment, and an explanation, and a meeting, and confirmation of
-          next month’s order tend to get filed under “deal with later”, which is the most
-          expensive folder in any accounts department. End with your name, your business name
-          and two ways to reach you, so a query takes one click instead of a search.
+          Third, an easy payment route inside the letter itself: bank name, account number or IBAN,
+          the reference to quote, or a direct payment link. Every step you remove between reading
+          the letter and making the payment raises the chance it happens today rather than next
+          week. Fourth, a single clear ask. One letter should ask for one thing — pay in full by a
+          named date, or reply proposing a plan — not three things at once. Letters that ask for
+          payment, and an explanation, and a meeting, and confirmation of next month’s order tend to
+          get filed under “deal with later”, which is the most expensive folder in any accounts
+          department. End with your name, your business name and two ways to reach you, so a query
+          takes one click instead of a search.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Sample subject lines for each tone</h2>
         <p className="text-muted-foreground leading-relaxed">
-          The generator writes a subject line for you, but if you adapt letters by hand, these
-          are the patterns that work. Friendly subjects stay light and helpful: “Friendly
-          reminder: invoice INV-1042 for USD 1,200.00”, “Just checking in on invoice INV-1042”,
-          or “Everything you need to pay invoice INV-1042 before Friday”. Firm subjects carry
-          the fact and the deadline: “Invoice INV-1042 is 14 days overdue — payment requested
-          by 19 November”, or “Second reminder: USD 1,200.00 outstanding on invoice INV-1042”.
-          Final-notice subjects are formal and unmistakable: “Final notice: invoice INV-1042 —
-          immediate payment required”, or “Final notice before escalation: invoice INV-1042”.
+          The generator writes a subject line for you, but if you adapt letters by hand, these are
+          the patterns that work. Friendly subjects stay light and helpful: “Friendly reminder:
+          invoice INV-1042 for USD 1,200.00”, “Just checking in on invoice INV-1042”, or “Everything
+          you need to pay invoice INV-1042 before Friday”. Firm subjects carry the fact and the
+          deadline: “Invoice INV-1042 is 14 days overdue — payment requested by 19 November”, or
+          “Second reminder: USD 1,200.00 outstanding on invoice INV-1042”. Final-notice subjects are
+          formal and unmistakable: “Final notice: invoice INV-1042 — immediate payment required”, or
+          “Final notice before escalation: invoice INV-1042”.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Two habits matter more than the exact words. Keep the invoice number in every subject
-          line at every stage, so the whole conversation threads together in the client’s inbox
-          and in yours. And never let the subject promise something the letter does not say: a
-          subject shouting “final notice” over a friendly first reminder destroys the
-          credibility of the real final notice later. The mismatch also cuts the other way —
-          a gentle “quick question” subject on a genuinely final letter gets the letter opened
-          last, not first.
+          Two habits matter more than the exact words. Keep the invoice number in every subject line
+          at every stage, so the whole conversation threads together in the client’s inbox and in
+          yours. And never let the subject promise something the letter does not say: a subject
+          shouting “final notice” over a friendly first reminder destroys the credibility of the
+          real final notice later. The mismatch also cuts the other way — a gentle “quick question”
+          subject on a genuinely final letter gets the letter opened last, not first.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">What not to do — and the records to keep</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Three mistakes wreck reminder letters. The first is threatening something you cannot
-          or will not actually do: promising legal action you have no intention of taking,
-          inventing a collection agency, or claiming powers you do not have. As well as being
-          dishonest, empty threats are self-defeating — once a client calls the bluff, every
-          later letter from you is discounted. Only write the consequence you will genuinely
-          carry out on the date you name. The second mistake is abusive or sarcastic language.
-          A letter can be completely firm without a single insult, and it must be, because the
-          letter may one day be read by a mediator, an agency or a judge, and it will be judged
-          as a sample of how you do business. Write every reminder as if it will be read aloud
-          in a room you are not in.
+          Three mistakes wreck reminder letters. The first is threatening something you cannot or
+          will not actually do: promising legal action you have no intention of taking, inventing a
+          collection agency, or claiming powers you do not have. As well as being dishonest, empty
+          threats are self-defeating — once a client calls the bluff, every later letter from you is
+          discounted. Only write the consequence you will genuinely carry out on the date you name.
+          The second mistake is abusive or sarcastic language. A letter can be completely firm
+          without a single insult, and it must be, because the letter may one day be read by a
+          mediator, an agency or a judge, and it will be judged as a sample of how you do business.
+          Write every reminder as if it will be read aloud in a room you are not in.
         </p>
         <p className="text-muted-foreground leading-relaxed">
           The third mistake is getting the facts wrong. A reminder quoting the wrong amount, the
-          wrong invoice number or the wrong due date hands the client a legitimate reason to
-          ignore the whole letter and quietly damages your credibility on the invoices that are
-          correct — which is why this tool pulls every figure from the same fields you entered
-          and counts the overdue days itself. Finally, keep records like a person who expects
-          to need them: log every reminder you send with its date, its tone, the channel, and
-          any reply or promise made, alongside copies of the invoice and the letters themselves.
-          A simple line per invoice — number, amount, due date, reminders sent, promises made,
-          date paid — takes a minute to maintain and is the difference between a debt you can
-          prove and a debt you can only describe.
+          wrong invoice number or the wrong due date hands the client a legitimate reason to ignore
+          the whole letter and quietly damages your credibility on the invoices that are correct —
+          which is why this tool pulls every figure from the same fields you entered and counts the
+          overdue days itself. Finally, keep records like a person who expects to need them: log
+          every reminder you send with its date, its tone, the channel, and any reply or promise
+          made, alongside copies of the invoice and the letters themselves. A simple line per
+          invoice — number, amount, due date, reminders sent, promises made, date paid — takes a
+          minute to maintain and is the difference between a debt you can prove and a debt you can
+          only describe.
         </p>
       </section>
 

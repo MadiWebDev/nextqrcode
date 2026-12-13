@@ -157,10 +157,7 @@ export default function PurchaseOrderGeneratorPage() {
   const addItem = () => {
     const id = nextId.current;
     nextId.current += 1;
-    setItems((current) => [
-      ...current,
-      { id, sku: '', description: '', qty: '1', price: '0' },
-    ]);
+    setItems((current) => [...current, { id, sku: '', description: '', qty: '1', price: '0' }]);
   };
 
   const removeItem = (id: number) => {
@@ -203,9 +200,7 @@ export default function PurchaseOrderGeneratorPage() {
     y += 5;
     doc.setFont('helvetica', 'normal');
     const buyerLines = doc.splitTextToSize(
-      [buyerCompany, buyerAddress, buyerEmail, buyerPhone, buyerContact]
-        .filter(Boolean)
-        .join('\n'),
+      [buyerCompany, buyerAddress, buyerEmail, buyerPhone, buyerContact].filter(Boolean).join('\n'),
       85
     ) as string[];
     const supplierLines = doc.splitTextToSize(
@@ -262,10 +257,7 @@ export default function PurchaseOrderGeneratorPage() {
     y += 4;
     const totalRows: Array<[string, string]> = [
       ['Subtotal', formatMoney(totals.subtotal, currency)],
-      [
-        `${taxLabel || 'Tax'} (${totals.taxRate}%)`,
-        formatMoney(totals.taxAmount, currency),
-      ],
+      [`${taxLabel || 'Tax'} (${totals.taxRate}%)`, formatMoney(totals.taxAmount, currency)],
       ['Shipping / freight', formatMoney(totals.shippingAmount, currency)],
       ['Grand total', formatMoney(totals.grandTotal, currency)],
     ];
@@ -322,12 +314,12 @@ export default function PurchaseOrderGeneratorPage() {
           Free Purchase Order Generator
         </h1>
         <p className="text-muted-foreground leading-relaxed">
-          Raise a proper purchase order in minutes instead of ordering by phone call and
-          hope. This generator produces a numbered PO with your company details, the
-          supplier, a separate ship-to address, SKU-coded line items, tax, freight and a
-          grand total, plus delivery terms, payment terms and an authorised-by signature
-          line. Send the PDF to your supplier and you have a written commitment both
-          sides can check the delivery and the invoice against.
+          Raise a proper purchase order in minutes instead of ordering by phone call and hope. This
+          generator produces a numbered PO with your company details, the supplier, a separate
+          ship-to address, SKU-coded line items, tax, freight and a grand total, plus delivery
+          terms, payment terms and an authorised-by signature line. Send the PDF to your supplier
+          and you have a written commitment both sides can check the delivery and the invoice
+          against.
         </p>
       </header>
 
@@ -491,15 +483,11 @@ export default function PurchaseOrderGeneratorPage() {
                     />
                   </div>
                   <div className="col-span-12 sm:col-span-4 space-y-1">
-                    <Label htmlFor={`item-desc-${item.id}`}>
-                      Description {index + 1}
-                    </Label>
+                    <Label htmlFor={`item-desc-${item.id}`}>Description {index + 1}</Label>
                     <Input
                       id={`item-desc-${item.id}`}
                       value={item.description}
-                      onChange={(event) =>
-                        updateItem(item.id, 'description', event.target.value)
-                      }
+                      onChange={(event) => updateItem(item.id, 'description', event.target.value)}
                       placeholder="Product or service"
                     />
                   </div>
@@ -522,16 +510,11 @@ export default function PurchaseOrderGeneratorPage() {
                       min="0"
                       step="any"
                       value={item.price}
-                      onChange={(event) =>
-                        updateItem(item.id, 'price', event.target.value)
-                      }
+                      onChange={(event) => updateItem(item.id, 'price', event.target.value)}
                     />
                   </div>
                   <div className="col-span-4 sm:col-span-1 text-sm font-medium pb-2">
-                    {formatMoney(
-                      parseAmount(item.qty) * parseAmount(item.price),
-                      currency
-                    )}
+                    {formatMoney(parseAmount(item.qty) * parseAmount(item.price), currency)}
                   </div>
                   <div className="col-span-1 pb-1">
                     <Button
@@ -680,10 +663,7 @@ export default function PurchaseOrderGeneratorPage() {
                           {formatMoney(parseAmount(item.price), currency)}
                         </td>
                         <td className="py-2 text-right">
-                          {formatMoney(
-                            parseAmount(item.qty) * parseAmount(item.price),
-                            currency
-                          )}
+                          {formatMoney(parseAmount(item.qty) * parseAmount(item.price), currency)}
                         </td>
                       </tr>
                     ))}
@@ -727,8 +707,7 @@ export default function PurchaseOrderGeneratorPage() {
               ) : null}
               <div className="pt-4 text-sm">
                 <p className="border-t border-slate-300 pt-2 max-w-xs">
-                  Authorised by: {authorisedBy || '________________'} ({authorisedBy},{' '}
-                  {orderDate})
+                  Authorised by: {authorisedBy || '________________'} ({authorisedBy}, {orderDate})
                 </p>
               </div>
             </div>
@@ -743,28 +722,28 @@ export default function PurchaseOrderGeneratorPage() {
       <AdSlot id="purchase-order-generator-after-tool" format="horizontal-banner" />
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold">What a purchase order is, and why businesses issue them</h2>
+        <h2 className="text-2xl font-bold">
+          What a purchase order is, and why businesses issue them
+        </h2>
         <p className="text-muted-foreground leading-relaxed">
-          A purchase order is the buyer document in a business transaction: a formal,
-          numbered instruction from a buyer to a supplier that says exactly what is being
-          bought, in what quantity, at what agreed price, for delivery where and by when.
-          Where an invoice is the seller asking for money, the purchase order is the buyer
-          committing to spend it. That commitment is the point. Once a supplier accepts a
-          PO, both sides hold the same written version of the deal, and the vague phone
-          order — ten cases, the usual price, sometime next week — stops being a source of
-          arguments about what was actually agreed.
+          A purchase order is the buyer document in a business transaction: a formal, numbered
+          instruction from a buyer to a supplier that says exactly what is being bought, in what
+          quantity, at what agreed price, for delivery where and by when. Where an invoice is the
+          seller asking for money, the purchase order is the buyer committing to spend it. That
+          commitment is the point. Once a supplier accepts a PO, both sides hold the same written
+          version of the deal, and the vague phone order — ten cases, the usual price, sometime next
+          week — stops being a source of arguments about what was actually agreed.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          The second job of a PO only becomes visible later, at payment time, and it is
-          called three-way matching. Accounts staff compare the purchase order against the
-          delivery note and the supplier invoice: what was ordered, what arrived, and what
-          is being charged. When the three agree, the invoice is safe to pay. When they do
-          not — the invoice prices a case higher than the PO, or bills for goods that never
-          arrived — the mismatch is caught before money leaves the business. Businesses
-          that order without POs lose this check entirely, and usually discover overcharges
-          months later, if at all. A PO system also creates a spending record as a side
-          effect: open orders show what the business has committed to buy but not yet paid
-          for, which is information cash-flow planning cannot do without.
+          The second job of a PO only becomes visible later, at payment time, and it is called
+          three-way matching. Accounts staff compare the purchase order against the delivery note
+          and the supplier invoice: what was ordered, what arrived, and what is being charged. When
+          the three agree, the invoice is safe to pay. When they do not — the invoice prices a case
+          higher than the PO, or bills for goods that never arrived — the mismatch is caught before
+          money leaves the business. Businesses that order without POs lose this check entirely, and
+          usually discover overcharges months later, if at all. A PO system also creates a spending
+          record as a side effect: open orders show what the business has committed to buy but not
+          yet paid for, which is information cash-flow planning cannot do without.
         </p>
       </section>
 
@@ -772,58 +751,58 @@ export default function PurchaseOrderGeneratorPage() {
         <h2 className="text-2xl font-bold">The purchase order workflow, step by step</h2>
         <p className="text-muted-foreground leading-relaxed">
           The workflow is the same in a five-person cafe group and a five-hundred-person
-          manufacturer; only the approval chain changes. This generator covers the
-          document at the centre of it.
+          manufacturer; only the approval chain changes. This generator covers the document at the
+          centre of it.
         </p>
         <ol className="list-decimal pl-6 space-y-3 text-muted-foreground leading-relaxed">
           <li>
-            <strong className="text-foreground">Requisition.</strong> Someone inside the
-            business identifies a need — packaging stock running low, a replacement
-            machine, a month of cleaning services — and raises a request, ideally with an
-            estimate of cost.
+            <strong className="text-foreground">Requisition.</strong> Someone inside the business
+            identifies a need — packaging stock running low, a replacement machine, a month of
+            cleaning services — and raises a request, ideally with an estimate of cost.
           </li>
           <li>
-            <strong className="text-foreground">Approval and PO creation.</strong> A
-            manager checks the request against budget and approves it. The buyer then
-            creates the purchase order with the next number in sequence, the agreed prices
-            and a required delivery date, and an authorised person signs it.
+            <strong className="text-foreground">Approval and PO creation.</strong> A manager checks
+            the request against budget and approves it. The buyer then creates the purchase order
+            with the next number in sequence, the agreed prices and a required delivery date, and an
+            authorised person signs it.
           </li>
           <li>
-            <strong className="text-foreground">Order sent and acknowledged.</strong> The
-            PO goes to the supplier, who acknowledges it — confirming price, quantity and
-            date — or comes back with changes that are settled by amending the order.
+            <strong className="text-foreground">Order sent and acknowledged.</strong> The PO goes to
+            the supplier, who acknowledges it — confirming price, quantity and date — or comes back
+            with changes that are settled by amending the order.
           </li>
           <li>
-            <strong className="text-foreground">Delivery.</strong> Goods arrive at the
-            ship-to address with a delivery note quoting the PO number. The receiver counts
-            and inspects before signing, and records any shortage or damage the same day.
+            <strong className="text-foreground">Delivery.</strong> Goods arrive at the ship-to
+            address with a delivery note quoting the PO number. The receiver counts and inspects
+            before signing, and records any shortage or damage the same day.
           </li>
           <li>
-            <strong className="text-foreground">Invoice and matching.</strong> The
-            supplier invoice arrives quoting the same PO number, and accounts perform the
-            three-way match against the order and the delivery record.
+            <strong className="text-foreground">Invoice and matching.</strong> The supplier invoice
+            arrives quoting the same PO number, and accounts perform the three-way match against the
+            order and the delivery record.
           </li>
           <li>
-            <strong className="text-foreground">Payment and filing.</strong> A matched
-            invoice is paid on the agreed terms, and the PO, delivery note and invoice are
-            filed together so the whole purchase can be reconstructed at audit time.
+            <strong className="text-foreground">Payment and filing.</strong> A matched invoice is
+            paid on the agreed terms, and the PO, delivery note and invoice are filed together so
+            the whole purchase can be reconstructed at audit time.
           </li>
         </ol>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold">Fields a good PO must contain — and how a PO differs from an invoice and a quote</h2>
+        <h2 className="text-2xl font-bold">
+          Fields a good PO must contain — and how a PO differs from an invoice and a quote
+        </h2>
         <p className="text-muted-foreground leading-relaxed">
-          A purchase order works only if a stranger could act on it without a follow-up
-          call. That means a unique PO number, the order date and a required delivery
-          date; full buyer, supplier and ship-to details, remembering that the delivery
-          address is often not the billing address; an item table with SKU or product
-          codes, clear descriptions, quantities and the agreed unit prices; tax and
-          freight shown separately rather than buried in a single figure; delivery and
-          payment terms in writing; and the name of the person who authorised the spend.
-          Every field in that list exists in the form above, because every one of them is
-          a question a supplier, a warehouse receiver or an auditor will otherwise have to
-          ask later.
+          A purchase order works only if a stranger could act on it without a follow-up call. That
+          means a unique PO number, the order date and a required delivery date; full buyer,
+          supplier and ship-to details, remembering that the delivery address is often not the
+          billing address; an item table with SKU or product codes, clear descriptions, quantities
+          and the agreed unit prices; tax and freight shown separately rather than buried in a
+          single figure; delivery and payment terms in writing; and the name of the person who
+          authorised the spend. Every field in that list exists in the form above, because every one
+          of them is a question a supplier, a warehouse receiver or an auditor will otherwise have
+          to ask later.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm border rounded-lg overflow-hidden">
@@ -831,56 +810,55 @@ export default function PurchaseOrderGeneratorPage() {
               <tr className="border-b">
                 <td className="py-2 px-3 font-medium">Quotation</td>
                 <td className="py-2 px-3 text-muted-foreground">
-                  Sent by the seller before any commitment. States a price the seller is
-                  willing to sell at, usually with a validity period.
+                  Sent by the seller before any commitment. States a price the seller is willing to
+                  sell at, usually with a validity period.
                 </td>
               </tr>
               <tr className="border-b">
                 <td className="py-2 px-3 font-medium">Purchase order</td>
                 <td className="py-2 px-3 text-muted-foreground">
-                  Sent by the buyer in response. Commits the buyer to purchase the stated
-                  items at the stated prices on the stated terms.
+                  Sent by the buyer in response. Commits the buyer to purchase the stated items at
+                  the stated prices on the stated terms.
                 </td>
               </tr>
               <tr>
                 <td className="py-2 px-3 font-medium">Invoice</td>
                 <td className="py-2 px-3 text-muted-foreground">
-                  Sent by the seller after delivery. Requests payment and should quote the
-                  PO number so it can be matched before it is paid.
+                  Sent by the seller after delivery. Requests payment and should quote the PO number
+                  so it can be matched before it is paid.
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
         <p className="text-muted-foreground leading-relaxed">
-          Read in sequence, the three documents tell the whole story of a purchase: the
-          quote proposes, the order commits, and the invoice collects. Confusing them —
-          treating a quote as an order, or paying an invoice that references no order at
-          all — is how businesses end up paying prices nobody approved.
+          Read in sequence, the three documents tell the whole story of a purchase: the quote
+          proposes, the order commits, and the invoice collects. Confusing them — treating a quote
+          as an order, or paying an invoice that references no order at all — is how businesses end
+          up paying prices nobody approved.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Tips for small businesses starting a PO system</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Start simple and start now: a single numbered sequence, one person who issues
-          orders, and a rule that no order is placed without a PO number. Use PO-001,
-          PO-002 and so on, or add the year as PO-2026-001, but never restart the sequence
-          per supplier or per staff member — duplicate numbers destroy the filing system
-          the numbers exist to create. Set approval limits that match your size: perhaps
-          the buyer can authorise orders up to a set amount, anything above it needs the
-          owner name in the authorised-by field. Limits written on the process, not held
-          in one person memory, keep working when that person is on holiday.
+          Start simple and start now: a single numbered sequence, one person who issues orders, and
+          a rule that no order is placed without a PO number. Use PO-001, PO-002 and so on, or add
+          the year as PO-2026-001, but never restart the sequence per supplier or per staff member —
+          duplicate numbers destroy the filing system the numbers exist to create. Set approval
+          limits that match your size: perhaps the buyer can authorise orders up to a set amount,
+          anything above it needs the owner name in the authorised-by field. Limits written on the
+          process, not held in one person memory, keep working when that person is on holiday.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Two habits make the system pay for itself. First, insist that suppliers quote
-          your PO number on every delivery note and invoice, and say so in the notes field
-          of the order itself — an invoice without a PO number goes back to the supplier,
-          politely, every time. Second, review open POs monthly: orders placed but never
-          delivered, or partly delivered and forgotten, are where stock discrepancies and
-          surprise invoices breed. A free generator like this one is a perfectly good
-          starting system; move to purchasing software only when the volume of orders —
-          not the desire for features — makes the manual register hard to keep.
+          Two habits make the system pay for itself. First, insist that suppliers quote your PO
+          number on every delivery note and invoice, and say so in the notes field of the order
+          itself — an invoice without a PO number goes back to the supplier, politely, every time.
+          Second, review open POs monthly: orders placed but never delivered, or partly delivered
+          and forgotten, are where stock discrepancies and surprise invoices breed. A free generator
+          like this one is a perfectly good starting system; move to purchasing software only when
+          the volume of orders — not the desire for features — makes the manual register hard to
+          keep.
         </p>
       </section>
 

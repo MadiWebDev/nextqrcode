@@ -359,7 +359,6 @@ export default function QRFadeRiskCheckerPage() {
       </section>
 
       <AdSlot id="qr-fade-risk-checker-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

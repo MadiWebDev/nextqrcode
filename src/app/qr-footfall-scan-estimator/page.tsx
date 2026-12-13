@@ -235,7 +235,6 @@ export default function QRFootfallScanEstimatorPage() {
       </section>
 
       <AdSlot id="qr-footfall-scan-estimator-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

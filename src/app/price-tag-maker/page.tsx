@@ -131,7 +131,9 @@ export default function PriceTagMakerPage() {
     clone.setAttribute('width', String(Math.round(SHEET_W * pxPerMm)));
     clone.setAttribute('height', String(Math.round(SHEET_H * pxPerMm)));
     const markup = new XMLSerializer().serializeToString(clone);
-    const blobUrl = URL.createObjectURL(new Blob([markup], { type: 'image/svg+xml;charset=utf-8' }));
+    const blobUrl = URL.createObjectURL(
+      new Blob([markup], { type: 'image/svg+xml;charset=utf-8' })
+    );
     const img = new Image();
     await new Promise<void>((resolve, reject) => {
       img.onload = () => resolve();
@@ -183,12 +185,12 @@ export default function PriceTagMakerPage() {
           Price Tag Maker
         </h1>
         <p className="text-muted-foreground max-w-3xl">
-          Type your products once and get a full A4 sheet of clean, evenly spaced price tags you
-          can print in the shop, cut with a paper trimmer and slide straight into shelf holders.
-          Choose from the three tag sizes retailers actually use, show prices in rupees, dollars,
-          euros, pounds or dirhams, and add one shared QR code when shoppers need more detail than
-          a small tag can hold. No design software, no sign-up — the sheet is built entirely in
-          your browser.
+          Type your products once and get a full A4 sheet of clean, evenly spaced price tags you can
+          print in the shop, cut with a paper trimmer and slide straight into shelf holders. Choose
+          from the three tag sizes retailers actually use, show prices in rupees, dollars, euros,
+          pounds or dirhams, and add one shared QR code when shoppers need more detail than a small
+          tag can hold. No design software, no sign-up — the sheet is built entirely in your
+          browser.
         </p>
       </header>
 
@@ -261,7 +263,10 @@ export default function PriceTagMakerPage() {
 
           <div className="space-y-3">
             {rows.map((row, i) => (
-              <div key={i} className="grid grid-cols-2 lg:grid-cols-[1fr_110px_130px_120px_40px] gap-2 items-end">
+              <div
+                key={i}
+                className="grid grid-cols-2 lg:grid-cols-[1fr_110px_130px_120px_40px] gap-2 items-end"
+              >
                 <div className="space-y-1">
                   {i === 0 && <Label htmlFor={`pt-name-${i}`}>Product name</Label>}
                   <Input
@@ -353,7 +358,14 @@ export default function PriceTagMakerPage() {
                       strokeWidth={0.4}
                     />
                     {storeName.trim() && (
-                      <text x={x + 3} y={y + 5.5} fontSize={3.1} fill="#71717a" fontFamily="Arial, Helvetica, sans-serif" letterSpacing={0.4}>
+                      <text
+                        x={x + 3}
+                        y={y + 5.5}
+                        fontSize={3.1}
+                        fill="#71717a"
+                        fontFamily="Arial, Helvetica, sans-serif"
+                        letterSpacing={0.4}
+                      >
                         {truncate(storeName.trim().toUpperCase(), 34)}
                       </text>
                     )}
@@ -385,7 +397,13 @@ export default function PriceTagMakerPage() {
                       ) : null}
                     </text>
                     {row.sku && (
-                      <text x={x + 3} y={y + size.h - 3.5} fontSize={2.8} fill="#a1a1aa" fontFamily="Arial, Helvetica, sans-serif">
+                      <text
+                        x={x + 3}
+                        y={y + size.h - 3.5}
+                        fontSize={2.8}
+                        fill="#a1a1aa"
+                        fontFamily="Arial, Helvetica, sans-serif"
+                      >
                         {truncate(row.sku, 20)}
                       </text>
                     )}
@@ -409,8 +427,8 @@ export default function PriceTagMakerPage() {
               <Download className="w-4 h-4" /> Download A4 sheet (PNG, 300 dpi)
             </Button>
             <p className="text-sm text-muted-foreground flex items-center gap-2">
-              <Printer className="w-4 h-4" /> Print at 100% scale — do not choose
-              &ldquo;fit to page&rdquo;, or tag sizes will shrink.
+              <Printer className="w-4 h-4" /> Print at 100% scale — do not choose &ldquo;fit to
+              page&rdquo;, or tag sizes will shrink.
             </p>
           </div>
         </CardContent>
@@ -419,10 +437,14 @@ export default function PriceTagMakerPage() {
       <AdSlot id="price-tag-maker-after-tool" format="horizontal-banner" />
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-tight">How to make price tags in four steps</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          How to make price tags in four steps
+        </h2>
         <ol className="list-decimal pl-6 space-y-2 text-muted-foreground">
           <li>
-            <strong className="text-foreground">Pick the tag size that matches your holders.</strong>{' '}
+            <strong className="text-foreground">
+              Pick the tag size that matches your holders.
+            </strong>{' '}
             Measure one existing shelf strip or tag before you start. Most supermarket and pharmacy
             shelving takes 90 x 50 mm; gift, jewellery and optical shops usually need 50 x 30 mm.
             Printing the wrong size is the number one cause of wasted sheets.
@@ -440,7 +462,9 @@ export default function PriceTagMakerPage() {
             field empty and the tag stays uncluttered.
           </li>
           <li>
-            <strong className="text-foreground">Download, print at 100%, and cut on the guides.</strong>{' '}
+            <strong className="text-foreground">
+              Download, print at 100%, and cut on the guides.
+            </strong>{' '}
             The PNG is rendered at 300 dpi, so edges and small SKU text stay crisp. Print one test
             sheet on plain paper first, check a tag against your holder, then run the full batch on
             card.
@@ -449,7 +473,9 @@ export default function PriceTagMakerPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-tight">Where shops use tags from this maker</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          Where shops use tags from this maker
+        </h2>
         <div className="grid sm:grid-cols-2 gap-4 text-muted-foreground">
           <p>
             <strong className="text-foreground">Grocery and general stores</strong> reprice whole
@@ -460,8 +486,8 @@ export default function PriceTagMakerPage() {
           <p>
             <strong className="text-foreground">Bakeries and cafés</strong> use the 70 x 40 mm size
             for display-case cards — item name, price per piece, and an allergen note typed into the
-            unit field. The matte layout stays legible behind glass, and a fresh sheet can be printed
-            each morning for daily specials.
+            unit field. The matte layout stays legible behind glass, and a fresh sheet can be
+            printed each morning for daily specials.
           </p>
           <p>
             <strong className="text-foreground">Clothing and shoe shops</strong> pin the 50 x 30 mm
@@ -470,10 +496,10 @@ export default function PriceTagMakerPage() {
             a stocktake.
           </p>
           <p>
-            <strong className="text-foreground">Market stalls and pop-up sellers</strong> who have no
-            till system at all print a sheet the night before a market day. Prices stay consistent
-            all day, customers stop asking, and the stall looks established next to handwritten
-            cardboard signs.
+            <strong className="text-foreground">Market stalls and pop-up sellers</strong> who have
+            no till system at all print a sheet the night before a market day. Prices stay
+            consistent all day, customers stop asking, and the stall looks established next to
+            handwritten cardboard signs.
           </p>
         </div>
       </section>
@@ -513,8 +539,8 @@ export default function PriceTagMakerPage() {
           </table>
         </div>
         <p className="text-muted-foreground">
-          Sheets are laid out with 10 mm page margins (safe for almost every desktop printer) and
-          4 mm gaps between tags, which is enough room for a guillotine or rotary trimmer without
+          Sheets are laid out with 10 mm page margins (safe for almost every desktop printer) and 4
+          mm gaps between tags, which is enough room for a guillotine or rotary trimmer without
           nicking the printed area. The download is a 2480 x 3508 pixel PNG — true A4 at 300 dpi —
           so barcodes apps and phones read the optional QR code reliably even at the smallest tag
           size.
@@ -522,12 +548,14 @@ export default function PriceTagMakerPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-tight">Price tag tips from real shop floors</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          Price tag tips from real shop floors
+        </h2>
         <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
           <li>
-            <strong className="text-foreground">One price format, everywhere.</strong> Decide whether
-            you write 1,450 or 1450.00 and never mix the two on one shelf — mixed formats make
-            shoppers suspicious that the higher-looking number hides a catch.
+            <strong className="text-foreground">One price format, everywhere.</strong> Decide
+            whether you write 1,450 or 1450.00 and never mix the two on one shelf — mixed formats
+            make shoppers suspicious that the higher-looking number hides a catch.
           </li>
           <li>
             <strong className="text-foreground">Unit pricing builds trust.</strong> &ldquo;Per
@@ -536,8 +564,8 @@ export default function PriceTagMakerPage() {
           </li>
           <li>
             <strong className="text-foreground">Date your print runs.</strong> Add a tiny batch note
-            to one SKU field (for example &ldquo;SKU-1001 · Nov&rdquo;) so staff can spot a stale tag
-            that survived a price change.
+            to one SKU field (for example &ldquo;SKU-1001 · Nov&rdquo;) so staff can spot a stale
+            tag that survived a price change.
           </li>
           <li>
             <strong className="text-foreground">Avoid pure red prices on white.</strong> Red looks

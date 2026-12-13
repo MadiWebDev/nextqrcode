@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Fingerprint, CheckCircle2, XCircle, Copy, Download } from 'lucide-react';
 import QRCodeLib from 'qrcode';
 import { AdSlot } from '@/components/AdSlot';
+import Image from 'next/image';
 
 async function sha256Hex(text: string): Promise<string> {
   const bytes = new TextEncoder().encode(text);
@@ -255,7 +256,7 @@ export default function QRChecksumGeneratorPage() {
           <Card className="p-6 space-y-4">
             <h2 className="text-lg font-bold">The code itself</h2>
             {payload && qrUrl ? (
-              <img
+              <Image
                 src={qrUrl}
                 alt="QR code preview for the payload"
                 className="w-56 h-56 mx-auto rounded-lg border"

@@ -5,7 +5,7 @@ import { getAllPaymentSchemes, getPaymentSchemeBySlug } from '@/data/payments';
 import { LandingGenerator } from '@/components/LandingGenerator';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
-import { CreditCard, ShieldCheck, Building2, Coins, ArrowLeft, FileCheck } from 'lucide-react';
+import { CreditCard, ShieldCheck, Coins } from 'lucide-react';
 
 interface Props {
   params: Promise<{ slug: string }>;

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ImageResponse } from 'next/og';
 import QRCodeLib from 'qrcode';
 import { dbConnect, isDbConfigured } from '@/lib/db/mongoose';
@@ -71,7 +72,7 @@ export default async function OgImage({ params }: { params: Promise<{ publicId: 
       }}
     >
       {qrDataUrl ? (
-        <img
+        <Image
           src={qrDataUrl}
           width={460}
           height={460}

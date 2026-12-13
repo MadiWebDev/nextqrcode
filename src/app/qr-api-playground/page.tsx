@@ -1,5 +1,6 @@
 'use client';
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import Image from 'next/image';
+import React, { useState, useEffect } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -96,6 +97,7 @@ export default function QrApiPlaygroundPage() {
   useEffect(() => {
     const id = requestAnimationFrame(() => render());
     return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [content, size, margin, ec, format, fg, bg]);
   async function copySnippet() {
     try {
@@ -248,10 +250,12 @@ export default function QrApiPlaygroundPage() {
             Live preview (generated locally with these parameters)
           </p>
           {preview ? (
-            <img
+            <Image
               src={preview}
               alt="QR code generated with the playground parameters"
               className="w-full max-w-xs mx-auto rounded border"
+              width={500}
+              height={500}
             />
           ) : (
             <p className="text-sm text-muted-foreground">Preview will appear here.</p>

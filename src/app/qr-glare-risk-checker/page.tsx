@@ -269,7 +269,6 @@ export default function Page() {
       </section>
 
       <AdSlot id="qr-glare-risk-checker-bottom" format="horizontal-banner" />
-
     </div>
   );
 }

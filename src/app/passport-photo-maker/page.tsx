@@ -261,10 +261,10 @@ export default function PassportPhotoMakerPage() {
           Studio passport photos are mostly a sizing problem: the right head proportion, the exact
           millimetres, a clean print. This maker solves the sizing half for free. Upload a photo
           taken against a plain wall, pick your country preset — United States, United Kingdom,
-          European Union, Canada, China, India and Pakistan standards are included — drag to position
-          your face inside the guide oval, zoom to fit, and download a single photo or a full 4 x 6
-          inch print sheet. Your photo never leaves your device; all processing happens in your
-          browser.
+          European Union, Canada, China, India and Pakistan standards are included — drag to
+          position your face inside the guide oval, zoom to fit, and download a single photo or a
+          full 4 x 6 inch print sheet. Your photo never leaves your device; all processing happens
+          in your browser.
         </p>
       </header>
 
@@ -351,8 +351,8 @@ export default function PassportPhotoMakerPage() {
               <p className="text-sm text-muted-foreground flex gap-2">
                 <Info className="w-4 h-4 shrink-0 mt-0.5" />
                 This tool does not remove or change your background — no editor here touches
-                anything except crop, position and size, which is exactly what photo rules allow
-                you to adjust yourself.
+                anything except crop, position and size, which is exactly what photo rules allow you
+                to adjust yourself.
               </p>
             </div>
             <div className="rounded-xl border border-border bg-muted/40 p-3">
@@ -379,7 +379,9 @@ export default function PassportPhotoMakerPage() {
       <AdSlot id="passport-photo-maker-after-tool" format="horizontal-banner" />
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-tight">How to make a passport photo at home</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          How to make a passport photo at home
+        </h2>
         <ol className="list-decimal pl-6 space-y-2 text-muted-foreground">
           <li>
             <strong className="text-foreground">Take the photo correctly first.</strong> Stand about
@@ -389,7 +391,9 @@ export default function PassportPhotoMakerPage() {
             sits too close.
           </li>
           <li>
-            <strong className="text-foreground">Choose the preset that matches your document.</strong>{' '}
+            <strong className="text-foreground">
+              Choose the preset that matches your document.
+            </strong>{' '}
             A US visa photo and a UK passport photo are different shapes — square 2 x 2 inches
             versus 35 x 45 mm — and submitting one in place of the other is a common reason
             applications bounce. The preset list names the countries each size serves.
@@ -402,7 +406,9 @@ export default function PassportPhotoMakerPage() {
             checkers measure first.
           </li>
           <li>
-            <strong className="text-foreground">Print the sheet and measure before you submit.</strong>{' '}
+            <strong className="text-foreground">
+              Print the sheet and measure before you submit.
+            </strong>{' '}
             Download the 4x6 sheet, print it on glossy or matte photo paper, and check one cut photo
             with a ruler: it must match the preset size to the millimetre. If it is even 2 mm off,
             your printer scaled it — turn off fit-to-page and print again.
@@ -421,15 +427,15 @@ export default function PassportPhotoMakerPage() {
           </p>
           <p>
             <strong className="text-foreground">Parents photographing babies and toddlers.</strong>{' '}
-            Studios struggle with infants; at home you can lay the baby on a plain white sheet, shoot
-            from directly above, and crop here. Most authorities accept a relaxed expression and no
-            visible hands for children under one year.
+            Studios struggle with infants; at home you can lay the baby on a plain white sheet,
+            shoot from directly above, and crop here. Most authorities accept a relaxed expression
+            and no visible hands for children under one year.
           </p>
           <p>
-            <strong className="text-foreground">HR teams and schools</strong> standardising ID photos
-            for badges and records. The UK/EU 35 x 45 mm preset doubles as the standard ID-photo
-            size in most of Europe and South Asia, so one workflow covers staff files and student
-            records alike.
+            <strong className="text-foreground">HR teams and schools</strong> standardising ID
+            photos for badges and records. The UK/EU 35 x 45 mm preset doubles as the standard
+            ID-photo size in most of Europe and South Asia, so one workflow covers staff files and
+            student records alike.
           </p>
           <p>
             <strong className="text-foreground">Exam and job applicants</strong> who need the same
@@ -475,34 +481,39 @@ export default function PassportPhotoMakerPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-tight">Mistakes that get passport photos rejected</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          Mistakes that get passport photos rejected
+        </h2>
         <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
           <li>
-            <strong className="text-foreground">Shadows on the face or wall.</strong> A window to one
-            side lights half the face and leaves the other half grey. Face the light source directly,
-            or use two lamps at equal angles, and stand a step away from the wall so your head casts
-            no shadow on it.
+            <strong className="text-foreground">Shadows on the face or wall.</strong> A window to
+            one side lights half the face and leaves the other half grey. Face the light source
+            directly, or use two lamps at equal angles, and stand a step away from the wall so your
+            head casts no shadow on it.
           </li>
           <li>
-            <strong className="text-foreground">Head too small in the frame.</strong> The single most
-            common rejection. If your head occupies less than half the photo height, zoom in here
-            rather than submitting and hoping — automated systems measure this precisely.
+            <strong className="text-foreground">Head too small in the frame.</strong> The single
+            most common rejection. If your head occupies less than half the photo height, zoom in
+            here rather than submitting and hoping — automated systems measure this precisely.
           </li>
           <li>
-            <strong className="text-foreground">Smiling with visible teeth or raised eyebrows.</strong>{' '}
+            <strong className="text-foreground">
+              Smiling with visible teeth or raised eyebrows.
+            </strong>{' '}
             Most standards require a neutral expression with the mouth closed. It feels unnatural;
             it is also what the template expects.
           </li>
           <li>
             <strong className="text-foreground">Edited or filtered photos.</strong> Beauty filters,
-            skin smoothing and background replacement are all grounds for rejection in the US, UK and
-            Schengen systems. This maker only crops and resizes, which keeps your photo on the right
-            side of that rule.
+            skin smoothing and background replacement are all grounds for rejection in the US, UK
+            and Schengen systems. This maker only crops and resizes, which keeps your photo on the
+            right side of that rule.
           </li>
           <li>
             <strong className="text-foreground">Printing at the wrong scale.</strong> A photo that
             measures 33 mm instead of 35 mm wide fails even if everything else is perfect. Measure
-            the first print with a ruler — every time, not just the first time you use a new printer.
+            the first print with a ruler — every time, not just the first time you use a new
+            printer.
           </li>
         </ul>
       </section>

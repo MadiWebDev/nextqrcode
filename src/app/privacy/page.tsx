@@ -62,7 +62,6 @@ export default function PrivacyPage() {
       {/* Top AdSlot */}
       <AdSlot id="privacy-top" format="horizontal-banner" />
 
-
       {/* Introduction */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Introduction</h2>
@@ -138,9 +137,9 @@ export default function PrivacyPage() {
           <p>
             If you accept analytics or advertising cookies via the consent banner, third-party
             cookies from Google may be set. These are described in detail in the{' '}
-            <a href="/cookie-policy" className="text-primary hover:underline">
+            <Link href="/cookie-policy" className="text-primary hover:underline">
               Cookie Policy
-            </a>
+            </Link>
             . If you reject non-essential cookies, only the two localStorage keys listed above are
             used.
           </p>

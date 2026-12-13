@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -46,7 +47,7 @@ export default function QrCodeCropperPage() {
   }
   function loadImage(src: string): Promise<HTMLImageElement> {
     return new Promise((resolve, reject) => {
-      const img = new Image();
+      const img = new window.Image();
       img.onload = () => resolve(img);
       img.onerror = () => reject(new Error('Could not load image'));
       img.src = src;
@@ -274,16 +275,20 @@ export default function QrCodeCropperPage() {
             Cropped result
           </p>
           {result ? (
-            <img
+            <Image
               src={result}
               alt="Cropped QR code"
               className="w-full max-w-sm mx-auto rounded border"
+              width={500}
+              height={500}
             />
           ) : src ? (
-            <img
+            <Image
               src={src}
               alt="Uploaded QR code"
               className="w-full max-w-sm mx-auto rounded border opacity-70"
+              width={500}
+              height={500}
             />
           ) : (
             <p className="text-sm text-muted-foreground">Upload a QR image to begin.</p>

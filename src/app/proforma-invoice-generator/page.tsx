@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
@@ -88,9 +89,7 @@ export default function ProformaInvoiceGeneratorPage() {
   const [sellerEmail, setSellerEmail] = useState('exports@saharatextile.example');
   const [sellerPhone, setSellerPhone] = useState('+92 42 3512 8890');
   const [buyerName, setBuyerName] = useState('Baltic Home GmbH');
-  const [buyerAddress, setBuyerAddress] = useState(
-    'Am Sandtorkai 42, 20457 Hamburg, Germany'
-  );
+  const [buyerAddress, setBuyerAddress] = useState('Am Sandtorkai 42, 20457 Hamburg, Germany');
   const [proformaNumber, setProformaNumber] = useState('PI-2026-014');
   const [issueDate, setIssueDate] = useState(today);
   const [expiryDate, setExpiryDate] = useState(defaultExpiry);
@@ -259,14 +258,8 @@ export default function ProformaInvoiceGeneratorPage() {
     y += 4;
     const totalRows: Array<[string, string]> = [
       ['Subtotal', formatMoney(totals.subtotal, currency)],
-      [
-        `Discount (${totals.discountRate}%)`,
-        `-${formatMoney(totals.discountAmount, currency)}`,
-      ],
-      [
-        `${taxLabel || 'Tax'} (${totals.taxRate}%)`,
-        formatMoney(totals.taxAmount, currency),
-      ],
+      [`Discount (${totals.discountRate}%)`, `-${formatMoney(totals.discountAmount, currency)}`],
+      [`${taxLabel || 'Tax'} (${totals.taxRate}%)`, formatMoney(totals.taxAmount, currency)],
       ['Grand total', formatMoney(totals.grandTotal, currency)],
     ];
     totalRows.forEach(([label, value], index) => {
@@ -310,9 +303,7 @@ export default function ProformaInvoiceGeneratorPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       <Breadcrumbs
-        items={[
-          { label: 'Proforma Invoice Generator', href: '/proforma-invoice-generator' },
-        ]}
+        items={[{ label: 'Proforma Invoice Generator', href: '/proforma-invoice-generator' }]}
       />
 
       <header className="space-y-3">
@@ -325,11 +316,11 @@ export default function ProformaInvoiceGeneratorPage() {
         </h1>
         <p className="text-muted-foreground leading-relaxed">
           Create a proforma invoice that a buyer, a bank or a customs officer can act on
-          immediately. This generator lays out your goods or services in final-invoice
-          format — named buyer, exact quantities, one clear total in your chosen currency
-          and a validity date — while marking the document plainly as a proforma, not a
-          tax invoice. Use it to win advance payment, support an import declaration or
-          anchor a letter of credit, then download a clean PDF in seconds.
+          immediately. This generator lays out your goods or services in final-invoice format —
+          named buyer, exact quantities, one clear total in your chosen currency and a validity date
+          — while marking the document plainly as a proforma, not a tax invoice. Use it to win
+          advance payment, support an import declaration or anchor a letter of credit, then download
+          a clean PDF in seconds.
         </p>
       </header>
 
@@ -451,15 +442,11 @@ export default function ProformaInvoiceGeneratorPage() {
               {items.map((item, index) => (
                 <div key={item.id} className="grid grid-cols-12 gap-2 items-end">
                   <div className="col-span-12 sm:col-span-5 space-y-1">
-                    <Label htmlFor={`item-desc-${item.id}`}>
-                      Description {index + 1}
-                    </Label>
+                    <Label htmlFor={`item-desc-${item.id}`}>Description {index + 1}</Label>
                     <Input
                       id={`item-desc-${item.id}`}
                       value={item.description}
-                      onChange={(event) =>
-                        updateItem(item.id, 'description', event.target.value)
-                      }
+                      onChange={(event) => updateItem(item.id, 'description', event.target.value)}
                       placeholder="Goods or services, with packing details"
                     />
                   </div>
@@ -482,16 +469,11 @@ export default function ProformaInvoiceGeneratorPage() {
                       min="0"
                       step="any"
                       value={item.price}
-                      onChange={(event) =>
-                        updateItem(item.id, 'price', event.target.value)
-                      }
+                      onChange={(event) => updateItem(item.id, 'price', event.target.value)}
                     />
                   </div>
                   <div className="col-span-4 sm:col-span-2 text-sm font-medium pb-2">
-                    {formatMoney(
-                      parseAmount(item.qty) * parseAmount(item.price),
-                      currency
-                    )}
+                    {formatMoney(parseAmount(item.qty) * parseAmount(item.price), currency)}
                   </div>
                   <div className="col-span-1 pb-1">
                     <Button
@@ -577,8 +559,8 @@ export default function ProformaInvoiceGeneratorPage() {
                   placeholder="https://your-payment-link.example/pay or your IBAN for the advance"
                 />
                 <p className="text-xs text-muted-foreground">
-                  The QR code encodes exactly the text above, character for character.
-                  Nothing is shortened, tracked or redirected.
+                  The QR code encodes exactly the text above, character for character. Nothing is
+                  shortened, tracked or redirected.
                 </p>
               </div>
             ) : null}
@@ -639,10 +621,7 @@ export default function ProformaInvoiceGeneratorPage() {
                           {formatMoney(parseAmount(item.price), currency)}
                         </td>
                         <td className="py-2 text-right">
-                          {formatMoney(
-                            parseAmount(item.qty) * parseAmount(item.price),
-                            currency
-                          )}
+                          {formatMoney(parseAmount(item.qty) * parseAmount(item.price), currency)}
                         </td>
                       </tr>
                     ))}
@@ -674,11 +653,12 @@ export default function ProformaInvoiceGeneratorPage() {
               ) : null}
               {effectiveQrDataUrl ? (
                 <div className="flex items-center gap-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={effectiveQrDataUrl}
                     alt="Payment QR code"
                     className="w-28 h-28"
+                    width={500}
+                    height={500}
                   />
                   <div className="text-sm">
                     <p className="font-semibold">Scan to pay the advance</p>
@@ -702,88 +682,84 @@ export default function ProformaInvoiceGeneratorPage() {
           What a proforma invoice is — and how it differs from other documents
         </h2>
         <p className="text-muted-foreground leading-relaxed">
-          A proforma invoice is a preliminary bill of sale sent before goods are shipped
-          or services are delivered. The word proforma means for the sake of form: the
-          document looks and reads like a final invoice, with a named seller and buyer,
-          itemised goods, quantities, prices and a total, but it is issued in advance of
-          the actual transaction. Its job is to let everyone downstream — the buyer, the
-          buyer bank, a customs authority, an insurer — work from exact figures rather
-          than estimates, while no sale has yet been recorded and no tax has yet fallen
-          due.
+          A proforma invoice is a preliminary bill of sale sent before goods are shipped or services
+          are delivered. The word proforma means for the sake of form: the document looks and reads
+          like a final invoice, with a named seller and buyer, itemised goods, quantities, prices
+          and a total, but it is issued in advance of the actual transaction. Its job is to let
+          everyone downstream — the buyer, the buyer bank, a customs authority, an insurer — work
+          from exact figures rather than estimates, while no sale has yet been recorded and no tax
+          has yet fallen due.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          That timing is what separates it from a commercial or tax invoice. A commercial
-          invoice is issued when goods actually move, it declares the real value of a real
-          shipment, and it becomes an entry in the seller accounts and a tax document for
-          both parties. A proforma, by contrast, records an intention: quantities can
-          still change, shipment can still be cancelled, and if the deal dies the proforma
-          is simply voided — there is nothing to credit or reverse. It also differs from a
-          quotation. A quotation is an offer that may cover several options, optional
-          extras and alternative prices, often without naming a buyer at all. A proforma
-          commits to one configuration for one buyer at one total, which is why banks and
-          customs desks ask for a proforma and will not work from a quotation.
+          That timing is what separates it from a commercial or tax invoice. A commercial invoice is
+          issued when goods actually move, it declares the real value of a real shipment, and it
+          becomes an entry in the seller accounts and a tax document for both parties. A proforma,
+          by contrast, records an intention: quantities can still change, shipment can still be
+          cancelled, and if the deal dies the proforma is simply voided — there is nothing to credit
+          or reverse. It also differs from a quotation. A quotation is an offer that may cover
+          several options, optional extras and alternative prices, often without naming a buyer at
+          all. A proforma commits to one configuration for one buyer at one total, which is why
+          banks and customs desks ask for a proforma and will not work from a quotation.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">When a proforma invoice is used</h2>
         <p className="text-muted-foreground leading-relaxed">
-          The most common use is international trade. An importer in Hamburg buying
-          textiles from Lahore needs a document before the goods exist as a shipment: the
-          proforma supports the import declaration, lets customs estimate duty in advance,
-          and gives the buyer the exact figure needed to apply for foreign exchange or an
-          import licence. Without it, the first time anyone official sees the value of the
-          order is when the container is already on the water.
+          The most common use is international trade. An importer in Hamburg buying textiles from
+          Lahore needs a document before the goods exist as a shipment: the proforma supports the
+          import declaration, lets customs estimate duty in advance, and gives the buyer the exact
+          figure needed to apply for foreign exchange or an import licence. Without it, the first
+          time anyone official sees the value of the order is when the container is already on the
+          water.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Advance payment is the second big use. Exporters and made-to-order manufacturers
-          rarely start production on a promise, so the proforma becomes the basis for a
-          deposit or full prepayment: the buyer pays against a numbered document and quotes
-          that number on the transfer, and both sides can reconcile the payment in seconds.
-          Closely related is the letter of credit, where a bank guarantees payment if the
-          seller ships exactly what was agreed — the proforma is usually the document the
-          credit is opened from, so its descriptions and totals must match the eventual
-          commercial invoice line for line. Proformas also appear in quieter corners of
-          business: a company may need one to get internal budget approval for a purchase,
-          a traveller may need one to support a business visa application, and insurers use
-          proforma values to quote cover for goods in transit. In each case the pattern is
-          the same — a formal, priced, time-limited statement of a deal that has been
-          agreed but not yet executed.
+          Advance payment is the second big use. Exporters and made-to-order manufacturers rarely
+          start production on a promise, so the proforma becomes the basis for a deposit or full
+          prepayment: the buyer pays against a numbered document and quotes that number on the
+          transfer, and both sides can reconcile the payment in seconds. Closely related is the
+          letter of credit, where a bank guarantees payment if the seller ships exactly what was
+          agreed — the proforma is usually the document the credit is opened from, so its
+          descriptions and totals must match the eventual commercial invoice line for line.
+          Proformas also appear in quieter corners of business: a company may need one to get
+          internal budget approval for a purchase, a traveller may need one to support a business
+          visa application, and insurers use proforma values to quote cover for goods in transit. In
+          each case the pattern is the same — a formal, priced, time-limited statement of a deal
+          that has been agreed but not yet executed.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">What customs officers and banks expect to see</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Officials read proformas quickly and reject them for predictable reasons. The
-          fields below are the ones that matter most, and every one of them can be filled
-          in with this generator.
+          Officials read proformas quickly and reject them for predictable reasons. The fields below
+          are the ones that matter most, and every one of them can be filled in with this generator.
         </p>
         <ul className="list-disc pl-6 space-y-2 text-muted-foreground leading-relaxed">
           <li>
-            <strong className="text-foreground">Full legal names and addresses</strong> for
-            both seller and buyer — a trading nickname or a missing country can stall a
-            customs file or a bank compliance check.
+            <strong className="text-foreground">Full legal names and addresses</strong> for both
+            seller and buyer — a trading nickname or a missing country can stall a customs file or a
+            bank compliance check.
           </li>
           <li>
-            <strong className="text-foreground">Precise goods descriptions</strong> with
-            quantities, unit prices and packing details. Cotton bed sheets, 400 thread
-            count, cartons of 12 clears faster than a single line that says textiles.
+            <strong className="text-foreground">Precise goods descriptions</strong> with quantities,
+            unit prices and packing details. Cotton bed sheets, 400 thread count, cartons of 12
+            clears faster than a single line that says textiles.
           </li>
           <li>
-            <strong className="text-foreground">One currency, used consistently,</strong>{' '}
-            with the total written once and matching the sum of the lines. Mixed
-            currencies are the single most common reason a bank returns a proforma.
+            <strong className="text-foreground">One currency, used consistently,</strong> with the
+            total written once and matching the sum of the lines. Mixed currencies are the single
+            most common reason a bank returns a proforma.
           </li>
           <li>
-            <strong className="text-foreground">A document number and issue date,</strong>{' '}
-            plus a validity date, so the reader can tell the offer is current and can cite
-            the document unambiguously.
+            <strong className="text-foreground">A document number and issue date,</strong> plus a
+            validity date, so the reader can tell the offer is current and can cite the document
+            unambiguously.
           </li>
           <li>
-            <strong className="text-foreground">Delivery terms in the notes,</strong> such
-            as FOB Karachi or CIF Hamburg, naming who pays freight and insurance. Add your
-            tax registration number to the seller block if you have one.
+            <strong className="text-foreground">Delivery terms in the notes,</strong> such as FOB
+            Karachi or CIF Hamburg, naming who pays freight and insurance. Add your tax registration
+            number to the seller block if you have one.
           </li>
         </ul>
       </section>
@@ -791,27 +767,25 @@ export default function ProformaInvoiceGeneratorPage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Tips for proformas that clear without questions</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Always set a validity date, and make it realistic. Thirty days is the default
-          here because it gives a buyer time to arrange payment or a letter of credit
-          while protecting you from raw-material price rises. If your inputs are priced in
-          a volatile currency, shorten the window to 14 days and say so in the notes —
-          buyers respect a stated reason far more than a silent price increase later.
-          State your Incoterms in the notes field as well: three letters such as FOB, CIF
-          or EXW, followed by a named place, decide who pays for freight, insurance and
-          export clearance, and leaving them out is an invitation for a dispute after the
-          goods ship.
+          Always set a validity date, and make it realistic. Thirty days is the default here because
+          it gives a buyer time to arrange payment or a letter of credit while protecting you from
+          raw-material price rises. If your inputs are priced in a volatile currency, shorten the
+          window to 14 days and say so in the notes — buyers respect a stated reason far more than a
+          silent price increase later. State your Incoterms in the notes field as well: three
+          letters such as FOB, CIF or EXW, followed by a named place, decide who pays for freight,
+          insurance and export clearance, and leaving them out is an invitation for a dispute after
+          the goods ship.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Keep your numbering consistent across the whole deal. A tidy pattern is to give
-          the proforma a PI number, then issue the final commercial invoice with a closely
-          related number and a note that it follows proforma PI-2026-014. Bank staff
-          reconciling a letter of credit compare the two documents side by side; matching
-          descriptions, quantities and totals make that check take a minute, while even a
-          small unexplained difference can hold payment for weeks. Finally, mark the
-          document clearly. This generator prints a banner stating that the document is
-          not a tax invoice — keep that wording intact. It protects the buyer from trying
-          to reclaim tax on a document that carries none, and it protects you if the
-          proforma is ever filed in the wrong folder at audit time.
+          Keep your numbering consistent across the whole deal. A tidy pattern is to give the
+          proforma a PI number, then issue the final commercial invoice with a closely related
+          number and a note that it follows proforma PI-2026-014. Bank staff reconciling a letter of
+          credit compare the two documents side by side; matching descriptions, quantities and
+          totals make that check take a minute, while even a small unexplained difference can hold
+          payment for weeks. Finally, mark the document clearly. This generator prints a banner
+          stating that the document is not a tax invoice — keep that wording intact. It protects the
+          buyer from trying to reclaim tax on a document that carries none, and it protects you if
+          the proforma is ever filed in the wrong folder at audit time.
         </p>
       </section>
 

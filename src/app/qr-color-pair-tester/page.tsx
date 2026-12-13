@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -47,7 +48,7 @@ export default function QrColorPairTesterPage() {
   }
   function loadImage(src: string): Promise<HTMLImageElement> {
     return new Promise((resolve, reject) => {
-      const img = new Image();
+      const img = new window.Image();
       img.onload = () => resolve(img);
       img.onerror = () => reject(new Error('Could not load image'));
       img.src = src;
@@ -266,10 +267,12 @@ export default function QrColorPairTesterPage() {
             Preview in these colors
           </p>
           {preview ? (
-            <img
+            <Image
               src={preview}
               alt="QR code in tested colors"
               className="w-full max-w-xs mx-auto rounded border"
+              width={500}
+              height={500}
             />
           ) : (
             <p className="text-sm text-muted-foreground">Preview will appear here.</p>

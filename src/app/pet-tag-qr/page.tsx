@@ -8,7 +8,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Heart, Printer, Download, Shield, Phone, CheckCircle2, Sparkles } from 'lucide-react';
+import { Heart, Printer, Download, Shield } from 'lucide-react';
 
 import { JsonLd } from '@/lib/seo/jsonld';
 export default function PetTagQRPage() {
@@ -19,7 +19,6 @@ export default function PetTagQRPage() {
   const [microchip, setMicrochip] = useState('985141002345678');
   const [reward, setReward] = useState('$250 Reward if found');
   const [medical, setMedical] = useState('Needs daily medication for seizures');
-  const [tagShape, setTagShape] = useState<'circle' | 'shield'>('circle');
 
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const tagCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -347,7 +346,6 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
 
         {/* In-content AdSlot */}
         <AdSlot id="pet-tag-qr-in-content" format="in-article" />
-
 
         <h3 className="text-xl font-semibold text-foreground">
           The Good Samaritan Friction Problem
