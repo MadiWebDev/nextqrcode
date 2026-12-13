@@ -13,7 +13,8 @@ export type ToolCategory =
   | 'Safety & Testing'
   | 'Sizing & Placement'
   | 'Payments'
-  | 'Specialty';
+  | 'Specialty'
+  | 'Everyday Tools';
 
 export interface ToolEntry {
   /** Site-relative route, e.g. "/qr-scanner". */
@@ -31,6 +32,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   'Sizing & Placement',
   'Payments',
   'Specialty',
+  'Everyday Tools',
 ];
 
 export const TOOL_REGISTRY: ToolEntry[] = [
@@ -375,6 +377,75 @@ export const TOOL_REGISTRY: ToolEntry[] = [
     blurb:
       'Convert numbers into words for cheques, invoices and contracts in international (million/billion) or South Asian (lakh/crore) numbering, with currency names.',
     category: 'Specialty',
+  },
+  // ── Everyday Tools ────────────────────────────────────────────────────────
+  {
+    slug: '/password-generator',
+    name: 'Password Generator',
+    blurb:
+      'Create strong random passwords in your browser and see their entropy and offline crack-time estimate.',
+    category: 'Everyday Tools',
+  },
+  {
+    slug: '/word-counter',
+    name: 'Word & Character Counter',
+    blurb:
+      'Count words, characters, sentences and reading time, and check limits for posts, SMS and SEO tags.',
+    category: 'Everyday Tools',
+  },
+  {
+    slug: '/emi-calculator',
+    name: 'EMI Loan Calculator',
+    blurb:
+      'Work out the monthly instalment, total interest and repayment schedule for a loan, with optional extra payments.',
+    category: 'Everyday Tools',
+  },
+  {
+    slug: '/percentage-calculator',
+    name: 'Percentage Calculator',
+    blurb:
+      'Calculate percent of a number, percentage change, increases, discounts and reverse percentages.',
+    category: 'Everyday Tools',
+  },
+  {
+    slug: '/age-calculator',
+    name: 'Age Calculator',
+    blurb:
+      'Find exact age in years, months and days, plus total days lived and the next birthday countdown.',
+    category: 'Everyday Tools',
+  },
+  {
+    slug: '/json-formatter',
+    name: 'JSON Formatter & Validator',
+    blurb:
+      'Format, minify, validate and sort JSON, with line and column details for syntax errors.',
+    category: 'Everyday Tools',
+  },
+  {
+    slug: '/base64-encoder-decoder',
+    name: 'Base64 Encoder & Decoder',
+    blurb: 'Encode and decode Base64 with proper UTF-8 and URL-safe support.',
+    category: 'Everyday Tools',
+  },
+  {
+    slug: '/unit-converter',
+    name: 'Unit Converter',
+    blurb:
+      'Convert length, weight, temperature, volume, area, speed, time and data units, including marla, kanal and tola.',
+    category: 'Everyday Tools',
+  },
+  {
+    slug: '/color-converter',
+    name: 'Color Converter & Contrast Checker',
+    blurb: 'Convert HEX, RGB, HSL, HSV and CMYK colors and check WCAG contrast for text.',
+    category: 'Everyday Tools',
+  },
+  {
+    slug: '/compound-interest-calculator',
+    name: 'Compound Interest Calculator',
+    blurb:
+      'Project savings growth with monthly contributions, compounding frequency and an inflation adjustment.',
+    category: 'Everyday Tools',
   },
 ];
 

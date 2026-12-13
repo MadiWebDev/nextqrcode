@@ -34,6 +34,23 @@ interface ToolCategory {
 
 const categories: ToolCategory[] = [
   {
+    heading: 'Everyday Tools',
+    description:
+      'Practical calculators and utilities for passwords, writing, loans, savings, dates, data and design. Each one runs in your browser and comes with a detailed guide.',
+    tools: [
+      { href: '/password-generator', label: 'Password Generator' },
+      { href: '/word-counter', label: 'Word & Character Counter' },
+      { href: '/emi-calculator', label: 'EMI Loan Calculator' },
+      { href: '/percentage-calculator', label: 'Percentage Calculator' },
+      { href: '/age-calculator', label: 'Age Calculator' },
+      { href: '/json-formatter', label: 'JSON Formatter & Validator' },
+      { href: '/base64-encoder-decoder', label: 'Base64 Encoder & Decoder' },
+      { href: '/unit-converter', label: 'Unit Converter' },
+      { href: '/color-converter', label: 'Color Converter & Contrast Checker' },
+      { href: '/compound-interest-calculator', label: 'Compound Interest Calculator' },
+    ],
+  },
+  {
     heading: 'QR Code Generators',
     description:
       'Create free QR codes for URLs, WiFi networks, contact cards, payments, events, and 30+ more data types. Every generator runs in the browser — no data leaves your device.',
