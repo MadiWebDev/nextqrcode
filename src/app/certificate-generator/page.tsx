@@ -16,10 +16,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
-const THEMES: Record<
-  string,
-  { border: string, soft: string, seal: string, label: string }
-> = {
+const THEMES: Record<string, { border: string; soft: string; seal: string; label: string }> = {
   gold: { border: '#b8860b', soft: '#f7ecd2', seal: '#b8860b', label: 'Classic Gold' },
   blue: { border: '#1d4ed8', soft: '#e3ecfd', seal: '#1d4ed8', label: 'Modern Blue' },
   black: { border: '#111827', soft: '#e5e7eb', seal: '#111827', label: 'Minimal Black' },
@@ -141,12 +138,12 @@ export default function CertificateGeneratorPage() {
         <p className="text-muted-foreground max-w-3xl">
           Create formal, print-ready certificates for courses, training, school awards, employee
           recognition and appreciation — with the recipient&apos;s name set large, your programme
-          and signatories in place, and a seal and double border doing the visual heavy lifting.
-          The design sits on a true A4 landscape canvas and exports up to 3369 × 2382 pixels, sharp
-          enough for a print shop. Like every tool here, it runs entirely in your browser:
-          recipient lists and names are never uploaded, stored or shared. Whether you need one
-          certificate for a star employee or forty for a graduating class, you set the design once
-          and change only the name.
+          and signatories in place, and a seal and double border doing the visual heavy lifting. The
+          design sits on a true A4 landscape canvas and exports up to 3369 × 2382 pixels, sharp
+          enough for a print shop. Like every tool here, it runs entirely in your browser: recipient
+          lists and names are never uploaded, stored or shared. Whether you need one certificate for
+          a star employee or forty for a graduating class, you set the design once and change only
+          the name.
         </p>
       </header>
 
@@ -200,8 +197,24 @@ export default function CertificateGeneratorPage() {
             aria-label="Certificate preview"
           >
             <rect x="0" y="0" width={CERT_W} height={CERT_H} fill="#fffdf7" />
-            <rect x="28" y="28" width={CERT_W - 56} height={CERT_H - 56} fill="none" stroke={t.border} strokeWidth="5" />
-            <rect x="44" y="44" width={CERT_W - 88} height={CERT_H - 88} fill="none" stroke={t.border} strokeWidth="1.5" />
+            <rect
+              x="28"
+              y="28"
+              width={CERT_W - 56}
+              height={CERT_H - 56}
+              fill="none"
+              stroke={t.border}
+              strokeWidth="5"
+            />
+            <rect
+              x="44"
+              y="44"
+              width={CERT_W - 88}
+              height={CERT_H - 88}
+              fill="none"
+              stroke={t.border}
+              strokeWidth="1.5"
+            />
             <circle cx={CERT_W / 2} cy="150" r="46" fill={t.soft} stroke={t.seal} strokeWidth="3" />
             <circle cx={CERT_W / 2} cy="150" r="34" fill="none" stroke={t.seal} strokeWidth="1.5" />
             <text
@@ -248,7 +261,14 @@ export default function CertificateGeneratorPage() {
             >
               {recipient || 'Recipient Name'}
             </text>
-            <line x1={CERT_W / 2 - 300} y1="420" x2={CERT_W / 2 + 300} y2="420" stroke={t.border} strokeWidth="1.5" />
+            <line
+              x1={CERT_W / 2 - 300}
+              y1="420"
+              x2={CERT_W / 2 + 300}
+              y2="420"
+              stroke={t.border}
+              strokeWidth="1.5"
+            />
             <text
               x={CERT_W / 2}
               y="466"
@@ -313,7 +333,14 @@ export default function CertificateGeneratorPage() {
             >
               {signatory2}
             </text>
-            <line x1={CERT_W - 330} y1="700" x2={CERT_W - 90} y2="700" stroke="#9ca3af" strokeWidth="1.5" />
+            <line
+              x1={CERT_W - 330}
+              y1="700"
+              x2={CERT_W - 90}
+              y2="700"
+              stroke="#9ca3af"
+              strokeWidth="1.5"
+            />
             <text
               x={CERT_W - 210}
               y="726"
@@ -343,7 +370,9 @@ export default function CertificateGeneratorPage() {
       <AdSlot id="certificate-generator-after-tool" format="horizontal-banner" />
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-tight">How to create a certificate in four steps</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          How to create a certificate in four steps
+        </h2>
         <ol className="list-decimal pl-6 space-y-2 text-muted-foreground">
           <li>
             <strong className="text-foreground">Name the award precisely.</strong> &quot;Certificate
@@ -363,7 +392,9 @@ export default function CertificateGeneratorPage() {
             cleanly under the signature lines.
           </li>
           <li>
-            <strong className="text-foreground">Pick a border, download at 3×, print on card.</strong>{' '}
+            <strong className="text-foreground">
+              Pick a border, download at 3×, print on card.
+            </strong>{' '}
             Gold for traditional and academic settings, blue for corporate training, black for a
             restrained modern look. Then print on 250–300 gsm matte card, or send the file to a
             print shop with the same instruction.
@@ -380,15 +411,15 @@ export default function CertificateGeneratorPage() {
           Recipients keep certificates that say something true and specific about them, and bin the
           ones that could have been handed to anyone. The structure that works: achievement first
           (&quot;has successfully completed&quot;), the programme named in full with its level or
-          duration, then one human sentence — the project they led, the distinction they earned,
-          the streak they kept, the standard they set. For appreciation certificates, name the act
-          and its effect: not &quot;for hard work&quot; but &quot;for redesigning the intake
-          process, cutting patient waiting times by a third this winter&quot;. For school awards,
-          the same rule applies at smaller scale — &quot;for the most improved handwriting in
-          Grade 4&quot; will be treasured longer than a generic &quot;good student&quot; line.
-          Watch the small consistencies across a batch: the same date format, the same signatory
-          order, capitalisation of course names, and one spelling system. A wall of certificates
-          from the same institution should look and read like siblings.
+          duration, then one human sentence — the project they led, the distinction they earned, the
+          streak they kept, the standard they set. For appreciation certificates, name the act and
+          its effect: not &quot;for hard work&quot; but &quot;for redesigning the intake process,
+          cutting patient waiting times by a third this winter&quot;. For school awards, the same
+          rule applies at smaller scale — &quot;for the most improved handwriting in Grade 4&quot;
+          will be treasured longer than a generic &quot;good student&quot; line. Watch the small
+          consistencies across a batch: the same date format, the same signatory order,
+          capitalisation of course names, and one spelling system. A wall of certificates from the
+          same institution should look and read like siblings.
         </p>
       </section>
 
@@ -398,15 +429,15 @@ export default function CertificateGeneratorPage() {
           A certificate lives or dies on paper and resolution. The canvas here is true A4 landscape
           ratio (297 × 210 mm). Full 300 DPI print needs 3508 × 2480 pixels; the 3× export gives
           3369 × 2382 — about 288 DPI, a difference no eye can detect on matte card, and a good
-          reason to choose 3× for anything physical. Print on 250–300 gsm smooth matte or silk
-          card: heavy enough to hand over with confidence, light enough for office printers rated
-          for card. Set the printer to A4, landscape, 100% scale (never &quot;fit to page&quot;,
-          which shrinks the design and fattens the margins unevenly), and the highest quality
-          setting. The double border sits 28 and 44 units inside the edge — roughly 7 and 11 mm —
-          safely inside the printable area of almost all printers, but run one test sheet: if your
-          printer clips borders, it will clip them on the test, not on the ceremony stack. For
-          framing, standard A4 frames and document frames fit without trimming; for shop printing,
-          send the 3× PNG and specify A4 landscape, no scaling, on 300 gsm matte.
+          reason to choose 3× for anything physical. Print on 250–300 gsm smooth matte or silk card:
+          heavy enough to hand over with confidence, light enough for office printers rated for
+          card. Set the printer to A4, landscape, 100% scale (never &quot;fit to page&quot;, which
+          shrinks the design and fattens the margins unevenly), and the highest quality setting. The
+          double border sits 28 and 44 units inside the edge — roughly 7 and 11 mm — safely inside
+          the printable area of almost all printers, but run one test sheet: if your printer clips
+          borders, it will clip them on the test, not on the ceremony stack. For framing, standard
+          A4 frames and document frames fit without trimming; for shop printing, send the 3× PNG and
+          specify A4 landscape, no scaling, on 300 gsm matte.
         </p>
       </section>
 
@@ -416,15 +447,14 @@ export default function CertificateGeneratorPage() {
         <h2 className="text-2xl font-semibold tracking-tight">When certificates are used</h2>
         <p className="text-muted-foreground">
           Training providers close every cohort with one: short courses, safety certifications,
-          software bootcamps, first aid, food hygiene, language levels. Schools issue them for
-          term awards, reading milestones, sports and attendance. Companies use the appreciation
-          format for milestones that deserve more than an email — years of service, a rescued
-          project, a peer-nominated award — and the completion format for internal academies and
-          onboarding programmes. Community groups, sports clubs and religious schools use them for
-          volunteers and participants, where the certificate may be the only formal thank-you a
-          person receives. In each case the pattern is the same: a named person, a specific
-          achievement, an identifiable issuer, and a date — the four things this form puts on the
-          page.
+          software bootcamps, first aid, food hygiene, language levels. Schools issue them for term
+          awards, reading milestones, sports and attendance. Companies use the appreciation format
+          for milestones that deserve more than an email — years of service, a rescued project, a
+          peer-nominated award — and the completion format for internal academies and onboarding
+          programmes. Community groups, sports clubs and religious schools use them for volunteers
+          and participants, where the certificate may be the only formal thank-you a person
+          receives. In each case the pattern is the same: a named person, a specific achievement, an
+          identifiable issuer, and a date — the four things this form puts on the page.
         </p>
       </section>
 

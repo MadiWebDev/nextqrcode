@@ -17,7 +17,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
-const THEMES: Record<string, { band: string, accent: string, label: string }> = {
+const THEMES: Record<string, { band: string; accent: string; label: string }> = {
   corporate: { band: '#0f2a52', accent: '#2563eb', label: 'Corporate Blue' },
   teal: { band: '#134e4a', accent: '#14b8a6', label: 'Deep Teal' },
   slate: { band: '#334155', accent: '#94a3b8', label: 'Slate Grey' },
@@ -148,7 +148,9 @@ export default function EmployeeIdCardGeneratorPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-      <Breadcrumbs items={[{ label: 'Employee ID Card Generator', href: '/employee-id-card-generator' }]} />
+      <Breadcrumbs
+        items={[{ label: 'Employee ID Card Generator', href: '/employee-id-card-generator' }]}
+      />
 
       <header className="space-y-3">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight flex items-center gap-3">
@@ -159,11 +161,11 @@ export default function EmployeeIdCardGeneratorPage() {
           Produce clean, consistent staff badges without waiting on a design agency: company logo,
           employee photo, designation, department, employee ID and an optional QR code, exported as
           a print-ready PNG at the universal CR80 badge size. The whole tool runs locally in your
-          browser, so staff photographs and personal details never pass through a third-party
-          server — a real consideration when HR data is involved. It is built for the way badges
-          are actually needed in a business: a new starter starting Monday, a replacement for the
-          badge that went through the wash, a contractor who needs site identification today, or a
-          small company issuing its first proper set of IDs.
+          browser, so staff photographs and personal details never pass through a third-party server
+          — a real consideration when HR data is involved. It is built for the way badges are
+          actually needed in a business: a new starter starting Monday, a replacement for the badge
+          that went through the wash, a contractor who needs site identification today, or a small
+          company issuing its first proper set of IDs.
         </p>
       </header>
 
@@ -232,7 +234,10 @@ export default function EmployeeIdCardGeneratorPage() {
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="eqr">QR code (ID + name + designation)</Label>
-            <Select value={qrEnabled ? 'on' : 'off'} onValueChange={(v) => setQrEnabled(v === 'on')}>
+            <Select
+              value={qrEnabled ? 'on' : 'off'}
+              onValueChange={(v) => setQrEnabled(v === 'on')}
+            >
               <SelectTrigger id="eqr">
                 <SelectValue />
               </SelectTrigger>
@@ -263,65 +268,181 @@ export default function EmployeeIdCardGeneratorPage() {
             <rect x="0" y="0" width={CARD_W} height={CARD_H} fill="#ffffff" />
             <rect x="0" y="0" width={CARD_W} height="98" fill={t.band} />
             {logo ? (
-              <image href={logo} x="30" y="20" width="58" height="58" clipPath="url(#employeeLogoClip)" preserveAspectRatio="xMidYMid slice" />
+              <image
+                href={logo}
+                x="30"
+                y="20"
+                width="58"
+                height="58"
+                clipPath="url(#employeeLogoClip)"
+                preserveAspectRatio="xMidYMid slice"
+              />
             ) : (
               <rect x="30" y="20" width="58" height="58" rx="8" fill="#ffffff" opacity="0.18" />
             )}
-            <text x="104" y="58" fontFamily="Arial, Helvetica, sans-serif" fontSize="27" fontWeight="bold" fill="#ffffff">
+            <text
+              x="104"
+              y="58"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="27"
+              fontWeight="bold"
+              fill="#ffffff"
+            >
               {company || 'Company Name'}
             </text>
-            <text x="104" y="84" fontFamily="Arial, Helvetica, sans-serif" fontSize="14" letterSpacing="3" fill="#ffffff" opacity="0.85">
+            <text
+              x="104"
+              y="84"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="14"
+              letterSpacing="3"
+              fill="#ffffff"
+              opacity="0.85"
+            >
               EMPLOYEE IDENTIFICATION
             </text>
             <rect x="0" y="98" width={CARD_W} height="6" fill={t.accent} />
             <rect x="636" y="140" width="180" height="226" rx="12" fill="#e5e7eb" />
             {photo ? (
-              <image href={photo} x="636" y="140" width="180" height="226" clipPath="url(#employeePhotoClip)" preserveAspectRatio="xMidYMid slice" />
+              <image
+                href={photo}
+                x="636"
+                y="140"
+                width="180"
+                height="226"
+                clipPath="url(#employeePhotoClip)"
+                preserveAspectRatio="xMidYMid slice"
+              />
             ) : (
-              <text x="726" y="263" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="18" fill="#6b7280">
+              <text
+                x="726"
+                y="263"
+                textAnchor="middle"
+                fontFamily="Arial, Helvetica, sans-serif"
+                fontSize="18"
+                fill="#6b7280"
+              >
                 PHOTO
               </text>
             )}
-            <text x="40" y="186" fontFamily="Arial, Helvetica, sans-serif" fontSize="38" fontWeight="bold" fill="#111827">
+            <text
+              x="40"
+              y="186"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="38"
+              fontWeight="bold"
+              fill="#111827"
+            >
               {name || 'Employee Name'}
             </text>
-            <text x="40" y="226" fontFamily="Arial, Helvetica, sans-serif" fontSize="22" fill={t.accent} fontWeight="bold">
+            <text
+              x="40"
+              y="226"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="22"
+              fill={t.accent}
+              fontWeight="bold"
+            >
               {designation}
             </text>
-            <text x="40" y="276" fontFamily="Arial, Helvetica, sans-serif" fontSize="19" fill="#374151">
+            <text
+              x="40"
+              y="276"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="19"
+              fill="#374151"
+            >
               {`Employee ID:  ${empId}`}
             </text>
-            <text x="40" y="310" fontFamily="Arial, Helvetica, sans-serif" fontSize="19" fill="#374151">
+            <text
+              x="40"
+              y="310"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="19"
+              fill="#374151"
+            >
               {`Department:  ${department}`}
             </text>
-            <text x="40" y="344" fontFamily="Arial, Helvetica, sans-serif" fontSize="19" fill="#374151">
+            <text
+              x="40"
+              y="344"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="19"
+              fill="#374151"
+            >
               {`Blood Group:  ${blood}`}
             </text>
-            <text x="40" y="378" fontFamily="Arial, Helvetica, sans-serif" fontSize="19" fill="#374151">
+            <text
+              x="40"
+              y="378"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="19"
+              fill="#374151"
+            >
               {`Emergency:  ${emergency}`}
             </text>
             {effectiveQrUrl && (
               <>
                 <image href={effectiveQrUrl} x="40" y="404" width="92" height="92" />
-                <text x="146" y="442" fontFamily="Arial, Helvetica, sans-serif" fontSize="14" fill="#6b7280">
+                <text
+                  x="146"
+                  y="442"
+                  fontFamily="Arial, Helvetica, sans-serif"
+                  fontSize="14"
+                  fill="#6b7280"
+                >
                   Scan for staff
                 </text>
-                <text x="146" y="464" fontFamily="Arial, Helvetica, sans-serif" fontSize="14" fill="#6b7280">
+                <text
+                  x="146"
+                  y="464"
+                  fontFamily="Arial, Helvetica, sans-serif"
+                  fontSize="14"
+                  fill="#6b7280"
+                >
                   profile lookup
                 </text>
               </>
             )}
-            <text x="726" y="404" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="15" fill="#6b7280">
+            <text
+              x="726"
+              y="404"
+              textAnchor="middle"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="15"
+              fill="#6b7280"
+            >
               If found, please return
             </text>
-            <text x="726" y="426" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="15" fill="#6b7280">
+            <text
+              x="726"
+              y="426"
+              textAnchor="middle"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="15"
+              fill="#6b7280"
+            >
               to the issuing company
             </text>
             <rect x="0" y="500" width={CARD_W} height="40" fill={t.band} />
-            <text x="40" y="527" fontFamily="Arial, Helvetica, sans-serif" fontSize="15" fill="#ffffff">
+            <text
+              x="40"
+              y="527"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="15"
+              fill="#ffffff"
+            >
               This badge remains the property of the issuing company.
             </text>
-            <text x="816" y="527" textAnchor="end" fontFamily="Arial, Helvetica, sans-serif" fontSize="15" fontWeight="bold" fill="#ffffff">
+            <text
+              x="816"
+              y="527"
+              textAnchor="end"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontSize="15"
+              fontWeight="bold"
+              fill="#ffffff"
+            >
               {`VALID THRU ${valid}`}
             </text>
           </svg>
@@ -356,9 +477,11 @@ export default function EmployeeIdCardGeneratorPage() {
             recognition.
           </li>
           <li>
-            <strong className="text-foreground">Enter details from the HR record, not from memory.</strong>{' '}
-            Name spelling, designation and department should match the contract and payroll
-            records exactly. The employee ID must be the unique key your HR system uses.
+            <strong className="text-foreground">
+              Enter details from the HR record, not from memory.
+            </strong>{' '}
+            Name spelling, designation and department should match the contract and payroll records
+            exactly. The employee ID must be the unique key your HR system uses.
           </li>
           <li>
             <strong className="text-foreground">Print, issue, log.</strong> Download the PNG, print
@@ -375,29 +498,31 @@ export default function EmployeeIdCardGeneratorPage() {
         </h2>
         <p className="text-muted-foreground">
           An ID badge does three things well: it shows at a glance who belongs in a building, it
-          puts a name to a face so colleagues and visitors can address people properly, and it
-          gives security staff something standard to check. What it does not do is prove anything
+          puts a name to a face so colleagues and visitors can address people properly, and it gives
+          security staff something standard to check. What it does not do is prove anything
           cryptographically. The QR code on this badge encodes the employee ID, name, designation
           and department as plain text — useful for attendance check-in, canteen or library
-          accounts, equipment issue and staff-profile lookup, but readable by any phone and
-          copyable by any printer. Never let a printed QR code be the only factor that opens a
-          door, a system or a payment. Pair visual badges with real credentials where it matters:
-          RFID or NFC cards for doors, accounts and passwords for systems, and a culture where an
-          unbadged stranger gets politely challenged. Also keep personal data off the badge face:
-          home addresses, personal mobile numbers and national ID numbers are visible to everyone
-          an employee meets, including outside work.
+          accounts, equipment issue and staff-profile lookup, but readable by any phone and copyable
+          by any printer. Never let a printed QR code be the only factor that opens a door, a system
+          or a payment. Pair visual badges with real credentials where it matters: RFID or NFC cards
+          for doors, accounts and passwords for systems, and a culture where an unbadged stranger
+          gets politely challenged. Also keep personal data off the badge face: home addresses,
+          personal mobile numbers and national ID numbers are visible to everyone an employee meets,
+          including outside work.
         </p>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-tight">Print and production specifications</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          Print and production specifications
+        </h2>
         <p className="text-muted-foreground">
-          Badges are produced at CR80, 85.6 × 53.98 mm — the blank stocked by every card printer
-          and bureau. The design canvas matches that ratio exactly and the PNG export is 2568 ×
-          1620 pixels, which is roughly 760 DPI at finished size and far beyond the 300 DPI a card
+          Badges are produced at CR80, 85.6 × 53.98 mm — the blank stocked by every card printer and
+          bureau. The design canvas matches that ratio exactly and the PNG export is 2568 × 1620
+          pixels, which is roughly 760 DPI at finished size and far beyond the 300 DPI a card
           printer can lay down, so edges and small text stay sharp. When ordering from a bureau,
-          specify CR80 PVC, full-colour front, gloss finish for site and warehouse staff (easier
-          to wipe clean) or matte for office staff (no glare under lights or on camera). Decide the
+          specify CR80 PVC, full-colour front, gloss finish for site and warehouse staff (easier to
+          wipe clean) or matte for office staff (no glare under lights or on camera). Decide the
           wearing method before printing: a top-centre slot for clips and reels is standard for
           landscape badges, and this layout keeps the header band clear for it; if you use round
           holes for lanyards, keep them out of the photo corner. Colour in print shifts slightly
@@ -411,17 +536,18 @@ export default function EmployeeIdCardGeneratorPage() {
       <AdSlot id="employee-id-card-generator-in-content" format="in-article" />
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold tracking-tight">Who issues badges with a tool like this</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          Who issues badges with a tool like this
+        </h2>
         <p className="text-muted-foreground">
-          Small and mid-sized companies without a design department are the core users: a
-          12-person logistics firm formalising its warehouse, a clinic that needs role-clear
-          identification for patients&apos; peace of mind, a restaurant group whose staff rotate
-          between branches, a security company badging guards for client sites, or a startup whose
-          first investor visit makes lanyards suddenly feel overdue. It also fits the gaps in
-          bigger organisations — the contractor, intern or auditor who needs identification today,
-          not after the next quarterly print order. And because nothing is uploaded, HR teams can
-          use it on the same machine that holds personnel files without creating a new data
-          trail.
+          Small and mid-sized companies without a design department are the core users: a 12-person
+          logistics firm formalising its warehouse, a clinic that needs role-clear identification
+          for patients&apos; peace of mind, a restaurant group whose staff rotate between branches,
+          a security company badging guards for client sites, or a startup whose first investor
+          visit makes lanyards suddenly feel overdue. It also fits the gaps in bigger organisations
+          — the contractor, intern or auditor who needs identification today, not after the next
+          quarterly print order. And because nothing is uploaded, HR teams can use it on the same
+          machine that holds personnel files without creating a new data trail.
         </p>
         <p className="text-muted-foreground flex items-start gap-2">
           <ShieldAlert className="w-5 h-5 mt-0.5 shrink-0 text-primary" aria-hidden="true" />

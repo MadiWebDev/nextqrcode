@@ -94,9 +94,30 @@ export default function DeliveryNoteGeneratorPage() {
   const [showPrices, setShowPrices] = useState(false);
   const [currency, setCurrency] = useState('PKR');
   const [items, setItems] = useState<DeliveryItem[]>([
-    { id: 1, description: 'Cooking oil 5L bottles', qty: '20', unit: 'cartons', remarks: 'Keep upright', price: '2450' },
-    { id: 2, description: 'Basmati rice 10kg', qty: '50', unit: 'bags', remarks: 'Dry storage only', price: '3850' },
-    { id: 3, description: 'Detergent powder 1kg', qty: '100', unit: 'pcs', remarks: '', price: '320' },
+    {
+      id: 1,
+      description: 'Cooking oil 5L bottles',
+      qty: '20',
+      unit: 'cartons',
+      remarks: 'Keep upright',
+      price: '2450',
+    },
+    {
+      id: 2,
+      description: 'Basmati rice 10kg',
+      qty: '50',
+      unit: 'bags',
+      remarks: 'Dry storage only',
+      price: '3850',
+    },
+    {
+      id: 3,
+      description: 'Detergent powder 1kg',
+      qty: '100',
+      unit: 'pcs',
+      remarks: '',
+      price: '320',
+    },
   ]);
   const nextId = useRef(4);
   const [receivedBy, setReceivedBy] = useState('Store Manager, City Mart Gulberg');
@@ -105,8 +126,7 @@ export default function DeliveryNoteGeneratorPage() {
   );
 
   const totalAmount = useMemo(
-    () =>
-      items.reduce((sum, item) => sum + parseAmount(item.qty) * parseAmount(item.price), 0),
+    () => items.reduce((sum, item) => sum + parseAmount(item.qty) * parseAmount(item.price), 0),
     [items]
   );
 
@@ -274,9 +294,7 @@ export default function DeliveryNoteGeneratorPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       <Breadcrumbs
-        items={[
-          { label: 'Delivery Note / Challan Generator', href: '/delivery-note-generator' },
-        ]}
+        items={[{ label: 'Delivery Note / Challan Generator', href: '/delivery-note-generator' }]}
       />
 
       <header className="space-y-3">
@@ -288,13 +306,13 @@ export default function DeliveryNoteGeneratorPage() {
           Delivery Note / Challan Generator
         </h1>
         <p className="text-muted-foreground leading-relaxed">
-          When goods leave your warehouse, they should travel with a document that says
-          exactly what was loaded, where it is going, and who carried it. That document is
-          the delivery note — called a delivery challan across Pakistan and India. This
-          generator builds one in minutes: sender and receiver blocks, challan number,
-          order reference, vehicle and driver details, an item table with quantities and
-          units, and a signed receipt block at the bottom. Prices stay off by default, as
-          they should, and can be switched on when a delivery genuinely needs them.
+          When goods leave your warehouse, they should travel with a document that says exactly what
+          was loaded, where it is going, and who carried it. That document is the delivery note —
+          called a delivery challan across Pakistan and India. This generator builds one in minutes:
+          sender and receiver blocks, challan number, order reference, vehicle and driver details,
+          an item table with quantities and units, and a signed receipt block at the bottom. Prices
+          stay off by default, as they should, and can be switched on when a delivery genuinely
+          needs them.
         </p>
       </header>
 
@@ -432,8 +450,8 @@ export default function DeliveryNoteGeneratorPage() {
               ) : null}
             </div>
             <p className="text-xs text-muted-foreground">
-              Prices are hidden by default because a delivery note is for checking goods,
-              not money. Turn them on only for cash-on-delivery or internal transfers.
+              Prices are hidden by default because a delivery note is for checking goods, not money.
+              Turn them on only for cash-on-delivery or internal transfers.
             </p>
           </section>
 
@@ -449,15 +467,11 @@ export default function DeliveryNoteGeneratorPage() {
               {items.map((item, index) => (
                 <div key={item.id} className="grid grid-cols-12 gap-2 items-end">
                   <div className="col-span-12 sm:col-span-4 space-y-1">
-                    <Label htmlFor={`item-desc-${item.id}`}>
-                      Description {index + 1}
-                    </Label>
+                    <Label htmlFor={`item-desc-${item.id}`}>Description {index + 1}</Label>
                     <Input
                       id={`item-desc-${item.id}`}
                       value={item.description}
-                      onChange={(event) =>
-                        updateItem(item.id, 'description', event.target.value)
-                      }
+                      onChange={(event) => updateItem(item.id, 'description', event.target.value)}
                       placeholder="Goods being delivered"
                     />
                   </div>
@@ -486,9 +500,7 @@ export default function DeliveryNoteGeneratorPage() {
                     <Input
                       id={`item-remarks-${item.id}`}
                       value={item.remarks}
-                      onChange={(event) =>
-                        updateItem(item.id, 'remarks', event.target.value)
-                      }
+                      onChange={(event) => updateItem(item.id, 'remarks', event.target.value)}
                       placeholder="Handling or batch note"
                     />
                   </div>
@@ -501,9 +513,7 @@ export default function DeliveryNoteGeneratorPage() {
                         min="0"
                         step="any"
                         value={item.price}
-                        onChange={(event) =>
-                          updateItem(item.id, 'price', event.target.value)
-                        }
+                        onChange={(event) => updateItem(item.id, 'price', event.target.value)}
                       />
                     </div>
                   ) : null}
@@ -682,114 +692,112 @@ export default function DeliveryNoteGeneratorPage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">What a delivery note or delivery challan is</h2>
         <p className="text-muted-foreground leading-relaxed">
-          A delivery note is the document that travels with goods from the moment they leave
-          the seller until the moment the buyer accepts them. It names the sender and the
-          receiver, carries a unique challan number and date, references the order behind
-          the shipment, and lists every item with its quantity and unit — cartons, bags,
-          pieces, kilograms. It sits in the gap between dispatch and invoicing: the order
-          says what was promised, the delivery note says what was actually sent and
-          received, and the invoice, raised from the signed delivery note, says what must
-          now be paid.
+          A delivery note is the document that travels with goods from the moment they leave the
+          seller until the moment the buyer accepts them. It names the sender and the receiver,
+          carries a unique challan number and date, references the order behind the shipment, and
+          lists every item with its quantity and unit — cartons, bags, pieces, kilograms. It sits in
+          the gap between dispatch and invoicing: the order says what was promised, the delivery
+          note says what was actually sent and received, and the invoice, raised from the signed
+          delivery note, says what must now be paid.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          That middle position makes the delivery note the most practical document in the
-          chain. Warehouse staff pick and pack against it, gate security checks the vehicle
-          against it, the driver carries it as his authority to move the goods, and the
-          receiver counts against it before signing. When the signed copy comes back, it
-          closes the delivery: the seller has proof the goods arrived, in the right
-          quantities, into the hands of a named person. Without it, every later argument
-          about a shipment starts from memory and goodwill instead of from a signed record.
+          That middle position makes the delivery note the most practical document in the chain.
+          Warehouse staff pick and pack against it, gate security checks the vehicle against it, the
+          driver carries it as his authority to move the goods, and the receiver counts against it
+          before signing. When the signed copy comes back, it closes the delivery: the seller has
+          proof the goods arrived, in the right quantities, into the hands of a named person.
+          Without it, every later argument about a shipment starts from memory and goodwill instead
+          of from a signed record.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Why prices are normally left off a delivery note</h2>
         <p className="text-muted-foreground leading-relaxed">
-          A delivery note deliberately leaves prices off in most businesses, and the reason
-          is division of labour. The person receiving goods — a storekeeper, a site
-          supervisor, a branch manager — is responsible for checking physical things: count,
-          condition and expiry. Prices belong to the accounts office, which checks them on
-          the invoice against the purchase order. Putting prices on the note handed to
-          drivers, loaders and gate staff also spreads your commercial terms far beyond the
-          people who need them, and a priced note left in a vehicle or a receiving bay can
-          end up in front of competitors or the wrong customer.
+          A delivery note deliberately leaves prices off in most businesses, and the reason is
+          division of labour. The person receiving goods — a storekeeper, a site supervisor, a
+          branch manager — is responsible for checking physical things: count, condition and expiry.
+          Prices belong to the accounts office, which checks them on the invoice against the
+          purchase order. Putting prices on the note handed to drivers, loaders and gate staff also
+          spreads your commercial terms far beyond the people who need them, and a priced note left
+          in a vehicle or a receiving bay can end up in front of competitors or the wrong customer.
         </p>
         <p className="text-muted-foreground leading-relaxed">
           There are honest exceptions, and this tool supports them with the prices toggle.
-          Cash-on-delivery shipments need the amount printed where the driver can collect
-          against it. Transfers between your own branches sometimes carry values for
-          internal stock accounting. Some buyers, especially smaller shops, genuinely use a
-          priced challan as their only purchase record. In those cases switch prices on,
-          pick the currency, and the note gains unit prices, line amounts and a total. For
-          ordinary credit deliveries to established customers, leave the toggle off.
+          Cash-on-delivery shipments need the amount printed where the driver can collect against
+          it. Transfers between your own branches sometimes carry values for internal stock
+          accounting. Some buyers, especially smaller shops, genuinely use a priced challan as their
+          only purchase record. In those cases switch prices on, pick the currency, and the note
+          gains unit prices, line amounts and a total. For ordinary credit deliveries to established
+          customers, leave the toggle off.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">The delivery workflow, step by step</h2>
         <p className="text-muted-foreground leading-relaxed">
-          A clean delivery follows the same six movements every time, and the challan is
-          created in the middle of them — after packing, before the vehicle moves.
+          A clean delivery follows the same six movements every time, and the challan is created in
+          the middle of them — after packing, before the vehicle moves.
         </p>
         <ol className="list-decimal pl-6 space-y-3 text-muted-foreground leading-relaxed">
           <li>
-            <strong className="text-foreground">Pick.</strong> Warehouse staff collect the
-            items for the order from the shelves, checking product names, sizes and batch
-            or expiry dates as they go.
+            <strong className="text-foreground">Pick.</strong> Warehouse staff collect the items for
+            the order from the shelves, checking product names, sizes and batch or expiry dates as
+            they go.
           </li>
           <li>
-            <strong className="text-foreground">Pack.</strong> Goods are packed so they
-            survive the journey — fragile items separated, liquids upright, cartons sealed
-            and labelled with the receiver name.
+            <strong className="text-foreground">Pack.</strong> Goods are packed so they survive the
+            journey — fragile items separated, liquids upright, cartons sealed and labelled with the
+            receiver name.
           </li>
           <li>
-            <strong className="text-foreground">Raise the challan.</strong> The packed
-            quantities, not the hoped-for quantities, go onto the delivery note, together
-            with the order reference, vehicle number and driver name. Two copies are
-            printed: one for the receiver to keep, one to be signed and brought back.
+            <strong className="text-foreground">Raise the challan.</strong> The packed quantities,
+            not the hoped-for quantities, go onto the delivery note, together with the order
+            reference, vehicle number and driver name. Two copies are printed: one for the receiver
+            to keep, one to be signed and brought back.
           </li>
           <li>
-            <strong className="text-foreground">Transport.</strong> The driver carries both
-            copies with the goods. If police, excise or gate staff stop the vehicle, the
-            challan explains whose goods are moving and where they are going.
+            <strong className="text-foreground">Transport.</strong> The driver carries both copies
+            with the goods. If police, excise or gate staff stop the vehicle, the challan explains
+            whose goods are moving and where they are going.
           </li>
           <li>
-            <strong className="text-foreground">Signed receipt.</strong> The receiver
-            counts and inspects, notes any shortage or damage on the note itself, then
-            signs the goods-received block. One copy stays with the receiver, the signed
-            copy returns with the driver.
+            <strong className="text-foreground">Signed receipt.</strong> The receiver counts and
+            inspects, notes any shortage or damage on the note itself, then signs the goods-received
+            block. One copy stays with the receiver, the signed copy returns with the driver.
           </li>
           <li>
-            <strong className="text-foreground">Invoice.</strong> Only now does the invoice
-            get raised, from the signed challan quantities. What was signed for is what
-            gets billed, and disputes shrink to almost nothing.
+            <strong className="text-foreground">Invoice.</strong> Only now does the invoice get
+            raised, from the signed challan quantities. What was signed for is what gets billed, and
+            disputes shrink to almost nothing.
           </li>
         </ol>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold">Checking goods on arrival, and challan terms explained</h2>
+        <h2 className="text-2xl font-bold">
+          Checking goods on arrival, and challan terms explained
+        </h2>
         <p className="text-muted-foreground leading-relaxed">
-          The signature at the bottom of a delivery note should be earned by a real check,
-          not given at the door out of politeness. Count the cartons or bags against the
-          note before the vehicle leaves, open a sample of cartons to confirm the contents
-          match the descriptions, look for crushed corners, leaks and broken seals, and
-          check expiry dates on anything perishable. If something is short or damaged, do
-          not refuse the whole delivery in anger — write the exact shortage or damage on
-          both copies of the note, then sign. A signed note with a written remark protects
-          the receiver; a clean signature quietly accepts whatever arrived.
+          The signature at the bottom of a delivery note should be earned by a real check, not given
+          at the door out of politeness. Count the cartons or bags against the note before the
+          vehicle leaves, open a sample of cartons to confirm the contents match the descriptions,
+          look for crushed corners, leaks and broken seals, and check expiry dates on anything
+          perishable. If something is short or damaged, do not refuse the whole delivery in anger —
+          write the exact shortage or damage on both copies of the note, then sign. A signed note
+          with a written remark protects the receiver; a clean signature quietly accepts whatever
+          arrived.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Terminology changes with geography, but the document does not. In Pakistan and
-          India it is a delivery challan, often shortened to just challan, and the same
-          word covers bank payment slips and traffic fines, which is why business people
-          say delivery challan in full. A factory may also issue a gate pass — permission
-          for goods and vehicle to leave the premises — which works alongside the challan
-          rather than replacing it. In the United Kingdom and much of Europe the identical
-          document is a delivery note, in the United States a packing slip or bill of
-          lading depending on who carries the goods, and in the Gulf a delivery note or
-          goods delivery note. Whatever the local name, buyers and auditors everywhere
-          recognise the same layout: sender, receiver, items, quantities, vehicle, and a
+          Terminology changes with geography, but the document does not. In Pakistan and India it is
+          a delivery challan, often shortened to just challan, and the same word covers bank payment
+          slips and traffic fines, which is why business people say delivery challan in full. A
+          factory may also issue a gate pass — permission for goods and vehicle to leave the
+          premises — which works alongside the challan rather than replacing it. In the United
+          Kingdom and much of Europe the identical document is a delivery note, in the United States
+          a packing slip or bill of lading depending on who carries the goods, and in the Gulf a
+          delivery note or goods delivery note. Whatever the local name, buyers and auditors
+          everywhere recognise the same layout: sender, receiver, items, quantities, vehicle, and a
           signature that turns a delivery into a fact.
         </p>
       </section>

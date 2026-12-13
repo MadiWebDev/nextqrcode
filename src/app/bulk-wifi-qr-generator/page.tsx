@@ -1,12 +1,10 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import Image from 'next/image';
+import React, { useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Slider } from '@/components/ui/slider';
 import { Wifi } from 'lucide-react';
 import QRCodeLib from 'qrcode';
 import JSZip from 'jszip';
@@ -257,7 +255,13 @@ export default function BulkWiFiQRGeneratorPage() {
                 <div className="grid grid-cols-3 gap-2">
                   {items.slice(0, 12).map((it, i) => (
                     <div key={i} className="rounded-lg border p-2 text-center">
-                      <img src={it.dataUrl} alt={it.label} className="w-full h-auto" />
+                      <Image
+                        src={it.dataUrl}
+                        alt={it.label}
+                        className="w-full h-auto"
+                        width={500}
+                        height={500}
+                      />
                       <p className="text-[10px] text-muted-foreground truncate mt-1">{it.label}</p>
                     </div>
                   ))}

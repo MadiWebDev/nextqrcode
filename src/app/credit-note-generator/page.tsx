@@ -87,9 +87,7 @@ export default function CreditNoteGeneratorPage() {
   );
 
   const [sellerName, setSellerName] = useState('Brightline Traders');
-  const [sellerAddress, setSellerAddress] = useState(
-    '22 Shahrah-e-Faisal, Karachi, Pakistan'
-  );
+  const [sellerAddress, setSellerAddress] = useState('22 Shahrah-e-Faisal, Karachi, Pakistan');
   const [sellerEmail, setSellerEmail] = useState('accounts@brightline.example');
   const [customerName, setCustomerName] = useState('Northwind Traders');
   const [customerAddress, setCustomerAddress] = useState(
@@ -276,9 +274,7 @@ export default function CreditNoteGeneratorPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-      <Breadcrumbs
-        items={[{ label: 'Credit Note Generator', href: '/credit-note-generator' }]}
-      />
+      <Breadcrumbs items={[{ label: 'Credit Note Generator', href: '/credit-note-generator' }]} />
 
       <header className="space-y-3">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary">
@@ -289,12 +285,12 @@ export default function CreditNoteGeneratorPage() {
           Free Credit Note Generator
         </h1>
         <p className="text-muted-foreground leading-relaxed">
-          A sale does not always end the way the invoice said it would. Goods come back,
-          prices turn out to be wrong, or a service is cancelled after billing — and when
-          that happens you need a credit note, not a quietly edited invoice. This generator
-          builds a proper credit note tied to the original invoice number and date, with
-          the reason, the credited items and the tax shown separately, and downloads it as
-          a clean PDF you can send to your customer and keep for your own records.
+          A sale does not always end the way the invoice said it would. Goods come back, prices turn
+          out to be wrong, or a service is cancelled after billing — and when that happens you need
+          a credit note, not a quietly edited invoice. This generator builds a proper credit note
+          tied to the original invoice number and date, with the reason, the credited items and the
+          tax shown separately, and downloads it as a clean PDF you can send to your customer and
+          keep for your own records.
         </p>
       </header>
 
@@ -390,10 +386,10 @@ export default function CreditNoteGeneratorPage() {
           <section className="space-y-4">
             <h2 className="text-lg font-semibold">Original invoice reference</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Every credit note must point back to the invoice it corrects. Enter the
-              original invoice number and its date exactly as they appeared on that
-              invoice — this reference is what lets your customer, your accountant and the
-              tax authority match the credit to the original sale.
+              Every credit note must point back to the invoice it corrects. Enter the original
+              invoice number and its date exactly as they appeared on that invoice — this reference
+              is what lets your customer, your accountant and the tax authority match the credit to
+              the original sale.
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
@@ -451,23 +447,19 @@ export default function CreditNoteGeneratorPage() {
               </Button>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              List the goods or services being credited back, at the same quantities and
-              unit prices used on the original invoice. Partial credits are fine — credit
-              only the lines that changed.
+              List the goods or services being credited back, at the same quantities and unit prices
+              used on the original invoice. Partial credits are fine — credit only the lines that
+              changed.
             </p>
             <div className="space-y-3">
               {items.map((item, index) => (
                 <div key={item.id} className="grid grid-cols-12 gap-2 items-end">
                   <div className="col-span-12 sm:col-span-5 space-y-1">
-                    <Label htmlFor={`item-desc-${item.id}`}>
-                      Description {index + 1}
-                    </Label>
+                    <Label htmlFor={`item-desc-${item.id}`}>Description {index + 1}</Label>
                     <Input
                       id={`item-desc-${item.id}`}
                       value={item.description}
-                      onChange={(event) =>
-                        updateItem(item.id, 'description', event.target.value)
-                      }
+                      onChange={(event) => updateItem(item.id, 'description', event.target.value)}
                       placeholder="Goods or service being credited"
                     />
                   </div>
@@ -490,16 +482,11 @@ export default function CreditNoteGeneratorPage() {
                       min="0"
                       step="any"
                       value={item.price}
-                      onChange={(event) =>
-                        updateItem(item.id, 'price', event.target.value)
-                      }
+                      onChange={(event) => updateItem(item.id, 'price', event.target.value)}
                     />
                   </div>
                   <div className="col-span-4 sm:col-span-2 text-sm font-medium pb-2">
-                    {formatMoney(
-                      parseAmount(item.qty) * parseAmount(item.price),
-                      currency
-                    )}
+                    {formatMoney(parseAmount(item.qty) * parseAmount(item.price), currency)}
                   </div>
                   <div className="col-span-1 pb-1">
                     <Button
@@ -547,8 +534,8 @@ export default function CreditNoteGeneratorPage() {
                 rows={2}
               />
               <p className="text-xs text-muted-foreground">
-                Say how the credit will be settled: applied against the original invoice,
-                held against a future order, or refunded to the original payment method.
+                Say how the credit will be settled: applied against the original invoice, held
+                against a future order, or refunded to the original payment method.
               </p>
             </div>
           </section>
@@ -586,8 +573,7 @@ export default function CreditNoteGeneratorPage() {
               </div>
               <div className="rounded-md bg-slate-50 border border-slate-200 px-4 py-3 text-sm space-y-1">
                 <p className="font-semibold">
-                  Against invoice: {originalInvoiceNumber || '-'} dated{' '}
-                  {originalInvoiceDate || '-'}
+                  Against invoice: {originalInvoiceNumber || '-'} dated {originalInvoiceDate || '-'}
                 </p>
                 <p>
                   <span className="font-semibold">Reason:</span> {reason}
@@ -615,10 +601,7 @@ export default function CreditNoteGeneratorPage() {
                           {formatMoney(parseAmount(item.price), currency)}
                         </td>
                         <td className="py-2 text-right">
-                          {formatMoney(
-                            parseAmount(item.qty) * parseAmount(item.price),
-                            currency
-                          )}
+                          {formatMoney(parseAmount(item.qty) * parseAmount(item.price), currency)}
                         </td>
                       </tr>
                     ))}
@@ -642,10 +625,10 @@ export default function CreditNoteGeneratorPage() {
                 </div>
               </div>
               <p className="text-sm text-slate-700">
-                This credit note reduces the amount owed by {customerName || 'the customer'}{' '}
-                on invoice {originalInvoiceNumber || '-'} by{' '}
-                {formatMoney(totals.totalCredit, currency)}. It is a correction to that
-                invoice, not a new charge.
+                This credit note reduces the amount owed by {customerName || 'the customer'} on
+                invoice {originalInvoiceNumber || '-'} by{' '}
+                {formatMoney(totals.totalCredit, currency)}. It is a correction to that invoice, not
+                a new charge.
               </p>
               {adjustmentNote.trim() ? (
                 <p className="text-sm text-slate-600 whitespace-pre-line">{adjustmentNote}</p>
@@ -664,94 +647,91 @@ export default function CreditNoteGeneratorPage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">What a credit note is, and when you must issue one</h2>
         <p className="text-muted-foreground leading-relaxed">
-          A credit note is a formal document a seller issues to reduce the amount a buyer
-          owes on an earlier invoice. It does not erase the original invoice and it does not
-          pretend the sale never happened. Instead, it sits alongside the invoice in both
-          sets of books and records that part — or all — of the charge has been reversed,
-          with a stated reason. That paper trail is exactly why credit notes exist: sales,
-          stock and tax records all stay consistent, and anyone reviewing the transaction
-          later can follow the story from invoice to correction without guessing.
+          A credit note is a formal document a seller issues to reduce the amount a buyer owes on an
+          earlier invoice. It does not erase the original invoice and it does not pretend the sale
+          never happened. Instead, it sits alongside the invoice in both sets of books and records
+          that part — or all — of the charge has been reversed, with a stated reason. That paper
+          trail is exactly why credit notes exist: sales, stock and tax records all stay consistent,
+          and anyone reviewing the transaction later can follow the story from invoice to correction
+          without guessing.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Issue one whenever the amount on a sent invoice turns out to be too high or no
-          longer payable. The common triggers are goods returned by the customer, goods
-          that arrived damaged or faulty, a pricing or quantity error discovered after
-          billing, a discount agreed after the invoice was sent, an order cancelled before
-          delivery, and a service that was billed but never actually rendered. If the
-          invoice has not been sent yet, simply fix and reissue it. Once the invoice is in
-          the hands of the customer — and certainly once it has been paid or reported for
-          tax — the correction belongs on a credit note, not on a quietly edited document.
+          Issue one whenever the amount on a sent invoice turns out to be too high or no longer
+          payable. The common triggers are goods returned by the customer, goods that arrived
+          damaged or faulty, a pricing or quantity error discovered after billing, a discount agreed
+          after the invoice was sent, an order cancelled before delivery, and a service that was
+          billed but never actually rendered. If the invoice has not been sent yet, simply fix and
+          reissue it. Once the invoice is in the hands of the customer — and certainly once it has
+          been paid or reported for tax — the correction belongs on a credit note, not on a quietly
+          edited document.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Credit note vs debit note vs refund</h2>
         <p className="text-muted-foreground leading-relaxed">
-          These three are often confused because all of them follow a sale that changed.
-          A credit note is issued by the seller and reduces what the buyer owes. A debit
-          note moves in the opposite direction: it is typically issued by the buyer when
-          returning goods, to tell the seller that the buyer has debited the amount in
-          their own books, or by a seller to increase an amount that was undercharged. In
-          many trading relationships the buyer sends a debit note for a return and the
-          seller answers with a matching credit note, and the two documents together close
-          the loop.
+          These three are often confused because all of them follow a sale that changed. A credit
+          note is issued by the seller and reduces what the buyer owes. A debit note moves in the
+          opposite direction: it is typically issued by the buyer when returning goods, to tell the
+          seller that the buyer has debited the amount in their own books, or by a seller to
+          increase an amount that was undercharged. In many trading relationships the buyer sends a
+          debit note for a return and the seller answers with a matching credit note, and the two
+          documents together close the loop.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          A refund is different again: it is the actual return of money, by bank transfer,
-          card reversal or cash. A credit note creates the right to that refund or to a
-          reduced future payment, but it is not itself a payment. If the customer has
-          already paid the original invoice in full, the credit note is normally followed
-          by a refund of the same amount — or, if the customer agrees, the credit is held
-          on account and set against the next order. If the invoice is still unpaid, no
-          money moves at all: the customer simply pays the invoice minus the credit.
+          A refund is different again: it is the actual return of money, by bank transfer, card
+          reversal or cash. A credit note creates the right to that refund or to a reduced future
+          payment, but it is not itself a payment. If the customer has already paid the original
+          invoice in full, the credit note is normally followed by a refund of the same amount — or,
+          if the customer agrees, the credit is held on account and set against the next order. If
+          the invoice is still unpaid, no money moves at all: the customer simply pays the invoice
+          minus the credit.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">What a credit note must contain to satisfy tax rules</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Tax authorities treat a credit note as a tax document, because it changes the tax
-          you originally charged. To hold up, it needs its own sequential credit note
-          number and issue date, the full names and addresses of seller and buyer, and —
-          most importantly — a clear reference to the original invoice number and date it
-          corrects. It must state the reason for the credit and list the credited goods or
-          services with quantities and prices that match the original invoice, so the
-          adjustment can be traced line by line.
+          Tax authorities treat a credit note as a tax document, because it changes the tax you
+          originally charged. To hold up, it needs its own sequential credit note number and issue
+          date, the full names and addresses of seller and buyer, and — most importantly — a clear
+          reference to the original invoice number and date it corrects. It must state the reason
+          for the credit and list the credited goods or services with quantities and prices that
+          match the original invoice, so the adjustment can be traced line by line.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          The tax itself must be shown separately, at the same rate and under the same tax
-          label used on the original invoice. That separation is not decoration: it is what
-          allows you to reduce your output GST or VAT in the current period, and what
-          allows a tax-registered customer to adjust the input tax they claimed. If the
-          original invoice charged 18 percent GST, the credit note must reverse 18 percent
-          GST on the credited amount — never a different rate, and never a blended figure
-          with the tax buried inside the total. Where either party has a tax registration
-          number, include it in the address blocks so the document matches the registration
-          records on both sides.
+          The tax itself must be shown separately, at the same rate and under the same tax label
+          used on the original invoice. That separation is not decoration: it is what allows you to
+          reduce your output GST or VAT in the current period, and what allows a tax-registered
+          customer to adjust the input tax they claimed. If the original invoice charged 18 percent
+          GST, the credit note must reverse 18 percent GST on the credited amount — never a
+          different rate, and never a blended figure with the tax buried inside the total. Where
+          either party has a tax registration number, include it in the address blocks so the
+          document matches the registration records on both sides.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Bookkeeping, numbering and record keeping</h2>
         <p className="text-muted-foreground leading-relaxed">
-          In your books, a credit note reduces two things at once: your receivables, because
-          the customer now owes less, and your recorded sales and output tax, because part
-          of the sale has been reversed. If goods came back, remember the third entry —
-          returned stock goes back into inventory once it has been inspected, and damaged
-          stock should be written down rather than quietly returned to the shelf at full
-          value. The customer mirrors the same entries on their side, reducing what they
-          owe you and adjusting the tax they claimed, which is why business customers ask
-          for the document promptly instead of accepting a verbal promise of a discount.
+          In your books, a credit note reduces two things at once: your receivables, because the
+          customer now owes less, and your recorded sales and output tax, because part of the sale
+          has been reversed. If goods came back, remember the third entry — returned stock goes back
+          into inventory once it has been inspected, and damaged stock should be written down rather
+          than quietly returned to the shelf at full value. The customer mirrors the same entries on
+          their side, reducing what they owe you and adjusting the tax they claimed, which is why
+          business customers ask for the document promptly instead of accepting a verbal promise of
+          a discount.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Number credit notes in their own unbroken sequence — CN-001, CN-002, CN-003 — and
-          never reuse or delete a number. A cancelled credit note stays in the sequence,
-          marked as cancelled, just like a cancelled invoice. File each credit note with a
-          copy of the original invoice it corrects, plus any return paperwork, delivery
-          evidence or correspondence that supports the reason, and keep the set for the
-          full retention period your tax law requires, commonly five to seven years. When
-          an auditor or a customer queries a balance two years later, that small bundle of
-          matched documents is what settles the question in minutes instead of weeks.
+          Number credit notes in their own unbroken sequence — CN-001, CN-002, CN-003 — and never
+          reuse or delete a number. A cancelled credit note stays in the sequence, marked as
+          cancelled, just like a cancelled invoice. File each credit note with a copy of the
+          original invoice it corrects, plus any return paperwork, delivery evidence or
+          correspondence that supports the reason, and keep the set for the full retention period
+          your tax law requires, commonly five to seven years. When an auditor or a customer queries
+          a balance two years later, that small bundle of matched documents is what settles the
+          question in minutes instead of weeks.
         </p>
       </section>
 

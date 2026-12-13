@@ -92,9 +92,7 @@ export default function CommercialInvoiceGeneratorPage() {
   const [exporterTaxId, setExporterTaxId] = useState('NTN 1234567-8');
   const [exporterEmail, setExporterEmail] = useState('exports@industextile.example');
   const [importerName, setImporterName] = useState('Northgate Retail GmbH');
-  const [importerAddress, setImporterAddress] = useState(
-    'Hafenstraße 9, 20457 Hamburg, Germany'
-  );
+  const [importerAddress, setImporterAddress] = useState('Hafenstraße 9, 20457 Hamburg, Germany');
   const [importerTaxId, setImporterTaxId] = useState('VAT DE123456789');
 
   const [invoiceNumber, setInvoiceNumber] = useState('EXP-2026-014');
@@ -301,10 +299,10 @@ export default function CommercialInvoiceGeneratorPage() {
           Free Commercial Invoice Generator for Export &amp; Customs
         </h1>
         <p className="text-muted-foreground max-w-3xl">
-          Build the commercial invoice customs actually wants: exporter and importer details,
-          HS codes, country of origin per line, net weights, Incoterms, freight and insurance,
-          and a signed origin declaration — with a live preview and a clean PDF for your
-          forwarder. Everything runs in your browser; nothing is uploaded.
+          Build the commercial invoice customs actually wants: exporter and importer details, HS
+          codes, country of origin per line, net weights, Incoterms, freight and insurance, and a
+          signed origin declaration — with a live preview and a clean PDF for your forwarder.
+          Everything runs in your browser; nothing is uploaded.
         </p>
       </header>
 
@@ -315,34 +313,64 @@ export default function CommercialInvoiceGeneratorPage() {
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="ci-exporter">Exporter (seller)</Label>
-                <Input id="ci-exporter" value={exporterName} onChange={(e) => setExporterName(e.target.value)} />
+                <Input
+                  id="ci-exporter"
+                  value={exporterName}
+                  onChange={(e) => setExporterName(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ci-exporter-tax">Exporter tax / registration ID</Label>
-                <Input id="ci-exporter-tax" value={exporterTaxId} onChange={(e) => setExporterTaxId(e.target.value)} />
+                <Input
+                  id="ci-exporter-tax"
+                  value={exporterTaxId}
+                  onChange={(e) => setExporterTaxId(e.target.value)}
+                />
               </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="ci-exporter-address">Exporter address</Label>
-              <Textarea id="ci-exporter-address" value={exporterAddress} onChange={(e) => setExporterAddress(e.target.value)} rows={2} />
+              <Textarea
+                id="ci-exporter-address"
+                value={exporterAddress}
+                onChange={(e) => setExporterAddress(e.target.value)}
+                rows={2}
+              />
             </div>
             <div className="space-y-2">
               <Label htmlFor="ci-exporter-email">Exporter email</Label>
-              <Input id="ci-exporter-email" value={exporterEmail} onChange={(e) => setExporterEmail(e.target.value)} />
+              <Input
+                id="ci-exporter-email"
+                value={exporterEmail}
+                onChange={(e) => setExporterEmail(e.target.value)}
+              />
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="ci-importer">Importer (buyer / consignee)</Label>
-                <Input id="ci-importer" value={importerName} onChange={(e) => setImporterName(e.target.value)} />
+                <Input
+                  id="ci-importer"
+                  value={importerName}
+                  onChange={(e) => setImporterName(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ci-importer-tax">Importer VAT / tax ID</Label>
-                <Input id="ci-importer-tax" value={importerTaxId} onChange={(e) => setImporterTaxId(e.target.value)} />
+                <Input
+                  id="ci-importer-tax"
+                  value={importerTaxId}
+                  onChange={(e) => setImporterTaxId(e.target.value)}
+                />
               </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="ci-importer-address">Importer address</Label>
-              <Textarea id="ci-importer-address" value={importerAddress} onChange={(e) => setImporterAddress(e.target.value)} rows={2} />
+              <Textarea
+                id="ci-importer-address"
+                value={importerAddress}
+                onChange={(e) => setImporterAddress(e.target.value)}
+                rows={2}
+              />
             </div>
           </Card>
 
@@ -351,11 +379,20 @@ export default function CommercialInvoiceGeneratorPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="ci-number">Invoice number</Label>
-                <Input id="ci-number" value={invoiceNumber} onChange={(e) => setInvoiceNumber(e.target.value)} />
+                <Input
+                  id="ci-number"
+                  value={invoiceNumber}
+                  onChange={(e) => setInvoiceNumber(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ci-date">Invoice date</Label>
-                <Input id="ci-date" type="date" value={invoiceDate} onChange={(e) => setInvoiceDate(e.target.value)} />
+                <Input
+                  id="ci-date"
+                  type="date"
+                  value={invoiceDate}
+                  onChange={(e) => setInvoiceDate(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ci-currency">Currency</Label>
@@ -391,24 +428,44 @@ export default function CommercialInvoiceGeneratorPage() {
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="ci-inco-place">Incoterm named place</Label>
-                <Input id="ci-inco-place" value={incotermPlace} onChange={(e) => setIncotermPlace(e.target.value)} />
+                <Input
+                  id="ci-inco-place"
+                  value={incotermPlace}
+                  onChange={(e) => setIncotermPlace(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ci-packages">Packages (count and type)</Label>
-                <Input id="ci-packages" value={packages} onChange={(e) => setPackages(e.target.value)} />
+                <Input
+                  id="ci-packages"
+                  value={packages}
+                  onChange={(e) => setPackages(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ci-pol">Port / place of loading</Label>
-                <Input id="ci-pol" value={portLoading} onChange={(e) => setPortLoading(e.target.value)} />
+                <Input
+                  id="ci-pol"
+                  value={portLoading}
+                  onChange={(e) => setPortLoading(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ci-pod">Port / place of discharge</Label>
-                <Input id="ci-pod" value={portDischarge} onChange={(e) => setPortDischarge(e.target.value)} />
+                <Input
+                  id="ci-pod"
+                  value={portDischarge}
+                  onChange={(e) => setPortDischarge(e.target.value)}
+                />
               </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="ci-terms">Payment terms</Label>
-              <Input id="ci-terms" value={paymentTerms} onChange={(e) => setPaymentTerms(e.target.value)} />
+              <Input
+                id="ci-terms"
+                value={paymentTerms}
+                onChange={(e) => setPaymentTerms(e.target.value)}
+              />
             </div>
           </Card>
 
@@ -424,32 +481,72 @@ export default function CommercialInvoiceGeneratorPage() {
                 <div className="flex gap-2">
                   <div className="flex-1 space-y-1">
                     <Label htmlFor={`ci-desc-${item.id}`}>Description of goods</Label>
-                    <Input id={`ci-desc-${item.id}`} value={item.description} onChange={(e) => updateItem(item.id, 'description', e.target.value)} />
+                    <Input
+                      id={`ci-desc-${item.id}`}
+                      value={item.description}
+                      onChange={(e) => updateItem(item.id, 'description', e.target.value)}
+                    />
                   </div>
-                  <Button type="button" variant="ghost" size="icon" className="mt-6" onClick={() => removeItem(item.id)} aria-label="Remove line">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="mt-6"
+                    onClick={() => removeItem(item.id)}
+                    aria-label="Remove line"
+                  >
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                   <div className="space-y-1">
                     <Label htmlFor={`ci-hs-${item.id}`}>HS code</Label>
-                    <Input id={`ci-hs-${item.id}`} value={item.hsCode} onChange={(e) => updateItem(item.id, 'hsCode', e.target.value)} />
+                    <Input
+                      id={`ci-hs-${item.id}`}
+                      value={item.hsCode}
+                      onChange={(e) => updateItem(item.id, 'hsCode', e.target.value)}
+                    />
                   </div>
                   <div className="space-y-1">
                     <Label htmlFor={`ci-origin-${item.id}`}>Origin</Label>
-                    <Input id={`ci-origin-${item.id}`} value={item.origin} onChange={(e) => updateItem(item.id, 'origin', e.target.value)} />
+                    <Input
+                      id={`ci-origin-${item.id}`}
+                      value={item.origin}
+                      onChange={(e) => updateItem(item.id, 'origin', e.target.value)}
+                    />
                   </div>
                   <div className="space-y-1">
                     <Label htmlFor={`ci-qty-${item.id}`}>Qty</Label>
-                    <Input id={`ci-qty-${item.id}`} type="number" min="0" step="0.01" value={item.qty} onChange={(e) => updateItem(item.id, 'qty', e.target.value)} />
+                    <Input
+                      id={`ci-qty-${item.id}`}
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      value={item.qty}
+                      onChange={(e) => updateItem(item.id, 'qty', e.target.value)}
+                    />
                   </div>
                   <div className="space-y-1">
                     <Label htmlFor={`ci-price-${item.id}`}>Unit price</Label>
-                    <Input id={`ci-price-${item.id}`} type="number" min="0" step="0.01" value={item.unitPrice} onChange={(e) => updateItem(item.id, 'unitPrice', e.target.value)} />
+                    <Input
+                      id={`ci-price-${item.id}`}
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      value={item.unitPrice}
+                      onChange={(e) => updateItem(item.id, 'unitPrice', e.target.value)}
+                    />
                   </div>
                   <div className="space-y-1">
                     <Label htmlFor={`ci-weight-${item.id}`}>Net kg / unit</Label>
-                    <Input id={`ci-weight-${item.id}`} type="number" min="0" step="0.01" value={item.netWeight} onChange={(e) => updateItem(item.id, 'netWeight', e.target.value)} />
+                    <Input
+                      id={`ci-weight-${item.id}`}
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      value={item.netWeight}
+                      onChange={(e) => updateItem(item.id, 'netWeight', e.target.value)}
+                    />
                   </div>
                 </div>
               </div>
@@ -457,11 +554,25 @@ export default function CommercialInvoiceGeneratorPage() {
             <div className="grid sm:grid-cols-2 gap-4 pt-2">
               <div className="space-y-2">
                 <Label htmlFor="ci-freight">Freight (if charged to buyer)</Label>
-                <Input id="ci-freight" type="number" min="0" step="0.01" value={freight} onChange={(e) => setFreight(e.target.value)} />
+                <Input
+                  id="ci-freight"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={freight}
+                  onChange={(e) => setFreight(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="ci-insurance">Insurance (if charged to buyer)</Label>
-                <Input id="ci-insurance" type="number" min="0" step="0.01" value={insurance} onChange={(e) => setInsurance(e.target.value)} />
+                <Input
+                  id="ci-insurance"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={insurance}
+                  onChange={(e) => setInsurance(e.target.value)}
+                />
               </div>
             </div>
           </Card>
@@ -591,61 +702,67 @@ export default function CommercialInvoiceGeneratorPage() {
       <AdSlot id="commercial-invoice-generator-after-tool" format="horizontal-banner" />
 
       <section className="prose prose-neutral dark:prose-invert max-w-3xl space-y-4">
-        <h2 className="text-2xl font-bold">What a commercial invoice is, and why customs runs on it</h2>
+        <h2 className="text-2xl font-bold">
+          What a commercial invoice is, and why customs runs on it
+        </h2>
         <p>
-          The commercial invoice is the single most important document in an export shipment.
-          It is the seller&rsquo;s formal statement of what is being shipped, who made it,
-          what it is worth and who is receiving it — and it is the primary source customs
-          officers use to classify the goods, assess duty and tax, check restrictions and
-          release the cargo. Your buyer&rsquo;s broker builds the import declaration from it;
-          your own export declaration mirrors it; the bank under a letter of credit examines
-          it word by word. When the three tell different stories, the shipment stops.
+          The commercial invoice is the single most important document in an export shipment. It is
+          the seller&rsquo;s formal statement of what is being shipped, who made it, what it is
+          worth and who is receiving it — and it is the primary source customs officers use to
+          classify the goods, assess duty and tax, check restrictions and release the cargo. Your
+          buyer&rsquo;s broker builds the import declaration from it; your own export declaration
+          mirrors it; the bank under a letter of credit examines it word by word. When the three
+          tell different stories, the shipment stops.
         </p>
         <p>
-          Unlike a domestic invoice, a commercial invoice is written for officials who know
-          nothing about your business. Vague descriptions that work fine at home — &quot;spare
-          parts&quot;, &quot;garments&quot;, &quot;samples&quot; — are red flags at a border. A customs-grade
+          Unlike a domestic invoice, a commercial invoice is written for officials who know nothing
+          about your business. Vague descriptions that work fine at home — &quot;spare parts&quot;,
+          &quot;garments&quot;, &quot;samples&quot; — are red flags at a border. A customs-grade
           description says what the item is, what it is made of and what it is used for:
-          &quot;men&rsquo;s woven cotton shirts&quot; clears; &quot;shirts&quot; invites an examination, a delay
-          and a storage bill.
+          &quot;men&rsquo;s woven cotton shirts&quot; clears; &quot;shirts&quot; invites an
+          examination, a delay and a storage bill.
         </p>
         <h2 className="text-2xl font-bold">What a commercial invoice must contain</h2>
         <p>
-          A complete commercial invoice carries the exporter&rsquo;s full legal name, address
-          and tax or registration number; the importer&rsquo;s (consignee&rsquo;s) name,
-          address and VAT or importer number; a unique invoice number and date; the currency;
-          the Incoterm with its named place; ports of loading and discharge; the number and
-          type of packages; and, per line, a precise description, the HS code, the country of
-          origin, the quantity, the unit price, the line total and the net weight. Freight and
-          insurance appear as separate lines when the Incoterm puts them on the seller. It
-          closes with the total, the payment terms and the exporter&rsquo;s signed declaration
-          that the particulars are true — a formula some countries require almost verbatim.
+          A complete commercial invoice carries the exporter&rsquo;s full legal name, address and
+          tax or registration number; the importer&rsquo;s (consignee&rsquo;s) name, address and VAT
+          or importer number; a unique invoice number and date; the currency; the Incoterm with its
+          named place; ports of loading and discharge; the number and type of packages; and, per
+          line, a precise description, the HS code, the country of origin, the quantity, the unit
+          price, the line total and the net weight. Freight and insurance appear as separate lines
+          when the Incoterm puts them on the seller. It closes with the total, the payment terms and
+          the exporter&rsquo;s signed declaration that the particulars are true — a formula some
+          countries require almost verbatim.
         </p>
-        <h2 className="text-2xl font-bold">Incoterms, value and the mistakes that hold shipments</h2>
+        <h2 className="text-2xl font-bold">
+          Incoterms, value and the mistakes that hold shipments
+        </h2>
         <p>
-          The Incoterm is not decoration: it tells customs which costs form part of the value
-          and tells both parties where risk passes. Quote it with a named place — &quot;CIF
-          Hamburg&quot; is a term; &quot;CIF&quot; alone is an argument waiting to happen. The declared value
-          must be the real transaction value, consistent with the payment the buyer actually
-          makes; customs administrations compare invoice values against payments, reference
-          prices and your past shipments. The recurring causes of holds are boring and
-          preventable: invoice totals that do not match the packing list; weights that differ
-          between documents; missing HS codes or origin; a consignee name that differs from
-          the bill of lading by one word; and totals in figures that disagree with the goods
-          lines. Five minutes of cross-checking against the packing list before the documents
-          leave your desk is worth days at the port.
+          The Incoterm is not decoration: it tells customs which costs form part of the value and
+          tells both parties where risk passes. Quote it with a named place — &quot;CIF
+          Hamburg&quot; is a term; &quot;CIF&quot; alone is an argument waiting to happen. The
+          declared value must be the real transaction value, consistent with the payment the buyer
+          actually makes; customs administrations compare invoice values against payments, reference
+          prices and your past shipments. The recurring causes of holds are boring and preventable:
+          invoice totals that do not match the packing list; weights that differ between documents;
+          missing HS codes or origin; a consignee name that differs from the bill of lading by one
+          word; and totals in figures that disagree with the goods lines. Five minutes of
+          cross-checking against the packing list before the documents leave your desk is worth days
+          at the port.
         </p>
-        <h2 className="text-2xl font-bold">Commercial invoice, proforma and packing list — who does what</h2>
+        <h2 className="text-2xl font-bold">
+          Commercial invoice, proforma and packing list — who does what
+        </h2>
         <p>
           The proforma opens the transaction: issued before shipment, it lets the buyer arrange
           funds, licences and letters of credit against expected values. The commercial invoice
-          closes the documentation: issued for the goods as actually shipped, at their final
-          values, it is the basis for duty. The packing list is its physical twin — same
-          shipment described by packages, dimensions and gross and net weights rather than by
-          money. Keep all three consistent, and keep copies for the years your tax and customs
-          rules require (commonly five to ten). This generator produces the commercial invoice;
-          nothing here is legal or customs advice, and for a first shipment to a new market a
-          licensed customs broker is money well spent.
+          closes the documentation: issued for the goods as actually shipped, at their final values,
+          it is the basis for duty. The packing list is its physical twin — same shipment described
+          by packages, dimensions and gross and net weights rather than by money. Keep all three
+          consistent, and keep copies for the years your tax and customs rules require (commonly
+          five to ten). This generator produces the commercial invoice; nothing here is legal or
+          customs advice, and for a first shipment to a new market a licensed customs broker is
+          money well spent.
         </p>
       </section>
 

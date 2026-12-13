@@ -146,17 +146,14 @@ export default function GstVatCalculatorPage() {
           <Calculator className="w-3.5 h-3.5" />
           Free tool, no sign-up
         </div>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
-          Free GST / VAT Calculator
-        </h1>
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Free GST / VAT Calculator</h1>
         <p className="text-muted-foreground leading-relaxed">
-          Work out GST or VAT in either direction, instantly. Add tax to a net price to get
-          the gross amount your customer should pay, or strip tax out of a tax-inclusive
-          price to find the net figure hiding inside it — the calculation most people get
-          wrong by subtracting the percentage. Pick a preset rate or a country, choose how
-          to format the money, and read the net, tax and gross amounts side by side, with a
-          one-line breakdown you can copy straight into a quote, an invoice note or a
-          message to your accountant.
+          Work out GST or VAT in either direction, instantly. Add tax to a net price to get the
+          gross amount your customer should pay, or strip tax out of a tax-inclusive price to find
+          the net figure hiding inside it — the calculation most people get wrong by subtracting the
+          percentage. Pick a preset rate or a country, choose how to format the money, and read the
+          net, tax and gross amounts side by side, with a one-line breakdown you can copy straight
+          into a quote, an invoice note or a message to your accountant.
         </p>
       </header>
 
@@ -253,9 +250,8 @@ export default function GstVatCalculatorPage() {
                 ))}
               </div>
               <p className="text-xs text-muted-foreground">
-                Quick-picks set the rate and the tax label for {countryName}. The currency
-                only changes how amounts are formatted — the maths of GST and VAT is
-                identical worldwide.
+                Quick-picks set the rate and the tax label for {countryName}. The currency only
+                changes how amounts are formatted — the maths of GST and VAT is identical worldwide.
               </p>
             </div>
           </section>
@@ -275,9 +271,7 @@ export default function GstVatCalculatorPage() {
                   Net amount (price without tax)
                   {mode === 'add' ? ' — your input' : ''}
                 </span>
-                <span className="text-xl font-bold">
-                  {formatMoney(results.net, currency)}
-                </span>
+                <span className="text-xl font-bold">{formatMoney(results.net, currency)}</span>
               </div>
               <div className="flex flex-wrap justify-between items-center gap-2 rounded-md px-4 py-3">
                 <span className="text-sm font-medium">
@@ -296,9 +290,7 @@ export default function GstVatCalculatorPage() {
                   Gross amount (price with tax)
                   {mode === 'remove' ? ' — your input' : ''}
                 </span>
-                <span className="text-xl font-bold">
-                  {formatMoney(results.gross, currency)}
-                </span>
+                <span className="text-xl font-bold">{formatMoney(results.gross, currency)}</span>
               </div>
               <p className="text-sm text-slate-600 border-t pt-3">{breakdown}</p>
             </div>
@@ -315,27 +307,25 @@ export default function GstVatCalculatorPage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">GST and VAT: the same idea with different names</h2>
         <p className="text-muted-foreground leading-relaxed">
-          GST and VAT are not two different taxes that happen to look similar — they are the
-          same mechanism wearing different labels in different countries. Both are a tax on
-          consumption, charged as a percentage of price at every stage where value is added:
-          the manufacturer charges it to the wholesaler, the wholesaler to the retailer, and
-          the retailer to you. The clever part is the reclaim. Each registered business
-          hands over only the difference between the tax it collected on its sales (output
-          tax) and the tax it paid on its own purchases (input tax), so the tax sticks only
-          to the value that business added. Businesses along the chain are, in effect,
-          unpaid collection agents; the entire burden lands on the final consumer, who has
-          nobody to reclaim it from.
+          GST and VAT are not two different taxes that happen to look similar — they are the same
+          mechanism wearing different labels in different countries. Both are a tax on consumption,
+          charged as a percentage of price at every stage where value is added: the manufacturer
+          charges it to the wholesaler, the wholesaler to the retailer, and the retailer to you. The
+          clever part is the reclaim. Each registered business hands over only the difference
+          between the tax it collected on its sales (output tax) and the tax it paid on its own
+          purchases (input tax), so the tax sticks only to the value that business added. Businesses
+          along the chain are, in effect, unpaid collection agents; the entire burden lands on the
+          final consumer, who has nobody to reclaim it from.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          That is why the name on the label — VAT in the United Kingdom, Germany and the
-          UAE, GST in Pakistan, India, Australia, Canada and Singapore — makes no difference
-          to your arithmetic. A 20% VAT, a 20% GST and a 20% sales-stage tax all turn a net
-          100 into a gross 120 in exactly the same way, and all are removed by the same
-          division described below. What genuinely differs between countries is everything
-          around the maths: the rate, which goods get reduced rates or exemptions, the
-          turnover threshold at which registration becomes compulsory, and how often returns
-          are filed. This calculator deliberately handles only the universal part — the
-          percentage — and leaves those local rules to you and your accountant.
+          That is why the name on the label — VAT in the United Kingdom, Germany and the UAE, GST in
+          Pakistan, India, Australia, Canada and Singapore — makes no difference to your arithmetic.
+          A 20% VAT, a 20% GST and a 20% sales-stage tax all turn a net 100 into a gross 120 in
+          exactly the same way, and all are removed by the same division described below. What
+          genuinely differs between countries is everything around the maths: the rate, which goods
+          get reduced rates or exemptions, the turnover threshold at which registration becomes
+          compulsory, and how often returns are filed. This calculator deliberately handles only the
+          universal part — the percentage — and leaves those local rules to you and your accountant.
         </p>
       </section>
 
@@ -343,61 +333,61 @@ export default function GstVatCalculatorPage() {
         <h2 className="text-2xl font-bold">Inclusive and exclusive pricing, explained</h2>
         <p className="text-muted-foreground leading-relaxed">
           Whether a price tag already contains the tax depends on where in the world you are
-          standing. In the United Kingdom and across the European Union, consumer prices are
-          shown tax-inclusive by law: the 120 on the shelf label is what you pay at the till,
-          and the receipt quietly reveals that 100 was the price and 20 was VAT. The same
-          inclusive habit holds in Australia and New Zealand for GST. In the United States,
-          by contrast, shelf prices are shown exclusive of sales tax, which is added at the
-          checkout at a rate that varies by state, county and even city — a habit that still
-          surprises visitors whose 100 dollar purchase rings up at 108 or 109.
+          standing. In the United Kingdom and across the European Union, consumer prices are shown
+          tax-inclusive by law: the 120 on the shelf label is what you pay at the till, and the
+          receipt quietly reveals that 100 was the price and 20 was VAT. The same inclusive habit
+          holds in Australia and New Zealand for GST. In the United States, by contrast, shelf
+          prices are shown exclusive of sales tax, which is added at the checkout at a rate that
+          varies by state, county and even city — a habit that still surprises visitors whose 100
+          dollar purchase rings up at 108 or 109.
         </p>
         <p className="text-muted-foreground leading-relaxed">
           Business-to-business pricing flips the convention almost everywhere: trade quotes,
           wholesale lists and freelance proposals are usually quoted net, plus tax, because
-          registered buyers reclaim the tax anyway and care about the net cost. Confusion —
-          and occasionally a lost margin — starts when the two conventions meet: a supplier
-          quotes 500 meaning plus VAT, a buyer hears 500 all-in, and the 83 or so of tax
-          inside the gross figure has to come out of somebody&apos;s pocket. Whenever money
-          is agreed, say the quiet part out loud: state the net amount, the rate and the
-          gross amount, exactly as the breakdown line above your results does.
+          registered buyers reclaim the tax anyway and care about the net cost. Confusion — and
+          occasionally a lost margin — starts when the two conventions meet: a supplier quotes 500
+          meaning plus VAT, a buyer hears 500 all-in, and the 83 or so of tax inside the gross
+          figure has to come out of somebody&apos;s pocket. Whenever money is agreed, say the quiet
+          part out loud: state the net amount, the rate and the gross amount, exactly as the
+          breakdown line above your results does.
         </p>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold">How to remove tax from a gross price — without the classic mistake</h2>
+        <h2 className="text-2xl font-bold">
+          How to remove tax from a gross price — without the classic mistake
+        </h2>
         <p className="text-muted-foreground leading-relaxed">
-          Adding tax is easy: multiply the net price by the rate. Removing it is where
-          intuition fails. The common mistake is to subtract the same percentage from the
-          gross price — to take 20% off a VAT-inclusive 120 and conclude the tax was 24 and
-          the net price 96. That cannot be right, and you can prove it in one step: 20% VAT
-          on a net price of 96 would be 19.20, giving a gross of 115.20, not the 120 you
-          started with. Percentages are always a share of the figure they were originally
-          applied to, and VAT was applied to the net price — a smaller number than the
-          gross — so the tax inside a gross price is always less than that percentage of
-          the gross.
+          Adding tax is easy: multiply the net price by the rate. Removing it is where intuition
+          fails. The common mistake is to subtract the same percentage from the gross price — to
+          take 20% off a VAT-inclusive 120 and conclude the tax was 24 and the net price 96. That
+          cannot be right, and you can prove it in one step: 20% VAT on a net price of 96 would be
+          19.20, giving a gross of 115.20, not the 120 you started with. Percentages are always a
+          share of the figure they were originally applied to, and VAT was applied to the net price
+          — a smaller number than the gross — so the tax inside a gross price is always less than
+          that percentage of the gross.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          The correct method is a single division: divide the gross price by one plus the
-          rate expressed as a decimal. At 20%, divide by 1.20: 120 ÷ 1.20 = 100 net, and
-          the tax is the remainder, 120 − 100 = 20. At Pakistan&apos;s 18% GST, divide by
-          1.18; at the UAE&apos;s 5% VAT, divide by 1.05. A useful sanity check follows from
-          the same logic: at 20%, the tax inside any gross price is exactly one sixth of
-          that price, because 20 is one sixth of 120. At 5% it is one twenty-first, and at
-          10% one eleventh. Switch this calculator to “Remove tax” mode and it performs the
-          division for you — but knowing why it divides, rather than subtracts, is what
-          stops the mistake creeping back in a spreadsheet.
+          The correct method is a single division: divide the gross price by one plus the rate
+          expressed as a decimal. At 20%, divide by 1.20: 120 ÷ 1.20 = 100 net, and the tax is the
+          remainder, 120 − 100 = 20. At Pakistan&apos;s 18% GST, divide by 1.18; at the UAE&apos;s
+          5% VAT, divide by 1.05. A useful sanity check follows from the same logic: at 20%, the tax
+          inside any gross price is exactly one sixth of that price, because 20 is one sixth of 120.
+          At 5% it is one twenty-first, and at 10% one eleventh. Switch this calculator to “Remove
+          tax” mode and it performs the division for you — but knowing why it divides, rather than
+          subtracts, is what stops the mistake creeping back in a spreadsheet.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Common standard rates around the world</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Standard rates cluster between 5% and 20% in most economies, with the Gulf states
-          at the low end and much of Europe at the high end. The table below lists the
-         headline standard rate for a spread of countries; reduced rates for essentials
-          such as food, medicine, books and children&apos;s clothing exist almost everywhere
-          and are not shown, so treat the table as a starting point for the quick-picks
-          above, not as a substitute for checking your own product category.
+          Standard rates cluster between 5% and 20% in most economies, with the Gulf states at the
+          low end and much of Europe at the high end. The table below lists the headline standard
+          rate for a spread of countries; reduced rates for essentials such as food, medicine, books
+          and children&apos;s clothing exist almost everywhere and are not shown, so treat the table
+          as a starting point for the quick-picks above, not as a substitute for checking your own
+          product category.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm border rounded-lg overflow-hidden">
@@ -420,13 +410,12 @@ export default function GstVatCalculatorPage() {
           </table>
         </div>
         <p className="text-muted-foreground leading-relaxed">
-          Two entries deserve a footnote. India&apos;s GST is a slab system — 0%, 5%, 12%,
-          18% and 28% depending on the item — with 18% as the most common rate for services
-          and many goods. Canada&apos;s 5% is only the federal layer; provinces add their
-          own tax or merge it into a harmonised rate that can reach 15% in total. Rates
-          also change with budgets: Singapore moved from 7% to 9% in two steps across 2023
-          and 2024, and Saudi Arabia tripled its VAT from 5% to 15% in 2020. Recheck the
-          rate for the year you are filing in.
+          Two entries deserve a footnote. India&apos;s GST is a slab system — 0%, 5%, 12%, 18% and
+          28% depending on the item — with 18% as the most common rate for services and many goods.
+          Canada&apos;s 5% is only the federal layer; provinces add their own tax or merge it into a
+          harmonised rate that can reach 15% in total. Rates also change with budgets: Singapore
+          moved from 7% to 9% in two steps across 2023 and 2024, and Saudi Arabia tripled its VAT
+          from 5% to 15% in 2020. Recheck the rate for the year you are filing in.
         </p>
       </section>
 
@@ -434,26 +423,25 @@ export default function GstVatCalculatorPage() {
         <h2 className="text-2xl font-bold">Who must register and charge GST or VAT?</h2>
         <p className="text-muted-foreground leading-relaxed">
           In most systems, registration becomes compulsory once a business passes a turnover
-          threshold set by its country — and those thresholds vary enormously, from quite
-          low in some economies to a comparatively generous level in the United Kingdom.
-          Below the threshold, a small trader generally does not charge the tax at all:
-          there is no VAT or GST line on their invoices, but in exchange they cannot
-          reclaim the tax embedded in their own purchases. Above it, registration, charging
-          the tax, keeping records and filing periodic returns are legal duties, and selling
-          to consumers does not excuse a business from them because it is the seller&apos;s
-          turnover that triggers registration, not the buyer&apos;s status.
+          threshold set by its country — and those thresholds vary enormously, from quite low in
+          some economies to a comparatively generous level in the United Kingdom. Below the
+          threshold, a small trader generally does not charge the tax at all: there is no VAT or GST
+          line on their invoices, but in exchange they cannot reclaim the tax embedded in their own
+          purchases. Above it, registration, charging the tax, keeping records and filing periodic
+          returns are legal duties, and selling to consumers does not excuse a business from them
+          because it is the seller&apos;s turnover that triggers registration, not the buyer&apos;s
+          status.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Some businesses register voluntarily below the threshold, usually because their
-          customers are other registered businesses who reclaim the tax anyway, and because
-          reclaiming input tax on equipment and stock outweighs the paperwork. Others must
-          think about place-of-supply rules: digital services sold across borders are often
-          taxed where the customer lives, which can require registering in the
-          customer&apos;s country or through a one-stop scheme. This is general guidance,
-          not tax advice — thresholds, deadlines and schemes change, and the cost of
-          getting registration wrong is back-tax plus penalties. If your turnover is
-          anywhere near your country&apos;s threshold, an hour with a local accountant is
-          money well spent.
+          Some businesses register voluntarily below the threshold, usually because their customers
+          are other registered businesses who reclaim the tax anyway, and because reclaiming input
+          tax on equipment and stock outweighs the paperwork. Others must think about
+          place-of-supply rules: digital services sold across borders are often taxed where the
+          customer lives, which can require registering in the customer&apos;s country or through a
+          one-stop scheme. This is general guidance, not tax advice — thresholds, deadlines and
+          schemes change, and the cost of getting registration wrong is back-tax plus penalties. If
+          your turnover is anywhere near your country&apos;s threshold, an hour with a local
+          accountant is money well spent.
         </p>
       </section>
 

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * Base64 tools, both directions:
  * - encode: image file → data URL string (with the real size overhead shown)
@@ -41,7 +42,12 @@ export function ImageToBase64Tool() {
     <div className="w-full min-w-0">
       <FileDrop onFiles={handle} label="Drop an image to encode as Base64" />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">{error}</p>
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
+          {error}
+        </p>
       )}
       {dataUrl && fileInfo && (
         <div className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-5">
@@ -115,7 +121,9 @@ export function Base64ToImageTool() {
         setError('Paste a data URL or raw Base64 string first.');
         return;
       }
-      const base64 = trimmed.startsWith('data:') ? trimmed.split(',')[1] ?? '' : trimmed.replace(/\s/g, '');
+      const base64 = trimmed.startsWith('data:')
+        ? (trimmed.split(',')[1] ?? '')
+        : trimmed.replace(/\s/g, '');
       if (!base64 || /[^A-Za-z0-9+/=]/.test(base64)) {
         setError('That does not look like valid Base64 (unexpected characters).');
         return;
@@ -149,21 +157,38 @@ export function Base64ToImageTool() {
             className="mt-1 w-full rounded-lg border border-border bg-background p-3 font-mono text-xs break-all"
           />
         </label>
-        <button type="button" onClick={convert} className="mt-3 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800">
+        <button
+          type="button"
+          onClick={convert}
+          className="mt-3 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+        >
           Decode to image
         </button>
         {error && (
-          <p role="alert" className="mt-3 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm">
+          <p
+            role="alert"
+            className="mt-3 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm"
+          >
             {error}
           </p>
         )}
         {result && (
           <div className="mt-4">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={result.url} alt="Decoded from Base64" className="mx-auto block max-h-80 w-auto max-w-full rounded-lg border border-border object-contain" />
+            <Image
+              src={result.url}
+              alt="Decoded from Base64"
+              className="mx-auto block max-h-80 w-auto max-w-full rounded-lg border border-border object-contain"
+              width={500}
+              height={500}
+            />
             <p className="mt-3 text-center text-sm">
-              Detected format: <strong>{result.ext.toUpperCase()}</strong> · {formatBytes(result.size)}{' '}
-              <a href={result.url} download={`decoded-image.${result.ext}`} className="ml-2 font-medium text-blue-700 underline">
+              Detected format: <strong>{result.ext.toUpperCase()}</strong> ·{' '}
+              {formatBytes(result.size)}{' '}
+              <a
+                href={result.url}
+                download={`decoded-image.${result.ext}`}
+                className="ml-2 font-medium text-blue-700 underline"
+              >
                 Download
               </a>
             </p>

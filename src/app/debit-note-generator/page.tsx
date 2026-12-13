@@ -90,8 +90,8 @@ const faqs = [
 
 export default function DebitNoteGeneratorPage() {
   const [today] = useState(() => new Date().toISOString().slice(0, 10));
-  const [fortnightAgo] = useState(
-    () => new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+  const [fortnightAgo] = useState(() =>
+    new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
   );
 
   const [sellerName, setSellerName] = useState('Brightline Traders');
@@ -103,8 +103,8 @@ export default function DebitNoteGeneratorPage() {
   );
   const [debitNoteNumber, setDebitNoteNumber] = useState('DN-001');
   const [debitNoteDate, setDebitNoteDate] = useState(today);
-  const [dueDate, setDueDate] = useState(
-    () => new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
+  const [dueDate, setDueDate] = useState(() =>
+    new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
   );
   const [originalInvoiceNumber, setOriginalInvoiceNumber] = useState('INV-1042');
   const [originalInvoiceDate, setOriginalInvoiceDate] = useState(fortnightAgo);
@@ -190,7 +190,10 @@ export default function DebitNoteGeneratorPage() {
       [sellerName, sellerAddress, sellerEmail].filter(Boolean).join('\n'),
       80
     ) as string[];
-    const to = doc.splitTextToSize([customerName, customerAddress].filter(Boolean).join('\n'), 80) as string[];
+    const to = doc.splitTextToSize(
+      [customerName, customerAddress].filter(Boolean).join('\n'),
+      80
+    ) as string[];
     doc.text(from, margin, y);
     doc.text(to, pageWidth / 2, y);
     y += Math.max(from.length, to.length) * 4.6 + 4;
@@ -245,11 +248,7 @@ export default function DebitNoteGeneratorPage() {
     y += pn.length * 4.6 + 6;
     doc.setFontSize(8);
     doc.setTextColor(120);
-    doc.text(
-      'Debit note created with the free Debit Note Generator — freeqrcode.tools',
-      margin,
-      y
-    );
+    doc.text('Debit note created with the free Debit Note Generator — freeqrcode.tools', margin, y);
     doc.save(`debit-note-${debitNoteNumber || 'note'}.pdf`);
   };
 
@@ -262,15 +261,13 @@ export default function DebitNoteGeneratorPage() {
         ]}
       />
       <header className="space-y-3">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
-          Free Debit Note Generator
-        </h1>
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Free Debit Note Generator</h1>
         <p className="text-muted-foreground max-w-3xl">
           Create a debit note when an invoice you already issued charged too little — missed
-          freight, extra goods delivered, a pricing slip or short-charged tax. The note
-          references the original invoice, explains the correction and produces a clean PDF
-          your customer&rsquo;s accounts team can match and pay. Everything runs in your
-          browser; nothing is uploaded.
+          freight, extra goods delivered, a pricing slip or short-charged tax. The note references
+          the original invoice, explains the correction and produces a clean PDF your
+          customer&rsquo;s accounts team can match and pay. Everything runs in your browser; nothing
+          is uploaded.
         </p>
       </header>
 
@@ -281,25 +278,47 @@ export default function DebitNoteGeneratorPage() {
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="dn-seller">Your business name</Label>
-                <Input id="dn-seller" value={sellerName} onChange={(e) => setSellerName(e.target.value)} />
+                <Input
+                  id="dn-seller"
+                  value={sellerName}
+                  onChange={(e) => setSellerName(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="dn-seller-email">Your email</Label>
-                <Input id="dn-seller-email" value={sellerEmail} onChange={(e) => setSellerEmail(e.target.value)} />
+                <Input
+                  id="dn-seller-email"
+                  value={sellerEmail}
+                  onChange={(e) => setSellerEmail(e.target.value)}
+                />
               </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="dn-seller-address">Your address</Label>
-              <Textarea id="dn-seller-address" value={sellerAddress} onChange={(e) => setSellerAddress(e.target.value)} rows={2} />
+              <Textarea
+                id="dn-seller-address"
+                value={sellerAddress}
+                onChange={(e) => setSellerAddress(e.target.value)}
+                rows={2}
+              />
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="dn-customer">Customer name</Label>
-                <Input id="dn-customer" value={customerName} onChange={(e) => setCustomerName(e.target.value)} />
+                <Input
+                  id="dn-customer"
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="dn-customer-address">Customer address</Label>
-                <Textarea id="dn-customer-address" value={customerAddress} onChange={(e) => setCustomerAddress(e.target.value)} rows={2} />
+                <Textarea
+                  id="dn-customer-address"
+                  value={customerAddress}
+                  onChange={(e) => setCustomerAddress(e.target.value)}
+                  rows={2}
+                />
               </div>
             </div>
           </Card>
@@ -309,15 +328,29 @@ export default function DebitNoteGeneratorPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="dn-number">Debit note number</Label>
-                <Input id="dn-number" value={debitNoteNumber} onChange={(e) => setDebitNoteNumber(e.target.value)} />
+                <Input
+                  id="dn-number"
+                  value={debitNoteNumber}
+                  onChange={(e) => setDebitNoteNumber(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="dn-date">Note date</Label>
-                <Input id="dn-date" type="date" value={debitNoteDate} onChange={(e) => setDebitNoteDate(e.target.value)} />
+                <Input
+                  id="dn-date"
+                  type="date"
+                  value={debitNoteDate}
+                  onChange={(e) => setDebitNoteDate(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="dn-due">Payment due</Label>
-                <Input id="dn-due" type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+                <Input
+                  id="dn-due"
+                  type="date"
+                  value={dueDate}
+                  onChange={(e) => setDueDate(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="dn-currency">Currency</Label>
@@ -338,11 +371,20 @@ export default function DebitNoteGeneratorPage() {
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="dn-inv">Original invoice number</Label>
-                <Input id="dn-inv" value={originalInvoiceNumber} onChange={(e) => setOriginalInvoiceNumber(e.target.value)} />
+                <Input
+                  id="dn-inv"
+                  value={originalInvoiceNumber}
+                  onChange={(e) => setOriginalInvoiceNumber(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="dn-inv-date">Original invoice date</Label>
-                <Input id="dn-inv-date" type="date" value={originalInvoiceDate} onChange={(e) => setOriginalInvoiceDate(e.target.value)} />
+                <Input
+                  id="dn-inv-date"
+                  type="date"
+                  value={originalInvoiceDate}
+                  onChange={(e) => setOriginalInvoiceDate(e.target.value)}
+                />
               </div>
             </div>
             <div className="space-y-2">
@@ -362,7 +404,12 @@ export default function DebitNoteGeneratorPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="dn-reason-notes">Explanation (shown on the note)</Label>
-              <Textarea id="dn-reason-notes" value={reasonNotes} onChange={(e) => setReasonNotes(e.target.value)} rows={3} />
+              <Textarea
+                id="dn-reason-notes"
+                value={reasonNotes}
+                onChange={(e) => setReasonNotes(e.target.value)}
+                rows={3}
+              />
             </div>
           </Card>
 
@@ -377,17 +424,41 @@ export default function DebitNoteGeneratorPage() {
               <div key={item.id} className="grid grid-cols-[1fr_70px_110px_36px] gap-2 items-end">
                 <div className="space-y-1">
                   <Label htmlFor={`dn-item-${item.id}`}>Description</Label>
-                  <Input id={`dn-item-${item.id}`} value={item.description} onChange={(e) => updateItem(item.id, 'description', e.target.value)} />
+                  <Input
+                    id={`dn-item-${item.id}`}
+                    value={item.description}
+                    onChange={(e) => updateItem(item.id, 'description', e.target.value)}
+                  />
                 </div>
                 <div className="space-y-1">
                   <Label htmlFor={`dn-qty-${item.id}`}>Qty</Label>
-                  <Input id={`dn-qty-${item.id}`} type="number" min="0" step="0.01" value={item.qty} onChange={(e) => updateItem(item.id, 'qty', e.target.value)} />
+                  <Input
+                    id={`dn-qty-${item.id}`}
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={item.qty}
+                    onChange={(e) => updateItem(item.id, 'qty', e.target.value)}
+                  />
                 </div>
                 <div className="space-y-1">
                   <Label htmlFor={`dn-price-${item.id}`}>Unit price</Label>
-                  <Input id={`dn-price-${item.id}`} type="number" min="0" step="0.01" value={item.price} onChange={(e) => updateItem(item.id, 'price', e.target.value)} />
+                  <Input
+                    id={`dn-price-${item.id}`}
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={item.price}
+                    onChange={(e) => updateItem(item.id, 'price', e.target.value)}
+                  />
                 </div>
-                <Button type="button" variant="ghost" size="icon" onClick={() => removeItem(item.id)} aria-label="Remove line">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => removeItem(item.id)}
+                  aria-label="Remove line"
+                >
                   <Trash2 className="h-4 w-4" />
                 </Button>
               </div>
@@ -395,15 +466,31 @@ export default function DebitNoteGeneratorPage() {
             <div className="grid sm:grid-cols-3 gap-4 pt-2">
               <div className="space-y-2">
                 <Label htmlFor="dn-tax-label">Tax label</Label>
-                <Input id="dn-tax-label" value={taxLabel} onChange={(e) => setTaxLabel(e.target.value)} />
+                <Input
+                  id="dn-tax-label"
+                  value={taxLabel}
+                  onChange={(e) => setTaxLabel(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="dn-tax">Tax % on the additional amount</Label>
-                <Input id="dn-tax" type="number" min="0" max="100" step="0.1" value={taxPercent} onChange={(e) => setTaxPercent(e.target.value)} />
+                <Input
+                  id="dn-tax"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  value={taxPercent}
+                  onChange={(e) => setTaxPercent(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="dn-pay-note">Payment note</Label>
-                <Input id="dn-pay-note" value={paymentNote} onChange={(e) => setPaymentNote(e.target.value)} />
+                <Input
+                  id="dn-pay-note"
+                  value={paymentNote}
+                  onChange={(e) => setPaymentNote(e.target.value)}
+                />
               </div>
             </div>
           </Card>
@@ -452,9 +539,7 @@ export default function DebitNoteGeneratorPage() {
               <div>
                 <p className="font-semibold mb-1">To</p>
                 <p className="font-medium">{customerName || 'Customer'}</p>
-                {customerAddress ? (
-                  <p className="whitespace-pre-line">{customerAddress}</p>
-                ) : null}
+                {customerAddress ? <p className="whitespace-pre-line">{customerAddress}</p> : null}
               </div>
             </div>
             <div className="text-sm">
@@ -518,63 +603,60 @@ export default function DebitNoteGeneratorPage() {
         <h2 className="text-2xl font-bold">What a debit note is, and when you must issue one</h2>
         <p>
           A debit note is a formal correction document a seller sends when an invoice that has
-          already been issued turns out to be too low. The original invoice stays exactly as it
-          was — same number, same date, same amounts — and the debit note adds a second,
-          separately numbered document that increases the customer&rsquo;s balance by the
-          difference. Together, invoice plus debit note equal the true value of the sale. This
-          two-document trail is what accountants and tax auditors expect: a billing history
-          where nothing is ever quietly edited after the fact.
+          already been issued turns out to be too low. The original invoice stays exactly as it was
+          — same number, same date, same amounts — and the debit note adds a second, separately
+          numbered document that increases the customer&rsquo;s balance by the difference. Together,
+          invoice plus debit note equal the true value of the sale. This two-document trail is what
+          accountants and tax auditors expect: a billing history where nothing is ever quietly
+          edited after the fact.
         </p>
         <p>
-          The everyday triggers are mundane. A warehouse ships twelve cartons against an
-          invoice written for ten. A courier charge that the customer agreed to bear never
-          made it onto the bill. A price was keyed from last quarter&rsquo;s rate card. Tax was
-          charged at the standard rate when a higher rate applied, or an agreed surcharge for
-          urgent work was forgotten. In each case the goods or services were genuinely
-          supplied and genuinely owed — only the paperwork under-recorded them. The debit note
-          fixes the paperwork.
+          The everyday triggers are mundane. A warehouse ships twelve cartons against an invoice
+          written for ten. A courier charge that the customer agreed to bear never made it onto the
+          bill. A price was keyed from last quarter&rsquo;s rate card. Tax was charged at the
+          standard rate when a higher rate applied, or an agreed surcharge for urgent work was
+          forgotten. In each case the goods or services were genuinely supplied and genuinely owed —
+          only the paperwork under-recorded them. The debit note fixes the paperwork.
         </p>
         <h2 className="text-2xl font-bold">Debit note vs credit note vs supplementary invoice</h2>
         <p>
           A credit note is the mirror image: it reduces a balance after returns, damage or
           overcharging, and it is also issued by the seller. Some businesses instead raise a
-          supplementary or additional invoice for the missed amount. That can work commercially,
-          but it blurs the trail — the customer&rsquo;s system now holds two invoices for one
-          delivery, and matching payments, stock and tax across them is harder. A debit note
-          keeps the correction explicitly tied to the single original invoice it adjusts,
-          which is why most accounting standards and tax administrations treat it as the
-          cleaner instrument. Terminology also varies by side of the transaction: a buyer who
-          discovers an undercharge may notify the seller with their own debit note as a
-          request — but the seller&rsquo;s document is the one that legally raises the amount
-          owed.
+          supplementary or additional invoice for the missed amount. That can work commercially, but
+          it blurs the trail — the customer&rsquo;s system now holds two invoices for one delivery,
+          and matching payments, stock and tax across them is harder. A debit note keeps the
+          correction explicitly tied to the single original invoice it adjusts, which is why most
+          accounting standards and tax administrations treat it as the cleaner instrument.
+          Terminology also varies by side of the transaction: a buyer who discovers an undercharge
+          may notify the seller with their own debit note as a request — but the seller&rsquo;s
+          document is the one that legally raises the amount owed.
         </p>
         <h2 className="text-2xl font-bold">What a debit note must contain</h2>
         <p>
           A defensible debit note carries: its own sequential number from a separate debit-note
-          series; the issue date and a payment due date; the seller&rsquo;s and buyer&rsquo;s
-          names and addresses; the number and date of the original invoice — without this
-          link, the note is just an unexplained extra bill; a plain-language reason for the
-          increase; an itemised list of the additional goods, services or charges with
-          quantities and prices; the tax charged on the additional amount, at the same rate as
-          the original invoice; and the total additional amount due. If your original invoice
-          carried tax registration numbers, repeat them here too. Where the tax was the
-          problem — a short-charged rate — state the original rate, the correct rate and the
-          difference being billed, so the customer&rsquo;s tax team can mirror the adjustment.
+          series; the issue date and a payment due date; the seller&rsquo;s and buyer&rsquo;s names
+          and addresses; the number and date of the original invoice — without this link, the note
+          is just an unexplained extra bill; a plain-language reason for the increase; an itemised
+          list of the additional goods, services or charges with quantities and prices; the tax
+          charged on the additional amount, at the same rate as the original invoice; and the total
+          additional amount due. If your original invoice carried tax registration numbers, repeat
+          them here too. Where the tax was the problem — a short-charged rate — state the original
+          rate, the correct rate and the difference being billed, so the customer&rsquo;s tax team
+          can mirror the adjustment.
         </p>
         <h2 className="text-2xl font-bold">Bookkeeping, numbering and disputes</h2>
         <p>
-          Keep debit notes in their own numbered series (DN-001, DN-002…) rather than mixing
-          them into the invoice sequence, and record them in the same period you issue them —
-          the additional output tax belongs to that period in most systems. Because a debit
-          note asks a customer for more than the original bill, it is the document most likely
-          to be queried: attach the evidence when you send it (the signed delivery note
-          showing twelve cartons, the order email agreeing to freight, the corrected rate
-          card) and reference the agreed facts in the explanation field. A customer who can
-          see exactly why the extra amount is owed pays it; a customer who receives a bare
-          number files it under disputes. Finally, never use a debit note to backdate a price
-          increase the customer never agreed to — it corrects billing errors, nothing more,
-          and using it as a renegotiation tool destroys trust and, in many jurisdictions,
-          simply does not hold up.
+          Keep debit notes in their own numbered series (DN-001, DN-002…) rather than mixing them
+          into the invoice sequence, and record them in the same period you issue them — the
+          additional output tax belongs to that period in most systems. Because a debit note asks a
+          customer for more than the original bill, it is the document most likely to be queried:
+          attach the evidence when you send it (the signed delivery note showing twelve cartons, the
+          order email agreeing to freight, the corrected rate card) and reference the agreed facts
+          in the explanation field. A customer who can see exactly why the extra amount is owed pays
+          it; a customer who receives a bare number files it under disputes. Finally, never use a
+          debit note to backdate a price increase the customer never agreed to — it corrects billing
+          errors, nothing more, and using it as a renegotiation tool destroys trust and, in many
+          jurisdictions, simply does not hold up.
         </p>
       </section>
 

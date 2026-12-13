@@ -173,13 +173,12 @@ export default function DiscountMarginCalculatorPage() {
           Free Discount &amp; Margin Calculator
         </h1>
         <p className="text-muted-foreground leading-relaxed">
-          Three pricing questions come up in every shop, stall and online store, usually in
-          the middle of a negotiation: what does the customer actually pay after two
-          discounts stack up, how much of a selling price is real profit, and what price
-          must you charge to hit the margin you planned? This page answers all three at
-          once. Every result updates as you type, the currency is shared across the three
-          calculators, and each one has a copy button so you can paste the figures
-          straight into a quote, a message or a spreadsheet.
+          Three pricing questions come up in every shop, stall and online store, usually in the
+          middle of a negotiation: what does the customer actually pay after two discounts stack up,
+          how much of a selling price is real profit, and what price must you charge to hit the
+          margin you planned? This page answers all three at once. Every result updates as you type,
+          the currency is shared across the three calculators, and each one has a copy button so you
+          can paste the figures straight into a quote, a message or a spreadsheet.
         </p>
       </header>
 
@@ -254,7 +253,9 @@ export default function DiscountMarginCalculatorPage() {
                 <span>{formatMoney(discount.afterFirst, currency)}</span>
               </div>
               <div className="flex justify-between">
-                <span>After second discount ({formatPercent(discount.d2)} off the reduced price)</span>
+                <span>
+                  After second discount ({formatPercent(discount.d2)} off the reduced price)
+                </span>
                 <span>{formatMoney(discount.finalPrice, currency)}</span>
               </div>
               <div className="flex justify-between text-base font-bold border-t pt-2">
@@ -272,8 +273,8 @@ export default function DiscountMarginCalculatorPage() {
                 The effective discount is the honest combined figure. Two discounts of{' '}
                 {formatPercent(discount.d1)} and {formatPercent(discount.d2)} are worth{' '}
                 {formatPercent(discount.effective)} together, not{' '}
-                {formatPercent(discount.d1 + discount.d2)}, because the second percentage is
-                taken from the already reduced price.
+                {formatPercent(discount.d1 + discount.d2)}, because the second percentage is taken
+                from the already reduced price.
               </p>
             </div>
             <Button
@@ -281,11 +282,7 @@ export default function DiscountMarginCalculatorPage() {
               variant="outline"
               onClick={() => copySummary('discount', discountSummary)}
             >
-              {copied === 'discount' ? (
-                <Check className="w-4 h-4" />
-              ) : (
-                <Copy className="w-4 h-4" />
-              )}
+              {copied === 'discount' ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               {copied === 'discount' ? 'Copied' : 'Copy discount result'}
             </Button>
           </section>
@@ -323,15 +320,11 @@ export default function DiscountMarginCalculatorPage() {
               </div>
               <div className="flex justify-between">
                 <span>Gross margin (profit as a share of the selling price)</span>
-                <span>
-                  {margin.marginPct === null ? '—' : formatPercent(margin.marginPct)}
-                </span>
+                <span>{margin.marginPct === null ? '—' : formatPercent(margin.marginPct)}</span>
               </div>
               <div className="flex justify-between">
                 <span>Markup (profit as a share of the cost)</span>
-                <span>
-                  {margin.markupPct === null ? '—' : formatPercent(margin.markupPct)}
-                </span>
+                <span>{margin.markupPct === null ? '—' : formatPercent(margin.markupPct)}</span>
               </div>
               <p className="font-medium border-t pt-2">{marginVerdict}</p>
             </div>
@@ -340,11 +333,7 @@ export default function DiscountMarginCalculatorPage() {
               variant="outline"
               onClick={() => copySummary('margin', marginSummary)}
             >
-              {copied === 'margin' ? (
-                <Check className="w-4 h-4" />
-              ) : (
-                <Copy className="w-4 h-4" />
-              )}
+              {copied === 'margin' ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               {copied === 'margin' ? 'Copied' : 'Copy margin result'}
             </Button>
           </section>
@@ -377,9 +366,9 @@ export default function DiscountMarginCalculatorPage() {
             </div>
             {target.tooHigh ? (
               <p className="text-sm text-red-600">
-                Margin must be under 100% — a margin of 100% or more is impossible because
-                profit cannot exceed the whole selling price. The calculation below uses
-                99.99% so you can see how sharply the required price rises near the limit.
+                Margin must be under 100% — a margin of 100% or more is impossible because profit
+                cannot exceed the whole selling price. The calculation below uses 99.99% so you can
+                see how sharply the required price rises near the limit.
               </p>
             ) : null}
             <div className="border rounded-lg bg-white text-slate-900 p-5 sm:p-6 shadow-sm space-y-2 text-sm">
@@ -396,8 +385,8 @@ export default function DiscountMarginCalculatorPage() {
                 <span>{formatPercent(target.equivMarkup)}</span>
               </div>
               <p className="text-slate-600 pt-1">
-                Formula: required price equals cost divided by one minus the margin as a
-                decimal. For a cost of {formatMoney(target.cost, currency)} and a margin of{' '}
+                Formula: required price equals cost divided by one minus the margin as a decimal.
+                For a cost of {formatMoney(target.cost, currency)} and a margin of{' '}
                 {formatPercent(target.usedMargin)}, that is cost divided by{' '}
                 {(1 - target.usedMargin / 100).toFixed(4)}.
               </p>
@@ -407,11 +396,7 @@ export default function DiscountMarginCalculatorPage() {
               variant="outline"
               onClick={() => copySummary('target', targetSummary)}
             >
-              {copied === 'target' ? (
-                <Check className="w-4 h-4" />
-              ) : (
-                <Copy className="w-4 h-4" />
-              )}
+              {copied === 'target' ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               {copied === 'target' ? 'Copied' : 'Copy target price result'}
             </Button>
           </section>
@@ -423,24 +408,22 @@ export default function DiscountMarginCalculatorPage() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Margin vs markup: the classic confusion</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Margin and markup describe the same profit with two different denominators, and
-          mixing them up is probably the most expensive arithmetic mistake in small retail.
-          Take the example already loaded in the second calculator: an item costs 80 and
-          sells for 100, so the profit is 20. Margin divides that profit by the selling
-          price — 20 divided by 100 — giving a gross margin of 20 percent. Markup divides
-          the same profit by the cost — 20 divided by 80 — giving a markup of 25 percent.
-          Same deal, same 20 of profit, two different percentages. Neither number is wrong;
-          they simply answer different questions. Margin asks how much of each sale you
-          keep. Markup asks how much you added to what you paid.
+          Margin and markup describe the same profit with two different denominators, and mixing
+          them up is probably the most expensive arithmetic mistake in small retail. Take the
+          example already loaded in the second calculator: an item costs 80 and sells for 100, so
+          the profit is 20. Margin divides that profit by the selling price — 20 divided by 100 —
+          giving a gross margin of 20 percent. Markup divides the same profit by the cost — 20
+          divided by 80 — giving a markup of 25 percent. Same deal, same 20 of profit, two different
+          percentages. Neither number is wrong; they simply answer different questions. Margin asks
+          how much of each sale you keep. Markup asks how much you added to what you paid.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          The table below converts common margins into the markup that produces exactly the
-          same price. Read it once and the pattern sticks: markup is always the larger
-          number, and the gap widens fast as margins rise. A trader who wants a 50 percent
-          margin but applies a 50 percent markup instead will price at cost plus half,
-          keep only a 33.3 percent margin, and wonder at the end of the season where the
-          profit went. It went to the customer, five or ten points at a time, on every
-          single sale.
+          The table below converts common margins into the markup that produces exactly the same
+          price. Read it once and the pattern sticks: markup is always the larger number, and the
+          gap widens fast as margins rise. A trader who wants a 50 percent margin but applies a 50
+          percent markup instead will price at cost plus half, keep only a 33.3 percent margin, and
+          wonder at the end of the season where the profit went. It went to the customer, five or
+          ten points at a time, on every single sale.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm border rounded-lg overflow-hidden">
@@ -481,86 +464,83 @@ export default function DiscountMarginCalculatorPage() {
           </table>
         </div>
         <p className="text-muted-foreground leading-relaxed">
-          The conversion formulas are short enough to keep on a sticky note. Markup equals
-          margin divided by one minus the margin, and margin equals markup divided by one
-          plus the markup, with both written as decimals. The target price calculator above
-          runs the first formula for you every time you set a price, so the two numbers
-          always appear side by side and can never drift apart in a price list again.
+          The conversion formulas are short enough to keep on a sticky note. Markup equals margin
+          divided by one minus the margin, and margin equals markup divided by one plus the markup,
+          with both written as decimals. The target price calculator above runs the first formula
+          for you every time you set a price, so the two numbers always appear side by side and can
+          never drift apart in a price list again.
         </p>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold">Stacked discounts: why 20% plus 10% is 28% off, not 30%</h2>
+        <h2 className="text-2xl font-bold">
+          Stacked discounts: why 20% plus 10% is 28% off, not 30%
+        </h2>
         <p className="text-muted-foreground leading-relaxed">
-          A second discount never applies to the original price. It applies to whatever is
-          left after the first discount has done its work, and that single fact explains
-          most arguments at the till. Start with a price of 1,000 — the example loaded in
-          the first calculator. Twenty percent off leaves 800. The extra 10 percent coupon
-          then takes 10 percent of 800, which is 80, not 100. The final price is 720, the
-          total saving is 280, and 280 out of 1,000 is a 28 percent effective discount.
-          The missing two points were never really offered: the coupon percentage shrank
-          because the base it acted on had already shrunk.
+          A second discount never applies to the original price. It applies to whatever is left
+          after the first discount has done its work, and that single fact explains most arguments
+          at the till. Start with a price of 1,000 — the example loaded in the first calculator.
+          Twenty percent off leaves 800. The extra 10 percent coupon then takes 10 percent of 800,
+          which is 80, not 100. The final price is 720, the total saving is 280, and 280 out of
+          1,000 is a 28 percent effective discount. The missing two points were never really
+          offered: the coupon percentage shrank because the base it acted on had already shrunk.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Retailers use this on purpose, and honestly enough — a sale price plus an extra
-          coupon genuinely is worth less than the headline numbers suggest, and knowing the
-          effective rate lets you compare offers fairly. A straight 28 percent off at one
-          shop is exactly equal to 20 percent plus an extra 10 percent at another, while
-          a straight 30 percent beats both. The same maths protects sellers: when a buyer
-          asks for 15 percent trade discount and then another 10 percent for paying cash,
-          the true cost of agreeing is 23.5 percent, not 25 — still a serious concession,
-          but one you can now price with your eyes open.
+          Retailers use this on purpose, and honestly enough — a sale price plus an extra coupon
+          genuinely is worth less than the headline numbers suggest, and knowing the effective rate
+          lets you compare offers fairly. A straight 28 percent off at one shop is exactly equal to
+          20 percent plus an extra 10 percent at another, while a straight 30 percent beats both.
+          The same maths protects sellers: when a buyer asks for 15 percent trade discount and then
+          another 10 percent for paying cash, the true cost of agreeing is 23.5 percent, not 25 —
+          still a serious concession, but one you can now price with your eyes open.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">How retailers set prices from a margin target</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Professional buyers rarely price by feel. They start from the margin the business
-          needs to survive — the percentage of each sale that must remain after paying for
-          the goods themselves, to cover rent, wages, delivery, spoilage and tax — and
-          work backwards to a shelf price. That is exactly what the third calculator does:
-          divide the cost by one minus the target margin. Cost 80 with a 20 percent margin
-          target gives a price of 100. Cost 80 with a 40 percent target gives 133.33, and
-          notice how the required price accelerates as the target rises, because each extra
-          point of margin must be carved out of a selling price that is itself growing.
+          Professional buyers rarely price by feel. They start from the margin the business needs to
+          survive — the percentage of each sale that must remain after paying for the goods
+          themselves, to cover rent, wages, delivery, spoilage and tax — and work backwards to a
+          shelf price. That is exactly what the third calculator does: divide the cost by one minus
+          the target margin. Cost 80 with a 20 percent margin target gives a price of 100. Cost 80
+          with a 40 percent target gives 133.33, and notice how the required price accelerates as
+          the target rises, because each extra point of margin must be carved out of a selling price
+          that is itself growing.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Two habits separate good margin pricing from wishful pricing. First, the cost in
-          the formula should be the full landed cost — purchase price plus freight,
-          packaging, platform fees and expected returns — not the bare invoice figure from
-          a supplier. A margin calculated on a partial cost is a fiction that only reveals
-          itself at the end of the month. Second, set the target by category, not by shop.
-          Fast-moving staples can thrive on thin margins because they turn over weekly,
-          while slow, seasonal or fragile stock needs a fat margin on each unit to pay for
-          the capital sitting on the shelf and the markdowns waiting at the end of the
-          season.
+          Two habits separate good margin pricing from wishful pricing. First, the cost in the
+          formula should be the full landed cost — purchase price plus freight, packaging, platform
+          fees and expected returns — not the bare invoice figure from a supplier. A margin
+          calculated on a partial cost is a fiction that only reveals itself at the end of the
+          month. Second, set the target by category, not by shop. Fast-moving staples can thrive on
+          thin margins because they turn over weekly, while slow, seasonal or fragile stock needs a
+          fat margin on each unit to pay for the capital sitting on the shelf and the markdowns
+          waiting at the end of the season.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">The hidden danger of discounting</h2>
         <p className="text-muted-foreground leading-relaxed">
-          A price cut always sounds modest and always costs more than it sounds, because
-          the entire cut comes out of profit, not out of cost. Work through one honest
-          example. A product sells for 100 at a 30 percent gross margin, so it costs 70
-          and earns 30 of profit per unit. Cut the price by 20 percent and the new price
-          is 80 — but the cost is still 70, so profit per unit collapses from 30 to just
-          10. To earn the same total profit as before the sale, you must now sell three
-          times as many units: three units at 10 of profit merely replace one unit at 30.
-          And that is before counting the extra packaging, delivery, staff time and
+          A price cut always sounds modest and always costs more than it sounds, because the entire
+          cut comes out of profit, not out of cost. Work through one honest example. A product sells
+          for 100 at a 30 percent gross margin, so it costs 70 and earns 30 of profit per unit. Cut
+          the price by 20 percent and the new price is 80 — but the cost is still 70, so profit per
+          unit collapses from 30 to just 10. To earn the same total profit as before the sale, you
+          must now sell three times as many units: three units at 10 of profit merely replace one
+          unit at 30. And that is before counting the extra packaging, delivery, staff time and
           returns that three times the volume drags along with it.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          This is why experienced retailers discount for a reason — clearing dead stock,
-          rewarding a genuinely large order, matching a competitor on one hero product —
-          and set a floor before the negotiation starts. Run the proposed discount through
-          the first calculator, then feed the reduced price into the second one and look at
-          the margin that survives. If the surviving margin cannot pay its share of rent
-          and wages, the discount is not a promotion; it is a slow donation. Sometimes the
-          stronger move is holding the price and adding value instead — free fitting, a
-          longer warranty, a bundle — because value added costs you a fraction of what the
-          same perceived benefit costs as a straight percentage off.
+          This is why experienced retailers discount for a reason — clearing dead stock, rewarding a
+          genuinely large order, matching a competitor on one hero product — and set a floor before
+          the negotiation starts. Run the proposed discount through the first calculator, then feed
+          the reduced price into the second one and look at the margin that survives. If the
+          surviving margin cannot pay its share of rent and wages, the discount is not a promotion;
+          it is a slow donation. Sometimes the stronger move is holding the price and adding value
+          instead — free fitting, a longer warranty, a bundle — because value added costs you a
+          fraction of what the same perceived benefit costs as a straight percentage off.
         </p>
       </section>
 

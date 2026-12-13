@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -53,14 +54,6 @@ const faqs = [
       'Up to 500 rows per batch. If your event is larger, split the list into batches of 500 and keep the serial ranges apart by noting which batch each range came from, so no two tickets share a serial.',
   },
 ];
-
-function kindOf(name: string): string {
-  const n = name.toLowerCase();
-  if (n.includes('url')) return 'url';
-  if (n.includes('email')) return 'email';
-  if (n.includes('phone')) return 'phone';
-  return 'text';
-}
 
 function splitLine(line: string): string[] {
   const delim = line.includes('|')
@@ -125,18 +118,9 @@ export default function BulkTicketQrGeneratorPage() {
         continue;
       }
       const serial = `TKT-${String(i + 1).padStart(4, '0')}`;
-      const payload = ((f, i, serial) =>
-        `Ticket: ${f[0]} | Attendee: ${f[1]} | Seat: ${f[2] || 'General'} | Serial: ${serial}`)(
-        f,
-        i,
-        serial
-      );
-      const label = ((f, i, serial) => `${f[1]} - Seat ${f[2] || 'General'} (${serial})`)(
-        f,
-        i,
-        serial
-      );
-      const fileName = ((f, i, serial) => `ticket-${serial.toLowerCase()}`)(f, i, serial);
+      const payload = `Ticket: ${f[0]} | Attendee: ${f[1]} | Seat: ${f[2] || 'General'} | Serial: ${serial}`;
+      const label = `${f[1]} - Seat ${f[2] || 'General'} (${serial})`;
+      const fileName = `ticket-${serial.toLowerCase()}`;
       try {
         const dataUrl = await QRCodeLib.toDataURL(payload, {
           width: size,
@@ -355,10 +339,12 @@ export default function BulkTicketQrGeneratorPage() {
                   key={item.fileName}
                   className="rounded-xl border border-border/70 bg-card p-3 text-center"
                 >
-                  <img
+                  <Image
                     src={item.dataUrl}
                     alt={`QR code for ${item.label}`}
                     className="w-full h-auto rounded-md bg-white p-1"
+                    width={500}
+                    height={500}
                   />
                   <p className="text-xs font-medium mt-2 break-words">{item.label}</p>
                   <p className="text-[11px] text-muted-foreground break-all mt-1">{item.payload}</p>

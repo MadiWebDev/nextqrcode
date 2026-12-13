@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useMemo, useState } from 'react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Card } from '@/components/ui/card';
@@ -261,10 +262,12 @@ export default function GymQrSuitePage() {
             </div>
             {payload && missing.length === 0 && qrUrl ? (
               <div className="rounded-xl bg-white p-4 text-center">
-                <img
+                <Image
                   src={qrUrl}
                   alt={`QR code for ${active.name}`}
                   className="w-full max-w-[320px] h-auto mx-auto"
+                  width={500}
+                  height={500}
                 />
               </div>
             ) : (

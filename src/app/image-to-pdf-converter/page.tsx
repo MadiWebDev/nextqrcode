@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import JsPDF from 'jspdf';
 import {
@@ -117,7 +118,9 @@ export default function ImageToPdfConverterPage() {
   const addFiles = async (files: FileList | File[]) => {
     const imageFiles = Array.from(files).filter((file) => file.type.startsWith('image/'));
     if (imageFiles.length === 0) {
-      setStatus('No image files were found in that selection. Please choose JPG, PNG or WebP files.');
+      setStatus(
+        'No image files were found in that selection. Please choose JPG, PNG or WebP files.'
+      );
       return;
     }
     const added: ImageItem[] = [];
@@ -142,7 +145,7 @@ export default function ImageToPdfConverterPage() {
     if (added.length > 0) {
       setItems((current) => [...current, ...added]);
       setStatus(
-        `Added ${added.length} image${added.length === 1 ? '' : 's'}. Review the order, choose a page size, then convert.`,
+        `Added ${added.length} image${added.length === 1 ? '' : 's'}. Review the order, choose a page size, then convert.`
       );
     }
   };
@@ -176,7 +179,9 @@ export default function ImageToPdfConverterPage() {
     setStatus('Building your PDF…');
     try {
       const marginMm = Number(margin);
-      const pageDims = (item: ImageItem): { pageWidth: number; pageHeight: number; orientation: 'portrait' | 'landscape' } => {
+      const pageDims = (
+        item: ImageItem
+      ): { pageWidth: number; pageHeight: number; orientation: 'portrait' | 'landscape' } => {
         const isLandscape = item.width > item.height;
         let pageWidth: number;
         let pageHeight: number;
@@ -222,10 +227,12 @@ export default function ImageToPdfConverterPage() {
 
       doc.save('images.pdf');
       setStatus(
-        `Done — your PDF with ${items.length} page${items.length === 1 ? '' : 's'} has been downloaded as images.pdf.`,
+        `Done — your PDF with ${items.length} page${items.length === 1 ? '' : 's'} has been downloaded as images.pdf.`
       );
     } catch {
-      setStatus('Something went wrong while building the PDF. Try fewer or smaller images and convert again.');
+      setStatus(
+        'Something went wrong while building the PDF. Try fewer or smaller images and convert again.'
+      );
     } finally {
       setIsConverting(false);
     }
@@ -270,7 +277,9 @@ export default function ImageToPdfConverterPage() {
               void addFiles(event.dataTransfer.files);
             }}
             className={`flex cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed px-4 py-10 text-center transition-colors ${
-              isDragging ? 'border-primary bg-primary/5' : 'border-muted-foreground/30 hover:border-primary/60'
+              isDragging
+                ? 'border-primary bg-primary/5'
+                : 'border-muted-foreground/30 hover:border-primary/60'
             }`}
           >
             <Upload className="h-8 w-8 text-muted-foreground" />
@@ -305,11 +314,12 @@ export default function ImageToPdfConverterPage() {
               <ul className="divide-y rounded-lg border">
                 {items.map((item, index) => (
                   <li key={item.id} className="flex items-center gap-3 px-3 py-2.5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={item.url}
                       alt={item.name}
                       className="h-14 w-14 shrink-0 rounded object-cover"
+                      width={500}
+                      height={500}
                     />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">
@@ -440,8 +450,8 @@ export default function ImageToPdfConverterPage() {
         <p className="leading-relaxed text-muted-foreground">
           Third, choose a page size and margin. For A4 and Letter, the converter looks at each
           image&apos;s shape and picks portrait or landscape for that page automatically — a wide
-          group photograph is never squeezed sideways onto a tall page, and a tall scanned letter
-          is never shrunk to fit a wide one. Every image is then scaled to fit inside your chosen
+          group photograph is never squeezed sideways onto a tall page, and a tall scanned letter is
+          never shrunk to fit a wide one. Every image is then scaled to fit inside your chosen
           margins while keeping its original aspect ratio, and centred on the page, so nothing is
           stretched, cropped or distorted. Finally, press the convert button: the pages are written
           into a single PDF file called images.pdf and downloaded straight to your device, ready to
@@ -500,7 +510,8 @@ export default function ImageToPdfConverterPage() {
               <tr>
                 <th className="px-4 py-3 font-medium">Orientation</th>
                 <td className="px-4 py-3 text-muted-foreground">
-                  Automatic per page for A4 and Letter, chosen from each image&apos;s width and height
+                  Automatic per page for A4 and Letter, chosen from each image&apos;s width and
+                  height
                 </td>
               </tr>
               <tr>
@@ -528,35 +539,37 @@ export default function ImageToPdfConverterPage() {
           </table>
         </div>
         <p className="leading-relaxed text-muted-foreground">
-          A note on print quality and DPI: a PDF page is measured in millimetres, but sharpness comes
-          from the pixels in your original image. An A4 page printed at 150 DPI needs roughly 1,240 ×
-          1,754 pixels, and a truly crisp 300 DPI print needs about 2,480 × 3,508 pixels. Most modern
-          phone cameras comfortably exceed the 150 DPI mark for A4, which looks sharp at normal
-          reading distance. Small web images and screenshots still convert perfectly well — they will
-          simply look softer if printed very large, so keep the original file whenever print quality
-          matters.
+          A note on print quality and DPI: a PDF page is measured in millimetres, but sharpness
+          comes from the pixels in your original image. An A4 page printed at 150 DPI needs roughly
+          1,240 × 1,754 pixels, and a truly crisp 300 DPI print needs about 2,480 × 3,508 pixels.
+          Most modern phone cameras comfortably exceed the 150 DPI mark for A4, which looks sharp at
+          normal reading distance. Small web images and screenshots still convert perfectly well —
+          they will simply look softer if printed very large, so keep the original file whenever
+          print quality matters.
         </p>
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold tracking-tight">Practical tips for a better PDF</h2>
         <p className="leading-relaxed text-muted-foreground">
-          Start from the best original you have. If a document was shared with you through a messaging
-          app, ask for the original file instead, because those apps usually shrink photos before
-          sending them. Photograph paper documents in bright, even light, square-on to the page, and
-          check each thumbnail here for glare or a thumb in the corner before you convert — rebuilding
-          takes seconds, but only if you spot the problem while the paper is still in front of you.
+          Start from the best original you have. If a document was shared with you through a
+          messaging app, ask for the original file instead, because those apps usually shrink photos
+          before sending them. Photograph paper documents in bright, even light, square-on to the
+          page, and check each thumbnail here for glare or a thumb in the corner before you convert
+          — rebuilding takes seconds, but only if you spot the problem while the paper is still in
+          front of you.
         </p>
         <p className="leading-relaxed text-muted-foreground">
-          Match the settings to the destination. Sending a form to an office that will print it? Pick
-          the paper size that office actually uses — A4 in most of the world, Letter in the United
-          States and Canada — and keep at least a small 10 mm margin so no home printer clips the
-          edges. Sharing photos on screen only? Fit to image avoids empty white borders entirely.
-          Name your pages by ordering deliberately: put the most important page first, because many
-          portals preview only the first page, and a reader who sees a blank or upside-down opening
-          page may assume the whole file is wrong. Finally, open the downloaded images.pdf once before
-          you send it anywhere. A ten-second check of page order, orientation and legibility is the
-          cheapest insurance against a rejected application or a confused client.
+          Match the settings to the destination. Sending a form to an office that will print it?
+          Pick the paper size that office actually uses — A4 in most of the world, Letter in the
+          United States and Canada — and keep at least a small 10 mm margin so no home printer clips
+          the edges. Sharing photos on screen only? Fit to image avoids empty white borders
+          entirely. Name your pages by ordering deliberately: put the most important page first,
+          because many portals preview only the first page, and a reader who sees a blank or
+          upside-down opening page may assume the whole file is wrong. Finally, open the downloaded
+          images.pdf once before you send it anywhere. A ten-second check of page order, orientation
+          and legibility is the cheapest insurance against a rejected application or a confused
+          client.
         </p>
       </section>
 
