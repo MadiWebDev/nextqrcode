@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * Favicon & app-icon generator: one image → the full standard icon set
  * (16/32/48/180/192/512 PNG), a REAL .ico file (PNG entries packed into
@@ -55,11 +56,14 @@ export default function FaviconTool() {
         pngBySize.set(size, new Uint8Array(await blob.arrayBuffer()));
         out.push({ name: NAME_FOR_SIZE[size], blob, url: URL.createObjectURL(blob), size });
       }
-      const icoBytes = buildIco(
-        [16, 32, 48].map((size) => ({ size, png: pngBySize.get(size)! }))
-      );
+      const icoBytes = buildIco([16, 32, 48].map((size) => ({ size, png: pngBySize.get(size)! })));
       const icoBlob = new Blob([icoBytes.buffer as ArrayBuffer], { type: 'image/x-icon' });
-      out.unshift({ name: 'favicon.ico', blob: icoBlob, url: URL.createObjectURL(icoBlob), size: 0 });
+      out.unshift({
+        name: 'favicon.ico',
+        blob: icoBlob,
+        url: URL.createObjectURL(icoBlob),
+        size: 0,
+      });
       setIcons(out);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Icon generation failed.');
@@ -89,22 +93,37 @@ export default function FaviconTool() {
     <div className="w-full min-w-0">
       <FileDrop onFiles={load} label="Drop a logo or image (square works best)" />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">{error}</p>
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
+          {error}
+        </p>
       )}
       {loading && <p className="mt-4 text-sm text-muted-foreground">Loading image…</p>}
       {loaded && (
         <div className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-5">
           <div className="flex flex-wrap items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={loaded.previewUrl} alt="Source for icons" className="h-16 w-16 rounded-lg border border-border object-cover" />
+            <Image
+              src={loaded.previewUrl}
+              alt="Source for icons"
+              className="h-16 w-16 rounded-lg border border-border object-cover"
+              width={500}
+              height={500}
+            />
             <div className="text-sm">
               <p className="font-medium">{loaded.name}</p>
               <p className="text-muted-foreground">
-                {loaded.decoded.width}×{loaded.decoded.height} — non-square images are centre-cropped
-                to a square for icons.
+                {loaded.decoded.width}×{loaded.decoded.height} — non-square images are
+                centre-cropped to a square for icons.
               </p>
             </div>
-            <button type="button" onClick={() => void generate()} disabled={busy} className="ml-auto rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50">
+            <button
+              type="button"
+              onClick={() => void generate()}
+              disabled={busy}
+              className="ml-auto rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+            >
               {busy ? 'Generating…' : 'Generate icon set'}
             </button>
           </div>
@@ -113,28 +132,50 @@ export default function FaviconTool() {
             <>
               <ul className="mt-5 grid gap-2 sm:grid-cols-2">
                 {icons.map((icon) => (
-                  <li key={icon.name} className="flex items-center gap-3 rounded-lg border border-border px-3 py-2 text-sm">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={icon.url} alt="" className="h-8 w-8 object-contain" />
+                  <li
+                    key={icon.name}
+                    className="flex items-center gap-3 rounded-lg border border-border px-3 py-2 text-sm"
+                  >
+                    <Image
+                      src={icon.url}
+                      alt=""
+                      className="h-8 w-8 object-contain"
+                      width={500}
+                      height={500}
+                    />
                     <span className="min-w-0">
                       <span className="block truncate font-medium">{icon.name}</span>
                       <span className="text-xs text-muted-foreground">
-                        {icon.size ? `${icon.size}×${icon.size} · ` : ''}{formatBytes(icon.blob.size)}
+                        {icon.size ? `${icon.size}×${icon.size} · ` : ''}
+                        {formatBytes(icon.blob.size)}
                       </span>
                     </span>
-                    <a href={icon.url} download={icon.name} className="ml-auto shrink-0 rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-accent">
+                    <a
+                      href={icon.url}
+                      download={icon.name}
+                      className="ml-auto shrink-0 rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-accent"
+                    >
                       Download
                     </a>
                   </li>
                 ))}
               </ul>
               <div className="mt-4 flex flex-wrap items-center gap-3">
-                <button type="button" onClick={() => void downloadZip()} disabled={zipping} className="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50">
+                <button
+                  type="button"
+                  onClick={() => void downloadZip()}
+                  disabled={zipping}
+                  className="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+                >
                   {zipping ? 'Zipping…' : 'Download all as ZIP'}
                 </button>
-                <span className="text-xs text-muted-foreground">The ZIP includes favicon-links.html with the tags below.</span>
+                <span className="text-xs text-muted-foreground">
+                  The ZIP includes favicon-links.html with the tags below.
+                </span>
               </div>
-              <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-900 p-4 text-xs text-slate-100">{faviconHtmlSnippet()}</pre>
+              <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-900 p-4 text-xs text-slate-100">
+                {faviconHtmlSnippet()}
+              </pre>
             </>
           )}
         </div>

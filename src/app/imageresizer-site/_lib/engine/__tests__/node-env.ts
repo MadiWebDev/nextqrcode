@@ -25,7 +25,10 @@ const FORMAT_BY_MIME: Record<string, string> = {
 
 export const nodeEnv: CanvasEnv = {
   createCanvas(width, height) {
-    return createCanvas(Math.max(1, Math.round(width)), Math.max(1, Math.round(height))) as unknown as CanvasSurface;
+    return createCanvas(
+      Math.max(1, Math.round(width)),
+      Math.max(1, Math.round(height))
+    ) as unknown as CanvasSurface;
   },
 
   canvasFromPixels(data, width, height) {
@@ -46,7 +49,10 @@ export const nodeEnv: CanvasEnv = {
     const format = FORMAT_BY_MIME[mime];
     if (!format) throw new Error(`nodeEnv cannot encode ${mime}`);
     const napiCanvas = canvas as unknown as NapiCanvas;
-    const buffer = await napiCanvas.encode(format, quality === undefined ? undefined : Math.round(quality * 100));
+    const buffer = await napiCanvas.encode(
+      format,
+      quality === undefined ? undefined : Math.round(quality * 100)
+    );
     return new Blob([new Uint8Array(buffer)], { type: mime });
   },
 

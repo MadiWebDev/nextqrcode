@@ -75,8 +75,15 @@ export async function compressWithSettings(
       `Your browser cannot encode ${settings.format.toUpperCase()} images. Try WebP or JPG instead.`
     );
   }
-  const canvas = prepareCanvas(env, source, settings.format, settings.maxDimension, settings.background);
-  const quality = settings.format === 'png' ? undefined : Math.min(1, Math.max(0.01, settings.quality ?? 0.85));
+  const canvas = prepareCanvas(
+    env,
+    source,
+    settings.format,
+    settings.maxDimension,
+    settings.background
+  );
+  const quality =
+    settings.format === 'png' ? undefined : Math.min(1, Math.max(0.01, settings.quality ?? 0.85));
   const blob = await env.encode(canvas, mime, quality);
   return {
     blob,
@@ -98,7 +105,12 @@ export interface TargetCompressOptions {
   background?: string;
   /** Checked between attempts; set .cancelled = true to abort. */
   signal?: { cancelled: boolean };
-  onProgress?: (info: { attempt: number; sizeBytes: number; scale: number; quality: number | null }) => void;
+  onProgress?: (info: {
+    attempt: number;
+    sizeBytes: number;
+    scale: number;
+    quality: number | null;
+  }) => void;
 }
 
 export interface TargetCompressResult extends CompressedResult {
@@ -202,8 +214,13 @@ export async function compressToTarget(
       options.onProgress?.({ attempt: attempts, sizeBytes: blob.size, scale, quality: null });
       if (!smallest || blob.size < smallest.sizeBytes) {
         smallest = {
-          blob, format, sizeBytes: blob.size,
-          width: canvas.width, height: canvas.height, quality: null, scale,
+          blob,
+          format,
+          sizeBytes: blob.size,
+          width: canvas.width,
+          height: canvas.height,
+          quality: null,
+          scale,
         };
       }
       if (blob.size <= targetBytes) outcome = { blob, quality: null, canvas };
@@ -218,8 +235,13 @@ export async function compressToTarget(
         const floor = await env.encode(canvas, mime, 0.02);
         if (!smallest || floor.size < smallest.sizeBytes) {
           smallest = {
-            blob: floor, format, sizeBytes: floor.size,
-            width: canvas.width, height: canvas.height, quality: 0.02, scale,
+            blob: floor,
+            format,
+            sizeBytes: floor.size,
+            width: canvas.width,
+            height: canvas.height,
+            quality: 0.02,
+            scale,
           };
         }
       }

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { compressWithSettings } from '../_lib/engine/compress';
@@ -30,7 +31,10 @@ export function CompressorTool() {
   }> | null>(null);
 
   useEffect(() => {
-    browserEnv.probeEncode('image/avif').then(setAvifSupported).catch(() => setAvifSupported(false));
+    browserEnv
+      .probeEncode('image/avif')
+      .then(setAvifSupported)
+      .catch(() => setAvifSupported(false));
   }, []);
 
   const processSmart = async (cap: number) => {
@@ -49,7 +53,13 @@ export function CompressorTool() {
           quality,
           maxDimension: Number.isFinite(cap) && cap > 0 ? cap : undefined,
         });
-        out.push({ format: f, blob: r.blob, sizeBytes: r.sizeBytes, width: r.width, height: r.height });
+        out.push({
+          format: f,
+          blob: r.blob,
+          sizeBytes: r.sizeBytes,
+          width: r.width,
+          height: r.height,
+        });
       } catch {
         // A format that fails to encode (e.g. AVIF probe raced) is simply
         // not offered — never shown with a fake size.
@@ -101,7 +111,10 @@ export function CompressorTool() {
     <div className="w-full min-w-0">
       <FileDrop onFiles={load} label="Drop an image to compress" />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
           {error}
         </p>
       )}
@@ -112,8 +125,14 @@ export function CompressorTool() {
           <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
             <h3 className="font-semibold text-sm">Original</h3>
             <p className="mt-1 text-xs text-muted-foreground break-all">{loaded.name}</p>
-            {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
-            <img src={loaded.previewUrl} alt="Original preview" className="mt-3 max-h-64 w-auto max-w-full rounded-lg border border-border object-contain" />
+            {}
+            <Image
+              src={loaded.previewUrl}
+              alt="Original preview"
+              className="mt-3 max-h-64 w-auto max-w-full rounded-lg border border-border object-contain"
+              width={500}
+              height={500}
+            />
             <p className="mt-3 text-sm">
               {loaded.decoded.width}×{loaded.decoded.height} · {formatBytes(loaded.sizeBytes)} ·{' '}
               {loaded.decoded.format.toUpperCase()}
@@ -153,7 +172,9 @@ export function CompressorTool() {
                     onChange={(e) => setQuality(parseInt(e.target.value, 10) / 100)}
                     className="mt-1.5 w-full"
                   />
-                  <span className="text-xs text-muted-foreground">Lower quality = smaller file. 75–85% suits most web photos.</span>
+                  <span className="text-xs text-muted-foreground">
+                    Lower quality = smaller file. 75–85% suits most web photos.
+                  </span>
                 </label>
               )}
               <label className="block">
@@ -166,7 +187,9 @@ export function CompressorTool() {
                   onChange={(e) => setMaxDimension(e.target.value)}
                   className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
                 />
-                <span className="text-xs text-muted-foreground">Caps the longest edge — the strongest size lever after format.</span>
+                <span className="text-xs text-muted-foreground">
+                  Caps the longest edge — the strongest size lever after format.
+                </span>
               </label>
               <button
                 type="button"
@@ -184,15 +207,17 @@ export function CompressorTool() {
             {candidates ? (
               <div className="mt-3 space-y-2">
                 <p className="text-xs text-muted-foreground">
-                  Same image, same quality ({Math.round(quality * 100)}%), three encoders —
-                  measured sizes, pick the one you want:
+                  Same image, same quality ({Math.round(quality * 100)}%), three encoders — measured
+                  sizes, pick the one you want:
                 </p>
                 {candidates.map((c, i) => (
                   <div
                     key={c.format}
                     className="flex flex-wrap items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm"
                   >
-                    <span className="font-semibold uppercase">{c.format === 'jpeg' ? 'JPG' : c.format}</span>
+                    <span className="font-semibold uppercase">
+                      {c.format === 'jpeg' ? 'JPG' : c.format}
+                    </span>
                     {i === 0 && (
                       <span className="rounded bg-emerald-600/10 px-1.5 py-0.5 text-xs font-medium text-emerald-700">
                         Smallest
@@ -222,8 +247,8 @@ export function CompressorTool() {
                   </div>
                 ))}
                 <p className="text-xs text-muted-foreground">
-                  WebP/AVIF usually win on photos; JPG stays the most compatible. The
-                  Exact-KB tool can squeeze any of these to a precise target size.
+                  WebP/AVIF usually win on photos; JPG stays the most compatible. The Exact-KB tool
+                  can squeeze any of these to a precise target size.
                 </p>
               </div>
             ) : result ? (
@@ -232,8 +257,8 @@ export function CompressorTool() {
               </div>
             ) : (
               <p className="mt-3 text-sm text-muted-foreground">
-                The compressed file appears here with its real size versus the original — before you download
-                anything.
+                The compressed file appears here with its real size versus the original — before you
+                download anything.
               </p>
             )}
           </div>

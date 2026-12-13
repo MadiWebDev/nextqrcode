@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * OG / social card composer: 1200×630 (or X/LinkedIn variants) share cards
  * with a background image or colour, accent bar, wrapped title/subtitle
@@ -76,23 +77,47 @@ export default function OgCardTool() {
           <div className="space-y-3">
             <label className="block">
               <span className="text-xs font-medium">Card size</span>
-              <select value={sizeIdx} onChange={(e) => setSizeIdx(Number(e.target.value))} className={inputCls}>
+              <select
+                value={sizeIdx}
+                onChange={(e) => setSizeIdx(Number(e.target.value))}
+                className={inputCls}
+              >
                 {SIZES.map((s, i) => (
-                  <option key={s.label} value={i}>{s.label}</option>
+                  <option key={s.label} value={i}>
+                    {s.label}
+                  </option>
                 ))}
               </select>
             </label>
             <label className="block">
               <span className="text-xs font-medium">Title</span>
-              <textarea value={title} onChange={(e) => setTitle(e.target.value)} rows={2} maxLength={110} className={inputCls} />
+              <textarea
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                rows={2}
+                maxLength={110}
+                className={inputCls}
+              />
             </label>
             <label className="block">
               <span className="text-xs font-medium">Subtitle</span>
-              <textarea value={subtitle} onChange={(e) => setSubtitle(e.target.value)} rows={2} maxLength={160} className={inputCls} />
+              <textarea
+                value={subtitle}
+                onChange={(e) => setSubtitle(e.target.value)}
+                rows={2}
+                maxLength={160}
+                className={inputCls}
+              />
             </label>
             <label className="block">
               <span className="text-xs font-medium">Brand line</span>
-              <input type="text" value={brand} onChange={(e) => setBrand(e.target.value)} maxLength={48} className={inputCls} />
+              <input
+                type="text"
+                value={brand}
+                onChange={(e) => setBrand(e.target.value)}
+                maxLength={48}
+                className={inputCls}
+              />
             </label>
             <div className="grid grid-cols-3 gap-2">
               {(
@@ -103,7 +128,13 @@ export default function OgCardTool() {
                 ] as const
               ).map(([label, value, set]) => (
                 <label key={label} className="block text-center">
-                  <input type="color" value={value} onChange={(e) => set(e.target.value)} className="h-9 w-full rounded border border-border" aria-label={`${label} colour`} />
+                  <input
+                    type="color"
+                    value={value}
+                    onChange={(e) => set(e.target.value)}
+                    className="h-9 w-full rounded border border-border"
+                    aria-label={`${label} colour`}
+                  />
                   <span className="mt-1 block text-xs">{label}</span>
                 </label>
               ))}
@@ -124,7 +155,11 @@ export default function OgCardTool() {
                 />
               </label>
               {bg.loaded && (
-                <button type="button" onClick={() => bg.reset()} className="mt-1.5 text-xs font-medium text-blue-700 underline">
+                <button
+                  type="button"
+                  onClick={() => bg.reset()}
+                  className="mt-1.5 text-xs font-medium text-blue-700 underline"
+                >
                   Remove background image
                 </button>
               )}
@@ -132,7 +167,11 @@ export default function OgCardTool() {
             </div>
             <label className="block">
               <span className="text-xs font-medium">Export format</span>
-              <select value={format} onChange={(e) => setFormat(e.target.value as 'png' | 'jpeg')} className={inputCls}>
+              <select
+                value={format}
+                onChange={(e) => setFormat(e.target.value as 'png' | 'jpeg')}
+                className={inputCls}
+              >
                 <option value="png">PNG</option>
                 <option value="jpeg">JPG</option>
               </select>
@@ -142,21 +181,39 @@ export default function OgCardTool() {
         <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
           <h3 className="text-sm font-semibold">Preview</h3>
           {error && (
-            <p role="alert" className="mt-3 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm">{error}</p>
+            <p
+              role="alert"
+              className="mt-3 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm"
+            >
+              {error}
+            </p>
           )}
           {result ? (
             <>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={result.url} alt="Composed social card preview" className="mt-3 block w-full rounded-lg border border-border" />
+              <Image
+                src={result.url}
+                alt="Composed social card preview"
+                className="mt-3 block w-full rounded-lg border border-border"
+                width={500}
+                height={500}
+              />
               <p className="mt-3 flex flex-wrap items-center gap-3 text-sm">
-                <span className="text-muted-foreground">{result.width}×{result.height}px</span>
-                <a href={result.url} download={result.filename} className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800">
+                <span className="text-muted-foreground">
+                  {result.width}×{result.height}px
+                </span>
+                <a
+                  href={result.url}
+                  download={result.filename}
+                  className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800"
+                >
                   Download {format.toUpperCase()}
                 </a>
               </p>
             </>
           ) : (
-            <p className="mt-3 text-sm text-muted-foreground">Your card preview renders here as you type.</p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Your card preview renders here as you type.
+            </p>
           )}
           <p className="mt-3 text-xs text-muted-foreground">
             Long titles shrink automatically to fit up to three lines; an ellipsis marks real

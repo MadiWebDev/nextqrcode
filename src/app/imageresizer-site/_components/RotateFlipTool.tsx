@@ -37,7 +37,12 @@ export function RotateFlipTool({ variant }: { variant: 'rotate' | 'flip' }) {
     const timer = setTimeout(async () => {
       setBusy(true);
       try {
-        let canvas = rotateImage(browserEnv, loaded.decoded.surface, angle, format === 'jpeg' ? background : undefined);
+        let canvas = rotateImage(
+          browserEnv,
+          loaded.decoded.surface,
+          angle,
+          format === 'jpeg' ? background : undefined
+        );
         if (flipH || flipV) canvas = flipImage(browserEnv, canvas, flipH, flipV);
         const blob = await encodeCanvasOutput(canvas, format, quality);
         if (run !== runRef.current) return;
@@ -52,7 +57,8 @@ export function RotateFlipTool({ variant }: { variant: 'rotate' | 'flip' }) {
           height: canvas.height,
         });
       } catch (err) {
-        if (run === runRef.current) setError(err instanceof Error ? err.message : 'Transform failed.');
+        if (run === runRef.current)
+          setError(err instanceof Error ? err.message : 'Transform failed.');
       } finally {
         if (run === runRef.current) setBusy(false);
       }
@@ -65,9 +71,15 @@ export function RotateFlipTool({ variant }: { variant: 'rotate' | 'flip' }) {
 
   return (
     <div className="w-full min-w-0">
-      <FileDrop onFiles={load} label={variant === 'rotate' ? 'Drop an image to rotate' : 'Drop an image to flip'} />
+      <FileDrop
+        onFiles={load}
+        label={variant === 'rotate' ? 'Drop an image to rotate' : 'Drop an image to flip'}
+      />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
           {error}
         </p>
       )}
@@ -83,19 +95,33 @@ export function RotateFlipTool({ variant }: { variant: 'rotate' | 'flip' }) {
             </p>
 
             <div className="mt-4 flex flex-wrap gap-2">
-              <button type="button" onClick={() => turn(-90)} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-medium hover:border-primary/60 transition-colors">
+              <button
+                type="button"
+                onClick={() => turn(-90)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-medium hover:border-primary/60 transition-colors"
+              >
                 <RotateCcw className="w-4 h-4" /> 90° left
               </button>
-              <button type="button" onClick={() => turn(90)} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-medium hover:border-primary/60 transition-colors">
+              <button
+                type="button"
+                onClick={() => turn(90)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-medium hover:border-primary/60 transition-colors"
+              >
                 <RotateCw className="w-4 h-4" /> 90° right
               </button>
-              <button type="button" onClick={() => turn(180)} className="rounded-lg border border-border px-3 py-2 text-sm font-medium hover:border-primary/60 transition-colors">
+              <button
+                type="button"
+                onClick={() => turn(180)}
+                className="rounded-lg border border-border px-3 py-2 text-sm font-medium hover:border-primary/60 transition-colors"
+              >
                 180°
               </button>
             </div>
 
             <label className="mt-4 block">
-              <span className="text-xs font-medium">Angle: {angle}° (fine-tune a tilted photo)</span>
+              <span className="text-xs font-medium">
+                Angle: {angle}° (fine-tune a tilted photo)
+              </span>
               <input
                 type="range"
                 min={-45}
@@ -112,7 +138,9 @@ export function RotateFlipTool({ variant }: { variant: 'rotate' | 'flip' }) {
                 aria-pressed={flipH}
                 onClick={() => setFlipH((v) => !v)}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
-                  flipH ? 'border-primary bg-primary/10 text-primary' : 'border-border hover:border-primary/60'
+                  flipH
+                    ? 'border-primary bg-primary/10 text-primary'
+                    : 'border-border hover:border-primary/60'
                 }`}
               >
                 <FlipHorizontal2 className="w-4 h-4" /> Flip horizontal
@@ -122,7 +150,9 @@ export function RotateFlipTool({ variant }: { variant: 'rotate' | 'flip' }) {
                 aria-pressed={flipV}
                 onClick={() => setFlipV((v) => !v)}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
-                  flipV ? 'border-primary bg-primary/10 text-primary' : 'border-border hover:border-primary/60'
+                  flipV
+                    ? 'border-primary bg-primary/10 text-primary'
+                    : 'border-border hover:border-primary/60'
                 }`}
               >
                 <FlipVertical2 className="w-4 h-4" /> Flip vertical
@@ -141,7 +171,11 @@ export function RotateFlipTool({ variant }: { variant: 'rotate' | 'flip' }) {
             </div>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <FormatSelect value={format} onChange={(f) => setFormat(f as OutputFormat)} formats={[...STANDARD_FORMATS, { value: 'gif', label: 'GIF' }]} />
+              <FormatSelect
+                value={format}
+                onChange={(f) => setFormat(f as OutputFormat)}
+                formats={[...STANDARD_FORMATS, { value: 'gif', label: 'GIF' }]}
+              />
               {(format === 'jpeg' || format === 'webp' || format === 'avif') && (
                 <label className="block">
                   <span className="text-xs font-medium">Quality: {Math.round(quality * 100)}%</span>
@@ -159,7 +193,12 @@ export function RotateFlipTool({ variant }: { variant: 'rotate' | 'flip' }) {
                 <label className="block">
                   <span className="text-xs font-medium">Corner background</span>
                   <span className="mt-1 flex items-center gap-2">
-                    <input type="color" value={background} onChange={(e) => setBackground(e.target.value)} className="h-9 w-14 rounded border border-border bg-background" />
+                    <input
+                      type="color"
+                      value={background}
+                      onChange={(e) => setBackground(e.target.value)}
+                      className="h-9 w-14 rounded border border-border bg-background"
+                    />
                     <span className="text-xs text-muted-foreground">{background}</span>
                   </span>
                 </label>
@@ -178,7 +217,9 @@ export function RotateFlipTool({ variant }: { variant: 'rotate' | 'flip' }) {
                 <ResultPanel result={result} originalSizeBytes={loaded.sizeBytes} />
               </div>
             ) : (
-              <p className="mt-3 text-sm text-muted-foreground">The transformed image renders here automatically.</p>
+              <p className="mt-3 text-sm text-muted-foreground">
+                The transformed image renders here automatically.
+              </p>
             )}
           </div>
         </div>

@@ -70,9 +70,12 @@ export function FileDrop({ onFiles, multiple = false, paste = true, label, hint 
       }`}
     >
       <ImagePlus className="mx-auto w-9 h-9 text-primary" aria-hidden />
-      <p className="mt-3 text-sm font-semibold">{label ?? 'Drop an image here, or click to browse'}</p>
+      <p className="mt-3 text-sm font-semibold">
+        {label ?? 'Drop an image here, or click to browse'}
+      </p>
       <p className="mt-1 text-xs text-muted-foreground">
-        {hint ?? 'JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, HEIC or SVG — processed locally, never uploaded'}
+        {hint ??
+          'JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, HEIC or SVG — processed locally, never uploaded'}
         {paste ? ' · You can also paste from the clipboard' : ''}
       </p>
       <input

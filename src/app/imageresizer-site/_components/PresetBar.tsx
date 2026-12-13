@@ -120,7 +120,12 @@ export function PresetBar({
         <button type="button" className={btnCls} onClick={handleDelete} disabled={!selected}>
           Delete
         </button>
-        <button type="button" className={btnCls} onClick={handleExport} disabled={presets.length === 0}>
+        <button
+          type="button"
+          className={btnCls}
+          onClick={handleExport}
+          disabled={presets.length === 0}
+        >
           Export JSON
         </button>
         <button type="button" className={btnCls} onClick={() => importRef.current?.click()}>

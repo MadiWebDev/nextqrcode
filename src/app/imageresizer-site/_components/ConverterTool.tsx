@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { convertImage } from '../_lib/engine/convert';
@@ -28,7 +29,10 @@ export function ConverterTool({
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    browserEnv.probeEncode('image/avif').then(setAvifSupported).catch(() => setAvifSupported(false));
+    browserEnv
+      .probeEncode('image/avif')
+      .then(setAvifSupported)
+      .catch(() => setAvifSupported(false));
   }, []);
 
   const isAnimatedGif = Boolean(loaded?.decoded.gifFrames && loaded.decoded.gifFrames.length > 1);
@@ -68,7 +72,10 @@ export function ConverterTool({
     <div className="w-full min-w-0">
       <FileDrop onFiles={load} label="Drop an image to convert" />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
           {error}
         </p>
       )}
@@ -79,11 +86,17 @@ export function ConverterTool({
           <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
             <h3 className="font-semibold text-sm">Original</h3>
             <p className="mt-1 text-xs text-muted-foreground break-all">{loaded.name}</p>
-            {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
-            <img src={loaded.previewUrl} alt="Original preview" className="mt-3 max-h-64 w-auto max-w-full rounded-lg border border-border object-contain" />
+            {}
+            <Image
+              src={loaded.previewUrl}
+              alt="Original preview"
+              className="mt-3 max-h-64 w-auto max-w-full rounded-lg border border-border object-contain"
+              width={500}
+              height={500}
+            />
             <p className="mt-3 text-sm">
-              Detected format: <strong>{loaded.decoded.format.toUpperCase()}</strong> · {loaded.decoded.width}×
-              {loaded.decoded.height} · {formatBytes(loaded.sizeBytes)}
+              Detected format: <strong>{loaded.decoded.format.toUpperCase()}</strong> ·{' '}
+              {loaded.decoded.width}×{loaded.decoded.height} · {formatBytes(loaded.sizeBytes)}
             </p>
             {loaded.decoded.notes.map((note) => (
               <p key={note} className="mt-1 text-xs text-muted-foreground">

@@ -32,7 +32,10 @@ export async function decodeGif(bytes: ArrayBuffer): Promise<DecodedGif> {
   try {
     parsed = parseGIF(bytes);
   } catch {
-    throw new ImageToolError('gif-decode-failed', 'This GIF could not be read — the file may be corrupted.');
+    throw new ImageToolError(
+      'gif-decode-failed',
+      'This GIF could not be read — the file may be corrupted.'
+    );
   }
   const width = parsed.lsd.width;
   const height = parsed.lsd.height;
@@ -75,7 +78,10 @@ export async function decodeGif(bytes: ArrayBuffer): Promise<DecodedGif> {
         canvas[dstIdx + 3] = patch[srcIdx + 3];
       }
     }
-    frames.push({ pixels: new Uint8ClampedArray(canvas), delayMs: Math.max(20, frame.delay || 100) });
+    frames.push({
+      pixels: new Uint8ClampedArray(canvas),
+      delayMs: Math.max(20, frame.delay || 100),
+    });
   }
 
   return { width, height, frames, animated: frames.length > 1 };

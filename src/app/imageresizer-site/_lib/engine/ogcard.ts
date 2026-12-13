@@ -102,7 +102,9 @@ export function composeOgCard(env: CanvasEnv, options: OgCardOptions): CanvasSur
     : [];
   const totalTextHeight =
     titleLines.length * lineHeight +
-    (subtitleLines.length ? Math.round(height * 0.045) + subtitleLines.length * Math.round(subtitleSize * 1.3) : 0);
+    (subtitleLines.length
+      ? Math.round(height * 0.045) + subtitleLines.length * Math.round(subtitleSize * 1.3)
+      : 0);
   let y = Math.max(margin, (height - totalTextHeight) / 2 - (options.brand ? brandSize : 0));
 
   ctx.font = `700 ${titleSize}px system-ui, sans-serif`;

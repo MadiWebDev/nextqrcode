@@ -29,7 +29,18 @@ export interface MetadataReport {
 // ---------------------------------------------------------------------------
 
 const TYPE_SIZES: Record<number, number> = {
-  1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 6: 1, 7: 1, 8: 2, 9: 4, 10: 8, 11: 4, 12: 8,
+  1: 1,
+  2: 1,
+  3: 2,
+  4: 4,
+  5: 8,
+  6: 1,
+  7: 1,
+  8: 2,
+  9: 4,
+  10: 8,
+  11: 4,
+  12: 8,
 };
 
 interface TiffReader {
@@ -51,7 +62,12 @@ type TiffValue =
   | { kind: 'rationals'; values: Array<[number, number]> }
   | { kind: 'raw'; bytes: Uint8Array };
 
-function readTiffValue(r: TiffReader, type: number, count: number, valueFieldOff: number): TiffValue | null {
+function readTiffValue(
+  r: TiffReader,
+  type: number,
+  count: number,
+  valueFieldOff: number
+): TiffValue | null {
   const size = TYPE_SIZES[type];
   if (!size) return null;
   const total = size * count;
@@ -71,9 +87,14 @@ function readTiffValue(r: TiffReader, type: number, count: number, valueFieldOff
   if (type === 5 || type === 10) {
     const values: Array<[number, number]> = [];
     for (let i = 0; i < count; i++) {
-      const num = type === 5 ? tiffU32(r, dataOff + i * 8) : r.dv.getInt32(r.base + dataOff + i * 8, r.littleEndian);
+      const num =
+        type === 5
+          ? tiffU32(r, dataOff + i * 8)
+          : r.dv.getInt32(r.base + dataOff + i * 8, r.littleEndian);
       const den =
-        type === 5 ? tiffU32(r, dataOff + i * 8 + 4) : r.dv.getInt32(r.base + dataOff + i * 8 + 4, r.littleEndian);
+        type === 5
+          ? tiffU32(r, dataOff + i * 8 + 4)
+          : r.dv.getInt32(r.base + dataOff + i * 8 + 4, r.littleEndian);
       values.push([num, den]);
     }
     return { kind: 'rationals', values };
@@ -178,7 +199,8 @@ function formatValue(tag: number, value: TiffValue): string | null {
     const [first] = value.values;
     if (first === undefined) return null;
     if (tag === 0x0112) return ORIENTATION_LABELS[first] ?? String(first);
-    if (tag === 0x0128) return first === 2 ? 'inches (dpi)' : first === 3 ? 'centimetres' : String(first);
+    if (tag === 0x0128)
+      return first === 2 ? 'inches (dpi)' : first === 3 ? 'centimetres' : String(first);
     if (tag === 0x9209) return first === 0 ? 'Did not fire' : 'Fired';
     return value.values.slice(0, 4).join(', ');
   }
@@ -358,7 +380,11 @@ export function parseWebpMetadata(bytes: Uint8Array): MetadataReport | null {
   }
   if (!hasExif && !hasIcc && !hasXmp) return null;
   const fields: MetadataField[] = [];
-  if (hasExif) fields.push({ label: 'EXIF data', value: 'Present (WebP EXIF fields are reported by the JPEG/PNG viewer path)' });
+  if (hasExif)
+    fields.push({
+      label: 'EXIF data',
+      value: 'Present (WebP EXIF fields are reported by the JPEG/PNG viewer path)',
+    });
   if (hasIcc) fields.push({ label: 'ICC profile', value: 'Embedded colour profile present' });
   if (hasXmp) fields.push({ label: 'XMP data', value: 'Present' });
   return { source: 'webp', fields, tagCount: fields.length };

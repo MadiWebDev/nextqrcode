@@ -28,14 +28,19 @@ export function MetadataReportView({ report }: { report: MetadataReport | null }
       {report.fields.length > 0 ? (
         <dl className="mt-3 divide-y divide-border text-sm">
           {report.fields.map((field, i) => (
-            <div key={`${field.label}-${i}`} className="flex flex-wrap justify-between gap-2 py-1.5">
+            <div
+              key={`${field.label}-${i}`}
+              className="flex flex-wrap justify-between gap-2 py-1.5"
+            >
               <dt className="font-medium">{field.label}</dt>
               <dd className="min-w-0 break-all text-right text-muted-foreground">{field.value}</dd>
             </div>
           ))}
         </dl>
       ) : (
-        <p className="mt-2 text-sm text-muted-foreground">Metadata container present, but no readable fields.</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Metadata container present, but no readable fields.
+        </p>
       )}
       {report.gps && (
         <div className="mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
@@ -65,9 +70,12 @@ export default function MetadataTool() {
       let format = '';
       if (bytes[0] === 0xff && bytes[1] === 0xd8) format = 'jpeg';
       else if (bytes[0] === 0x89 && bytes[1] === 0x50) format = 'png';
-      else if (bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) format = 'webp';
+      else if (bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50)
+        format = 'webp';
       if (!format) {
-        setError('Metadata viewing supports JPG, PNG and WebP files (the formats that carry EXIF-style metadata).');
+        setError(
+          'Metadata viewing supports JPG, PNG and WebP files (the formats that carry EXIF-style metadata).'
+        );
         setReport(null);
         return;
       }
@@ -81,9 +89,15 @@ export default function MetadataTool() {
 
   return (
     <div className="w-full min-w-0">
-      <FileDrop onFiles={(files) => void handle(files)} label="Drop a JPG, PNG or WebP to inspect its metadata" />
+      <FileDrop
+        onFiles={(files) => void handle(files)}
+        label="Drop a JPG, PNG or WebP to inspect its metadata"
+      />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
           {error}
         </p>
       )}

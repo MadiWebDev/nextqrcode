@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { cropImage, type CropRect } from '../_lib/engine/crop';
@@ -25,9 +26,17 @@ const HANDLES: Array<{ id: Handle; className: string; cursor: string }> = [
   { id: 'n', className: 'left-1/2 top-0 -translate-x-1/2 -translate-y-1/2', cursor: 'ns-resize' },
   { id: 'ne', className: 'right-0 top-0 translate-x-1/2 -translate-y-1/2', cursor: 'nesw-resize' },
   { id: 'e', className: 'right-0 top-1/2 translate-x-1/2 -translate-y-1/2', cursor: 'ew-resize' },
-  { id: 'se', className: 'right-0 bottom-0 translate-x-1/2 translate-y-1/2', cursor: 'nwse-resize' },
+  {
+    id: 'se',
+    className: 'right-0 bottom-0 translate-x-1/2 translate-y-1/2',
+    cursor: 'nwse-resize',
+  },
   { id: 's', className: 'left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2', cursor: 'ns-resize' },
-  { id: 'sw', className: 'left-0 bottom-0 -translate-x-1/2 translate-y-1/2', cursor: 'nesw-resize' },
+  {
+    id: 'sw',
+    className: 'left-0 bottom-0 -translate-x-1/2 translate-y-1/2',
+    cursor: 'nesw-resize',
+  },
   { id: 'w', className: 'left-0 top-1/2 -translate-x-1/2 -translate-y-1/2', cursor: 'ew-resize' },
 ];
 
@@ -96,7 +105,8 @@ export function CropTool() {
     const handle = (e.target as HTMLElement).dataset.handle as Handle | undefined;
     let mode: Handle | 'move' | 'create';
     if (handle) mode = handle;
-    else if (fx >= rect.x && fx <= rect.x + rect.w && fy >= rect.y && fy <= rect.y + rect.h) mode = 'move';
+    else if (fx >= rect.x && fx <= rect.x + rect.w && fy >= rect.y && fy <= rect.y + rect.h)
+      mode = 'move';
     else mode = 'create';
     dragRef.current = {
       mode,
@@ -181,7 +191,12 @@ export function CropTool() {
         const newY = Math.min(s.y + dy, s.y + s.h - MIN_SIZE);
         next = { x: newX, y: newY, w: s.w - (newX - s.x), h: s.h - (newY - s.y) };
         if (ratio !== null) {
-          next = { ...next, h: next.w / (ratio / imageAspect), x: s.x + s.w - next.w, y: s.y + s.h - next.h };
+          next = {
+            ...next,
+            h: next.w / (ratio / imageAspect),
+            x: s.x + s.w - next.w,
+            y: s.y + s.h - next.h,
+          };
         }
         break;
       }
@@ -233,7 +248,12 @@ export function CropTool() {
         width: rect.w * decoded.width,
         height: rect.h * decoded.height,
       };
-      const canvas = cropImage(browserEnv, decoded.surface, sourceRect, format === 'jpeg' ? '#ffffff' : undefined);
+      const canvas = cropImage(
+        browserEnv,
+        decoded.surface,
+        sourceRect,
+        format === 'jpeg' ? '#ffffff' : undefined
+      );
       const blob = await encodeCanvasOutput(canvas, format, quality);
       setResult({
         blob,
@@ -256,7 +276,10 @@ export function CropTool() {
     <div className="w-full min-w-0">
       <FileDrop onFiles={load} label="Drop an image to crop" />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
           {error}
         </p>
       )}
@@ -272,12 +295,14 @@ export function CropTool() {
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
-              <img
+              {}
+              <Image
                 src={loaded.previewUrl}
                 alt="Image being cropped"
                 draggable={false}
                 className="block max-w-full max-h-[55vh] w-auto h-auto rounded-md"
+                width={500}
+                height={500}
               />
               <div
                 role="application"
@@ -308,8 +333,8 @@ export function CropTool() {
               </div>
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
-              Drag the frame to move it, pull a handle to resize, or drag anywhere else to draw a new selection.
-              Focus the frame and use arrow keys for fine adjustments.
+              Drag the frame to move it, pull a handle to resize, or drag anywhere else to draw a
+              new selection. Focus the frame and use arrow keys for fine adjustments.
             </p>
           </div>
 
@@ -329,11 +354,15 @@ export function CropTool() {
                     const ratioValue = r.value;
                     if (ratioValue !== null && decoded) {
                       const imageAspect = decoded.width / decoded.height;
-                      setRect((cur) => clampRect({ ...cur, h: cur.w / (ratioValue / imageAspect) }));
+                      setRect((cur) =>
+                        clampRect({ ...cur, h: cur.w / (ratioValue / imageAspect) })
+                      );
                     }
                   }}
                   className={`rounded-md px-2.5 py-1 text-xs font-medium border transition-colors ${
-                    ratio === r.value ? 'border-primary bg-primary/10 text-primary' : 'border-border hover:border-primary/50'
+                    ratio === r.value
+                      ? 'border-primary bg-primary/10 text-primary'
+                      : 'border-border hover:border-primary/50'
                   }`}
                 >
                   {r.label}
@@ -374,7 +403,11 @@ export function CropTool() {
             </div>
 
             <div className="mt-4 space-y-4">
-              <FormatSelect value={format} onChange={(f) => setFormat(f as OutputFormat)} formats={[...STANDARD_FORMATS, { value: 'gif', label: 'GIF' }]} />
+              <FormatSelect
+                value={format}
+                onChange={(f) => setFormat(f as OutputFormat)}
+                formats={[...STANDARD_FORMATS, { value: 'gif', label: 'GIF' }]}
+              />
               {(format === 'jpeg' || format === 'webp' || format === 'avif') && (
                 <label className="block">
                   <span className="text-xs font-medium">Quality: {Math.round(quality * 100)}%</span>

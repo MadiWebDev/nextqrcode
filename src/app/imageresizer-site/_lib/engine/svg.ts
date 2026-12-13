@@ -15,7 +15,10 @@ const MAX_SVG_BYTES = 2 * 1024 * 1024;
 
 export function sanitizeSvgText(input: string): string {
   if (input.length > MAX_SVG_BYTES) {
-    throw new ImageToolError('svg-too-large', 'This SVG is larger than 2 MB and cannot be processed safely.');
+    throw new ImageToolError(
+      'svg-too-large',
+      'This SVG is larger than 2 MB and cannot be processed safely.'
+    );
   }
   if (/<!doctype[^>]*\[/i.test(input) || /<!entity/i.test(input)) {
     throw new ImageToolError(
@@ -29,14 +32,23 @@ export function sanitizeSvgText(input: string): string {
   // XML stylesheet processing instructions can pull external resources.
   out = out.replace(/<\?xml-stylesheet[^?]*\?>/gi, '');
   // Active / embedding elements.
-  out = out.replace(/<\s*(script|foreignObject|iframe|object|embed|link|meta|base|audio|video)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '');
-  out = out.replace(/<\s*(script|foreignObject|iframe|object|embed|link|meta|base|audio|video)\b[^>]*\/?>/gi, '');
+  out = out.replace(
+    /<\s*(script|foreignObject|iframe|object|embed|link|meta|base|audio|video)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi,
+    ''
+  );
+  out = out.replace(
+    /<\s*(script|foreignObject|iframe|object|embed|link|meta|base|audio|video)\b[^>]*\/?>/gi,
+    ''
+  );
   // <style> blocks can reference external URLs — drop them.
   out = out.replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, '');
   // Event-handler attributes (onload, onclick, ...).
   out = out.replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
   // javascript: URLs anywhere.
-  out = out.replace(/(href|xlink:href)\s*=\s*("\s*javascript:[^"]*"|'\s*javascript:[^']*')/gi, '$1="#"');
+  out = out.replace(
+    /(href|xlink:href)\s*=\s*("\s*javascript:[^"]*"|'\s*javascript:[^']*')/gi,
+    '$1="#"'
+  );
   // External references: href values that are not fragments or data:image.
   out = out.replace(
     /(href|xlink:href)\s*=\s*("([^"]*)"|'([^']*)')/gi,
@@ -47,7 +59,10 @@ export function sanitizeSvgText(input: string): string {
     }
   );
   // style attributes with url() or expression() content.
-  out = out.replace(/\sstyle\s*=\s*("[^"]*(url\s*\(|expression\s*\()[^"]*"|'[^']*(url\s*\(|expression\s*\()[^']*')/gi, '');
+  out = out.replace(
+    /\sstyle\s*=\s*("[^"]*(url\s*\(|expression\s*\()[^"]*"|'[^']*(url\s*\(|expression\s*\()[^']*')/gi,
+    ''
+  );
   if (!/<svg\b/i.test(out)) {
     throw new ImageToolError('svg-invalid', 'This file does not contain a valid <svg> document.');
   }
@@ -93,15 +108,38 @@ function svgTagAttrs(svgText: string): Record<string, string> {
  * The SVG's intrinsic pixel size: explicit width/height first, then the
  * viewBox, then a documented 1024×1024 fallback (flagged via `assumed`).
  */
-export function intrinsicSvgSize(svgText: string): { width: number; height: number; assumed: boolean } {
+export function intrinsicSvgSize(svgText: string): {
+  width: number;
+  height: number;
+  assumed: boolean;
+} {
   const attrs = svgTagAttrs(svgText);
   const w = parseLength(attrs['width']);
   const h = parseLength(attrs['height']);
   if (w && h) return { width: Math.round(w), height: Math.round(h), assumed: false };
-  const viewBox = attrs['viewbox']?.trim().split(/[\s,]+/).map(Number);
-  if (viewBox && viewBox.length === 4 && viewBox.every((n) => Number.isFinite(n)) && viewBox[2] > 0 && viewBox[3] > 0) {
-    if (w && !h) return { width: Math.round(w), height: Math.round((w * viewBox[3]) / viewBox[2]), assumed: false };
-    if (h && !w) return { width: Math.round((h * viewBox[2]) / viewBox[3]), height: Math.round(h), assumed: false };
+  const viewBox = attrs['viewbox']
+    ?.trim()
+    .split(/[\s,]+/)
+    .map(Number);
+  if (
+    viewBox &&
+    viewBox.length === 4 &&
+    viewBox.every((n) => Number.isFinite(n)) &&
+    viewBox[2] > 0 &&
+    viewBox[3] > 0
+  ) {
+    if (w && !h)
+      return {
+        width: Math.round(w),
+        height: Math.round((w * viewBox[3]) / viewBox[2]),
+        assumed: false,
+      };
+    if (h && !w)
+      return {
+        width: Math.round((h * viewBox[2]) / viewBox[3]),
+        height: Math.round(h),
+        assumed: false,
+      };
     return { width: Math.round(viewBox[2]), height: Math.round(viewBox[3]), assumed: false };
   }
   if (w && h === null) return { width: Math.round(w), height: Math.round(w), assumed: true };

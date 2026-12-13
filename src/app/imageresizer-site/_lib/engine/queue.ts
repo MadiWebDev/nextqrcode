@@ -53,15 +53,24 @@ export class ProcessingQueue<T> {
 
   snapshot(): QueueItem<T>[] {
     return this.items.map(({ id, label, status, progress, result, error }) => ({
-      id, label, status, progress, result, error,
+      id,
+      label,
+      status,
+      progress,
+      result,
+      error,
     }));
   }
 
   add(label: string, job: QueueJob<T>): string {
     const id = `q${this.nextId++}`;
     this.items.push({
-      id, label, status: 'queued', progress: 0,
-      job, signal: { cancelled: false },
+      id,
+      label,
+      status: 'queued',
+      progress: 0,
+      job,
+      signal: { cancelled: false },
     });
     this.emit();
     this.pump();
@@ -122,15 +131,17 @@ export class ProcessingQueue<T> {
   }
 
   clearFinished(): void {
-    this.items = this.items.filter(
-      (i) => i.status === 'queued' || i.status === 'processing'
-    );
+    this.items = this.items.filter((i) => i.status === 'queued' || i.status === 'processing');
     this.emit();
   }
 
   get counts(): Record<QueueItemStatus, number> {
     const out: Record<QueueItemStatus, number> = {
-      queued: 0, processing: 0, done: 0, error: 0, cancelled: 0,
+      queued: 0,
+      processing: 0,
+      done: 0,
+      error: 0,
+      cancelled: 0,
     };
     for (const item of this.items) out[item.status]++;
     return out;

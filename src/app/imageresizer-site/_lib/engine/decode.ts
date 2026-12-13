@@ -13,12 +13,7 @@ import { releaseDrawable, type CanvasEnv, type CanvasSurface, type Drawable } fr
 import { decodeGif, type GifFrame } from './gif';
 import { inspectFile } from './validate';
 import { intrinsicSvgSize, sanitizeSvgText } from './svg';
-import {
-  ImageToolError,
-  LARGE_IMAGE_PIXELS,
-  MAX_PIXELS,
-  type RasterFormat,
-} from './types';
+import { ImageToolError, LARGE_IMAGE_PIXELS, MAX_PIXELS, type RasterFormat } from './types';
 
 export interface DecodedImage {
   format: RasterFormat;
@@ -146,12 +141,19 @@ export async function decodeImage(
       try {
         images = UTIF.decode(bytes);
       } catch {
-        throw new ImageToolError('tiff-decode-failed', 'This TIFF file could not be read — it may be corrupted.');
+        throw new ImageToolError(
+          'tiff-decode-failed',
+          'This TIFF file could not be read — it may be corrupted.'
+        );
       }
       if (!images || images.length === 0) {
-        throw new ImageToolError('tiff-decode-failed', 'This TIFF file contains no readable image.');
+        throw new ImageToolError(
+          'tiff-decode-failed',
+          'This TIFF file contains no readable image.'
+        );
       }
-      if (images.length > 1) notes.push(`This TIFF has ${images.length} pages — the first page was used.`);
+      if (images.length > 1)
+        notes.push(`This TIFF has ${images.length} pages — the first page was used.`);
       const image = images[0];
       UTIF.decodeImage(bytes, image);
       const rgba = UTIF.toRGBA8(image);

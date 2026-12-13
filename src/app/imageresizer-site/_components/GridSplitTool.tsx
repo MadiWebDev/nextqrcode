@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * Instagram grid splitter: cut one image into a 3×1 / 3×2 / 3×3 (or custom)
  * grid of tiles. Files are numbered in POSTING order — Instagram shows the
@@ -63,7 +64,13 @@ export default function GridSplitTool() {
             height: tileH,
           });
           const blob = await encodeCanvasOutput(canvas, 'jpeg', 0.92);
-          const tile: Tile = { row: r, col: c, postOrder: order, url: URL.createObjectURL(blob), blob };
+          const tile: Tile = {
+            row: r,
+            col: c,
+            postOrder: order,
+            url: URL.createObjectURL(blob),
+            blob,
+          };
           byPosition.set(`${r}-${c}`, tile);
           out.push(tile);
         }
@@ -90,18 +97,25 @@ export default function GridSplitTool() {
     <div className="w-full min-w-0">
       <FileDrop onFiles={load} label="Drop the image to split into a grid" />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">{error}</p>
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
+          {error}
+        </p>
       )}
       {loading && <p className="mt-4 text-sm text-muted-foreground">Loading image…</p>}
       {loaded && (
         <div className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-5">
           <div className="flex flex-wrap items-end gap-3">
             <div className="flex gap-2" role="group" aria-label="Grid presets">
-              {([
-                [1, 3, '3×1 banner'],
-                [2, 3, '3×2'],
-                [3, 3, '3×3'],
-              ] as Array<[number, number, string]>).map(([r, c, label]) => (
+              {(
+                [
+                  [1, 3, '3×1 banner'],
+                  [2, 3, '3×2'],
+                  [3, 3, '3×3'],
+                ] as Array<[number, number, string]>
+              ).map(([r, c, label]) => (
                 <button
                   key={label}
                   type="button"
@@ -117,29 +131,54 @@ export default function GridSplitTool() {
             </div>
             <label className="block">
               <span className="text-xs font-medium">Rows</span>
-              <select value={rows} onChange={(e) => setRows(Number(e.target.value))} className="mt-1 rounded-lg border border-border bg-background px-3 py-2 text-sm">
-                {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}</option>)}
+              <select
+                value={rows}
+                onChange={(e) => setRows(Number(e.target.value))}
+                className="mt-1 rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              >
+                {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
               </select>
             </label>
             <label className="block">
               <span className="text-xs font-medium">Columns</span>
-              <select value={cols} onChange={(e) => setCols(Number(e.target.value))} className="mt-1 rounded-lg border border-border bg-background px-3 py-2 text-sm">
-                {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}</option>)}
+              <select
+                value={cols}
+                onChange={(e) => setCols(Number(e.target.value))}
+                className="mt-1 rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              >
+                {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
               </select>
             </label>
-            <button type="button" onClick={() => void split()} disabled={busy} className="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50">
+            <button
+              type="button"
+              onClick={() => void split()}
+              disabled={busy}
+              className="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+            >
               {busy ? 'Splitting…' : `Split into ${rows * cols} tiles`}
             </button>
             {tiles.length > 0 && (
-              <button type="button" onClick={() => void downloadZip()} className="rounded-lg border border-border px-4 py-2.5 text-sm font-medium hover:bg-accent">
+              <button
+                type="button"
+                onClick={() => void downloadZip()}
+                className="rounded-lg border border-border px-4 py-2.5 text-sm font-medium hover:bg-accent"
+              >
                 Download ZIP (numbered in posting order)
               </button>
             )}
           </div>
           <p className="mt-3 text-xs text-muted-foreground">
-            The image is centre-cropped to the shape of the grid first. Post the tiles in number order
-            (01 first): Instagram puts the newest post top-left, so posting the bottom-right tile
-            first makes the finished grid read correctly.
+            The image is centre-cropped to the shape of the grid first. Post the tiles in number
+            order (01 first): Instagram puts the newest post top-left, so posting the bottom-right
+            tile first makes the finished grid read correctly.
           </p>
 
           {tiles.length > 0 && (
@@ -153,8 +192,13 @@ export default function GridSplitTool() {
                   if (!tile) return null;
                   return (
                     <div key={`${r}-${c}`} className="relative">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={tile.url} alt={`Tile row ${r + 1} column ${c + 1}`} className="block aspect-square w-full object-cover" />
+                      <Image
+                        src={tile.url}
+                        alt={`Tile row ${r + 1} column ${c + 1}`}
+                        className="block aspect-square w-full object-cover"
+                        width={500}
+                        height={500}
+                      />
                       <span className="absolute top-1 left-1 rounded bg-black/65 px-1.5 py-0.5 text-xs font-bold text-white">
                         Post {tile.postOrder}
                       </span>

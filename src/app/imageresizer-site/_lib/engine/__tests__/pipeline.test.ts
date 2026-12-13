@@ -35,41 +35,60 @@ const def = (steps: PipelineStep[]): PipelineDef => ({
 
 describe('runPipeline', () => {
   it('applies steps in order: crop-percent then resize-percent', () => {
-    const out = runPipeline(nodeEnv, photo(), def([
-      step('crop-percent', { x: 0, y: 0, w: 50, h: 50 }), // 50x40
-      step('resize-percent', { percent: 200 }), // 100x80
-    ]));
+    const out = runPipeline(
+      nodeEnv,
+      photo(),
+      def([
+        step('crop-percent', { x: 0, y: 0, w: 50, h: 50 }), // 50x40
+        step('resize-percent', { percent: 200 }), // 100x80
+      ])
+    );
     expect(out.width).toBe(100);
     expect(out.height).toBe(80);
   });
 
   it('disabled steps are skipped', () => {
-    const out = runPipeline(nodeEnv, photo(), def([
-      step('resize-percent', { percent: 50 }, false),
-    ]));
+    const out = runPipeline(
+      nodeEnv,
+      photo(),
+      def([step('resize-percent', { percent: 50 }, false)])
+    );
     expect(out.width).toBe(100);
     expect(out.height).toBe(80);
   });
 
   it('order matters: rotate before border vs after gives different frames', () => {
-    const rotateFirst = runPipeline(nodeEnv, photo(), def([
-      step('rotate', { angle: 90 }),
-      step('border', { width: 10 }),
-    ]));
+    const rotateFirst = runPipeline(
+      nodeEnv,
+      photo(),
+      def([step('rotate', { angle: 90 }), step('border', { width: 10 })])
+    );
     expect(rotateFirst.width).toBe(100); // 80 + 2*10
     expect(rotateFirst.height).toBe(120); // 100 + 2*10
   });
 
   it('empty-text watermark is a no-op; real text changes pixels', () => {
-    const blank = runPipeline(nodeEnv, photo(200, 100), def([
-      step('watermark-text', { text: '   ' }),
-    ]));
+    const blank = runPipeline(
+      nodeEnv,
+      photo(200, 100),
+      def([step('watermark-text', { text: '   ' })])
+    );
     const d0 = blank.getContext('2d').getImageData(100, 50, 1, 1).data;
     expect([d0[0], d0[1], d0[2]]).toEqual([0x33, 0x66, 0xcc]);
 
-    const marked = runPipeline(nodeEnv, photo(200, 100), def([
-      step('watermark-text', { text: 'HI', position: 'center', color: '#ffffff', opacity: 100, size: 12 }),
-    ]));
+    const marked = runPipeline(
+      nodeEnv,
+      photo(200, 100),
+      def([
+        step('watermark-text', {
+          text: 'HI',
+          position: 'center',
+          color: '#ffffff',
+          opacity: 100,
+          size: 12,
+        }),
+      ])
+    );
     const d1 = marked.getContext('2d').getImageData(100, 50, 1, 1).data;
     expect(d1[0]).toBeGreaterThan(0x33); // white text over blue centre
   });

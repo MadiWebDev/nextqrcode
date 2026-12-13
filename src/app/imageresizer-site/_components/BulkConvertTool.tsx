@@ -74,8 +74,8 @@ export default function BulkConvertTool() {
       </div>
       <p className="mt-3 text-xs text-muted-foreground">
         HEIC, TIFF, SVG and BMP inputs are supported. Animated GIFs stay animated only when
-        converting to GIF; other formats use the first frame and the file name says so.
-        Re-encoding also removes EXIF metadata from every file.
+        converting to GIF; other formats use the first frame and the file name says so. Re-encoding
+        also removes EXIF metadata from every file.
       </p>
     </div>
   );

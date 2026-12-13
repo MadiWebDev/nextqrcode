@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * Professional image editor: upload once, then chain operations in a fixed,
  * documented stage order (crop → resize → rotate/flip → background →
@@ -9,17 +10,10 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
-import {
-  DEFAULT_ADJUSTMENTS,
-  type AdjustmentSet,
-} from '../_lib/engine/adjustments';
+import { DEFAULT_ADJUSTMENTS, type AdjustmentSet } from '../_lib/engine/adjustments';
 import type { OutputFormat } from '../_lib/engine/types';
 import { baseNameOf } from '../_lib/engine/naming';
-import {
-  DEFAULT_EDITOR_SETTINGS,
-  renderEditorPipeline,
-  type EditorSettings,
-} from '../_lib/editor';
+import { DEFAULT_EDITOR_SETTINGS, renderEditorPipeline, type EditorSettings } from '../_lib/editor';
 import { encodeCanvasOutput } from '../_lib/encode-output';
 import { formatBytes } from '../_lib/format';
 import { recordHistory } from '../_lib/history';
@@ -30,8 +24,15 @@ import { Histogram } from './Histogram';
 import type { CanvasSurface } from '../_lib/engine/canvas-env';
 import { useImageLoader, useResultImage } from './use-image-loader';
 
-const EXT: Record<string, string> = { jpeg: 'jpg', png: 'png', webp: 'webp', avif: 'avif', gif: 'gif' };
-const clone = (s: EditorSettings): EditorSettings => JSON.parse(JSON.stringify(s)) as EditorSettings;
+const EXT: Record<string, string> = {
+  jpeg: 'jpg',
+  png: 'png',
+  webp: 'webp',
+  avif: 'avif',
+  gif: 'gif',
+};
+const clone = (s: EditorSettings): EditorSettings =>
+  JSON.parse(JSON.stringify(s)) as EditorSettings;
 
 type TabId = 'adjust' | 'transform' | 'size' | 'style' | 'watermark' | 'export';
 const TABS: Array<{ id: TabId; label: string }> = [
@@ -88,8 +89,7 @@ function Slider({
   );
 }
 
-const inputCls =
-  'w-full rounded-lg border border-border bg-background px-3 py-2 text-sm';
+const inputCls = 'w-full rounded-lg border border-border bg-background px-3 py-2 text-sm';
 const btnCls =
   'rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-accent';
 const primaryBtnCls =
@@ -99,7 +99,9 @@ export default function EditorTool() {
   const loader = useImageLoader();
   const logoLoader = useImageLoader();
   const { result, setResult } = useResultImage();
-  const [settings, setSettingsState] = useState<EditorSettings>(() => clone(DEFAULT_EDITOR_SETTINGS));
+  const [settings, setSettingsState] = useState<EditorSettings>(() =>
+    clone(DEFAULT_EDITOR_SETTINGS)
+  );
   const [past, setPast] = useState<EditorSettings[]>([]);
   const [future, setFuture] = useState<EditorSettings[]>([]);
   const [tab, setTab] = useState<TabId>('adjust');
@@ -294,7 +296,10 @@ export default function EditorTool() {
     <div>
       <div className="grid gap-4 lg:grid-cols-[180px_minmax(0,1fr)] xl:grid-cols-[180px_minmax(0,1fr)_300px]">
         {/* Tool tabs */}
-        <nav aria-label="Editor tools" className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
+        <nav
+          aria-label="Editor tools"
+          className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible"
+        >
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -310,7 +315,10 @@ export default function EditorTool() {
           ))}
           <div className="mt-2 hidden rounded-lg bg-accent/50 p-3 text-xs text-muted-foreground lg:block">
             <p className="font-semibold text-foreground">Stage order</p>
-            <p className="mt-1">Crop → Resize → Rotate/Flip → Background → Adjustments → Corners → Border → Watermark. The original file is never modified.</p>
+            <p className="mt-1">
+              Crop → Resize → Rotate/Flip → Background → Adjustments → Corners → Border → Watermark.
+              The original file is never modified.
+            </p>
           </div>
         </nav>
 
@@ -322,7 +330,8 @@ export default function EditorTool() {
               {origW}×{origH} · {formatBytes(loaded.sizeBytes)}
               {result && (
                 <>
-                  {' '}→ {result.width}×{result.height} · {formatBytes(result.blob.size)}
+                  {' '}
+                  → {result.width}×{result.height} · {formatBytes(result.blob.size)}
                 </>
               )}
             </span>
@@ -342,11 +351,12 @@ export default function EditorTool() {
             {compare && result ? (
               <CompareSlider beforeUrl={loaded.previewUrl} afterUrl={result.url} />
             ) : result ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 src={result.url}
                 alt="Edited preview"
                 className="mx-auto block max-h-[520px] w-auto max-w-full rounded-xl bg-slate-100 object-contain"
+                width={500}
+                height={500}
               />
             ) : (
               <div className="flex h-64 items-center justify-center rounded-xl bg-slate-100 text-sm text-muted-foreground">
@@ -399,7 +409,10 @@ export default function EditorTool() {
                   download={result.filename}
                   className={primaryBtnCls}
                   onClick={() =>
-                    recordHistory('Image Editor', `${loaded.name} → ${result.filename} (${formatBytes(result.blob.size)})`)
+                    recordHistory(
+                      'Image Editor',
+                      `${loaded.name} → ${result.filename} (${formatBytes(result.blob.size)})`
+                    )
                   }
                 >
                   Download {result.filename.split('.').pop()?.toUpperCase()}
@@ -488,7 +501,11 @@ export default function EditorTool() {
                     {a > 0 ? `+${a}°` : `${a}°`}
                   </button>
                 ))}
-                <button type="button" className={btnCls} onClick={() => applyChange({ ...settings, angle: 0 })}>
+                <button
+                  type="button"
+                  className={btnCls}
+                  onClick={() => applyChange({ ...settings, angle: 0 })}
+                >
                   Straighten (0°)
                 </button>
               </div>
@@ -511,8 +528,8 @@ export default function EditorTool() {
                 </button>
               </div>
               <p className="text-xs text-muted-foreground">
-                Arbitrary angles expand the canvas and fill the corners with transparency
-                (choose a background colour in Style to fill them instead).
+                Arbitrary angles expand the canvas and fill the corners with transparency (choose a
+                background colour in Style to fill them instead).
               </p>
               <div className="border-t border-border pt-3">
                 <button
@@ -530,8 +547,8 @@ export default function EditorTool() {
                 </button>
                 <p className="mt-1 text-xs text-muted-foreground">
                   Multi-step resampling plus an unsharp mask. This is honest resampling-based
-                  enhancement — it cannot invent detail that is not in the photo (it is not
-                  AI upscaling).
+                  enhancement — it cannot invent detail that is not in the photo (it is not AI
+                  upscaling).
                 </p>
               </div>
             </div>
@@ -575,7 +592,8 @@ export default function EditorTool() {
                             step={0.5}
                             value={Math.round(crop[key] * 1000) / 10}
                             onChange={(e) => {
-                              const v = Math.min(100, Math.max(0, Number(e.target.value) || 0)) / 100;
+                              const v =
+                                Math.min(100, Math.max(0, Number(e.target.value) || 0)) / 100;
                               const next = { ...crop, [key]: v };
                               if (next.x + next.w > 1) next.w = 1 - next.x;
                               if (next.y + next.h > 1) next.h = 1 - next.y;
@@ -620,8 +638,8 @@ export default function EditorTool() {
                       ))}
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      Cropped area: {stageW}×{stageH}px. For drag-handles cropping, the
-                      dedicated Crop tool offers the full interactive canvas.
+                      Cropped area: {stageW}×{stageH}px. For drag-handles cropping, the dedicated
+                      Crop tool offers the full interactive canvas.
                     </p>
                   </>
                 )}
@@ -786,8 +804,8 @@ export default function EditorTool() {
                 </label>
               )}
               <p className="text-xs text-muted-foreground">
-                Rounded corners and transparency need PNG or WebP output — JPG has no
-                transparency, so corners would turn black there.
+                Rounded corners and transparency need PNG or WebP output — JPG has no transparency,
+                so corners would turn black there.
               </p>
             </div>
           )}
@@ -870,7 +888,10 @@ export default function EditorTool() {
                         type="color"
                         value={wm.color}
                         onChange={(e) =>
-                          applyChange({ ...settings, textWatermark: { ...wm, color: e.target.value } })
+                          applyChange({
+                            ...settings,
+                            textWatermark: { ...wm, color: e.target.value },
+                          })
                         }
                         className="h-9 w-14 rounded border border-border"
                         aria-label="Watermark colour"
@@ -967,8 +988,8 @@ export default function EditorTool() {
               <div className="space-y-3 border-t border-border pt-4">
                 <h3 className="text-sm font-semibold">QR code overlay</h3>
                 <p className="text-xs text-muted-foreground">
-                  Stamp a scannable QR code (link, text, Wi-Fi details…) onto the image. It is
-                  drawn on a solid white backing with a quiet zone so scanners can read it.
+                  Stamp a scannable QR code (link, text, Wi-Fi details…) onto the image. It is drawn
+                  on a solid white backing with a quiet zone so scanners can read it.
                 </p>
                 <input
                   type="text"
@@ -1002,7 +1023,9 @@ export default function EditorTool() {
                             ...settings,
                             qrOverlay: {
                               ...settings.qrOverlay!,
-                              position: e.target.value as NonNullable<EditorSettings['qrOverlay']>['position'],
+                              position: e.target.value as NonNullable<
+                                EditorSettings['qrOverlay']
+                              >['position'],
                             },
                           })
                         }
@@ -1047,8 +1070,8 @@ export default function EditorTool() {
                     />
                     {!qrCanvas && (
                       <p className="text-xs text-amber-700">
-                        That content could not be turned into a QR code (too long?) — the
-                        overlay is skipped.
+                        That content could not be turned into a QR code (too long?) — the overlay is
+                        skipped.
                       </p>
                     )}
                   </>
@@ -1103,7 +1126,10 @@ export default function EditorTool() {
                   download={result.filename}
                   className={`${primaryBtnCls} block text-center`}
                   onClick={() =>
-                    recordHistory('Image Editor', `${loaded.name} → ${result.filename} (${formatBytes(result.blob.size)})`)
+                    recordHistory(
+                      'Image Editor',
+                      `${loaded.name} → ${result.filename} (${formatBytes(result.blob.size)})`
+                    )
                   }
                 >
                   Download edited image
@@ -1114,8 +1140,8 @@ export default function EditorTool() {
                 </button>
               )}
               <p className="text-xs text-muted-foreground">
-                Exporting re-encodes the image, which removes EXIF and other metadata. Your
-                original file is never changed.
+                Exporting re-encodes the image, which removes EXIF and other metadata. Your original
+                file is never changed.
               </p>
             </div>
           )}

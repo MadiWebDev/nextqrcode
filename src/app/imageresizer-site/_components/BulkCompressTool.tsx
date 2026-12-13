@@ -101,7 +101,9 @@ export default function BulkCompressTool() {
           </label>
         ) : (
           <label className="block">
-            <span className="text-xs font-medium">Target size per file (e.g. 100KB, 500KB, 1MB)</span>
+            <span className="text-xs font-medium">
+              Target size per file (e.g. 100KB, 500KB, 1MB)
+            </span>
             <input
               type="text"
               value={targetInput}
@@ -109,8 +111,8 @@ export default function BulkCompressTool() {
               className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
             />
             <span className="mt-1 block text-xs text-muted-foreground">
-              Files that cannot reach the target even at minimum size are named
-              -smallest-possible — the report is honest, per file.
+              Files that cannot reach the target even at minimum size are named -smallest-possible —
+              the report is honest, per file.
             </span>
           </label>
         )}

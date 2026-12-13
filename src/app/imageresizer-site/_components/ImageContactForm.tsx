@@ -22,7 +22,7 @@ export function ImageContactForm({ email }: { email: string }) {
       'Sent from the Image Resizer contact page',
     ].join('\n');
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(
-      subject,
+      subject
     )}&body=${encodeURIComponent(body)}`;
     setOpened(true);
   }
@@ -110,12 +110,12 @@ export function ImageContactForm({ email }: { email: string }) {
       <p className="text-xs text-muted-foreground leading-relaxed flex gap-2">
         <Mail className="w-4 h-4 shrink-0 mt-0.5" />
         <span>
-          This opens your email app with the message addressed and written — nothing is sent
-          through our servers, and the form itself stores nothing.
+          This opens your email app with the message addressed and written — nothing is sent through
+          our servers, and the form itself stores nothing.
           {opened && (
             <span className="block mt-1.5 font-medium text-foreground">
-              Your email app should have opened. If it didn&rsquo;t, write to us directly at{' '}
-              {email}.
+              Your email app should have opened. If it didn&rsquo;t, write to us directly at {email}
+              .
             </span>
           )}
         </span>

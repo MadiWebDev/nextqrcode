@@ -54,5 +54,11 @@ export async function convertImage(
   const quality =
     options.format === 'png' ? undefined : Math.min(1, Math.max(0.01, options.quality ?? 0.9));
   const blob = await env.encode(canvas, mime, quality);
-  return { blob, format: options.format, sizeBytes: blob.size, width: canvas.width, height: canvas.height };
+  return {
+    blob,
+    format: options.format,
+    sizeBytes: blob.size,
+    width: canvas.width,
+    height: canvas.height,
+  };
 }

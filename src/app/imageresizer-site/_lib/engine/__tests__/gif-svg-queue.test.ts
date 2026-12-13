@@ -68,7 +68,9 @@ describe('gif decode/encode round-trip', () => {
   });
 
   it('rejects non-GIF bytes', async () => {
-    await expect(decodeGif(new Uint8Array([1, 2, 3]).buffer)).rejects.toBeInstanceOf(ImageToolError);
+    await expect(decodeGif(new Uint8Array([1, 2, 3]).buffer)).rejects.toBeInstanceOf(
+      ImageToolError
+    );
   });
 
   it('encodes a single frame as a static GIF', async () => {
@@ -180,11 +182,17 @@ describe('processing queue', () => {
 describe('naming + zip export', () => {
   it('builds token names and sanitizes dangerous characters', () => {
     expect(
-      buildOutputName('{name}-{w}x{h}', { originalName: 'my photo.png', width: 1200, height: 800 }, 'webp')
+      buildOutputName(
+        '{name}-{w}x{h}',
+        { originalName: 'my photo.png', width: 1200, height: 800 },
+        'webp'
+      )
     ).toBe('my-photo-1200x800.webp');
     expect(sanitizeFileBase('../../etc/passwd')).not.toContain('/');
     expect(sanitizeFileBase('a/b\\c:d')).toBe('a-b-c-d');
-    expect(buildOutputName('{name}-{index}', { originalName: 'x.jpg', index: 4 }, 'png')).toBe('x-005.png');
+    expect(buildOutputName('{name}-{index}', { originalName: 'x.jpg', index: 4 }, 'png')).toBe(
+      'x-005.png'
+    );
   });
 
   it('deduplicates ZIP entry names', () => {

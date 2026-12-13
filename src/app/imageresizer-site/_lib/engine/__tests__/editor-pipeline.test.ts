@@ -3,11 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { createCanvas } from '@napi-rs/canvas';
 import { nodeEnv } from './node-env';
-import {
-  DEFAULT_EDITOR_SETTINGS,
-  renderEditorPipeline,
-  type EditorSettings,
-} from '../../editor';
+import { DEFAULT_EDITOR_SETTINGS, renderEditorPipeline, type EditorSettings } from '../../editor';
 import type { CanvasSurface } from '../canvas-env';
 
 function photo(w = 100, h = 80): CanvasSurface {
@@ -53,11 +49,7 @@ describe('renderEditorPipeline', () => {
   });
 
   it('border grows the canvas last (after rotation)', () => {
-    const out = renderEditorPipeline(
-      nodeEnv,
-      photo(),
-      settings({ angle: 90, borderWidth: 4 })
-    );
+    const out = renderEditorPipeline(nodeEnv, photo(), settings({ angle: 90, borderWidth: 4 }));
     expect(out.width).toBe(88);
     expect(out.height).toBe(108);
   });

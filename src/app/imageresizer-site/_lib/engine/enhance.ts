@@ -25,9 +25,13 @@ export function resampleMultiStep(
     const stepW = Math.min(1.5, Math.max(0.6, ratioW));
     const stepH = Math.min(1.5, Math.max(0.6, ratioH));
     const nextW =
-      ratioW > 1 ? Math.min(targetWidth, Math.round(current.width * stepW)) : Math.max(targetWidth, Math.round(current.width * stepW));
+      ratioW > 1
+        ? Math.min(targetWidth, Math.round(current.width * stepW))
+        : Math.max(targetWidth, Math.round(current.width * stepW));
     const nextH =
-      ratioH > 1 ? Math.min(targetHeight, Math.round(current.height * stepH)) : Math.max(targetHeight, Math.round(current.height * stepH));
+      ratioH > 1
+        ? Math.min(targetHeight, Math.round(current.height * stepH))
+        : Math.max(targetHeight, Math.round(current.height * stepH));
     const canvas = env.createCanvas(Math.max(1, nextW), Math.max(1, nextH));
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = true;

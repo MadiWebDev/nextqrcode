@@ -138,7 +138,9 @@ export default function BulkWatermarkTool() {
         )}
       </div>
       {!text.trim() && (
-        <p className="mt-3 text-sm text-amber-700">Enter watermark text — with empty text, files are only re-encoded.</p>
+        <p className="mt-3 text-sm text-amber-700">
+          Enter watermark text — with empty text, files are only re-encoded.
+        </p>
       )}
     </div>
   );

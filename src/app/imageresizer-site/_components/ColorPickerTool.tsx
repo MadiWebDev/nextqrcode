@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * Colour picker + palette extractor: click any pixel of the loaded image
  * to read its exact colour (sampled from the decoded pixels, not the
@@ -13,7 +14,9 @@ import { FileDrop } from './FileDrop';
 import { useImageLoader } from './use-image-loader';
 
 function rgbToHsl(r: number, g: number, b: number): string {
-  const rn = r / 255, gn = g / 255, bn = b / 255;
+  const rn = r / 255,
+    gn = g / 255,
+    bn = b / 255;
   const max = Math.max(rn, gn, bn);
   const min = Math.min(rn, gn, bn);
   const l = (max + min) / 2;
@@ -29,7 +32,13 @@ function rgbToHsl(r: number, g: number, b: number): string {
 
 export default function ColorPickerTool() {
   const { loaded, loading, error, load } = useImageLoader();
-  const [picked, setPicked] = useState<{ r: number; g: number; b: number; x: number; y: number } | null>(null);
+  const [picked, setPicked] = useState<{
+    r: number;
+    g: number;
+    b: number;
+    x: number;
+    y: number;
+  } | null>(null);
   const [palette, setPalette] = useState<PaletteColour[] | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -53,8 +62,14 @@ export default function ColorPickerTool() {
   const onPick = (e: React.MouseEvent<HTMLImageElement>) => {
     if (!sampleCanvas || !loaded) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = Math.min(loaded.decoded.width - 1, Math.max(0, Math.floor(((e.clientX - rect.left) / rect.width) * loaded.decoded.width)));
-    const y = Math.min(loaded.decoded.height - 1, Math.max(0, Math.floor(((e.clientY - rect.top) / rect.height) * loaded.decoded.height)));
+    const x = Math.min(
+      loaded.decoded.width - 1,
+      Math.max(0, Math.floor(((e.clientX - rect.left) / rect.width) * loaded.decoded.width))
+    );
+    const y = Math.min(
+      loaded.decoded.height - 1,
+      Math.max(0, Math.floor(((e.clientY - rect.top) / rect.height) * loaded.decoded.height))
+    );
     const d = sampleCanvas.getContext('2d').getImageData(x, y, 1, 1).data;
     setPicked({ r: d[0], g: d[1], b: d[2], x, y });
   };
@@ -76,7 +91,10 @@ export default function ColorPickerTool() {
     <div className="w-full min-w-0">
       <FileDrop onFiles={load} label="Drop an image to pick colours from" />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
           {error}
         </p>
       )}
@@ -84,14 +102,17 @@ export default function ColorPickerTool() {
       {loaded && (
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="min-w-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={loaded.previewUrl}
               alt="Click to pick a colour"
               onClick={onPick}
               className="mx-auto block max-h-135 w-auto max-w-full cursor-crosshair rounded-xl border border-border object-contain"
+              width={500}
+              height={500}
             />
-            <p className="mt-2 text-center text-xs text-muted-foreground">Click anywhere on the image to sample that exact pixel.</p>
+            <p className="mt-2 text-center text-xs text-muted-foreground">
+              Click anywhere on the image to sample that exact pixel.
+            </p>
           </div>
           <div className="min-w-0 space-y-5">
             <div className="rounded-xl border border-border bg-card p-4">
@@ -99,19 +120,28 @@ export default function ColorPickerTool() {
               {picked && pickedHex ? (
                 <div className="mt-3">
                   <div className="flex items-center gap-3">
-                    <span className="h-12 w-12 rounded-lg border border-border" style={{ background: pickedHex }} />
+                    <span
+                      className="h-12 w-12 rounded-lg border border-border"
+                      style={{ background: pickedHex }}
+                    />
                     <div className="text-sm">
                       <p className="font-mono font-semibold">{pickedHex}</p>
                       <p className="text-muted-foreground">
                         rgb({picked.r}, {picked.g}, {picked.b})
                       </p>
-                      <p className="text-muted-foreground">{rgbToHsl(picked.r, picked.g, picked.b)}</p>
+                      <p className="text-muted-foreground">
+                        {rgbToHsl(picked.r, picked.g, picked.b)}
+                      </p>
                       <p className="text-xs text-muted-foreground">
                         at pixel ({picked.x}, {picked.y})
                       </p>
                     </div>
                   </div>
-                  <button type="button" onClick={() => void copy(pickedHex)} className="mt-3 rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-accent">
+                  <button
+                    type="button"
+                    onClick={() => void copy(pickedHex)}
+                    className="mt-3 rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-accent"
+                  >
                     {copied === pickedHex ? 'Copied!' : `Copy ${pickedHex}`}
                   </button>
                 </div>
@@ -121,7 +151,11 @@ export default function ColorPickerTool() {
             </div>
             <div className="rounded-xl border border-border bg-card p-4">
               <h3 className="text-sm font-semibold">Dominant palette</h3>
-              <button type="button" onClick={extract} className="mt-3 rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">
+              <button
+                type="button"
+                onClick={extract}
+                className="mt-3 rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
+              >
                 Extract palette
               </button>
               {palette && (
@@ -134,7 +168,10 @@ export default function ColorPickerTool() {
                         className="flex w-full items-center gap-3 rounded-lg border border-border px-2.5 py-1.5 text-left text-sm hover:bg-accent"
                         title="Copy hex"
                       >
-                        <span className="h-7 w-7 shrink-0 rounded border border-border" style={{ background: c.hex }} />
+                        <span
+                          className="h-7 w-7 shrink-0 rounded border border-border"
+                          style={{ background: c.hex }}
+                        />
                         <span className="font-mono font-medium">{c.hex}</span>
                         <span className="ml-auto text-xs text-muted-foreground">
                           {copied === c.hex ? 'Copied!' : `${Math.round(c.share * 100)}% of image`}
@@ -145,8 +182,8 @@ export default function ColorPickerTool() {
                 </ul>
               )}
               <p className="mt-2 text-xs text-muted-foreground">
-                Palette colours are averaged from colour buckets in the image, weighted toward
-                vivid colours — click any swatch to copy its hex.
+                Palette colours are averaged from colour buckets in the image, weighted toward vivid
+                colours — click any swatch to copy its hex.
               </p>
             </div>
           </div>

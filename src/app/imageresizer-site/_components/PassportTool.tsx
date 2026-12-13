@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * Passport / visa / ID photo maker: pick a country preset (official size,
  * background guidance, source + verification date shown), position the
@@ -22,7 +23,9 @@ import { PASSPORT_PRESETS, passportPixels } from '../_lib/passport-presets';
 import { FileDrop } from './FileDrop';
 import { useImageLoader } from './use-image-loader';
 
-async function canvasToDataUrl(canvas: import('../_lib/engine/canvas-env').CanvasSurface): Promise<string> {
+async function canvasToDataUrl(
+  canvas: import('../_lib/engine/canvas-env').CanvasSurface
+): Promise<string> {
   const blob = await browserEnv.encode(canvas, 'image/jpeg', 0.95);
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -91,7 +94,10 @@ export default function PassportTool() {
     try {
       const blob = await encodeCanvasOutput(canvas, 'jpeg', 0.95);
       const url = URL.createObjectURL(blob);
-      setDownloadUrl({ url, filename: `passport-photo-${preset.id}-${target.width}x${target.height}.jpg` });
+      setDownloadUrl({
+        url,
+        filename: `passport-photo-${preset.id}-${target.width}x${target.height}.jpg`,
+      });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Export failed.');
     } finally {
@@ -109,13 +115,20 @@ export default function PassportTool() {
       const { jsPDF } = await import('jspdf');
       const photoWmm = preset.widthMm;
       const photoHmm = preset.heightMm;
-      const sheet = paper === 'a4' ? { w: 210, h: 297, label: 'A4' } : { w: 101.6, h: 152.4, label: '4×6 inch' };
+      const sheet =
+        paper === 'a4'
+          ? { w: 210, h: 297, label: 'A4' }
+          : { w: 101.6, h: 152.4, label: '4×6 inch' };
       const gap = 3;
       const margin = 6;
       const cols = Math.max(1, Math.floor((sheet.w - margin * 2 + gap) / (photoWmm + gap)));
       const rows = Math.max(1, Math.floor((sheet.h - margin * 2 + gap) / (photoHmm + gap)));
       const count = cols * rows;
-      const doc = new jsPDF({ unit: 'mm', format: [sheet.w, sheet.h], orientation: sheet.w > sheet.h ? 'landscape' : 'portrait' });
+      const doc = new jsPDF({
+        unit: 'mm',
+        format: [sheet.w, sheet.h],
+        orientation: sheet.w > sheet.h ? 'landscape' : 'portrait',
+      });
       const startX = (sheet.w - (cols * photoWmm + (cols - 1) * gap)) / 2;
       const startY = (sheet.h - (rows * photoHmm + (rows - 1) * gap)) / 2;
       doc.setDrawColor(170);
@@ -135,7 +148,9 @@ export default function PassportTool() {
       a.download = `passport-sheet-${preset.id}-${paper}.pdf`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
-      setSheetInfo(`${count} photos (${cols}×${rows}) on one ${sheet.label} sheet, with cut guides.`);
+      setSheetInfo(
+        `${count} photos (${cols}×${rows}) on one ${sheet.label} sheet, with cut guides.`
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Print sheet failed.');
     } finally {
@@ -146,17 +161,20 @@ export default function PassportTool() {
   return (
     <div className="w-full min-w-0">
       <div className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-        <strong>Please read:</strong> this tool sizes and crops to the published specification —
-        it cannot guarantee acceptance. Lighting, expression, head size and background rules are
-        judged by the issuing authority. Always check the final photo against the official
-        guidance linked for your preset before submitting.
+        <strong>Please read:</strong> this tool sizes and crops to the published specification — it
+        cannot guarantee acceptance. Lighting, expression, head size and background rules are judged
+        by the issuing authority. Always check the final photo against the official guidance linked
+        for your preset before submitting.
       </div>
 
       <div className="mt-5">
         <FileDrop onFiles={load} label="Drop a portrait photo (head and shoulders work best)" />
       </div>
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
           {error}
         </p>
       )}
@@ -198,7 +216,12 @@ export default function PassportTool() {
             <div className="flex justify-between gap-3">
               <dt className="text-muted-foreground">Source</dt>
               <dd className="text-right">
-                <a href={preset.sourceUrl} target="_blank" rel="noreferrer" className="text-blue-700 underline">
+                <a
+                  href={preset.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-blue-700 underline"
+                >
                   {preset.source}
                 </a>
               </dd>
@@ -213,20 +236,41 @@ export default function PassportTool() {
             <div className="mt-5 space-y-3">
               <label className="block">
                 <span className="text-xs font-medium">Zoom · {scale.toFixed(2)}×</span>
-                <input type="range" min={100} max={300} value={Math.round(scale * 100)} onChange={(e) => setScale(Number(e.target.value) / 100)} className="mt-1 w-full accent-blue-700" />
+                <input
+                  type="range"
+                  min={100}
+                  max={300}
+                  value={Math.round(scale * 100)}
+                  onChange={(e) => setScale(Number(e.target.value) / 100)}
+                  className="mt-1 w-full accent-blue-700"
+                />
               </label>
               <label className="block">
                 <span className="text-xs font-medium">Move left / right</span>
-                <input type="range" min={-50} max={50} value={offsetX} onChange={(e) => setOffsetX(Number(e.target.value))} className="mt-1 w-full accent-blue-700" />
+                <input
+                  type="range"
+                  min={-50}
+                  max={50}
+                  value={offsetX}
+                  onChange={(e) => setOffsetX(Number(e.target.value))}
+                  className="mt-1 w-full accent-blue-700"
+                />
               </label>
               <label className="block">
                 <span className="text-xs font-medium">Move up / down</span>
-                <input type="range" min={-50} max={50} value={offsetY} onChange={(e) => setOffsetY(Number(e.target.value))} className="mt-1 w-full accent-blue-700" />
+                <input
+                  type="range"
+                  min={-50}
+                  max={50}
+                  value={offsetY}
+                  onChange={(e) => setOffsetY(Number(e.target.value))}
+                  className="mt-1 w-full accent-blue-700"
+                />
               </label>
               <p className="text-xs text-muted-foreground">
                 Position the head inside the oval guide: crown near the top line, chin near the
-                bottom line, eyes around the middle. The guide is approximate — the template
-                of the issuing authority prevails.
+                bottom line, eyes around the middle. The guide is approximate — the template of the
+                issuing authority prevails.
               </p>
             </div>
           )}
@@ -240,8 +284,7 @@ export default function PassportTool() {
                 className="relative mx-auto mt-3 w-full max-w-72 overflow-hidden rounded-lg border border-border"
                 style={{ aspectRatio: `${target.width} / ${target.height}` }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={loaded.previewUrl}
                   alt="Positioning preview"
                   className="absolute inset-0 h-full w-full object-cover"
@@ -249,44 +292,103 @@ export default function PassportTool() {
                     transform: `scale(${scale * 1.0}) translate(${-offsetX / 4}%, ${-offsetY / 4}%)`,
                     transformOrigin: 'center',
                   }}
+                  width={500}
+                  height={500}
                 />
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
-                  <ellipse cx="50" cy="46" rx="26" ry="34" fill="none" stroke="rgba(29,78,216,0.9)" strokeWidth="1.2" />
-                  <line x1="8" y1="14" x2="92" y2="14" stroke="rgba(29,78,216,0.6)" strokeWidth="0.8" strokeDasharray="3 2" />
-                  <line x1="8" y1="76" x2="92" y2="76" stroke="rgba(29,78,216,0.6)" strokeWidth="0.8" strokeDasharray="3 2" />
-                  <line x1="50" y1="4" x2="50" y2="96" stroke="rgba(29,78,216,0.35)" strokeWidth="0.6" strokeDasharray="2 2" />
+                <svg
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-0 h-full w-full"
+                  aria-hidden="true"
+                >
+                  <ellipse
+                    cx="50"
+                    cy="46"
+                    rx="26"
+                    ry="34"
+                    fill="none"
+                    stroke="rgba(29,78,216,0.9)"
+                    strokeWidth="1.2"
+                  />
+                  <line
+                    x1="8"
+                    y1="14"
+                    x2="92"
+                    y2="14"
+                    stroke="rgba(29,78,216,0.6)"
+                    strokeWidth="0.8"
+                    strokeDasharray="3 2"
+                  />
+                  <line
+                    x1="8"
+                    y1="76"
+                    x2="92"
+                    y2="76"
+                    stroke="rgba(29,78,216,0.6)"
+                    strokeWidth="0.8"
+                    strokeDasharray="3 2"
+                  />
+                  <line
+                    x1="50"
+                    y1="4"
+                    x2="50"
+                    y2="96"
+                    stroke="rgba(29,78,216,0.35)"
+                    strokeWidth="0.6"
+                    strokeDasharray="2 2"
+                  />
                 </svg>
               </div>
               <p className="mt-2 text-center text-xs text-muted-foreground">
                 Guide preview (the export uses the exact crop maths, not this CSS preview).
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <button type="button" onClick={() => void downloadSingle()} disabled={busy} className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50">
+                <button
+                  type="button"
+                  onClick={() => void downloadSingle()}
+                  disabled={busy}
+                  className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+                >
                   Render exact-size photo
                 </button>
                 <label className="flex items-center gap-2 text-sm">
-                  <select value={paper} onChange={(e) => setPaper(e.target.value as 'a4' | '4x6')} className="rounded-lg border border-border bg-background px-2 py-2 text-sm" aria-label="Print sheet paper">
+                  <select
+                    value={paper}
+                    onChange={(e) => setPaper(e.target.value as 'a4' | '4x6')}
+                    className="rounded-lg border border-border bg-background px-2 py-2 text-sm"
+                    aria-label="Print sheet paper"
+                  >
                     <option value="4x6">4×6 inch sheet</option>
                     <option value="a4">A4 sheet</option>
                   </select>
                 </label>
-                <button type="button" onClick={() => void makeSheet()} disabled={busy} className="rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-accent disabled:opacity-50">
+                <button
+                  type="button"
+                  onClick={() => void makeSheet()}
+                  disabled={busy}
+                  className="rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-accent disabled:opacity-50"
+                >
                   Make print sheet (PDF)
                 </button>
               </div>
               {downloadUrl && (
                 <div className="mt-3">
                   <p className="text-sm">
-                    <a href={downloadUrl.url} download={downloadUrl.filename} className="font-medium text-blue-700 underline">
+                    <a
+                      href={downloadUrl.url}
+                      download={downloadUrl.filename}
+                      className="font-medium text-blue-700 underline"
+                    >
                       Download {downloadUrl.filename}
                     </a>{' '}
                     — {target.width}×{target.height}px at 300 DPI. This is the exact export:
                   </p>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={downloadUrl.url}
                     alt="Rendered passport photo at exact size"
                     className="mx-auto mt-2 w-full max-w-72 rounded-lg border border-border"
+                    width={500}
+                    height={500}
                   />
                 </div>
               )}

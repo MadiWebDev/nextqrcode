@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { CheckCircle2, AlertTriangle } from 'lucide-react';
 import { browserEnv } from '../_lib/engine/canvas-env';
@@ -26,7 +27,10 @@ export function ExactKbTool({ defaultTarget = '100 KB' }: { defaultTarget?: stri
   const [outcome, setOutcome] = useState<TargetCompressResult | null>(null);
 
   useEffect(() => {
-    browserEnv.probeEncode('image/avif').then(setAvifSupported).catch(() => setAvifSupported(false));
+    browserEnv
+      .probeEncode('image/avif')
+      .then(setAvifSupported)
+      .catch(() => setAvifSupported(false));
   }, []);
 
   const process = async () => {
@@ -57,7 +61,10 @@ export function ExactKbTool({ defaultTarget = '100 KB' }: { defaultTarget?: stri
         },
       });
       setOutcome(out);
-      const targetSlug = targetInput.replace(/\s+/g, '').toLowerCase().replace(/[^a-z0-9.]/g, '');
+      const targetSlug = targetInput
+        .replace(/\s+/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9.]/g, '');
       setResult({
         blob: out.blob,
         filename: buildOutputName(
@@ -80,7 +87,10 @@ export function ExactKbTool({ defaultTarget = '100 KB' }: { defaultTarget?: stri
     <div className="w-full min-w-0">
       <FileDrop onFiles={load} label="Drop an image to compress to an exact size" />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
           {error}
         </p>
       )}
@@ -91,8 +101,14 @@ export function ExactKbTool({ defaultTarget = '100 KB' }: { defaultTarget?: stri
           <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
             <h3 className="font-semibold text-sm">Original</h3>
             <p className="mt-1 text-xs text-muted-foreground break-all">{loaded.name}</p>
-            {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
-            <img src={loaded.previewUrl} alt="Original preview" className="mt-3 max-h-64 w-auto max-w-full rounded-lg border border-border object-contain" />
+            {}
+            <Image
+              src={loaded.previewUrl}
+              alt="Original preview"
+              className="mt-3 max-h-64 w-auto max-w-full rounded-lg border border-border object-contain"
+              width={500}
+              height={500}
+            />
             <p className="mt-3 text-sm">
               {loaded.decoded.width}×{loaded.decoded.height} · {formatBytes(loaded.sizeBytes)} ·{' '}
               {loaded.decoded.format.toUpperCase()}
@@ -134,8 +150,8 @@ export function ExactKbTool({ defaultTarget = '100 KB' }: { defaultTarget?: stri
                 avifSupported={avifSupported}
               />
               <p className="text-xs text-muted-foreground leading-relaxed">
-                The tool first searches quality; if that alone can’t reach the target it also reduces dimensions —
-                and it always reports honestly whether the target was met.
+                The tool first searches quality; if that alone can’t reach the target it also
+                reduces dimensions — and it always reports honestly whether the target was met.
               </p>
               <button
                 type="button"
@@ -175,7 +191,10 @@ export function ExactKbTool({ defaultTarget = '100 KB' }: { defaultTarget?: stri
                 {outcome.notes.length > 0 && (
                   <ul className="mt-2 space-y-1">
                     {outcome.notes.map((note) => (
-                      <li key={note.slice(0, 40)} className="text-xs text-muted-foreground leading-relaxed">
+                      <li
+                        key={note.slice(0, 40)}
+                        className="text-xs text-muted-foreground leading-relaxed"
+                      >
                         {note}
                       </li>
                     ))}
@@ -187,8 +206,8 @@ export function ExactKbTool({ defaultTarget = '100 KB' }: { defaultTarget?: stri
               </div>
             ) : (
               <p className="mt-3 text-sm text-muted-foreground">
-                Set the limit your form or portal demands and press Compress — the verdict (met, or honestly not
-                met) appears here.
+                Set the limit your form or portal demands and press Compress — the verdict (met, or
+                honestly not met) appears here.
               </p>
             )}
           </div>

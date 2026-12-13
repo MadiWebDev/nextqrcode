@@ -55,7 +55,11 @@ export function applyRedactions(
       const data = imageData.data;
       for (let by = 0; by < h; by += block) {
         for (let bx = 0; bx < w; bx += block) {
-          let r = 0, g = 0, b = 0, a = 0, n = 0;
+          let r = 0,
+            g = 0,
+            b = 0,
+            a = 0,
+            n = 0;
           for (let yy = by; yy < Math.min(h, by + block); yy++) {
             for (let xx = bx; xx < Math.min(w, bx + block); xx++) {
               const idx = (yy * w + xx) * 4;

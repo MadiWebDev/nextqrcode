@@ -22,7 +22,10 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: ReactNo
     <main className="min-w-0">
       <JsonLd graph={toolJsonLd(tool)} />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-1.5 text-xs text-muted-foreground"
+        >
           <Link href="/" className="hover:text-foreground">
             Home
           </Link>
@@ -55,7 +58,9 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: ReactNo
         </div>
 
         <section aria-label="How to" className="mt-12 max-w-3xl">
-          <h2 className="text-xl font-bold">How to {tool.name.charAt(0).toLowerCase() + tool.name.slice(1)}</h2>
+          <h2 className="text-xl font-bold">
+            How to {tool.name.charAt(0).toLowerCase() + tool.name.slice(1)}
+          </h2>
           <ol className="mt-4 space-y-2.5 list-decimal list-inside text-sm sm:text-base text-muted-foreground leading-relaxed">
             {tool.howTo.map((step) => (
               <li key={step.slice(0, 40)}>{step}</li>
@@ -70,7 +75,9 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: ReactNo
               {tool.faqs.map((faq) => (
                 <div key={faq.q}>
                   <h3 className="font-semibold">{faq.q}</h3>
-                  <p className="mt-1 text-sm sm:text-base text-muted-foreground leading-relaxed">{faq.a}</p>
+                  <p className="mt-1 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    {faq.a}
+                  </p>
                 </div>
               ))}
             </div>
@@ -92,7 +99,9 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: ReactNo
                   className="rounded-xl border border-border bg-card p-4 hover:border-primary/60 transition-colors"
                 >
                   <span className="font-semibold text-sm">{rel.name}</span>
-                  <span className="block mt-1 text-xs text-muted-foreground leading-relaxed">{rel.summary}</span>
+                  <span className="block mt-1 text-xs text-muted-foreground leading-relaxed">
+                    {rel.summary}
+                  </span>
                 </Link>
               ))}
             </div>

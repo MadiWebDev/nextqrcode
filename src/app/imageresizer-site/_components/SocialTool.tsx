@@ -67,7 +67,10 @@ export default function SocialTool() {
     <div className="w-full min-w-0">
       <FileDrop onFiles={load} label="Drop an image to size for social media" />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
           {error}
         </p>
       )}
@@ -113,7 +116,11 @@ export default function SocialTool() {
                   <span className="ml-auto text-muted-foreground">
                     {p.width}×{p.height}
                   </span>
-                  {p.note && <span className="hidden w-full text-xs text-muted-foreground sm:block">{p.note}</span>}
+                  {p.note && (
+                    <span className="hidden w-full text-xs text-muted-foreground sm:block">
+                      {p.note}
+                    </span>
+                  )}
                 </label>
               ))}
             </div>
@@ -164,9 +171,9 @@ export default function SocialTool() {
             {busy ? 'Working…' : `Create ${preset.width}×${preset.height} image`}
           </button>
           <p className="mt-3 text-xs text-muted-foreground">
-            Sizes are the published recommendations of each platform, reviewed {SOCIAL_PRESETS_REVIEWED_AT}.
-            Platforms occasionally change them — the numbers here are a reliable starting point, not
-            a guarantee.
+            Sizes are the published recommendations of each platform, reviewed{' '}
+            {SOCIAL_PRESETS_REVIEWED_AT}. Platforms occasionally change them — the numbers here are
+            a reliable starting point, not a guarantee.
           </p>
         </div>
         <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">

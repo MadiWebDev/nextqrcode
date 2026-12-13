@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * Blur / pixelate / redact regions: draw rectangles over the parts of an
  * image that must not be shared (faces, plates, addresses, screens), pick
@@ -54,13 +55,22 @@ export default function RedactTool() {
     if (!loaded) return;
     const p = toFraction(e);
     // Topmost region under the pointer → move it; otherwise draw a new one.
-    const hitIndex = [...regions].reverse().findIndex((r) => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h);
+    const hitIndex = [...regions]
+      .reverse()
+      .findIndex((r) => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h);
     if (hitIndex >= 0) {
       const index = regions.length - 1 - hitIndex;
       dragRef.current = { kind: 'move', index, startX: p.x, startY: p.y, orig: regions[index] };
     } else {
       dragRef.current = { kind: 'create', startX: p.x, startY: p.y };
-      setDragPreview({ x: p.x, y: p.y, w: 0, h: 0, mode: defaultMode, strength: defaultMode === 'pixelate' ? 14 : 12 });
+      setDragPreview({
+        x: p.x,
+        y: p.y,
+        w: 0,
+        h: 0,
+        mode: defaultMode,
+        strength: defaultMode === 'pixelate' ? 14 : 12,
+      });
     }
     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
   };
@@ -91,7 +101,12 @@ export default function RedactTool() {
   };
 
   const onPointerUp = () => {
-    if (dragRef.current?.kind === 'create' && dragPreview && dragPreview.w > 0.01 && dragPreview.h > 0.01) {
+    if (
+      dragRef.current?.kind === 'create' &&
+      dragPreview &&
+      dragPreview.w > 0.01 &&
+      dragPreview.h > 0.01
+    ) {
       setRegions((rs) => [...rs, dragPreview]);
     }
     dragRef.current = null;
@@ -136,7 +151,10 @@ export default function RedactTool() {
         label="Drop an image to blur or hide sensitive parts"
       />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
           {error}
         </p>
       )}
@@ -154,8 +172,14 @@ export default function RedactTool() {
               role="application"
               aria-label="Redaction canvas: drag to draw a region, drag inside a region to move it"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={loaded.previewUrl} alt="Image being redacted" className="absolute inset-0 h-full w-full object-contain" draggable={false} />
+              <Image
+                src={loaded.previewUrl}
+                alt="Image being redacted"
+                className="absolute inset-0 h-full w-full object-contain"
+                draggable={false}
+                width={500}
+                height={500}
+              />
               {shown.map((r, i) => (
                 <div
                   key={i}
@@ -181,7 +205,11 @@ export default function RedactTool() {
           <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
             <label className="block">
               <span className="text-xs font-medium">New region treatment</span>
-              <select value={defaultMode} onChange={(e) => setDefaultMode(e.target.value as RedactMode)} className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm">
+              <select
+                value={defaultMode}
+                onChange={(e) => setDefaultMode(e.target.value as RedactMode)}
+                className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              >
                 <option value="blur">Blur</option>
                 <option value="pixelate">Pixelate</option>
                 <option value="solid">Solid black</option>
@@ -194,7 +222,13 @@ export default function RedactTool() {
                     <span className="font-semibold">Region {i + 1}</span>
                     <select
                       value={r.mode}
-                      onChange={(e) => setRegions((rs) => rs.map((x, j) => (j === i ? { ...x, mode: e.target.value as RedactMode } : x)))}
+                      onChange={(e) =>
+                        setRegions((rs) =>
+                          rs.map((x, j) =>
+                            j === i ? { ...x, mode: e.target.value as RedactMode } : x
+                          )
+                        )
+                      }
                       className="ml-auto rounded border border-border bg-background px-1.5 py-1 text-xs"
                       aria-label={`Treatment for region ${i + 1}`}
                     >
@@ -213,13 +247,21 @@ export default function RedactTool() {
                   </div>
                   {r.mode !== 'solid' && (
                     <label className="mt-2 block">
-                      <span className="text-xs text-muted-foreground">Strength · {r.strength}px</span>
+                      <span className="text-xs text-muted-foreground">
+                        Strength · {r.strength}px
+                      </span>
                       <input
                         type="range"
                         min={4}
                         max={40}
                         value={r.strength}
-                        onChange={(e) => setRegions((rs) => rs.map((x, j) => (j === i ? { ...x, strength: Number(e.target.value) } : x)))}
+                        onChange={(e) =>
+                          setRegions((rs) =>
+                            rs.map((x, j) =>
+                              j === i ? { ...x, strength: Number(e.target.value) } : x
+                            )
+                          )
+                        }
                         className="w-full accent-blue-700"
                         aria-label={`Strength for region ${i + 1}`}
                       />
@@ -227,11 +269,19 @@ export default function RedactTool() {
                   )}
                 </li>
               ))}
-              {regions.length === 0 && <li className="text-sm text-muted-foreground">No regions yet — draw one on the image.</li>}
+              {regions.length === 0 && (
+                <li className="text-sm text-muted-foreground">
+                  No regions yet — draw one on the image.
+                </li>
+              )}
             </ul>
             <label className="mt-4 block">
               <span className="text-xs font-medium">Output format</span>
-              <select value={format} onChange={(e) => setFormat(e.target.value as OutputFormat)} className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm">
+              <select
+                value={format}
+                onChange={(e) => setFormat(e.target.value as OutputFormat)}
+                className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              >
                 <option value="jpeg">JPG</option>
                 <option value="png">PNG</option>
                 <option value="webp">WebP</option>

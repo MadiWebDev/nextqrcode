@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * Images → PDF: combine multiple images into one PDF with page size
  * (A4 / Letter / fit-to-image), orientation and margin controls, and
@@ -116,7 +117,9 @@ export default function ImagesToPdfTool() {
       if (!doc) throw new Error('No images could be added.');
       const pdfBlob = doc.output('blob');
       downloadBlob(pdfBlob, 'images.pdf');
-      setDoneInfo(`Created images.pdf — ${items.length} page${items.length === 1 ? '' : 's'}, ${formatBytes(pdfBlob.size)}.`);
+      setDoneInfo(
+        `Created images.pdf — ${items.length} page${items.length === 1 ? '' : 's'}, ${formatBytes(pdfBlob.size)}.`
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : 'PDF creation failed.');
     } finally {
@@ -128,7 +131,10 @@ export default function ImagesToPdfTool() {
     <div className="w-full min-w-0">
       <FileDrop onFiles={addFiles} multiple label="Drop images to combine into a PDF" />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
           {error}
         </p>
       )}
@@ -136,15 +142,41 @@ export default function ImagesToPdfTool() {
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
           <ol className="min-w-0 space-y-2">
             {items.map((item, i) => (
-              <li key={item.id} className="flex items-center gap-3 rounded-xl border border-border bg-card p-2.5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.thumbUrl} alt="" className="h-12 w-12 rounded-lg object-cover" />
+              <li
+                key={item.id}
+                className="flex items-center gap-3 rounded-xl border border-border bg-card p-2.5"
+              >
+                <Image
+                  src={item.thumbUrl}
+                  alt=""
+                  className="h-12 w-12 rounded-lg object-cover"
+                  width={500}
+                  height={500}
+                />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium">{item.name}</span>
-                  <span className="text-xs text-muted-foreground">Page {i + 1} · {formatBytes(item.size)}</span>
+                  <span className="text-xs text-muted-foreground">
+                    Page {i + 1} · {formatBytes(item.size)}
+                  </span>
                 </span>
-                <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="rounded border border-border px-2 py-1 text-xs hover:bg-accent disabled:opacity-40" aria-label="Move earlier">↑</button>
-                <button type="button" onClick={() => move(i, 1)} disabled={i === items.length - 1} className="rounded border border-border px-2 py-1 text-xs hover:bg-accent disabled:opacity-40" aria-label="Move later">↓</button>
+                <button
+                  type="button"
+                  onClick={() => move(i, -1)}
+                  disabled={i === 0}
+                  className="rounded border border-border px-2 py-1 text-xs hover:bg-accent disabled:opacity-40"
+                  aria-label="Move earlier"
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  onClick={() => move(i, 1)}
+                  disabled={i === items.length - 1}
+                  className="rounded border border-border px-2 py-1 text-xs hover:bg-accent disabled:opacity-40"
+                  aria-label="Move later"
+                >
+                  ↓
+                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -162,7 +194,11 @@ export default function ImagesToPdfTool() {
           <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
             <label className="block">
               <span className="text-xs font-medium">Page size</span>
-              <select value={pageSize} onChange={(e) => setPageSize(e.target.value as keyof typeof PAGE_SIZES)} className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm">
+              <select
+                value={pageSize}
+                onChange={(e) => setPageSize(e.target.value as keyof typeof PAGE_SIZES)}
+                className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              >
                 <option value="a4">A4</option>
                 <option value="letter">US Letter</option>
                 <option value="fit">Fit page to each image (150 DPI)</option>
@@ -170,19 +206,44 @@ export default function ImagesToPdfTool() {
             </label>
             <label className="mt-3 block">
               <span className="text-xs font-medium">Margin · {marginMm}mm</span>
-              <input type="range" min={0} max={25} value={marginMm} onChange={(e) => setMarginMm(Number(e.target.value))} className="mt-1 w-full accent-blue-700" aria-label="Margin in millimetres" />
+              <input
+                type="range"
+                min={0}
+                max={25}
+                value={marginMm}
+                onChange={(e) => setMarginMm(Number(e.target.value))}
+                className="mt-1 w-full accent-blue-700"
+                aria-label="Margin in millimetres"
+              />
             </label>
             <label className="mt-3 block">
-              <span className="text-xs font-medium">Image quality · {Math.round(quality * 100)}%</span>
-              <input type="range" min={40} max={100} value={Math.round(quality * 100)} onChange={(e) => setQuality(Number(e.target.value) / 100)} className="mt-1 w-full accent-blue-700" aria-label="JPEG quality" />
+              <span className="text-xs font-medium">
+                Image quality · {Math.round(quality * 100)}%
+              </span>
+              <input
+                type="range"
+                min={40}
+                max={100}
+                value={Math.round(quality * 100)}
+                onChange={(e) => setQuality(Number(e.target.value) / 100)}
+                className="mt-1 w-full accent-blue-700"
+                aria-label="JPEG quality"
+              />
             </label>
-            <button type="button" onClick={() => void build()} disabled={busy} className="mt-5 w-full rounded-lg bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50">
-              {busy ? 'Building PDF…' : `Create PDF (${items.length} page${items.length === 1 ? '' : 's'})`}
+            <button
+              type="button"
+              onClick={() => void build()}
+              disabled={busy}
+              className="mt-5 w-full rounded-lg bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+            >
+              {busy
+                ? 'Building PDF…'
+                : `Create PDF (${items.length} page${items.length === 1 ? '' : 's'})`}
             </button>
             {doneInfo && <p className="mt-3 text-sm text-emerald-700">{doneInfo}</p>}
             <p className="mt-3 text-xs text-muted-foreground">
-              Images are placed on a white background (PDF pages here are opaque) and re-encoded
-              as JPEG — which also strips their metadata.
+              Images are placed on a white background (PDF pages here are opaque) and re-encoded as
+              JPEG — which also strips their metadata.
             </p>
           </div>
         </div>

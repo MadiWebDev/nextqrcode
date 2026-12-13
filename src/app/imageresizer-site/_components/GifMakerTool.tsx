@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * GIF maker: turn a sequence of images into an animated GIF with a
  * per-frame delay and loop control (gifenc encoder, loaded on demand).
@@ -30,7 +31,9 @@ export default function GifMakerTool() {
   const [width, setWidth] = useState(0); // 0 = first frame's width
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<{ url: string; size: number; w: number; h: number } | null>(null);
+  const [result, setResult] = useState<{ url: string; size: number; w: number; h: number } | null>(
+    null
+  );
 
   const addFiles = (files: File[]) => {
     setFrames((prev) => [
@@ -92,20 +95,49 @@ export default function GifMakerTool() {
     <div className="w-full min-w-0">
       <FileDrop onFiles={addFiles} multiple label="Drop images to turn into an animated GIF" />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">{error}</p>
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
+          {error}
+        </p>
       )}
       {frames.length > 0 && (
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
           <ol className="min-w-0 space-y-2">
             {frames.map((frame, i) => (
-              <li key={frame.id} className="flex items-center gap-3 rounded-xl border border-border bg-card p-2.5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={frame.thumbUrl} alt="" className="h-12 w-12 rounded-lg object-cover" />
+              <li
+                key={frame.id}
+                className="flex items-center gap-3 rounded-xl border border-border bg-card p-2.5"
+              >
+                <Image
+                  src={frame.thumbUrl}
+                  alt=""
+                  className="h-12 w-12 rounded-lg object-cover"
+                  width={500}
+                  height={500}
+                />
                 <span className="min-w-0 flex-1 truncate text-sm">
                   Frame {i + 1} · <span className="text-muted-foreground">{frame.file.name}</span>
                 </span>
-                <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="rounded border border-border px-2 py-1 text-xs hover:bg-accent disabled:opacity-40" aria-label="Move earlier">↑</button>
-                <button type="button" onClick={() => move(i, 1)} disabled={i === frames.length - 1} className="rounded border border-border px-2 py-1 text-xs hover:bg-accent disabled:opacity-40" aria-label="Move later">↓</button>
+                <button
+                  type="button"
+                  onClick={() => move(i, -1)}
+                  disabled={i === 0}
+                  className="rounded border border-border px-2 py-1 text-xs hover:bg-accent disabled:opacity-40"
+                  aria-label="Move earlier"
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  onClick={() => move(i, 1)}
+                  disabled={i === frames.length - 1}
+                  className="rounded border border-border px-2 py-1 text-xs hover:bg-accent disabled:opacity-40"
+                  aria-label="Move later"
+                >
+                  ↓
+                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -123,12 +155,27 @@ export default function GifMakerTool() {
           <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
             <label className="block">
               <span className="text-xs font-medium">Frame delay · {delayMs}ms</span>
-              <input type="range" min={50} max={2000} step={10} value={delayMs} onChange={(e) => setDelayMs(Number(e.target.value))} className="mt-1 w-full accent-blue-700" aria-label="Frame delay in milliseconds" />
-              <span className="text-xs text-muted-foreground">1000ms = 1 second per frame. 100–200ms feels like smooth motion.</span>
+              <input
+                type="range"
+                min={50}
+                max={2000}
+                step={10}
+                value={delayMs}
+                onChange={(e) => setDelayMs(Number(e.target.value))}
+                className="mt-1 w-full accent-blue-700"
+                aria-label="Frame delay in milliseconds"
+              />
+              <span className="text-xs text-muted-foreground">
+                1000ms = 1 second per frame. 100–200ms feels like smooth motion.
+              </span>
             </label>
             <label className="mt-4 block">
               <span className="text-xs font-medium">Loop</span>
-              <select value={repeat} onChange={(e) => setRepeat(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm">
+              <select
+                value={repeat}
+                onChange={(e) => setRepeat(Number(e.target.value))}
+                className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              >
                 <option value={0}>Forever</option>
                 <option value={1}>Once</option>
                 <option value={3}>3 times</option>
@@ -137,20 +184,34 @@ export default function GifMakerTool() {
             </label>
             <label className="mt-4 block">
               <span className="text-xs font-medium">Width</span>
-              <select value={width} onChange={(e) => setWidth(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm">
+              <select
+                value={width}
+                onChange={(e) => setWidth(Number(e.target.value))}
+                className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              >
                 <option value={0}>Original (first frame)</option>
                 <option value={800}>800px</option>
                 <option value={500}>500px</option>
                 <option value={320}>320px (small file)</option>
               </select>
             </label>
-            <button type="button" onClick={() => void create()} disabled={busy || frames.length < 2} className="mt-5 w-full rounded-lg bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50">
+            <button
+              type="button"
+              onClick={() => void create()}
+              disabled={busy || frames.length < 2}
+              className="mt-5 w-full rounded-lg bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+            >
               {busy ? 'Encoding GIF…' : `Create GIF (${frames.length} frames)`}
             </button>
             {result && (
               <div className="mt-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={result.url} alt="Your animated GIF" className="block w-full rounded-lg border border-border" />
+                <Image
+                  src={result.url}
+                  alt="Your animated GIF"
+                  className="block w-full rounded-lg border border-border"
+                  width={500}
+                  height={500}
+                />
                 <p className="mt-2 text-sm text-muted-foreground">
                   {result.w}×{result.h} · {formatBytes(result.size)} — the download has already
                   started; use the preview above to check the motion.

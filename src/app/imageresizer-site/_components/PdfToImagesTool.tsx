@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * PDF → images: renders chosen pages of a PDF to JPG/PNG at a chosen DPI,
  * entirely on-device via pdf.js (loaded only when a PDF is dropped).
@@ -53,7 +54,9 @@ export default function PdfToImagesTool() {
       setDoc(loaded);
       setFileName(file.name);
     } catch {
-      setError('That file could not be opened as a PDF. If it is password-protected, remove the password first — this tool cannot open encrypted PDFs.');
+      setError(
+        'That file could not be opened as a PDF. If it is password-protected, remove the password first — this tool cannot open encrypted PDFs.'
+      );
     }
   };
 
@@ -151,23 +154,40 @@ export default function PdfToImagesTool() {
       </div>
 
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">{error}</p>
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
+          {error}
+        </p>
       )}
 
       {doc && (
         <div className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-5">
           <p className="text-sm">
             <span className="font-medium">{fileName}</span>{' '}
-            <span className="text-muted-foreground">· {doc.numPages} page{doc.numPages === 1 ? '' : 's'}</span>
+            <span className="text-muted-foreground">
+              · {doc.numPages} page{doc.numPages === 1 ? '' : 's'}
+            </span>
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-4">
             <label className="block sm:col-span-2">
               <span className="text-xs font-medium">Pages (blank = all; e.g. 1-3,5)</span>
-              <input type="text" value={range} onChange={(e) => setRange(e.target.value)} placeholder="All pages" className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" />
+              <input
+                type="text"
+                value={range}
+                onChange={(e) => setRange(e.target.value)}
+                placeholder="All pages"
+                className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              />
             </label>
             <label className="block">
               <span className="text-xs font-medium">Resolution</span>
-              <select value={dpi} onChange={(e) => setDpi(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm">
+              <select
+                value={dpi}
+                onChange={(e) => setDpi(Number(e.target.value))}
+                className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              >
                 <option value={72}>72 DPI (screen)</option>
                 <option value={150}>150 DPI (good)</option>
                 <option value={200}>200 DPI (sharp)</option>
@@ -176,18 +196,31 @@ export default function PdfToImagesTool() {
             </label>
             <label className="block">
               <span className="text-xs font-medium">Format</span>
-              <select value={format} onChange={(e) => setFormat(e.target.value as 'jpeg' | 'png')} className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm">
+              <select
+                value={format}
+                onChange={(e) => setFormat(e.target.value as 'jpeg' | 'png')}
+                className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              >
                 <option value="jpeg">JPG</option>
                 <option value="png">PNG</option>
               </select>
             </label>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={() => void render()} disabled={busy} className="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50">
+            <button
+              type="button"
+              onClick={() => void render()}
+              disabled={busy}
+              className="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+            >
               {busy ? 'Rendering…' : 'Render pages'}
             </button>
             {pages.length > 1 && (
-              <button type="button" onClick={() => void downloadZip()} className="rounded-lg border border-border px-4 py-2.5 text-sm font-medium hover:bg-accent">
+              <button
+                type="button"
+                onClick={() => void downloadZip()}
+                className="rounded-lg border border-border px-4 py-2.5 text-sm font-medium hover:bg-accent"
+              >
                 Download all as ZIP
               </button>
             )}
@@ -197,11 +230,20 @@ export default function PdfToImagesTool() {
             <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {pages.map((p) => (
                 <li key={p.page} className="rounded-lg border border-border p-2.5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.url} alt={`Rendered page ${p.page}`} className="block max-h-56 w-full rounded object-contain bg-slate-50" />
+                  <Image
+                    src={p.url}
+                    alt={`Rendered page ${p.page}`}
+                    className="block max-h-56 w-full rounded object-contain bg-slate-50"
+                    width={500}
+                    height={500}
+                  />
                   <p className="mt-2 flex items-center text-xs text-muted-foreground">
                     Page {p.page} · {p.width}×{p.height} · {formatBytes(p.blob.size)}
-                    <a href={p.url} download={`page-${String(p.page).padStart(2, '0')}.${format === 'jpeg' ? 'jpg' : 'png'}`} className="ml-auto font-medium text-blue-700 underline">
+                    <a
+                      href={p.url}
+                      download={`page-${String(p.page).padStart(2, '0')}.${format === 'jpeg' ? 'jpg' : 'png'}`}
+                      className="ml-auto font-medium text-blue-700 underline"
+                    >
                       Download
                     </a>
                   </p>

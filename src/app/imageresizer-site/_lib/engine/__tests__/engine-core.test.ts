@@ -9,7 +9,13 @@ import { describe, expect, it } from 'vitest';
 import { nodeEnv, makePhotoFixture, makeNoiseFixture } from './node-env';
 import { sniffFormat, inspectFile, headerDimensions } from '../validate';
 import { decodeImage } from '../decode';
-import { computeResize, renderResize, pixelsForPrint, printSizeForPixels, a4Pixels } from '../resize';
+import {
+  computeResize,
+  renderResize,
+  pixelsForPrint,
+  printSizeForPixels,
+  a4Pixels,
+} from '../resize';
 import { compressToTarget, compressWithSettings } from '../compress';
 import { convertImage } from '../convert';
 import { ImageToolError } from '../types';
@@ -22,8 +28,12 @@ describe('validate: signatures + header dimensions on real encoded files', () =>
   it('sniffs PNG/JPEG/WebP from real encoder output', async () => {
     const photo = makePhotoFixture(120, 90);
     const png = new Uint8Array(await (await nodeEnv.encode(photo, 'image/png')).arrayBuffer());
-    const jpg = new Uint8Array(await (await nodeEnv.encode(photo, 'image/jpeg', 0.9)).arrayBuffer());
-    const webp = new Uint8Array(await (await nodeEnv.encode(photo, 'image/webp', 0.9)).arrayBuffer());
+    const jpg = new Uint8Array(
+      await (await nodeEnv.encode(photo, 'image/jpeg', 0.9)).arrayBuffer()
+    );
+    const webp = new Uint8Array(
+      await (await nodeEnv.encode(photo, 'image/webp', 0.9)).arrayBuffer()
+    );
     expect(sniffFormat(png)).toBe('png');
     expect(sniffFormat(jpg)).toBe('jpeg');
     expect(sniffFormat(webp)).toBe('webp');
@@ -66,13 +76,26 @@ describe('resize geometry', () => {
       outWidth: 200,
       outHeight: 100,
     });
-    expect(computeResize(800, 600, { targetWidth: 400 })).toMatchObject({ outWidth: 400, outHeight: 300 });
-    expect(computeResize(800, 600, { targetHeight: 150 })).toMatchObject({ outWidth: 200, outHeight: 150 });
-    expect(computeResize(800, 600, { percent: 25 })).toMatchObject({ outWidth: 200, outHeight: 150 });
+    expect(computeResize(800, 600, { targetWidth: 400 })).toMatchObject({
+      outWidth: 400,
+      outHeight: 300,
+    });
+    expect(computeResize(800, 600, { targetHeight: 150 })).toMatchObject({
+      outWidth: 200,
+      outHeight: 150,
+    });
+    expect(computeResize(800, 600, { percent: 25 })).toMatchObject({
+      outWidth: 200,
+      outHeight: 150,
+    });
   });
 
   it('contain letterboxes inside the box; cover crops centrally', () => {
-    const contain = computeResize(800, 600, { targetWidth: 100, targetHeight: 100, fit: 'contain' });
+    const contain = computeResize(800, 600, {
+      targetWidth: 100,
+      targetHeight: 100,
+      fit: 'contain',
+    });
     expect(contain.outWidth).toBe(100);
     expect(contain.dw).toBe(100);
     expect(contain.dh).toBe(75);
@@ -123,7 +146,8 @@ describe('compress', () => {
     expect(jpg.width).toBe(600);
   });
 
-  it('compressToTarget reaches 100 KB on a compressible photo and says so', async () => {    const decoded = await decodeImage(nodeEnv, await fixturePngBlob(1600, 1200));
+  it('compressToTarget reaches 100 KB on a compressible photo and says so', async () => {
+    const decoded = await decodeImage(nodeEnv, await fixturePngBlob(1600, 1200));
     const result = await compressToTarget(nodeEnv, decoded.surface, {
       targetBytes: 100 * 1024,
       format: 'jpeg',

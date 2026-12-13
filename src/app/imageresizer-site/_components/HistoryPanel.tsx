@@ -12,7 +12,10 @@ export function HistoryPanel() {
   const [entries, setEntries] = useState<HistoryEntry[]>(() => listHistory());
 
   return (
-    <section aria-label="Recent activity on this device" className="rounded-xl border border-border bg-card p-4 sm:p-5">
+    <section
+      aria-label="Recent activity on this device"
+      className="rounded-xl border border-border bg-card p-4 sm:p-5"
+    >
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="text-base font-semibold">Recent activity on this device</h2>
         <span className="ml-auto flex gap-2">

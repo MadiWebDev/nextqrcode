@@ -52,7 +52,11 @@ export default function ExifRemoverTool() {
     setError(null);
     try {
       const format: OutputFormat =
-        loaded.decoded.format === 'png' ? 'png' : loaded.decoded.format === 'webp' ? 'webp' : 'jpeg';
+        loaded.decoded.format === 'png'
+          ? 'png'
+          : loaded.decoded.format === 'webp'
+            ? 'webp'
+            : 'jpeg';
       const canvas = browserEnv.createCanvas(loaded.decoded.width, loaded.decoded.height);
       canvas.getContext('2d').drawImage(loaded.decoded.surface, 0, 0);
       const blob = await encodeCanvasOutput(canvas, format, 0.95);
@@ -81,9 +85,15 @@ export default function ExifRemoverTool() {
 
   return (
     <div className="w-full min-w-0">
-      <FileDrop onFiles={(files) => void handleLoad(files)} label="Drop an image to strip its metadata" />
+      <FileDrop
+        onFiles={(files) => void handleLoad(files)}
+        label="Drop an image to strip its metadata"
+      />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
           {error}
         </p>
       )}
@@ -92,7 +102,10 @@ export default function ExifRemoverTool() {
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
             <h3 className="text-sm font-semibold">Before — metadata in {loaded.name}</h3>
-            <p className="mt-1 text-xs text-muted-foreground">{formatBytes(loaded.sizeBytes)} · re-encoding keeps the same format ({loaded.decoded.format.toUpperCase()})</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {formatBytes(loaded.sizeBytes)} · re-encoding keeps the same format (
+              {loaded.decoded.format.toUpperCase()})
+            </p>
             <div className="mt-3">
               <MetadataReportView report={before} />
             </div>
@@ -120,8 +133,8 @@ export default function ExifRemoverTool() {
               </>
             ) : (
               <p className="mt-3 text-sm text-muted-foreground">
-                After stripping, the produced file is parsed again and its (empty) metadata
-                report is shown here — proof, not promises.
+                After stripping, the produced file is parsed again and its (empty) metadata report
+                is shown here — proof, not promises.
               </p>
             )}
           </div>

@@ -45,10 +45,19 @@ export function BulkResizerTool() {
       if (format === 'gif' && decoded.gifFrames && decoded.gifFrames.length > 1) {
         // Preserve the animation: resize every frame.
         const resizedFrames = decoded.gifFrames.map((frame) => {
-          const frameCanvas = browserEnv.canvasFromPixels(frame.pixels, decoded.width, decoded.height);
+          const frameCanvas = browserEnv.canvasFromPixels(
+            frame.pixels,
+            decoded.width,
+            decoded.height
+          );
           const resized = renderResize(browserEnv, frameCanvas, spec);
           const pixels = resized.getContext('2d').getImageData(0, 0, resized.width, resized.height);
-          return { pixels: pixels.data, delayMs: frame.delayMs, width: resized.width, height: resized.height };
+          return {
+            pixels: pixels.data,
+            delayMs: frame.delayMs,
+            width: resized.width,
+            height: resized.height,
+          };
         });
         outW = resizedFrames[0].width;
         outH = resizedFrames[0].height;
@@ -92,7 +101,9 @@ export function BulkResizerTool() {
             aria-selected={mode === value}
             onClick={() => setMode(value)}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors ${
-              mode === value ? 'border-primary bg-primary/10 text-primary' : 'border-border hover:border-primary/50'
+              mode === value
+                ? 'border-primary bg-primary/10 text-primary'
+                : 'border-border hover:border-primary/50'
             }`}
           >
             {label}
@@ -153,7 +164,11 @@ export function BulkResizerTool() {
             />
           </label>
         )}
-        <FormatSelect value={format} onChange={(f) => setFormat(f as OutputFormat)} formats={[...STANDARD_FORMATS, { value: 'gif', label: 'GIF' }]} />
+        <FormatSelect
+          value={format}
+          onChange={(f) => setFormat(f as OutputFormat)}
+          formats={[...STANDARD_FORMATS, { value: 'gif', label: 'GIF' }]}
+        />
         {format !== 'png' && format !== 'gif' && (
           <label className="block">
             <span className="text-xs font-medium">Quality: {Math.round(quality * 100)}%</span>
@@ -169,7 +184,8 @@ export function BulkResizerTool() {
         )}
       </div>
       <p className="mt-3 text-xs text-muted-foreground">
-        Settings apply to files as they are processed. Animated GIFs keep their animation when GIF output is chosen.
+        Settings apply to files as they are processed. Animated GIFs keep their animation when GIF
+        output is chosen.
       </p>
     </div>
   );

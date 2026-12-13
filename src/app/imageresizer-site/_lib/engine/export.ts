@@ -36,7 +36,9 @@ export function dedupeZipNames(entries: ZipEntry[]): ZipEntry[] {
     if (count === 0) return entry;
     const dot = entry.name.lastIndexOf('.');
     const renamed =
-      dot > 0 ? `${entry.name.slice(0, dot)}-${count + 1}${entry.name.slice(dot)}` : `${entry.name}-${count + 1}`;
+      dot > 0
+        ? `${entry.name.slice(0, dot)}-${count + 1}${entry.name.slice(dot)}`
+        : `${entry.name}-${count + 1}`;
     return { ...entry, name: renamed };
   });
 }
@@ -52,8 +54,7 @@ export async function filesToZip(
   for (const entry of dedupeZipNames(entries)) {
     zip.file(entry.name, entry.blob);
   }
-  return zip.generateAsync(
-    { type: 'blob', compression: 'STORE', streamFiles: true },
-    (meta) => onProgress?.(Math.round(meta.percent))
+  return zip.generateAsync({ type: 'blob', compression: 'STORE', streamFiles: true }, (meta) =>
+    onProgress?.(Math.round(meta.percent))
   );
 }

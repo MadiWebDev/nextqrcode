@@ -7,11 +7,7 @@
 import type { CanvasEnv, CanvasSurface, Drawable } from './canvas-env';
 
 /** Round the corners of an image (radius in px, or % of the short edge). */
-export function roundCorners(
-  env: CanvasEnv,
-  source: Drawable,
-  radiusPx: number
-): CanvasSurface {
+export function roundCorners(env: CanvasEnv, source: Drawable, radiusPx: number): CanvasSurface {
   const canvas = env.createCanvas(source.width, source.height);
   const ctx = canvas.getContext('2d');
   const r = Math.max(0, Math.min(radiusPx, Math.min(source.width, source.height) / 2));
@@ -78,11 +74,7 @@ export function addBorder(
  * version of "change background": it fills transparency — it does not claim
  * to cut out subjects).
  */
-export function setBackground(
-  env: CanvasEnv,
-  source: Drawable,
-  color: string
-): CanvasSurface {
+export function setBackground(env: CanvasEnv, source: Drawable, color: string): CanvasSurface {
   const canvas = env.createCanvas(source.width, source.height);
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = color;
@@ -92,12 +84,7 @@ export function setBackground(
 }
 
 export type WatermarkPosition =
-  | 'bottom-right'
-  | 'bottom-left'
-  | 'top-right'
-  | 'top-left'
-  | 'center'
-  | 'tile';
+  'bottom-right' | 'bottom-left' | 'top-right' | 'top-left' | 'center' | 'tile';
 
 export interface TextWatermarkOptions {
   text: string;
@@ -157,7 +144,8 @@ export interface ImageWatermarkOptions {
   /** Overlay width as a fraction of image width (0.05..0.6). */
   widthFraction: number;
   marginFraction?: number;
-}export function drawImageWatermark(
+}
+export function drawImageWatermark(
   env: CanvasEnv,
   source: Drawable,
   overlay: Drawable,
@@ -224,4 +212,3 @@ export function drawQrOverlay(
   ctx.globalAlpha = 1;
   return canvas;
 }
-

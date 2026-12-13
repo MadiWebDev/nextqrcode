@@ -7,7 +7,13 @@ import { describe, expect, it } from 'vitest';
 import { createCanvas } from '@napi-rs/canvas';
 import { nodeEnv } from './node-env';
 import { applyAdjustments, DEFAULT_ADJUSTMENTS, type AdjustmentSet } from '../adjustments';
-import { addBorder, drawImageWatermark, drawTextWatermark, roundCorners, setBackground } from '../effects';
+import {
+  addBorder,
+  drawImageWatermark,
+  drawTextWatermark,
+  roundCorners,
+  setBackground,
+} from '../effects';
 import type { CanvasSurface } from '../canvas-env';
 
 function solid(r: number, g: number, b: number, a = 255, w = 40, h = 30): CanvasSurface {
@@ -23,7 +29,10 @@ function pixel(surface: CanvasSurface, x: number, y: number): number[] {
   return [d[0], d[1], d[2], d[3]];
 }
 
-const adj = (patch: Partial<AdjustmentSet>): AdjustmentSet => ({ ...DEFAULT_ADJUSTMENTS, ...patch });
+const adj = (patch: Partial<AdjustmentSet>): AdjustmentSet => ({
+  ...DEFAULT_ADJUSTMENTS,
+  ...patch,
+});
 
 describe('adjustments', () => {
   it('brightness raises and lowers channel values', () => {
@@ -83,7 +92,11 @@ describe('adjustments', () => {
     grad.addColorStop(1, '#ffffff');
     gctx.fillStyle = grad;
     gctx.fillRect(0, 0, 40, 30);
-    const out = applyAdjustments(nodeEnv, gradient as unknown as CanvasSurface, adj({ pixelate: 10 }));
+    const out = applyAdjustments(
+      nodeEnv,
+      gradient as unknown as CanvasSurface,
+      adj({ pixelate: 10 })
+    );
     // Within one 10px block, pixels share a value.
     expect(pixel(out, 1, 5)).toEqual(pixel(out, 8, 5));
     expect(pixel(out, 1, 5)).not.toEqual(pixel(out, 35, 5));

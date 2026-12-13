@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Download, Link2, Unlink } from 'lucide-react';
 import { browserEnv } from '../_lib/engine/canvas-env';
@@ -51,7 +52,10 @@ export function ResizerTool() {
   const resultUrlRef = useRef<string | null>(null);
 
   useEffect(() => {
-    browserEnv.probeEncode('image/avif').then(setAvifSupported).catch(() => setAvifSupported(false));
+    browserEnv
+      .probeEncode('image/avif')
+      .then(setAvifSupported)
+      .catch(() => setAvifSupported(false));
   }, []);
 
   useEffect(() => {
@@ -111,7 +115,9 @@ export function ResizerTool() {
     if (lockAspect && loaded) {
       const w = parseInt(value, 10);
       if (Number.isFinite(w) && w > 0) {
-        setHeightInput(String(Math.max(1, Math.round((loaded.decoded.height * w) / loaded.decoded.width))));
+        setHeightInput(
+          String(Math.max(1, Math.round((loaded.decoded.height * w) / loaded.decoded.width)))
+        );
       }
     }
   };
@@ -121,7 +127,9 @@ export function ResizerTool() {
     if (lockAspect && loaded) {
       const h = parseInt(value, 10);
       if (Number.isFinite(h) && h > 0) {
-        setWidthInput(String(Math.max(1, Math.round((loaded.decoded.width * h) / loaded.decoded.height))));
+        setWidthInput(
+          String(Math.max(1, Math.round((loaded.decoded.width * h) / loaded.decoded.height)))
+        );
       }
     }
   };
@@ -135,7 +143,12 @@ export function ResizerTool() {
       const { decoded } = loaded;
       const targetWidth = parseInt(widthInput, 10);
       const targetHeight = parseInt(heightInput, 10);
-      if (!Number.isFinite(targetWidth) || !Number.isFinite(targetHeight) || targetWidth < 1 || targetHeight < 1) {
+      if (
+        !Number.isFinite(targetWidth) ||
+        !Number.isFinite(targetHeight) ||
+        targetWidth < 1 ||
+        targetHeight < 1
+      ) {
         throw new Error('Enter a width and height of at least 1 pixel.');
       }
       const spec: ResizeSpec = {
@@ -153,7 +166,11 @@ export function ResizerTool() {
       let outH = targetHeight;
       if (animatedGif && decoded.gifFrames) {
         const frames = decoded.gifFrames.map((frame) => {
-          const frameCanvas = browserEnv.canvasFromPixels(frame.pixels, decoded.width, decoded.height);
+          const frameCanvas = browserEnv.canvasFromPixels(
+            frame.pixels,
+            decoded.width,
+            decoded.height
+          );
           const resized = renderResize(browserEnv, frameCanvas, spec);
           const ctx = resized.getContext('2d');
           const pixels = ctx.getImageData(0, 0, resized.width, resized.height);
@@ -167,7 +184,11 @@ export function ResizerTool() {
         if (format === 'gif') {
           const ctx = canvas.getContext('2d');
           const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          blob = await encodeGif([{ pixels: pixels.data, delayMs: 100 }], canvas.width, canvas.height);
+          blob = await encodeGif(
+            [{ pixels: pixels.data, delayMs: 100 }],
+            canvas.width,
+            canvas.height
+          );
         } else {
           const mime = MIME_BY_FORMAT[format];
           if (!(await browserEnv.probeEncode(mime))) {
@@ -210,7 +231,10 @@ export function ResizerTool() {
       <FileDrop onFiles={handleFiles} label="Drop an image to resize" />
 
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
           {error}
         </p>
       )}
@@ -221,11 +245,13 @@ export function ResizerTool() {
           <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
             <h3 className="font-semibold text-sm">Original</h3>
             <p className="mt-1 text-xs text-muted-foreground break-all">{loaded.name}</p>
-            {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
-            <img
+            {}
+            <Image
               src={loaded.previewUrl}
               alt="Original image preview"
               className="mt-3 max-h-64 w-auto max-w-full rounded-lg border border-border object-contain"
+              width={500}
+              height={500}
             />
             <dl className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
               <div className="rounded-lg bg-muted/60 px-2 py-2">
@@ -268,7 +294,9 @@ export function ResizerTool() {
                   aria-pressed={lockAspect}
                   title={lockAspect ? 'Aspect ratio locked' : 'Aspect ratio unlocked'}
                   className={`inline-flex items-center justify-center w-10 h-10 rounded-lg border transition-colors ${
-                    lockAspect ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground'
+                    lockAspect
+                      ? 'border-primary bg-primary/10 text-primary'
+                      : 'border-border text-muted-foreground'
                   }`}
                 >
                   {lockAspect ? <Link2 className="w-4 h-4" /> : <Unlink className="w-4 h-4" />}
@@ -322,16 +350,24 @@ export function ResizerTool() {
                     className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
                   >
                     {ENCODE_FORMATS.map((f) => (
-                      <option key={f.value} value={f.value} disabled={f.value === 'avif' && avifSupported === false}>
+                      <option
+                        key={f.value}
+                        value={f.value}
+                        disabled={f.value === 'avif' && avifSupported === false}
+                      >
                         {f.label}
-                        {f.value === 'avif' && avifSupported === false ? ' (not in this browser)' : ''}
+                        {f.value === 'avif' && avifSupported === false
+                          ? ' (not in this browser)'
+                          : ''}
                       </option>
                     ))}
                   </select>
                 </label>
                 {format !== 'png' && format !== 'gif' && (
                   <label>
-                    <span className="text-xs font-medium">Quality: {Math.round(quality * 100)}%</span>
+                    <span className="text-xs font-medium">
+                      Quality: {Math.round(quality * 100)}%
+                    </span>
                     <input
                       type="range"
                       min={10}
@@ -346,7 +382,8 @@ export function ResizerTool() {
 
               {format === 'avif' && avifSupported === false && (
                 <p className="text-xs text-muted-foreground">
-                  AVIF creation currently works in Chrome-based browsers. WebP gives similar savings everywhere.
+                  AVIF creation currently works in Chrome-based browsers. WebP gives similar savings
+                  everywhere.
                 </p>
               )}
               {isAnimatedGif && (
@@ -383,11 +420,13 @@ export function ResizerTool() {
             <h3 className="font-semibold text-sm">Result</h3>
             {result ? (
               <>
-                {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
-                <img
+                {}
+                <Image
                   src={result.url}
                   alt="Resized image preview"
                   className="mt-3 max-h-64 w-auto max-w-full rounded-lg border border-border object-contain"
+                  width={500}
+                  height={500}
                 />
                 <dl className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
                   <div className="rounded-lg bg-muted/60 px-2 py-2">
@@ -408,7 +447,9 @@ export function ResizerTool() {
                   </div>
                 </dl>
                 {result.animated && (
-                  <p className="mt-2 text-xs text-muted-foreground">Animation preserved — all frames were resized.</p>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Animation preserved — all frames were resized.
+                  </p>
                 )}
                 <a
                   href={result.url}
@@ -421,8 +462,8 @@ export function ResizerTool() {
               </>
             ) : (
               <p className="mt-3 text-sm text-muted-foreground">
-                Set your target size and press Resize — the result appears here with its real dimensions and file
-                size before you download.
+                Set your target size and press Resize — the result appears here with its real
+                dimensions and file size before you download.
               </p>
             )}
           </div>

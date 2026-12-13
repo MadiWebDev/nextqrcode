@@ -80,7 +80,9 @@ function applyPointwise(data: Uint8ClampedArray, a: AdjustmentSet): void {
   // Saturation + hue combined matrix (feColorMatrix saturate ∘ hueRotate).
   const cosA = Math.cos((a.hue * Math.PI) / 180);
   const sinA = Math.sin((a.hue * Math.PI) / 180);
-  const lumR = 0.213, lumG = 0.715, lumB = 0.072;
+  const lumR = 0.213,
+    lumG = 0.715,
+    lumB = 0.072;
   // hueRotate matrix rows
   const hr = [
     lumR + cosA * (1 - lumR) + sinA * -lumR,
@@ -179,7 +181,12 @@ function applyPointwise(data: Uint8ClampedArray, a: AdjustmentSet): void {
 }
 
 /** Separable box blur, `passes` iterations approximate a gaussian. Exported for the enhance module's unsharp mask. */
-export function boxBlur(data: Uint8ClampedArray, width: number, height: number, radius: number): void {
+export function boxBlur(
+  data: Uint8ClampedArray,
+  width: number,
+  height: number,
+  radius: number
+): void {
   if (radius < 1) return;
   const tmp = new Uint8ClampedArray(data.length);
   const passes = 2;
@@ -246,7 +253,12 @@ export function boxBlur(data: Uint8ClampedArray, width: number, height: number, 
   }
 }
 
-function sharpenPass(data: Uint8ClampedArray, width: number, height: number, strength: number): void {
+function sharpenPass(
+  data: Uint8ClampedArray,
+  width: number,
+  height: number,
+  strength: number
+): void {
   const src = new Uint8ClampedArray(data);
   const center = 1 + 4 * strength;
   for (let y = 0; y < height; y++) {
@@ -258,18 +270,15 @@ function sharpenPass(data: Uint8ClampedArray, width: number, height: number, str
       const right = (y * width + Math.min(width - 1, x + 1)) * 4;
       for (let c = 0; c < 3; c++) {
         data[idx + c] = clamp255(
-          center * src[idx + c] - strength * (src[up + c] + src[down + c] + src[left + c] + src[right + c])
+          center * src[idx + c] -
+            strength * (src[up + c] + src[down + c] + src[left + c] + src[right + c])
         );
       }
     }
   }
 }
 
-function pixelatePass(
-  env: CanvasEnv,
-  canvas: CanvasSurface,
-  blockSize: number
-): CanvasSurface {
+function pixelatePass(env: CanvasEnv, canvas: CanvasSurface, blockSize: number): CanvasSurface {
   const { width, height } = canvas;
   const smallW = Math.max(1, Math.round(width / blockSize));
   const smallH = Math.max(1, Math.round(height / blockSize));

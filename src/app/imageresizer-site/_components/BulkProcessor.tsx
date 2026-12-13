@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Download, Pause, Play, RotateCcw, Trash2, X } from 'lucide-react';
 import { ProcessingQueue, type QueueItem } from '../_lib/engine/queue';
@@ -53,7 +54,13 @@ const STATUS_CLASS: Record<QueueItem<BulkProcessOutcome>['status'], string> = {
  * (pause / resume / cancel / retry), per-file progress and errors, single
  * downloads and a ZIP of everything that succeeded.
  */
-export function BulkProcessor({ settings, processFile, zipName, dropLabel, historyLabel }: BulkProcessorProps) {
+export function BulkProcessor({
+  settings,
+  processFile,
+  zipName,
+  dropLabel,
+  historyLabel,
+}: BulkProcessorProps) {
   const [queue] = useState(() => new ProcessingQueue<BulkProcessOutcome>(2));
 
   const processRef = useRef(processFile);
@@ -144,7 +151,9 @@ export function BulkProcessor({ settings, processFile, zipName, dropLabel, histo
     setZipping(true);
     setZipError(null);
     try {
-      const blob = await filesToZip(done.map((i) => ({ name: i.result!.filename, blob: i.result!.blob })));
+      const blob = await filesToZip(
+        done.map((i) => ({ name: i.result!.filename, blob: i.result!.blob }))
+      );
       downloadBlob(blob, zipName);
       if (historyLabelRef.current) {
         recordHistory(historyLabelRef.current, `${done.length} file(s) downloaded as ${zipName}`);
@@ -167,7 +176,11 @@ export function BulkProcessor({ settings, processFile, zipName, dropLabel, histo
 
   return (
     <div className="w-full min-w-0">
-      <FileDrop onFiles={addFiles} multiple label={dropLabel ?? 'Drop images here, or click to browse'} />
+      <FileDrop
+        onFiles={addFiles}
+        multiple
+        label={dropLabel ?? 'Drop images here, or click to browse'}
+      />
       <div className="mt-5">{settings}</div>
 
       {items.length > 0 && (
@@ -175,9 +188,15 @@ export function BulkProcessor({ settings, processFile, zipName, dropLabel, histo
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm font-medium mr-auto">
               {items.length} file{items.length === 1 ? '' : 's'} · {counts.done} done
-              {counts.error > 0 && <span className="text-destructive"> · {counts.error} failed</span>}
-              {counts.processing > 0 && <span className="text-muted-foreground"> · {counts.processing} processing</span>}
-              {counts.queued > 0 && <span className="text-muted-foreground"> · {counts.queued} queued</span>}
+              {counts.error > 0 && (
+                <span className="text-destructive"> · {counts.error} failed</span>
+              )}
+              {counts.processing > 0 && (
+                <span className="text-muted-foreground"> · {counts.processing} processing</span>
+              )}
+              {counts.queued > 0 && (
+                <span className="text-muted-foreground"> · {counts.queued} queued</span>
+              )}
             </p>
             <button
               type="button"
@@ -227,8 +246,13 @@ export function BulkProcessor({ settings, processFile, zipName, dropLabel, histo
               return (
                 <li key={item.id} className="flex items-center gap-3 px-3 py-2.5 min-w-0">
                   {trackedFile && (
-                    // eslint-disable-next-line @next/next/no-img-element -- local object URL thumbnail
-                    <img src={trackedFile.thumbUrl} alt="" className="w-11 h-11 rounded-md object-cover border border-border shrink-0" />
+                    <Image
+                      src={trackedFile.thumbUrl}
+                      alt=""
+                      className="w-11 h-11 rounded-md object-cover border border-border shrink-0"
+                      width={500}
+                      height={500}
+                    />
                   )}
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate">{item.label}</p>
@@ -239,11 +263,16 @@ export function BulkProcessor({ settings, processFile, zipName, dropLabel, histo
                     </p>
                     {item.status === 'processing' && (
                       <div className="mt-1.5 h-1.5 rounded bg-muted overflow-hidden">
-                        <div className="h-full bg-primary transition-all" style={{ width: `${Math.round(item.progress * 100)}%` }} />
+                        <div
+                          className="h-full bg-primary transition-all"
+                          style={{ width: `${Math.round(item.progress * 100)}%` }}
+                        />
                       </div>
                     )}
                   </div>
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${STATUS_CLASS[item.status]}`}>
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${STATUS_CLASS[item.status]}`}
+                  >
                     {STATUS_LABEL[item.status]}
                   </span>
                   {item.status === 'done' && item.result && (

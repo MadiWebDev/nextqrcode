@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * Colour-blindness simulator: shows (and exports) an image as seen with
  * protanopia, deuteranopia, tritanopia, their anomalous variants, or
@@ -38,7 +39,11 @@ export default function ColorBlindTool() {
       const blob = await encodeCanvasOutput(canvas, 'png', 1);
       setResult({
         blob,
-        filename: buildOutputName(`{name}-${nextType}`, { originalName: loaded.name, format: 'png' }, 'png'),
+        filename: buildOutputName(
+          `{name}-${nextType}`,
+          { originalName: loaded.name, format: 'png' },
+          'png'
+        ),
         width: canvas.width,
         height: canvas.height,
         note: `Simulated with the Machado et al. (2009) matrix for ${COLOUR_VISION_LABELS[nextType]}.`,
@@ -60,15 +65,25 @@ export default function ColorBlindTool() {
         label="Drop an image to check how it looks with colour-vision deficiency"
       />
       {error && (
-        <p role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">{error}</p>
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm"
+        >
+          {error}
+        </p>
       )}
       {loading && <p className="mt-4 text-sm text-muted-foreground">Loading image…</p>}
       {loaded && (
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <div className="min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5">
             <h3 className="text-sm font-semibold">Original</h3>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={loaded.previewUrl} alt="Original" className="mt-3 max-h-72 w-auto max-w-full rounded-lg border border-border object-contain" />
+            <Image
+              src={loaded.previewUrl}
+              alt="Original"
+              className="mt-3 max-h-72 w-auto max-w-full rounded-lg border border-border object-contain"
+              width={500}
+              height={500}
+            />
             <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Vision type">
               {TYPES.map((t) => (
                 <button
@@ -95,7 +110,9 @@ export default function ColorBlindTool() {
                 <ResultPanel result={result} originalSizeBytes={loaded.sizeBytes} />
               </div>
             ) : (
-              <p className="mt-3 text-sm text-muted-foreground">Choose a vision type to render the simulation.</p>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Choose a vision type to render the simulation.
+              </p>
             )}
           </div>
         </div>

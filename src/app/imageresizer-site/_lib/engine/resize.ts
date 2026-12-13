@@ -66,26 +66,46 @@ export function computeResize(srcW: number, srcH: number, spec: ResizeSpec): Res
     return {
       outWidth: boxW,
       outHeight: boxH,
-      sx: 0, sy: 0, sw: srcW, sh: srcH,
-      dx: 0, dy: 0, dw: boxW, dh: boxH,
+      sx: 0,
+      sy: 0,
+      sw: srcW,
+      sh: srcH,
+      dx: 0,
+      dy: 0,
+      dw: boxW,
+      dh: boxH,
     };
   }
   if (spec.targetWidth !== undefined && spec.targetHeight === undefined) {
     boxW = validDim(spec.targetWidth, 'Width');
     boxH = validDim((srcH * boxW) / srcW, 'Height');
     return {
-      outWidth: boxW, outHeight: boxH,
-      sx: 0, sy: 0, sw: srcW, sh: srcH,
-      dx: 0, dy: 0, dw: boxW, dh: boxH,
+      outWidth: boxW,
+      outHeight: boxH,
+      sx: 0,
+      sy: 0,
+      sw: srcW,
+      sh: srcH,
+      dx: 0,
+      dy: 0,
+      dw: boxW,
+      dh: boxH,
     };
   }
   if (spec.targetHeight !== undefined && spec.targetWidth === undefined) {
     boxH = validDim(spec.targetHeight, 'Height');
     boxW = validDim((srcW * boxH) / srcH, 'Width');
     return {
-      outWidth: boxW, outHeight: boxH,
-      sx: 0, sy: 0, sw: srcW, sh: srcH,
-      dx: 0, dy: 0, dw: boxW, dh: boxH,
+      outWidth: boxW,
+      outHeight: boxH,
+      sx: 0,
+      sy: 0,
+      sw: srcW,
+      sh: srcH,
+      dx: 0,
+      dy: 0,
+      dw: boxW,
+      dh: boxH,
     };
   }
   if (spec.targetWidth === undefined || spec.targetHeight === undefined) {
@@ -99,15 +119,22 @@ export function computeResize(srcW: number, srcH: number, spec: ResizeSpec): Res
   if (boxW * boxH > MAX_OUTPUT_PIXELS) {
     throw new ImageToolError(
       'output-too-large',
-      `That output would be ${(boxW * boxH / 1e6).toFixed(0)} megapixels — over the ${MAX_OUTPUT_PIXELS / 1e6} MP safety limit.`
+      `That output would be ${((boxW * boxH) / 1e6).toFixed(0)} megapixels — over the ${MAX_OUTPUT_PIXELS / 1e6} MP safety limit.`
     );
   }
   const fit = spec.fit ?? 'stretch';
   if (fit === 'stretch') {
     return {
-      outWidth: boxW, outHeight: boxH,
-      sx: 0, sy: 0, sw: srcW, sh: srcH,
-      dx: 0, dy: 0, dw: boxW, dh: boxH,
+      outWidth: boxW,
+      outHeight: boxH,
+      sx: 0,
+      sy: 0,
+      sw: srcW,
+      sh: srcH,
+      dx: 0,
+      dy: 0,
+      dw: boxW,
+      dh: boxH,
     };
   }
   if (fit === 'contain') {
@@ -115,9 +142,16 @@ export function computeResize(srcW: number, srcH: number, spec: ResizeSpec): Res
     const dw = Math.max(1, Math.round(srcW * scale));
     const dh = Math.max(1, Math.round(srcH * scale));
     return {
-      outWidth: boxW, outHeight: boxH,
-      sx: 0, sy: 0, sw: srcW, sh: srcH,
-      dx: Math.round((boxW - dw) / 2), dy: Math.round((boxH - dh) / 2), dw, dh,
+      outWidth: boxW,
+      outHeight: boxH,
+      sx: 0,
+      sy: 0,
+      sw: srcW,
+      sh: srcH,
+      dx: Math.round((boxW - dw) / 2),
+      dy: Math.round((boxH - dh) / 2),
+      dw,
+      dh,
     };
   }
   // cover: crop the source centrally to the box's aspect.
@@ -125,18 +159,21 @@ export function computeResize(srcW: number, srcH: number, spec: ResizeSpec): Res
   const sw = Math.min(srcW, Math.round(boxW / scale));
   const sh = Math.min(srcH, Math.round(boxH / scale));
   return {
-    outWidth: boxW, outHeight: boxH,
-    sx: Math.round((srcW - sw) / 2), sy: Math.round((srcH - sh) / 2), sw, sh,
-    dx: 0, dy: 0, dw: boxW, dh: boxH,
+    outWidth: boxW,
+    outHeight: boxH,
+    sx: Math.round((srcW - sw) / 2),
+    sy: Math.round((srcH - sh) / 2),
+    sw,
+    sh,
+    dx: 0,
+    dy: 0,
+    dw: boxW,
+    dh: boxH,
   };
 }
 
 /** Render a resize of any drawable source into a fresh canvas. */
-export function renderResize(
-  env: CanvasEnv,
-  source: Drawable,
-  spec: ResizeSpec
-): CanvasSurface {
+export function renderResize(env: CanvasEnv, source: Drawable, spec: ResizeSpec): CanvasSurface {
   const geo = computeResize(source.width, source.height, spec);
   const canvas = env.createCanvas(geo.outWidth, geo.outHeight);
   const ctx = canvas.getContext('2d');

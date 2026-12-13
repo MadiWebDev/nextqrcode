@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Expand, Menu, X } from 'lucide-react';
@@ -27,16 +28,29 @@ export function ImageHeader() {
     <header className="imageresizer-nav sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center gap-4">
-          <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="Image Resizer — home">
-            {/* eslint-disable-next-line @next/next/no-img-element -- SVG brand mark served from /public */}
-            <img src="/imageresizer-logo.svg" alt="" width={40} height={40} className="w-10 h-10" />
+          <Link
+            href="/"
+            className="flex items-center gap-3 shrink-0"
+            aria-label="Image Resizer — home"
+          >
+            {}
+            <Image
+              src="/imageresizer-logo.svg"
+              alt=""
+              width={40}
+              height={40}
+              className="w-10 h-10"
+            />
             <span className="leading-tight">
               <span className="block font-bold text-base sm:text-lg">Image Resizer</span>
               <span className="block text-[11px] text-muted-foreground">by Free QR Code Tools</span>
             </span>
           </Link>
 
-          <nav aria-label="Image Resizer site" className="hidden lg:flex items-center gap-6 text-sm ml-6">
+          <nav
+            aria-label="Image Resizer site"
+            className="hidden lg:flex items-center gap-6 text-sm ml-6"
+          >
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href + link.label}
@@ -70,7 +84,10 @@ export function ImageHeader() {
       </div>
 
       {menuOpen && (
-        <nav aria-label="Image Resizer site (mobile)" className="lg:hidden border-t border-border bg-background">
+        <nav
+          aria-label="Image Resizer site (mobile)"
+          className="lg:hidden border-t border-border bg-background"
+        >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col">
             {NAV_LINKS.map((link) => (
               <Link

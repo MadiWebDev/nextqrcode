@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Lock } from 'lucide-react';
 
@@ -64,21 +65,29 @@ export function ImageFooter() {
         <div className="grid gap-10 md:grid-cols-5">
           <div className="md:col-span-2">
             <div className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element -- SVG brand mark served from /public */}
-              <img src="/imageresizer-logo.svg" alt="" width={40} height={40} className="w-10 h-10" />
+              {}
+              <Image
+                src="/imageresizer-logo.svg"
+                alt=""
+                width={40}
+                height={40}
+                className="w-10 h-10"
+              />
               <span className="leading-tight">
                 <span className="block font-bold text-base">Image Resizer</span>
-                <span className="block text-[11px] text-muted-foreground">by Free QR Code Tools</span>
+                <span className="block text-[11px] text-muted-foreground">
+                  by Free QR Code Tools
+                </span>
               </span>
             </div>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-sm">
-              Resize, compress, convert and edit images online — free, with no
-              sign-up and no watermark.
+              Resize, compress, convert and edit images online — free, with no sign-up and no
+              watermark.
             </p>
             <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground leading-relaxed max-w-sm">
               <Lock className="w-4 h-4 mt-0.5 shrink-0" aria-hidden />
-              Your images are processed directly in your browser. They are not
-              uploaded to our servers for normal image-processing operations.
+              Your images are processed directly in your browser. They are not uploaded to our
+              servers for normal image-processing operations.
             </p>
           </div>
 
@@ -102,7 +111,10 @@ export function ImageFooter() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row gap-2 items-start sm:items-center justify-between text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} Free QR Code Tools — Image Resizer. Free for personal and commercial use.</p>
+          <p>
+            © {new Date().getFullYear()} Free QR Code Tools — Image Resizer. Free for personal and
+            commercial use.
+          </p>
           <p>Made for the open web. No images ever leave your device.</p>
         </div>
       </div>

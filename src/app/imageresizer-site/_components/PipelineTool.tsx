@@ -28,8 +28,7 @@ import { HistoryPanel } from './HistoryPanel';
 
 const btnCls =
   'rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-medium hover:bg-accent disabled:opacity-50';
-const inputCls =
-  'w-full rounded-lg border border-border bg-background px-2 py-1.5 text-sm';
+const inputCls = 'w-full rounded-lg border border-border bg-background px-2 py-1.5 text-sm';
 
 function sanitizePipeline(data: unknown): PipelineDef | null {
   if (!data || typeof data !== 'object') return null;
@@ -37,15 +36,16 @@ function sanitizePipeline(data: unknown): PipelineDef | null {
   if (!Array.isArray(d.steps)) return null;
   const steps = d.steps.filter(
     (s): s is PipelineStep =>
-      !!s && typeof s === 'object' && typeof (s as PipelineStep).type === 'string' &&
-      (s as PipelineStep).type in STEP_LABELS && typeof (s as PipelineStep).params === 'object'
+      !!s &&
+      typeof s === 'object' &&
+      typeof (s as PipelineStep).type === 'string' &&
+      (s as PipelineStep).type in STEP_LABELS &&
+      typeof (s as PipelineStep).params === 'object'
   );
   return {
     name: typeof d.name === 'string' ? d.name : 'My pipeline',
     steps: steps.map((s) => ({ ...s, enabled: s.enabled !== false })),
-    outputFormat: (['jpeg', 'png', 'webp', 'avif'] as const).includes(
-      d.outputFormat as 'jpeg'
-    )
+    outputFormat: (['jpeg', 'png', 'webp', 'avif'] as const).includes(d.outputFormat as 'jpeg')
       ? (d.outputFormat as PipelineDef['outputFormat'])
       : 'jpeg',
     quality: typeof d.quality === 'number' ? Math.min(1, Math.max(0.05, d.quality)) : 0.85,
@@ -53,8 +53,8 @@ function sanitizePipeline(data: unknown): PipelineDef | null {
 }
 
 export default function PipelineTool() {
-  const [def, setDef] = useState<PipelineDef>(() =>
-    JSON.parse(JSON.stringify(BUILTIN_PIPELINES[0])) as PipelineDef
+  const [def, setDef] = useState<PipelineDef>(
+    () => JSON.parse(JSON.stringify(BUILTIN_PIPELINES[0])) as PipelineDef
   );
   const [addType, setAddType] = useState<PipelineStepType>('resize-percent');
   const [note, setNote] = useState<string | null>(null);
@@ -89,7 +89,12 @@ export default function PipelineTool() {
         blob,
         filename: buildOutputName(
           '{name}-processed',
-          { originalName: file.name, width: canvas.width, height: canvas.height, format: def.outputFormat },
+          {
+            originalName: file.name,
+            width: canvas.width,
+            height: canvas.height,
+            format: def.outputFormat,
+          },
           EXT_BY_FORMAT[def.outputFormat]
         ),
       };
@@ -98,7 +103,14 @@ export default function PipelineTool() {
     }
   };
 
-  const numParam = (step: PipelineStep, key: string, label: string, min: number, max: number, stepSize = 1) => (
+  const numParam = (
+    step: PipelineStep,
+    key: string,
+    label: string,
+    min: number,
+    max: number,
+    stepSize = 1
+  ) => (
     <label className="block min-w-24 flex-1">
       <span className="text-xs font-medium">{label}</span>
       <input
@@ -125,7 +137,9 @@ export default function PipelineTool() {
           </div>
         );
       case 'resize-percent':
-        return <div className="flex flex-wrap gap-2">{numParam(step, 'percent', 'Percent', 1, 400)}</div>;
+        return (
+          <div className="flex flex-wrap gap-2">{numParam(step, 'percent', 'Percent', 1, 400)}</div>
+        );
       case 'resize-exact':
         return (
           <div className="flex flex-wrap items-end gap-2">
@@ -145,7 +159,9 @@ export default function PipelineTool() {
           </div>
         );
       case 'rotate':
-        return <div className="flex flex-wrap gap-2">{numParam(step, 'angle', 'Angle°', -360, 360)}</div>;
+        return (
+          <div className="flex flex-wrap gap-2">{numParam(step, 'angle', 'Angle°', -360, 360)}</div>
+        );
       case 'flip':
         return (
           <div className="flex gap-4 text-sm">
@@ -196,7 +212,11 @@ export default function PipelineTool() {
           </div>
         );
       case 'corners':
-        return <div className="flex flex-wrap gap-2">{numParam(step, 'radius', 'Radius px', 0, 500)}</div>;
+        return (
+          <div className="flex flex-wrap gap-2">
+            {numParam(step, 'radius', 'Radius px', 0, 500)}
+          </div>
+        );
       case 'watermark-text':
         return (
           <div className="space-y-2">
@@ -282,7 +302,9 @@ export default function PipelineTool() {
           <button
             type="button"
             className={btnCls}
-            onClick={() => setDef({ name: 'My pipeline', steps: [], outputFormat: 'jpeg', quality: 0.85 })}
+            onClick={() =>
+              setDef({ name: 'My pipeline', steps: [], outputFormat: 'jpeg', quality: 0.85 })
+            }
           >
             Start blank
           </button>
@@ -303,7 +325,13 @@ export default function PipelineTool() {
                   {i + 1}. {STEP_LABELS[step.type]}
                 </span>
                 <span className="ml-auto flex gap-1">
-                  <button type="button" className={btnCls} onClick={() => moveStep(step.id, -1)} disabled={i === 0} aria-label="Move step up">
+                  <button
+                    type="button"
+                    className={btnCls}
+                    onClick={() => moveStep(step.id, -1)}
+                    disabled={i === 0}
+                    aria-label="Move step up"
+                  >
                     ↑
                   </button>
                   <button
@@ -315,7 +343,12 @@ export default function PipelineTool() {
                   >
                     ↓
                   </button>
-                  <button type="button" className={btnCls} onClick={() => removeStep(step.id)} aria-label="Remove step">
+                  <button
+                    type="button"
+                    className={btnCls}
+                    onClick={() => removeStep(step.id)}
+                    aria-label="Remove step"
+                  >
                     ✕
                   </button>
                 </span>
@@ -325,8 +358,8 @@ export default function PipelineTool() {
           ))}
           {def.steps.length === 0 && (
             <li className="rounded-lg bg-accent/50 p-3 text-sm text-muted-foreground">
-              No steps yet — add your first step below. Files will still be re-encoded to the
-              output format (which strips metadata).
+              No steps yet — add your first step below. Files will still be re-encoded to the output
+              format (which strips metadata).
             </li>
           )}
         </ol>
@@ -358,7 +391,9 @@ export default function PipelineTool() {
         <div className="mt-4 grid gap-3 border-t border-border pt-4 sm:grid-cols-2">
           <FormatSelect
             value={def.outputFormat}
-            onChange={(f) => setDef((d) => ({ ...d, outputFormat: f as PipelineDef['outputFormat'] }))}
+            onChange={(f) =>
+              setDef((d) => ({ ...d, outputFormat: f as PipelineDef['outputFormat'] }))
+            }
             formats={[
               { value: 'jpeg', label: 'JPG' },
               { value: 'png', label: 'PNG' },
@@ -368,7 +403,9 @@ export default function PipelineTool() {
           />
           {def.outputFormat !== 'png' && (
             <label className="block">
-              <span className="text-xs font-medium">Quality · {Math.round(def.quality * 100)}%</span>
+              <span className="text-xs font-medium">
+                Quality · {Math.round(def.quality * 100)}%
+              </span>
               <input
                 type="range"
                 min={10}

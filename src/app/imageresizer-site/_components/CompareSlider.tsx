@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 /**
  * Before/after comparison slider: the "after" image fills the frame, the
  * "before" image is clipped to the left of a draggable divider. Both images
@@ -21,19 +22,26 @@ export default function CompareSlider({
   const [pos, setPos] = useState(50);
   return (
     <div className="relative w-full select-none overflow-hidden rounded-xl bg-slate-100">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={afterUrl} alt="Edited result" className="block max-h-[520px] w-full object-contain" draggable={false} />
+      <Image
+        src={afterUrl}
+        alt="Edited result"
+        className="block max-h-[520px] w-full object-contain"
+        draggable={false}
+        width={500}
+        height={500}
+      />
       <div
         className="absolute inset-0 overflow-hidden"
         style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
         aria-hidden="true"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={beforeUrl}
           alt=""
           className="absolute inset-0 h-full w-full object-contain"
           draggable={false}
+          width={500}
+          height={500}
         />
       </div>
       <div

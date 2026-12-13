@@ -29,13 +29,24 @@ function pixel(s: CanvasSurface, x: number, y: number): number[] {
   return [d[0], d[1], d[2], d[3]];
 }
 
-const adj = (patch: Partial<AdjustmentSet>): AdjustmentSet => ({ ...DEFAULT_ADJUSTMENTS, ...patch });
+const adj = (patch: Partial<AdjustmentSet>): AdjustmentSet => ({
+  ...DEFAULT_ADJUSTMENTS,
+  ...patch,
+});
 
 describe('levels', () => {
   it('black point maps the black-point value to 0 and stretches contrast', () => {
-    const out = applyAdjustments(nodeEnv, solid(100, 100, 100), adj({ levelsBlack: 100, levelsWhite: 200 }));
+    const out = applyAdjustments(
+      nodeEnv,
+      solid(100, 100, 100),
+      adj({ levelsBlack: 100, levelsWhite: 200 })
+    );
     expect(pixel(out, 5, 5)[0]).toBe(0);
-    const lighter = applyAdjustments(nodeEnv, solid(150, 150, 150), adj({ levelsBlack: 100, levelsWhite: 200 }));
+    const lighter = applyAdjustments(
+      nodeEnv,
+      solid(150, 150, 150),
+      adj({ levelsBlack: 100, levelsWhite: 200 })
+    );
     expect(pixel(lighter, 5, 5)[0]).toBe(128); // halfway between the points (127.5 rounds up)
   });
 
@@ -91,8 +102,7 @@ describe('enhance', () => {
     // Compare local contrast near the edge: unsharped output should have a
     // larger step across a few pixels than a plain resample.
     const plain = resampleMultiStep(nodeEnv, surface, 80, 60);
-    const stepAcross = (s: CanvasSurface) =>
-      Math.abs(pixel(s, 44, 30)[0] - pixel(s, 36, 30)[0]);
+    const stepAcross = (s: CanvasSurface) => Math.abs(pixel(s, 44, 30)[0] - pixel(s, 36, 30)[0]);
     expect(stepAcross(out)).toBeGreaterThanOrEqual(stepAcross(plain));
 
     // Unsharp alone keeps dimensions.

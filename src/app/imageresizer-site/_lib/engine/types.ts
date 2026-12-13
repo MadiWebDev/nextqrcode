@@ -7,17 +7,7 @@
  */
 
 export type RasterFormat =
-  | 'jpeg'
-  | 'png'
-  | 'webp'
-  | 'avif'
-  | 'gif'
-  | 'bmp'
-  | 'tiff'
-  | 'heic'
-  | 'svg'
-  | 'ico'
-  | 'unknown';
+  'jpeg' | 'png' | 'webp' | 'avif' | 'gif' | 'bmp' | 'tiff' | 'heic' | 'svg' | 'ico' | 'unknown';
 
 /** Formats the engine can encode (subject to runtime feature detection). */
 export type OutputFormat = 'jpeg' | 'png' | 'webp' | 'avif' | 'gif';
