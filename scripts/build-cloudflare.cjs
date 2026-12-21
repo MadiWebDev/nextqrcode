@@ -31,11 +31,10 @@ if (process.platform === 'linux') {
   }
 }
 
-function run(label, cmd, args) {
+function run(label, cmd, args, extraEnv = {}) {
   const result = spawnSync(cmd, args, {
     stdio: 'inherit',
-    env: process.env,
-    shell: process.platform === 'win32' && cmd.endsWith('.cmd'),
+    env: { ...process.env, ...extraEnv },
   });
   if (result.error) {
     console.error(`[build-cloudflare] ${label} spawn error:`, result.error);
@@ -51,9 +50,13 @@ function run(label, cmd, args) {
 }
 
 // Run Next.js build in its own process first so its memory is fully released
-// before OpenNext's server bundling phase starts.
+// before OpenNext's server bundling phase starts. Mirror OpenNext's
+// setStandaloneBuildMode() env vars so `.next/standalone` and `.nft.json` are emitted.
 const nextBin = path.join(process.cwd(), 'node_modules/next/dist/bin/next');
-run('next build', process.execPath, [nextBin, 'build']);
+run('next build', process.execPath, [nextBin, 'build'], {
+  NEXT_PRIVATE_STANDALONE: 'true',
+  NEXT_PRIVATE_OUTPUT_TRACE_ROOT: process.cwd(),
+});
 
 const openNextBin = path.join(
   process.cwd(),
