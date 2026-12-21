@@ -89,7 +89,7 @@ Start with the smallest version that still feels real. Create a QR code for one 
       },
     ]
   ),
-  art(
+  { ...art(
     'how-to-print-a-qr-code-on-a-business-card',
     'How to Print a QR Code on a Business Card',
     'how to print a qr code on a business card',
@@ -210,7 +210,7 @@ A link code points at a page you control; keep that page free of anything you wo
       {
         question: 'Can I use my brand colours and logo in the code?',
         answer:
-          "Yes, carefully. Use a dark full-strength brand colour on a light card, raise error correction to Q or H if a logo sits in the centre, and keep the logo under about a fifth of the code's area. Avoid light tints, gradients and reversed colours.",
+          'Yes, carefully. Use a dark full-strength brand colour on a light card, raise error correction to Q or H if a logo sits in the centre, and keep the logo under about a fifth of the code\'s area. Avoid light tints, gradients and reversed colours.',
       },
       {
         question: 'Why does my printed card code not scan?',
@@ -225,7 +225,7 @@ A link code points at a page you control; keep that page free of anything you wo
       {
         question: 'How do I make codes for my whole team?',
         answer:
-          "For one person, generate and test the single code. For a team, our bulk business card generator builds one code per person from a single list — then scan-test each person's proof, because a swap between two colleagues' cards is the classic bulk error.",
+          'For one person, generate and test the single code. For a team, our bulk business card generator builds one code per person from a single list — then scan-test each person\'s proof, because a swap between two colleagues\' cards is the classic bulk error.',
       },
       {
         question: 'What happens if my phone number changes after printing?',
@@ -233,7 +233,7 @@ A link code points at a page you control; keep that page free of anything you wo
           'It cannot be edited — a static code is permanent. That is why the details are checked character by character before printing. If details change often, use a link code pointing at a page you control, and update the page instead of the card.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'how-to-print-a-qr-code-on-a-flyer',
     'How to Print a QR code on a flyer',
