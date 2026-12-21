@@ -118,6 +118,9 @@ interface VideoMetadata {
   authorName: string | null;
   thumbnailUrl: string | null;
   providerName: string;
+  description?: string;
+  publishedAt?: string;
+  duration?: string;
 }
 
 interface LoadedFile {
@@ -154,9 +157,9 @@ const faqs = [
       'Use YouTube Studio: sign in, open Content, hover over your video, open the three-dot menu and choose Download — you get an MP4 of your own upload. For everything at once, Google Takeout exports your whole channel archive. YouTube Premium members can also save videos for offline viewing inside the YouTube app. Once you have the file, drop it into the studio above to extract audio, resize it or capture a poster frame.',
   },
   {
-    question: 'Why does the audio export produce WAV instead of MP3?',
+    question: 'Should I export WAV or MP3?',
     answer:
-      'Because WAV is the format every browser can encode natively and losslessly, with no downloads and no third-party code. MP3 encoding would need a bundled encoder library, which this tool deliberately does not ship. WAV files are larger than MP3 — about 10 MB per minute for stereo at 44.1 kHz — but they are exact, editable in any audio program, and easy to convert later. Choosing 16 kHz mono shrinks a voice recording to roughly a tenth of that.',
+      'WAV is lossless and best for editing, at about 10 MB per minute for stereo 44.1 kHz. MP3 is much smaller (about 1 MB per minute at 128 kbps) and best for sharing. Both are created in your browser. Batch export produces WAV.',
   },
   {
     question: 'Which video formats can the converter output?',
@@ -276,6 +279,8 @@ export default function YouTubeVideoDownloaderPage() {
   const [operation, setOperation] = useState<Operation>('audio-wav');
   const [sampleRate, setSampleRate] = useState('44100');
   const [channels, setChannels] = useState('2');
+  const [audioFormat, setAudioFormat] = useState<'wav' | 'mp3'>('wav');
+  const [mp3Kbps, setMp3Kbps] = useState('128');
   const [qualityHeight, setQualityHeight] = useState<string>('original');
   const [bitrate, setBitrate] = useState<string>('');
   const [formatMime, setFormatMime] = useState<string>('');
@@ -481,6 +486,11 @@ export default function YouTubeVideoDownloaderPage() {
       const objectUrl = trackUrl(URL.createObjectURL(file));
       setLoaded({ file, objectUrl, sniffed, duration: null, width: null, height: null });
       setOperation('audio-wav');
+      setPeaks(null);
+      setLoudnessInfo(null);
+      setTrimStart('');
+      setTrimEnd('');
+      setReplacementAudio(null);
       setQualityHeight('original');
       setBitrate('');
       setStatus('ready');
@@ -511,6 +521,9 @@ export default function YouTubeVideoDownloaderPage() {
 
   const clearFile = useCallback(() => {
     setLoaded(null);
+    setPeaks(null);
+    setLoudnessInfo(null);
+    setReplacementAudio(null);
     setResult(null);
     setFileError(null);
     setProgress(0);
@@ -608,28 +621,43 @@ export default function YouTubeVideoDownloaderPage() {
       const rendered = await offline.startRendering();
       if (cancelRef.current) throw new Error('__cancelled__');
 
-      setProgress(92);
-      setStatusMessage('Encoding WAV…');
+      setProgress(85);
+      setStatusMessage(`Encoding ${audioFormat.toUpperCase()}…`);
       const channelData: Float32Array[] = [];
       for (let ch = 0; ch < rendered.numberOfChannels; ch++) {
         channelData.push(rendered.getChannelData(ch));
       }
-      const blob = encodeWavBlob(channelData, targetRate);
+      let blob: Blob;
+      if (audioFormat === 'mp3') {
+        // Loaded only when needed, so the page stays light.
+        const { encodeMp3Blob } = await import('@/lib/youtube-tool/mp3');
+        // Rates below 32 kHz cannot exceed 160 kbps in MP3.
+        const kbps = targetRate < 32000 ? Math.min(160, Number(mp3Kbps)) : Number(mp3Kbps);
+        blob = await encodeMp3Blob(
+          channelData,
+          targetRate,
+          kbps,
+          (f) => setProgress(85 + Math.round(f * 14)),
+          () => cancelRef.current
+        );
+      } else {
+        blob = encodeWavBlob(channelData, targetRate);
+      }
       const url = trackUrl(URL.createObjectURL(blob));
       setResult({
         url,
-        name: `${baseName(loaded.file.name)}.wav`,
+        name: `${baseName(loaded.file.name)}.${audioFormat}`,
         size: blob.size,
         kind: 'audio',
         detail: `${(targetRate / 1000).toFixed(targetRate % 1000 ? 2 : 0)} kHz · ${
           targetChannels === 1 ? 'mono' : 'stereo'
-        } · 16-bit PCM · ${formatDuration(rendered.duration)}`,
+        } · ${audioFormat.toUpperCase()} · ${formatDuration(rendered.duration)}`,
       });
-      recordHistory(`${baseName(loaded.file.name)}.wav`, 'WAV audio', blob.size);
+      recordHistory(`${baseName(loaded.file.name)}.${audioFormat}`, 'Audio export', blob.size);
       setProgress(100);
       setStatus('done');
-      setStatusMessage('WAV ready — preview it or download below.');
-      toast.success('WAV audio ready.');
+      setStatusMessage('Audio ready. Preview it or download below.');
+      toast.success('Audio ready.');
     } catch (error) {
       if (error instanceof Error && error.message === '__cancelled__') {
         setStatus('cancelled');
@@ -656,6 +684,8 @@ export default function YouTubeVideoDownloaderPage() {
     fadeOut,
     normalize,
     recordHistory,
+    audioFormat,
+    mp3Kbps,
   ]);
 
   // ── Operation: resize / convert video via MediaRecorder ───────────
@@ -710,7 +740,7 @@ export default function YouTubeVideoDownloaderPage() {
         const AudioCtx =
           window.AudioContext ??
           (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-        if (AudioCtx && !mute) {
+        if (AudioCtx && (!mute || replacementAudio)) {
           audioCtx = new AudioCtx();
           const destination = audioCtx.createMediaStreamDestination();
           if (replacementAudio) {
@@ -771,7 +801,12 @@ export default function YouTubeVideoDownloaderPage() {
       setStatusMessage(
         `Converting in real time to ${width}×${height} ${selectedFormat.label}. Keep this tab visible — a ${formatDuration(video.duration)} video takes about that long.`
       );
-      video.currentTime = range.start;
+      if (range.start > 0) {
+        await new Promise((resolve) => {
+          video.onseeked = resolve;
+          video.currentTime = range.start;
+        });
+      }
       video.playbackRate = rate;
       recorder.start(1000);
       await video.play();
@@ -939,7 +974,12 @@ export default function YouTubeVideoDownloaderPage() {
       const fps = 10;
       const frameCount = Math.max(2, Math.floor(clipSeconds * fps));
       const frames: GifFrame[] = [];
-      video.currentTime = range.start;
+      if (range.start > 0) {
+        await new Promise((resolve) => {
+          video.onseeked = resolve;
+          video.currentTime = range.start;
+        });
+      }
       await video.play();
       for (let i = 0; i < frameCount; i++) {
         if (cancelRef.current) throw new Error('__cancelled__');
@@ -1226,6 +1266,16 @@ export default function YouTubeVideoDownloaderPage() {
               <p className="font-semibold leading-snug">{metadata.title}</p>
               {metadata.authorName && (
                 <p className="text-sm text-muted-foreground">by {metadata.authorName}</p>
+              )}
+              {(metadata.duration || metadata.publishedAt) && (
+                <p className="text-sm text-muted-foreground">
+                  {metadata.duration && `Length ${metadata.duration}. `}
+                  {metadata.publishedAt &&
+                    `Published ${new Date(metadata.publishedAt).toLocaleDateString()}.`}
+                </p>
+              )}
+              {metadata.description && (
+                <p className="text-sm line-clamp-3">{metadata.description}</p>
               )}
               <p className="text-xs text-muted-foreground break-all">{metadata.canonicalUrl}</p>
               <div className="flex flex-wrap gap-2 pt-1">
@@ -1516,7 +1566,7 @@ export default function YouTubeVideoDownloaderPage() {
                   disabled={processing}
                 >
                   <AudioLines className="w-4 h-4" />
-                  {isVideo ? 'Extract audio (WAV)' : 'Convert to WAV'}
+                  {isVideo ? 'Extract audio' : 'Convert audio'}
                 </Button>
                 {isVideo && (
                   <Button
@@ -1596,7 +1646,38 @@ export default function YouTubeVideoDownloaderPage() {
                     </SelectContent>
                   </Select>
                 </div>
-                {estimatedWavSize != null && (
+                <label className="space-y-2 text-sm font-medium">
+                  Audio format
+                  <select
+                    value={audioFormat}
+                    onChange={(e) => setAudioFormat(e.target.value as 'wav' | 'mp3')}
+                    disabled={processing}
+                    className="block w-full rounded-md border bg-background px-3 py-2"
+                  >
+                    <option value="wav">WAV (lossless)</option>
+                    <option value="mp3">MP3 (smaller)</option>
+                  </select>
+                </label>
+                {audioFormat === 'mp3' && (
+                  <label className="space-y-2 text-sm font-medium">
+                    MP3 bitrate
+                    <select
+                      value={mp3Kbps}
+                      onChange={(e) => setMp3Kbps(e.target.value)}
+                      disabled={processing}
+                      className="block w-full rounded-md border bg-background px-3 py-2"
+                    >
+                      {[96, 128, 160, 192, 256, 320]
+                        .filter((k) => Number(sampleRate) >= 32000 || k <= 160)
+                        .map((k) => (
+                          <option key={k} value={k}>
+                            {k} kbps
+                          </option>
+                        ))}
+                    </select>
+                  </label>
+                )}
+                {audioFormat === 'wav' && estimatedWavSize != null && (
                   <p className="sm:col-span-2 text-xs text-muted-foreground">
                     Estimated output: {formatBytes(estimatedWavSize)} of uncompressed 16-bit WAV.
                   </p>
@@ -1904,11 +1985,13 @@ export default function YouTubeVideoDownloaderPage() {
                   {operation === 'gif' && <Film className="w-4 h-4" />}
                   {operation === 'audio-wav'
                     ? isVideo
-                      ? 'Extract WAV audio'
-                      : 'Convert to WAV'
+                      ? `Extract ${audioFormat.toUpperCase()} audio`
+                      : `Convert to ${audioFormat.toUpperCase()}`
                     : operation === 'video-convert'
                       ? 'Start conversion'
-                      : 'Capture frame'}
+                      : operation === 'gif'
+                        ? 'Make GIF'
+                        : 'Capture frame'}
                 </Button>
               ) : (
                 <Button type="button" variant="destructive" onClick={cancelProcessing}>
@@ -2107,9 +2190,7 @@ export default function YouTubeVideoDownloaderPage() {
           Audio extraction produces <strong className="text-foreground">WAV</strong> — exact,
           uncompressed 16-bit PCM. Stereo at 44.1 kHz runs about 10 MB per minute; mono voice at 16
           kHz is roughly a tenth of that and still perfectly intelligible for speech, transcription
-          and podcast drafts. WAV is the honest native choice: every browser can write it
-          losslessly, and any editor can open it. If you later need MP3 for size, convert the WAV in
-          your editor of choice — you will have lost nothing in between.
+          and podcast drafts. Choose MP3 when a smaller file matters more than lossless quality.
         </p>
         <p className="text-muted-foreground leading-relaxed">
           Video conversion re-records through your browser&rsquo;s MediaRecorder, so the output is{' '}

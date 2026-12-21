@@ -1,164 +1,74 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { parseYouTubeUrl } from '@/lib/youtube-tool/url';
 
-/**
- * POST /api/youtube/metadata  { url: string }
- *
- * Looks up public metadata for a YouTube video through YouTube's own
- * oEmbed endpoint. This is the same public, unauthenticated endpoint
- * YouTube provides for embeds — it returns title, author and thumbnail
- * only. It cannot and does not return any downloadable media.
- *
- * SSRF safety: the request URL is never fetched. The pasted URL is
- * validated against a strict host allowlist, and the oEmbed call is
- * built from a canonical watch URL reconstructed from the validated
- * 11-character video ID, against the fixed host www.youtube.com.
- */
-
-export const runtime = 'nodejs';
-
-// Simple in-memory per-IP rate limit. Limitation: state lives in one
-// server instance, so on a multi-instance / serverless deployment each
-// instance counts separately and counters reset on cold start. That is
-// acceptable for a free metadata lookup; it is not a hard quota.
-const WINDOW_MS = 60_000;
-const MAX_PER_WINDOW = 30;
-const hits = new Map<string, { count: number; windowStart: number }>();
-
-function rateLimited(ip: string): boolean {
+// Per-instance limiter. Use a shared store if you run several instances.
+const hits = new Map<string, { count: number; reset: number }>();
+function limited(key: string): boolean {
   const now = Date.now();
-  const entry = hits.get(ip);
-  if (!entry || now - entry.windowStart >= WINDOW_MS) {
-    hits.set(ip, { count: 1, windowStart: now });
-    // Opportunistic cleanup so the map cannot grow without bound.
-    if (hits.size > 5000) {
-      for (const [key, value] of hits) {
-        if (now - value.windowStart >= WINDOW_MS) hits.delete(key);
-      }
-    }
+  if (hits.size > 5000) hits.clear();
+  const entry = hits.get(key);
+  if (!entry || entry.reset < now) {
+    hits.set(key, { count: 1, reset: now + 60_000 });
     return false;
   }
-  entry.count += 1;
-  return entry.count > MAX_PER_WINDOW;
+  return ++entry.count > 20;
 }
 
-interface OEmbedResponse {
-  title?: unknown;
-  author_name?: unknown;
-  thumbnail_url?: unknown;
-  provider_name?: unknown;
-}
+const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
+const get = (url: string) =>
+  fetch(url, { redirect: 'error', signal: AbortSignal.timeout(8000), cache: 'no-store' });
 
-export async function POST(req: NextRequest) {
-  const ip =
-    req.headers.get('cf-connecting-ip') ??
-    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
-    'unknown';
-  if (rateLimited(ip)) {
-    return NextResponse.json(
-      { error: 'Too many lookups in a short time. Please wait a minute and try again.' },
-      { status: 429 }
-    );
-  }
+export async function POST(request: Request) {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
+  if (limited(ip)) return fail('Too many lookups. Wait a minute and try again.', 429);
 
-  let body: unknown;
+  const body = (await request.json().catch(() => null)) as { url?: unknown } | null;
+  const parsed = typeof body?.url === 'string' ? parseYouTubeUrl(body.url) : null;
+  if (!parsed) return fail('Enter a valid YouTube video URL.', 400);
+
   try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: 'Send a JSON body with a "url" field.' }, { status: 400 });
-  }
-
-  const url = (body as { url?: unknown } | null)?.url;
-  if (typeof url !== 'string' || !url.trim()) {
-    return NextResponse.json({ error: 'Paste a YouTube video URL first.' }, { status: 400 });
-  }
-
-  const parsed = parseYouTubeUrl(url);
-  if (!parsed) {
-    return NextResponse.json(
-      {
-        error:
-          'That does not look like a YouTube video URL. Paste a watch, Shorts, live, embed or youtu.be link.',
-      },
-      { status: 400 }
+    // Only fixed Google hosts are fetched, with the validated ID: no SSRF.
+    const res = await get(
+      `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(parsed.canonicalUrl)}`
     );
-  }
+    if (res.status === 429) return fail('YouTube is busy. Try again shortly.', 503);
+    if (!res.ok)
+      return fail('No public details: the video may be private, removed or restricted.', 404);
+    const data = await res.json();
 
-  const oembedUrl =
-    'https://www.youtube.com/oembed?url=' +
-    encodeURIComponent(parsed.canonicalUrl) +
-    '&format=json';
+    // Optional extras. A missing key or exhausted quota must not break the lookup.
+    let extra = {};
+    const key = process.env.YOUTUBE_API_KEY;
+    if (key) {
+      try {
+        const api = await get(
+          `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id=${parsed.videoId}&key=${key}`
+        );
+        const item = api.ok ? (await api.json()).items?.[0] : null;
+        if (item) {
+          extra = {
+            description: String(item.snippet.description ?? '').slice(0, 300),
+            publishedAt: item.snippet.publishedAt,
+            duration: String(item.contentDetails.duration ?? '')
+              .replace(/^P(T)?/, '')
+              .replace('T', ' ')
+              .toLowerCase(),
+          };
+        }
+      } catch {
+        // Keep the basic details.
+      }
+    }
 
-  let response: Response;
-  try {
-    response = await fetch(oembedUrl, {
-      signal: AbortSignal.timeout(8000),
-      headers: { accept: 'application/json' },
-      // Public metadata; a short shared cache is fine and kind to YouTube.
-      next: { revalidate: 3600 },
+    return NextResponse.json({
+      ...parsed,
+      title: data.title,
+      authorName: data.author_name ?? null,
+      thumbnailUrl: data.thumbnail_url ?? null,
+      providerName: 'YouTube',
+      ...extra,
     });
   } catch {
-    return NextResponse.json(
-      { error: 'YouTube did not respond in time. Check the link and try again.' },
-      { status: 502 }
-    );
+    return fail('Could not reach YouTube. Please try again.', 502);
   }
-
-  if (response.status === 404 || response.status === 401 || response.status === 403) {
-    return NextResponse.json(
-      {
-        error:
-          'YouTube returned no public details for that video. It may be private, removed, or embedding may be disabled by its owner.',
-      },
-      { status: 404 }
-    );
-  }
-  if (!response.ok) {
-    return NextResponse.json(
-      { error: 'YouTube metadata lookup failed. Please try again in a moment.' },
-      { status: 502 }
-    );
-  }
-
-  let data: OEmbedResponse;
-  try {
-    data = (await response.json()) as OEmbedResponse;
-  } catch {
-    return NextResponse.json(
-      { error: 'YouTube returned an unreadable response. Please try again.' },
-      { status: 502 }
-    );
-  }
-
-  const asString = (value: unknown) => (typeof value === 'string' && value ? value : null);
-  const title = asString(data.title);
-  if (!title) {
-    return NextResponse.json(
-      { error: 'YouTube returned no public details for that video.' },
-      { status: 404 }
-    );
-  }
-
-  // Only pass through a thumbnail that really is on a YouTube image host.
-  let thumbnailUrl = asString(data.thumbnail_url);
-  if (thumbnailUrl) {
-    try {
-      const thumbHost = new URL(thumbnailUrl).hostname.toLowerCase();
-      if (!thumbHost.endsWith('.ytimg.com') && thumbHost !== 'ytimg.com') {
-        thumbnailUrl = null;
-      }
-    } catch {
-      thumbnailUrl = null;
-    }
-  }
-
-  return NextResponse.json({
-    videoId: parsed.videoId,
-    kind: parsed.kind,
-    canonicalUrl: parsed.canonicalUrl,
-    title,
-    authorName: asString(data.author_name),
-    thumbnailUrl,
-    providerName: asString(data.provider_name) ?? 'YouTube',
-  });
 }

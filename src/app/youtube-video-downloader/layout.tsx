@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 const title = 'YouTube Video Downloader – Video & Audio Utility';
 const description =
-  'Look up public details for a YouTube link, then convert video and audio files you own in your browser: extract WAV audio, resize video to WebM or MP4 where supported, and capture poster frames. Free, no sign-up, files never leave your device.';
+  'Look up public details for a YouTube link, then convert video and audio files you own in your browser: extract WAV or MP3 audio, resize video to WebM or MP4 where supported, and capture poster frames. Free, no sign-up, files never leave your device.';
 
 export const metadata: Metadata = {
   title,
