@@ -372,6 +372,13 @@ export const TOOL_REGISTRY: ToolEntry[] = [
     category: 'Specialty',
   },
   {
+    slug: '/youtube-video-downloader',
+    name: 'YouTube Video & Audio Utility',
+    blurb:
+      'Look up public details for a YouTube link, then convert media files you own in your browser: extract WAV audio, resize video, and capture poster frames.',
+    category: 'Specialty',
+  },
+  {
     slug: '/amount-to-words-converter',
     name: 'Amount to Words Converter',
     blurb:

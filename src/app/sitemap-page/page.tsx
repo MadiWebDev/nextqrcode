@@ -77,6 +77,10 @@ export default function SitemapPage() {
           { label: 'UTM Campaign QR Builder', href: '/utm-builder' },
           { label: 'QR Placement by Material Checklist', href: '/qr-placement-guide' },
           { label: '1D Barcode Generator with Checksum Validation', href: '/barcode-generator' },
+          {
+            label: 'YouTube Video Downloader – Video & Audio Utility',
+            href: '/youtube-video-downloader',
+          },
         ]}
       />
 

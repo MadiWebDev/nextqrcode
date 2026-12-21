@@ -185,6 +185,7 @@ function toolEntries(): MetadataRoute.Sitemap {
     '/gst-vat-calculator',
     '/discount-margin-calculator',
     '/amount-to-words-converter',
+    '/youtube-video-downloader',
     '/printed-qr-tester',
     '/error-correction-simulator',
     '/qr-splitter-scanner',

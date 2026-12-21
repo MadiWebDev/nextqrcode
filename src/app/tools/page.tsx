@@ -48,6 +48,7 @@ const categories: ToolCategory[] = [
       { href: '/unit-converter', label: 'Unit Converter' },
       { href: '/color-converter', label: 'Color Converter & Contrast Checker' },
       { href: '/compound-interest-calculator', label: 'Compound Interest Calculator' },
+      { href: '/youtube-video-downloader', label: 'YouTube Video & Audio Utility' },
     ],
   },
   {

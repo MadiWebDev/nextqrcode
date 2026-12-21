@@ -112,6 +112,9 @@ export function proxy(request: NextRequest) {
     `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://bauval.org https://www.googletagmanager.com https://analytics.ahrefs.com`,
     `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
     "img-src 'self' data: blob: https: https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net",
+    // blob: media lets in-browser tools (e.g. the video & audio utility)
+    // preview files the visitor opened locally; nothing remote is allowed.
+    "media-src 'self' blob:",
     "font-src 'self' https://fonts.gstatic.com",
     "connect-src 'self' https://pagead2.googlesyndication.com https://www.google-analytics.com",
     'frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://bauval.org',
