@@ -66,6 +66,9 @@ const nextConfig: NextConfig = {
     resolveAlias: {
       heic2any: { browser: 'heic2any', default: './src/lib/empty-browser-module.ts' },
       'pdfjs-dist': { browser: 'pdfjs-dist', default: './src/lib/empty-browser-module.ts' },
+      utif: { browser: 'utif', default: './src/lib/empty-browser-module.ts' },
+      jsqr: { browser: 'jsqr', default: './src/lib/empty-browser-module.ts' },
+      gifenc: { browser: 'gifenc', default: './src/lib/empty-browser-module.ts' },
     },
   },
   async headers() {
