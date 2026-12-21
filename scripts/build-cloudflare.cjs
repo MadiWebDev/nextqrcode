@@ -1,23 +1,18 @@
-// Cloudflare Workers Builds: @swc/core's native-binding cache validation
-// rejects every cache root under /opt/buildhome (ancestors writable by other
-// users), so loading via @swc/core-linux-x64-gnu fails. Copy the .node file
-// into @swc/core itself so binding.js's first require path
-// (./swc.linux-x64-gnu.node) succeeds without cache materialisation.
+// Cloudflare Workers Builds: @swc/core 1.16 native addon validates its
+// cache root ancestors; /opt/buildhome and /tmp are rejected (parents
+// writable by other users without trusted sticky protection). /dev/shm is
+// sticky-bit protected, so use it for the SWC native binding cache.
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 
-if (process.platform === 'linux' && process.arch === 'x64') {
-  const src = path.join(
-    process.cwd(),
-    'node_modules/@swc/core-linux-x64-gnu/swc.linux-x64-gnu.node',
-  );
-  const dest = path.join(
-    process.cwd(),
-    'node_modules/@swc/core/swc.linux-x64-gnu.node',
-  );
-  if (fs.existsSync(src) && !fs.existsSync(dest)) {
-    fs.copyFileSync(src, dest);
+if (process.platform === 'linux' && !process.env.SWC_NATIVE_BINDING_CACHE) {
+  const cache = '/dev/shm/swc-native-cache';
+  try {
+    fs.mkdirSync(cache, { recursive: true });
+    process.env.SWC_NATIVE_BINDING_CACHE = cache;
+  } catch {
+    // Fall through with default cache behaviour.
   }
 }
 
