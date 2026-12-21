@@ -90,3 +90,26 @@ for (const relPath of [
     }
   }
 }
+
+// 5. next-intl plugin eagerly requires @swc/core at config load; the SWC
+// native addon fails cache validation on Cloudflare Workers Builds
+// (ancestors writable by other users). Make it lazy: core is only used in
+// MessageExtractor.extract() for useExtracted/getExtracted, which this
+// codebase does not use.
+for (const rel of [
+  path.join('node_modules', 'next-intl', 'dist', 'cjs', 'development', 'plugin.cjs'),
+  path.join('node_modules', 'next-intl', 'dist', 'cjs', 'production', 'plugin.cjs'),
+]) {
+  const pluginPath = path.join(__dirname, '..', rel);
+  if (fs.existsSync(pluginPath)) {
+    let plugin = fs.readFileSync(pluginPath, 'utf8');
+    const eager = "var core = require('@swc/core');";
+    const lazy =
+      "var core = new Proxy({}, { get: (_, prop) => require('@swc/core')[prop] });";
+    if (plugin.includes(eager)) {
+      plugin = plugin.replace(eager, lazy);
+      fs.writeFileSync(pluginPath, plugin, 'utf8');
+      console.log('[patch-opennext] Patched next-intl plugin for lazy @swc/core load.');
+    }
+  }
+}
