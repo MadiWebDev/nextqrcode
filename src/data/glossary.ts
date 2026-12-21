@@ -1704,29 +1704,65 @@ Generate GiroCodes statically — the payload is final at invoice time and must 
     term: 'UPI Intent (India Payment QR)',
     category: 'payments',
     shortDefinition:
-      'The upi://pay deep-link format that lets a QR code open any UPI app (GPay, PhonePe, Paytm, BHIM) with the payee VPA, name, amount, and note pre-filled for instant settlement.',
+      'The upi://pay deep-link format that opens a UPI app with payee, amount and note pre-filled.',
     fullExplanation: `
-UPI intent is the deep-link mechanism behind India's Unified Payments Interface QR codes: a upi://pay URL whose query parameters carry everything a payment needs. A typical intent looks like:
+You scan a shop code in India, your UPI app opens with the merchant name already filled in, and sometimes the amount is waiting for you to confirm. Behind that moment sits a small piece of text called a UPI intent: a deep link that tells a payment app who to pay and, optionally, how much. Understanding the format helps merchants print safer codes, helps customers spot a swapped sticker, and explains why a code generated in a browser can start a payment but can never prove one happened. This glossary entry explains the upi://pay format parameter by parameter, the difference between static and dynamic codes and between intent and collect requests, encoding rules, security checks, and how to create a code step by step.
 
-upi://pay?pa=merchant@upi&pn=Example%20Store&am=250.00&cu=INR&tn=Order%201234
+### 1. What a UPI intent is
 
-When scanned, the phone offers the installed UPI apps; the chosen app opens with the payee, amount, and note pre-filled, and the user authorizes with their UPI PIN. Settlement is effectively instant and works across all participating banks and apps — the interoperability that made UPI the world's highest-volume real-time payment rail.
+A UPI intent is a link beginning with upi://pay followed by parameters that describe the payment. When a phone camera or payment app reads a QR code containing this link, the app opens its payment screen with the details prefilled, and the payer reviews and authorises the payment with their UPI PIN. The QR code itself moves no money; it is an instruction the payer app acts on. A simple example looks like this, shown as a plain text line:
 
-**Parameter anatomy**
+upi://pay?pa=shopname@okbank&pn=Shop%20Name&cu=INR
 
-The core parameters are pa (payee address — the Virtual Payment Address like name@bank), pn (payee name shown to the payer), am (amount in rupees), cu (currency, INR), and tn (transaction note or reference). Optional parameters cover merchant codes, sub-merchant details, and callback URLs for transaction status. The VPA is the key abstraction: it decouples the payment identity from the underlying bank account, so merchants can print one QR code without exposing account numbers, and can rotate or revoke VPAs without reprinting if the printed code sits behind a managed mapping.
+Here pa is the payee address, pn is the payee name, and cu is the currency. The same link can sit behind a printed QR code, a button on a web page, or a link in a message. Because the format is open and text-based, anyone can write one, which is both its strength and the reason verification matters. Our [UPI QR code generator](/upi-qr-code-generator) builds this link for you and encodes it as a printable code.
 
-**Static print versus dynamic intent**
+### 2. Parameter anatomy: pa, pn, am, and cu
 
-UPI QR codes appear in two deployments. Static printed codes (the stickers on shop counters) usually encode a fixed VPA with no amount — the customer enters the amount at payment time. Dynamic intents generated per transaction include the exact amount and a unique reference, enabling automated reconciliation: the merchant's system matches the callback or statement entry against the order. Dynamic codes are also single-purpose — each encodes one expected payment — which simplifies fraud monitoring.
+The pa parameter is the payee virtual payment address, often called the VPA or UPI ID, such as a name or number followed by an at sign and a bank or app handle. This is the destination, so a single wrong character can send money to a stranger or make the payment fail. The pn parameter is the payee name displayed to the payer; it should match the name customers expect, ideally the trading name on your signage. The am parameter sets the amount, written as a plain number such as 250.00, with no commas and no currency symbol. The cu parameter states the currency, normally INR for Indian rupee payments. Amount and currency work together: if you include an amount, include the currency too, and check the amount on the payer screen before authorising, because the payer, not the code, has the final say.
 
-**Collect requests versus intents**
+### 3. Parameter anatomy: tn, mc, tr, and url
 
-Do not confuse a upi://pay intent (a push: the payer initiates and authorizes) with a UPI collect request (a pull: the payee requests and the payer approves in-app). QR codes overwhelmingly encode intents, because the scan-to-pay flow is payer-initiated. Collect flows belong inside apps, not on printed codes.
+The tn parameter is a transaction note, a short description such as an invoice number or the purpose of payment, which can appear in records and help reconciliation. Keep it brief and avoid personal information, because notes may be visible in statements and screenshots. The mc parameter is a merchant category code assigned through a bank or payment provider for registered merchants; do not invent one. The tr parameter is a transaction reference used by merchants and providers to match a payment to an order; if your provider issues references, use theirs exactly. The url parameter can point to a web page with more information about the transaction, and it should be a page you control over a secure connection. Optional parameters should only be included when you understand them and your provider or app supports them, because unsupported or malformed values can cause some apps to reject the code.
 
-**Security and verification**
+A worked example with an amount and note shows how the pieces combine, again as a plain text line:
 
-The payer's app displays the payee name (pn) resolved against the VPA before the PIN screen — this is the verification moment, and users should be taught to check it, since a sticker-swap attack (pasting an attacker's QR over a merchant's) is the classic UPI QR fraud. From the merchant side, verify settlement through bank statements or the app's transaction history, not merely the customer's "payment successful" screen, which can be faked. For QR generation, always URL-encode parameter values, keep the amount to two decimals, and test the scan across at least two UPI apps before mass printing.
+upi://pay?pa=shopname@okbank&pn=Shop%20Name&am=250.00&cu=INR&tn=Invoice%201024
+
+Reading it left to right: pay shopname@okbank, display the name Shop Name, prefill 250.00 rupees, and attach the note Invoice 1024. Notice that spaces are encoded, the amount has no commas or currency symbol, and each parameter is separated by a single ampersand. If any one of those details were wrong, the payer screen would show the mistake, which is exactly why reading that screen matters. Merchants generating dynamic codes through billing software will see the same structure with a reference added, while a hand-written static code is usually shorter. Keeping the link as short as your use case allows also keeps the QR pattern less dense, which makes it easier for older phone cameras to scan at a distance or in poor light.
+
+### 4. Static codes versus dynamic codes
+
+A static UPI code contains the payee address and name, usually without an amount, so the payer types the amount each time. One printed static code can serve a shop counter for years, suits variable amounts such as groceries or donations, and costs nothing to produce. Its risks are typing errors and sticker swapping, so confirmation routines matter. A dynamic code is generated for a single transaction, typically by billing software or a provider, with the amount and a unique reference filled in. Dynamic codes reduce amount mistakes and make matching payments to bills easier, but they need a screen or printer at the point of sale and a system generating them. Many businesses use both: a static code on the counter and dynamic codes on bills. Either way, a static code you generate never expires and carries no scan tracking, because the details live inside the code itself.
+
+### 5. Intent versus collect requests
+
+An intent payment starts with the payer: they scan a code or tap a link, review the details, and authorise. The merchant does not send anything to the payer phone. A collect request works the other way: the payee or their provider sends a request to the payer UPI ID, and the payer approves or declines it in their app. Collect requests suit invoicing and provider-led checkout, but they are also a common fraud pattern, because scammers send collect requests dressed up as refunds or prizes and hope the victim approves and enters a PIN. Remember the simple rule: entering your UPI PIN authorises money leaving your account; it is never needed to receive money. Merchants should prefer intent codes at the counter, and customers should decline unexpected collect requests and verify through a known channel.
+
+### 6. Encoding rules that prevent broken codes
+
+Parameter values must be percent-encoded when they contain spaces or special characters. A space becomes %20, an ampersand inside a name or note must be encoded so it is not read as a parameter separator, and other reserved characters need the same care. Write the amount as digits with an optional decimal point, never with commas, spaces, or a rupee symbol. Keep the payee address exactly as your bank or app issued it, including the handle after the at sign, and do not add spaces around the equals signs or ampersands. Test the finished code with more than one UPI app before printing, because apps differ in how strictly they parse optional parameters. A generator handles encoding automatically, which removes a whole class of silent errors. If a code works in one app and fails in another, simplify it: remove optional parameters first, then retest.
+
+### 7. Security, sticker swapping, and merchant verification
+
+Because anyone can write a UPI intent, a fraudster can print a code pointing to their own UPI ID and stick it over a merchant code. Customers then pay the fraudster while believing they paid the shop. Merchants should mount codes in a frame or under a fixed cover, check them at opening time, feel for a raised sticker edge, and scan their own code to confirm the name and address shown are theirs. Customers should always read the payee name on the confirmation screen and compare it with the shop name before entering a PIN, and be suspicious if the name is a personal name at a business counter. Merchants must verify settlement in their own bank or provider record before releasing goods, and never trust a customer screenshot alone, because screenshots can be old, edited, or from another payment. Our [QR safety checker](/qr-safety-checker) helps inspect what a code contains.
+
+### 8. Creating a code with our UPI generator, step by step
+
+First, confirm your exact UPI ID from your bank or payment app, copying it rather than typing from memory. Open our UPI QR code generator and enter the payee address and the display name customers should see. Leave the amount blank for a general counter code, or set a fixed amount only if every payment should be that amount, such as a set-price item. Add a short note only if it helps reconciliation, and avoid personal details. Generate the code, then scan the preview with your own UPI app and check the name, address, and amount on the confirmation screen without completing a payment, or complete a tiny test payment to yourself if that is practical. Download the code at a generous size, print a test copy, scan the printed copy in shop lighting, and only then print the final version. The generator runs in your browser, with no uploads and no account, so your details stay on your device.
+
+### 9. Printing, sizing, and placement tips
+
+Print the code large enough for the scanning distance: a counter code read from half a metre should be several centimetres across, and bigger helps older phone cameras. Use dark modules on a plain white background with strong contrast, keep the blank quiet zone around all four sides intact, and never stretch the square or crop its margin. Matte lamination reduces glare from shop lights, and a frame discourages sticker swapping. Place the code where customers naturally pause, not behind scratched plastic or at an angle that reflects the ceiling. Add a short sign asking customers to check your business name on their screen before paying. Use our [QR size calculator](/qr-size-calculator) to choose a print size and our [printed QR tester](/printed-qr-tester) to verify the printed copy scans reliably before customers depend on it.
+
+Reconciliation deserves a moment of attention. A static counter code tells you nothing by itself; the evidence of payment is the entry in your bank or provider record, with its amount, time, and any note or reference the payer app passed through. At the end of the day, match that record against your bills or order book, and investigate gaps while staff still remember the transactions. If customers frequently pay slightly wrong amounts, that is a signal to consider dynamic codes with prefilled amounts, or clearer signage asking customers to confirm the total with staff before authorising. If payments arrive without useful references, ask your provider whether references can be added, rather than inventing parameter values yourself. Small process improvements like these turn a simple printed code into a reliable part of the till.
+
+### 10. Common mistakes and how to fix them
+
+The most common mistake is a mistyped payee address, fixed by copying the UPI ID from your app and test-scanning before printing. A second is setting a fixed amount on a counter code meant for variable bills, which forces customers to pay the wrong sum or abandon the payment; leave the amount blank unless the price is truly fixed. A third is unencoded spaces or ampersands in the name or note, which can truncate values or break parsing; a generator encodes these correctly. A fourth is inventing merchant parameters such as mc or tr values your provider never issued, which can cause rejections; include only parameters you understand. A fifth is accepting screenshots as proof of payment; always verify in your own bank or provider record. Finally, when you change UPI IDs or providers, remove old codes the same day so customers do not pay a closed or personal account.
+
+### 11. Privacy notes and conclusion
+
+A UPI intent contains your payee address and display name in plain text, readable by anyone who scans or photographs the code. That is normal for a merchant counter code, but avoid putting personal phone numbers, home addresses, or sensitive notes into parameters, and think twice before posting a personal UPI code publicly online. Static codes have no scan tracking, so you will not know who scanned and did not pay; your bank or provider record is the source of truth for payments received. For the wider picture, see our [payment QR overview](/payment-qr) and [regional payment QR guide](/regional-payment-qr), and use a [QR scanner](/qr-scanner) to check codes before printing. In short, a UPI intent is a simple, open instruction: pa says where money goes, pn says who it appears to go to, and the payer confirms on their own screen. Get the address right, encode carefully, display the code well, check it daily, and verify every settlement in your own record.
     `,
     relatedTerms: ['bip-21', 'epc-girocode', 'eip-681', 'emvco-tlv', 'deep-link'],
     relatedTools: ['/upi-qr-code-generator', '/regional-payment-qr', '/pakistan-payment-qr'],
@@ -1735,30 +1771,45 @@ The payer's app displays the payee name (pn) resolved against the VPA before the
       'Annotated upi://pay URL with pa, pn, am, cu, and tn parameters labeled, mapped onto a UPI app payment screen showing the verified payee name before the PIN prompt.',
     faqs: [
       {
-        question: 'What do the parameters in a UPI QR code mean?',
+        question: 'What does upi://pay mean in a QR code?',
         answer:
-          'pa is the payee’s Virtual Payment Address (name@bank), pn the display name, am the amount, cu the currency (INR), and tn the transaction note. Together they let any UPI app pre-fill the payment screen from a single scan.',
+          'It is the start of a UPI intent link. When a payment app reads it, the app opens a payment screen with the payee details from the parameters that follow. The code itself moves no money; the payer reviews the name and amount, then authorises with their UPI PIN.',
       },
       {
-        question: 'Do I need to include the amount in the QR code?',
+        question: 'Which UPI parameters are essential and which are optional?',
         answer:
-          'Not for counter stickers — the customer enters the amount. Include it for per-transaction codes (invoices, checkout pages) so the amount is locked and reconciliation is automatic.',
+          'The pa payee address is essential, and pn payee name should always be included so customers can verify who they are paying. Amount am and currency cu are optional for variable payments. Note tn, merchant code mc, reference tr, and url are optional and should only be used when understood.',
       },
       {
-        question: 'How do I protect against QR sticker-swap fraud?',
+        question: 'What is the difference between static and dynamic UPI codes?',
         answer:
-          'Teach payers to verify the payee name shown by their UPI app before entering the PIN, and verify settlement via your own bank statement or app history rather than the customer’s success screen. Tamper-evident placement of printed codes also helps.',
+          'A static code holds the payee address and name, usually without an amount, so one printed code works repeatedly while customers type the amount. A dynamic code is generated per transaction with the amount and reference filled in, reducing typing errors but needing billing software or a provider system.',
       },
       {
-        question: 'What is the difference between a UPI intent and a collect request?',
+        question: 'How is an intent payment different from a collect request?',
         answer:
-          'An intent (upi://pay) is payer-initiated: the customer scans and pushes the payment. A collect request is payee-initiated: the merchant requests and the customer approves inside their app. QR codes encode intents.',
+          'An intent payment starts when the payer scans a code or taps a link and authorises the payment. A collect request is sent to the payer, who approves or declines it. Entering a UPI PIN always sends money, so decline unexpected collect requests claiming to be refunds or prizes.',
+      },
+      {
+        question: 'Why must spaces and symbols be encoded in the link?',
+        answer:
+          'Spaces, ampersands, and other special characters have structural meaning in a link, so unencoded values can truncate names or break parsing in some apps. Percent-encoding, such as %20 for a space, keeps values intact. A generator applies encoding automatically, removing a common source of silent errors.',
+      },
+      {
+        question: 'How can merchants stop sticker-swap fraud on UPI codes?',
+        answer:
+          'Mount the code in a frame or under a fixed cover, check it at opening time, feel for a raised sticker edge, and scan it yourself to confirm the name shown is yours. Ask customers to verify your business name before paying, and confirm settlement in your own record.',
+      },
+      {
+        question: 'Does a static UPI QR code expire or track scans?',
+        answer:
+          'No. A static code you generate never expires and contains no scan tracking, because the payee details live inside the code itself. It keeps working while the UPI ID remains active. Your bank or provider record, not the code, is the proof that a payment was received.',
       },
     ],
     status: 'approved',
     author: 'Codexengr, QR Systems Engineer',
     publishedAt: '2026-10-19',
-    updatedAt: '2026-10-19',
+    updatedAt: '2026-12-11',
   },
   {
     slug: 'gs1-digital-link',
