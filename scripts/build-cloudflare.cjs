@@ -22,6 +22,13 @@ if (process.platform === 'linux') {
     } catch {}
     process.env.SWC_NATIVE_BINDING_CACHE = cache;
   }
+  // OpenNext's server bundling phase spikes above 3 GiB private memory on this repo
+  // (3,589 inputs, 372 client-reference manifests, ast-grep patching minified runtimes).
+  // Allow Node to use up to 6 GiB of the 8 GiB Cloudflare Workers Builds container.
+  const nodeOpts = process.env.NODE_OPTIONS || '';
+  if (!nodeOpts.includes('--max-old-space-size')) {
+    process.env.NODE_OPTIONS = `${nodeOpts} --max-old-space-size=6144`.trim();
+  }
 }
 
 const bin = path.join(
@@ -32,4 +39,12 @@ const result = spawnSync(process.execPath, [bin, 'build'], {
   stdio: 'inherit',
   env: process.env,
 });
+if (result.error) {
+  console.error('[build-cloudflare] Spawn error:', result.error);
+}
+if (result.signal) {
+  console.error(`[build-cloudflare] OpenNext build killed by signal: ${result.signal}`);
+} else if (result.status !== 0) {
+  console.error(`[build-cloudflare] OpenNext build exited with status: ${result.status}`);
+}
 process.exit(result.status ?? 1);
