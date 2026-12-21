@@ -512,78 +512,123 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-code-for-cemetery-headstones',
     'QR Codes on Headstones and Grave Markers: Memorial Pages and Tribute Archives',
     'qr code headstone memorial cemetery',
     'Link grave markers to memorial tribute pages using durable, weatherproof QR plaques.',
     'Business & Regional',
-    '5 min read',
+    '14 min read',
     '2026-12-29',
     `
-### 1. Memorial Pages
+A headstone usually carries a name, two dates and a few chosen words. For many families that is enough, and it should remain enough. But some families want a little more room: a photograph of the person laughing rather than posing, the story of their work and humour, a favourite song, messages from grandchildren who live far away, or a record of a life that a single line cannot hold. A small QR code on a plaque beside the stone can open that fuller tribute on a visitor's phone, quietly, without changing the inscription itself.
 
-A QR plaque on or near a headstone links to a tribute page: life story, photographs, video tributes, and a condolences book. Visitors who stop at the grave can learn about the person beyond the inscription.
+This guide is for families, executors, stonemasons, cemetery staff and memorial page creators considering such a plaque. It covers permission, durable materials, what to include and what to leave out, and the long-term question families most often overlook: who keeps the memorial page alive in ten, twenty or fifty years? A QR code is only a label carrying a link. The tribute itself lives wherever that link points, so the care you take with hosting, privacy and succession matters as much as the plaque.
 
-### 2. Family History
+### 1. Permission first: cemetery, plot owner and family
 
-The page can include genealogical data, military service records, and family connections, turning the grave into a gateway to the family's history.
+Before designing anything, ask permission. Cemeteries and churchyards have rules about what may be placed on or near a grave, and those rules exist to protect the dignity of the place and the rights of other families. Some authorities welcome small memorial plaques, some allow them only in certain sections or materials, and some refuse attachments to headstones altogether. The plot owner or grave rights holder may need to consent, and in a churchyard there may be diocesan regulations as well. A stonemason who works in that cemetery regularly will usually know the local position.
 
-### 3. Plaque Material
+Family agreement matters just as much. A memorial page speaks for someone who cannot correct it, so close relatives should agree on whether a code belongs there at all, what it opens and who controls it. If relatives disagree, pause; a plaque installed amid a family dispute helps nobody, and it can be added later when feelings are clearer. Get permission in writing where the cemetery offers it, keep a copy with the grave papers, and make sure whoever maintains the plot in future knows the plaque was approved. Installing first and asking later risks removal, distress and damage to the stone.
 
-Cemetery plaques face decades of weather, moss, and cleaning. Use stainless steel or bronze with a laser-engraved QR and protective lacquer. Avoid adhesive labels that peel in frost.
+### 2. What a memorial QR code does — and does not do
 
-### 4. Longevity of the Link
+The code contains a link, nothing more. Scanning it with a phone camera opens a memorial page: photographs, a biography, a timeline, audio or video, a guestbook, or directions for leaving a tribute. The code itself stores none of that content, holds no personal data beyond the link, and cannot know who scanned it. Codes generated with the tools on this site are static, created in your browser, never expire and include no scan tracking and no account. If the page moves to a new address, a static code still points to the old one, which is why choosing a stable address matters so much.
 
-The QR is permanent; the link must be too. Use a domain you control with a reliable hosting provider, or a memorial platform with a long-term sustainability commitment. Document access credentials for the family.
-    
+Be honest with family members about the experience. A visitor needs a smartphone, a signal or downloaded page, and enough light and steadiness to scan. Older visitors may need a short printed web address under the code as an alternative, in type large enough to read. The plaque should also say, in a few gentle words, what scanning does — for example, 'Scan to read Margaret's story' — so nobody wonders whether the code is an advertisement, a payment request or something official. Clarity is kindness, especially for visitors who did not expect technology at a graveside.
 
-### Putting this into practice
+### 3. Choosing the memorial page and its address
 
-Start with the smallest real test you can run. Generate the code, print it at the exact size you plan to use, and scan it with two different phones in the lighting where it will live. Check that the destination page loads quickly on a mobile connection and that the call to action next to the code tells people what they will get. If anything feels slow or unclear, fix it before you print a full batch, because reprints cost more than a short test. Keep a note of the size, material, and placement that worked so the next batch starts from a proven setup.
+Decide where the tribute lives before making the plaque. Options include a page on a family website, a dedicated memorial service, a page hosted by a funeral director or stonemason, or a simple page you control on a domain the family owns. Each has trade-offs. A family domain gives control and a stable, meaningful address, but someone must renew it and maintain the hosting. A memorial service may be easier to build and share, but you depend on that company continuing, keeping its addresses stable and honouring its terms over decades.
 
-### Common mistakes to avoid
+Whatever you choose, prefer the shortest, most stable address you can, because short links make larger, easier-to-scan code modules at plaque size. Avoid addresses tied to one person's free account that may lapse, long links full of tracking parameters, and pages that require visitors to create an account before reading. Test the page on a phone with no login, on mobile data rather than home Wi-Fi, and check it loads respectfully fast at a graveside. Use the [URL QR code generator](/url-qr-code-generator) to create the code from that final address, and check the result with the QR safety checker so you can see exactly what a visitor's phone will open.
 
-The most common mistakes are easy to avoid once you know them. Long payloads make modules tiny, low contrast makes edges hard to read, and text placed too close to the border eats the quiet zone the scanner needs. Covering a corner finder pattern with a logo or a sticker breaks detection entirely, and a code placed behind glare or on a curved surface fails even when the print is perfect. Review each of these points on a proof copy, and treat any failure as a reason to adjust the design rather than a reason to blame the scanner.
+### 4. Durable plaques: etched metal, ceramic and weather
 
-### Quick checklist
+A graveside plaque faces rain, frost, ultraviolet light, algae, grass cuttings, strimmers and decades of seasons. Paper, ordinary printed stickers and cheap plastic fade, peel and crack, and a faded code on a loved one's grave looks neglected. Durable choices include laser-etched or engraved stainless steel, anodised aluminium, bronze or brass plates, and ceramic plaques where the image is fired into the surface. Ask the maker explicitly whether the code itself — not just the plate — is etched or fired rather than surface-printed, because surface ink is usually the first thing weather removes.
 
-- Keep the payload as short as practical so modules stay large.
-- Keep dark modules on a light background with strong contrast.
-- Leave a clear quiet zone on all four sides of the symbol.
-- Test the printed code at the real viewing distance and lighting.
-- Confirm the destination page loads fast on a phone.
-- Recheck the code after any change to the link, design, or placement.
+Contrast is as important as material. Dark modules on a light background scan most reliably; a code etched into dark polished stone or rendered in pale metal on a shiny plate may look elegant and fail in sunlight. If the plaque design is dark, put the code in a light panel within it. Add a clear quiet zone, the blank margin around the symbol, and keep decorative borders, text and fixings outside it. Choose a higher error-correction level so that minor scratches, dirt or lichen do not defeat scanning; the [error correction simulator](/error-correction-simulator) shows how much damage each level can tolerate. Order a sample or proof, weather-test it if you can, and scan it outdoors before the final plaque is made.
 
-Codes that stay in circulation need occasional attention. Links change, pages move, and printed materials fade, so review each live code on a regular schedule and confirm it still opens the right destination. When a destination changes, update a dynamic code or reprint a static one on the same day, and remove old codes from circulation so nobody scans a dead link. Keep a simple register of where each code appears, what it points to, and when it was last tested, because a code nobody owns is a code nobody fixes.
+### 5. Size and placement without defacing the stone
 
-### Related tools and guides
+Most memorial plaques are small, so sizing needs care. A code read at arm's length by someone standing at the grave can be modest, but tiny codes with dense modules fail for older phones and unsteady hands. Use the [QR size calculator](/qr-size-calculator) and QR size guide to balance plaque size against scanning distance, keep the link short to keep modules large, and test a printed proof at exact size at the graveside, in bright sun and in shade, with more than one phone. If the proof is hard to scan, enlarge the plaque or shorten the address rather than hoping visitors will persist.
 
-- For local payments, the [Pakistan payment QR](/pakistan-payment-qr) page explains the regional flow and what customers see.
-- The [regional payment QR](/regional-payment-qr) guide covers payment codes used across different markets.
-- The [bulk generator](/bulk-generator) builds many codes from a table when one-off generation would take too long.
-- Test every code with the [QR scanner](/qr-scanner) on more than one phone before you publish or print it.
-- The [UTM builder](/utm-builder) adds campaign parameters so scans show up separately in your analytics.
-- The [blog](/blog) collects more guides on sizing, printing, security, and payments for QR codes.
+Placement should respect the stone and the cemetery's rules. Common approaches include a small plaque on the base or plinth, a separate small marker beside the headstone, or a plaque fixed to a permitted surround — always with permission, and never drilled into an inscription or carved face without the stonemason's and authority's agreement. Avoid positions where grass, flowers, wreaths or a vase will routinely cover the code, and where strimmers or mowers will strike it. The [QR placement guide](/qr-placement-guide) covers angles and glare; a slightly tilted, matte surface usually scans better than a vertical polished one reflecting the sky.
+
+### 6. What to include on the memorial page
+
+A good memorial page feels like the person, not like a form. Families often include a short life story, photographs from different ages, milestones, work and interests, favourite sayings, a piece of music or a reading, and a place for visitors to leave a message. Audio of the person's voice or a short video can be precious, provided close family are comfortable sharing it. Keep the page readable on a phone outdoors: large type, high contrast, photographs that load quickly, and the most important content first rather than behind menus.
+
+Consider visitors who knew the person in different ways — childhood friends, colleagues, grandchildren not yet born. A page that explains who people in photographs are, and roughly when and where they were taken, becomes more valuable with every passing year. Date your additions, and if the page includes a guestbook or message wall, decide who moderates it and how often, so that spam or an unkind message never sits unnoticed on a tribute. Everything published should be something the family would be content for any cemetery visitor, including a stranger, to read.
+
+### 7. Privacy: protecting living people
+
+The person commemorated cannot be harmed by publicity in the way living people can, so privacy care centres on relatives and friends. Do not publish living people's home addresses, phone numbers, email addresses, dates of birth, children's schools or routines, and think carefully before naming young children or showing identifiable photographs of them. A family tree that delights relatives can also hand strangers a map of living family members; share the detailed version privately and keep the public page warm but general.
+
+Take the same care with the link itself. The code should point to the public tribute and nothing else — not to a shared drive containing family documents, not to an account page, and not to a link that grants editing rights to anyone who scans it. Check who can edit the page, use strong account security for whoever administers it, and review the page after adding new material. If the page accepts messages or uploads, moderate before publication where possible. A visitor scanning the plaque should reach a finished tribute, never an administration screen or a folder of private files.
+
+### 8. Vandalism, weather and testing over time
+
+Sadly, plaques can be scratched, prised off or defaced, and codes can be covered by stickers by people with other motives. Reduce the risk with solid fixings agreed with the cemetery, a plaque material that does not invite scrap theft, and a position that is visible rather than hidden. Higher error correction helps a scratched code keep working, and the printed short address beneath it gives visitors another route if the symbol is damaged. Some families keep a spare identical plaque, made at the same time, so a damaged one can be replaced without recreating the artwork.
+
+Testing should not end at installation. Scan the plaque on visits, especially after winter, and check the page still loads, photographs still display and the guestbook is clean. Clean the plaque gently according to the material maker's guidance; harsh chemicals and abrasive pads can destroy contrast. If the code becomes hard to scan, replace the plaque rather than layering a sticker over it, which rarely survives outdoors. Use a QR scanner and the [printed QR tester](/printed-qr-tester) approach — real phones, real light, real distance — each time you check, because a code that scans on a desk indoors may fail in low winter sun at the graveside.
+
+### 9. Link rot and who maintains the page
+
+The commonest failure is not weather but link rot: the page moves, the hosting lapses, the domain expires, the memorial service closes, or the relative who ran the account dies or loses access. The plaque then points to an error page or, worse, to an unrelated site that later registers the lapsed domain. Prevent this by choosing an address the family controls where possible, keeping renewals on automatic payment with a backup card, and recording the domain, hosting and account details with the grave papers and will documents.
+
+Name a maintainer and a successor. Write down who updates the page, who can recover the account, where the original photographs and text are backed up, and what should happen if the family later decides to close the page. Keep an offline copy of the tribute content so it can be rebuilt elsewhere. If the address ever must change, remember a static code cannot be redirected by the code itself; you would need a redirect at the old address, which requires still controlling it, or a replacement plaque. Planning succession while everyone is well and in agreement is a genuine act of care for future visitors.
+
+### 10. If permission is refused: respectful alternatives
+
+A refusal is not the end of the tribute. If the cemetery does not allow plaques on graves, families can still create the memorial page and share its code in places where it is welcome: on the order of service, in thank-you cards, in a family memorial book, on a bench or tree plaque where those are permitted, or at a memorial event. A code printed inside a sympathy-card keepsake or a framed photograph at home can serve relatives who live far from the grave.
+
+Ask the cemetery what is allowed rather than assuming; some authorities refuse attachments to headstones but permit a small separate marker, a code in a memorial book of remembrance, or a listing in an official online register. Respect the answer even if it disappoints, and do not attach anything without consent — unauthorised items may be removed and the family distressed. The tribute's value lies in the memories gathered and shared, and those can flourish through family gatherings, anniversaries and the page itself, with or without a plaque at the grave.
+
+### 11. Common mistakes, and a gentle conclusion
+
+The mistakes families most regret are avoidable. Making the plaque before permission is granted; choosing a long, temporary link that makes a dense, fragile code; surface-printed stickers that fade within seasons; dark-on-dark designs that will not scan in sunlight; publishing living relatives' private details; leaving the guestbook unmoderated; and, above all, nobody knowing who maintains the page or renews the domain. Each fix is simple: ask first, shorten and stabilise the address, etch or fire the code into a durable plaque, keep strong contrast and a quiet zone, review privacy, moderate messages, and write down the maintainer and successor.
+
+Done with that care, a small plaque can sit unobtrusively beside a headstone and offer visitors a fuller story than stone alone can tell, while the inscription remains exactly as the family chose. When you are ready, create the code from your final memorial address with the [URL QR code generator](/url-qr-code-generator), test a full-size proof at the graveside with the [printed QR tester](/printed-qr-tester), and keep the permission, account details and backups with the grave papers — so the tribute remains reachable, accurate and kind for as long as people come to visit.
 `,
     [
       {
-        question: 'How long should a headstone QR remain active?',
+        question: 'Do I need permission to put a QR code on a headstone?',
         answer:
-          'Ideally in perpetuity. Use a stable domain and ensure the family or estate holds long-term hosting access.',
+          'Yes. Ask the cemetery or churchyard authority and the grave rights holder before ordering anything, and check family agreement too. Rules vary: some places welcome small plaques, some restrict materials or positions, and some refuse attachments. Get permission in writing where offered and keep it with the grave papers.',
       },
       {
-        question: 'What QR material survives decades outdoors?',
+        question: 'What plaque material lasts outdoors at a grave?',
         answer:
-          'Laser-engraved stainless steel or bronze with a UV-stable protective coat. Test with a scan after a simulated weathering period.',
+          'Laser-etched or engraved stainless steel, anodised aluminium, bronze, brass and fired ceramic plaques outlast paper, stickers and surface printing. Confirm the code itself is etched or fired, keep dark modules on a light background with a clear quiet zone, and test a sample outdoors before final installation.',
       },
       {
-        question: 'How do I test a QR code before sharing it?',
+        question: 'What should the memorial page include?',
         answer:
-          'Scan it with at least two different phones, in the lighting where it will be used, and confirm the destination opens correctly. Test the printed size too, since a code that works on screen can fail once printed small.',
+          'A short life story, photographs from different ages with captions, milestones, interests, favourite sayings, music or readings, and perhaps a moderated guestbook. Keep it readable on a phone outdoors, with large type and fast-loading images, and publish only what the family is happy for any visitor to read.',
+      },
+      {
+        question: 'How do we protect living relatives\' privacy?',
+        answer:
+          'Do not publish living people\'s addresses, phone numbers, email addresses, dates of birth or children\'s schools and routines. Think carefully about naming or picturing young children, keep detailed family trees private, and ensure the code opens only the public tribute, never editing access or shared private files.',
+      },
+      {
+        question: 'What happens if the memorial page moves or closes?',
+        answer:
+          'A static QR code keeps pointing to the original address and cannot be updated by itself. Choose a stable address the family controls, keep renewals automatic, back up the content offline, and record account details with the grave papers. If the address changes, you need a redirect at the old address or a new plaque.',
+      },
+      {
+        question: 'Who should maintain the memorial page long term?',
+        answer:
+          'Name a maintainer and a successor, and write down who updates the page, who can recover the account, where backups live and what happens if the page should close. Review the page and scan the plaque on visits, especially after winter, and moderate any guestbook regularly.',
+      },
+      {
+        question: 'What if the cemetery refuses a plaque?',
+        answer:
+          'Respect the decision and ask what is permitted instead, such as a separate marker, a book of remembrance entry or an official online register. The memorial page can still be shared through orders of service, thank-you cards, a family memorial book or a framed photograph at home.',
       },
     ]
-  ),
+  ), updatedAt: '2026-12-11' },
   art(
     'qr-code-for-legal-notices',
     'QR Codes on Legal Notices: Planning Applications, Enforcement, and Public Consultation',
