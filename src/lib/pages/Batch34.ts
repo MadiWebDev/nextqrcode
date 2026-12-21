@@ -434,7 +434,7 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-code-for-professional-development',
     'QR Codes for CPD and Professional Development: Course Logs, Certificates, and Verifiable Records',
     'qr code cpd continuing professional development certificate',
@@ -543,12 +543,12 @@ Be honest in learner information about what the code does. It makes a genuine ce
       {
         question: 'What should a certificate verification page show?',
         answer:
-          "Show only what an employer needs to confirm the award: the learner's name, the course title, the provider's name, the completion date, and the certificate reference. When those fields match the printed certificate, the credential checks out. Keep grades, dates of birth, and other personal details off the page entirely.",
+          'Show only what an employer needs to confirm the award: the learner\'s name, the course title, the provider\'s name, the completion date, and the certificate reference. When those fields match the printed certificate, the credential checks out. Keep grades, dates of birth, and other personal details off the page entirely.',
       },
       {
         question: 'Can a photocopied certificate code forge a credential?',
         answer:
-          "No. A photocopy still opens the provider's genuine verification page for the original certificate, showing the original name, course, and date. It cannot be made to name a different person or an invented course, because the authoritative record lives on the provider's own system, not in the printed code.",
+          'No. A photocopy still opens the provider\'s genuine verification page for the original certificate, showing the original name, course, and date. It cannot be made to name a different person or an invented course, because the authoritative record lives on the provider\'s own system, not in the printed code.',
       },
       {
         question: 'How long must verification pages stay live?',
@@ -576,7 +576,7 @@ Be honest in learner information about what the code does. It makes a genuine ce
           'Yes. A code on a printed CV or business card can open an online CPD log, portfolio, or badge page, so a recruiter or appraiser reaches the full record in one scan. The professional updates that page while the printed document stays unchanged. Check sharing settings first.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'qr-code-for-outdoor-furniture',
     'QR Codes on Outdoor Furniture: Assembly Guides, Cover Ordering, and Warranty Registration',
