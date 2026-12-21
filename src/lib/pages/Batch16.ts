@@ -509,7 +509,7 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-code-for-pharmacies',
     'QR Codes in Pharmacies: Prescription Collection, Medication Info, and Waiting Times',
     'qr code pharmacy prescription',
@@ -655,7 +655,7 @@ For collection pages, use an unguessable link your pharmacy controls, shared onl
           'A static code always points where it pointed when printed, and it cannot be edited afterwards. If you move a page, change a booking system, or change a phone number, create a new code, reprint the signs and receipts, re-test the full journey, and remove the old printed copies.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'qr-code-for-children-books',
     "QR Codes in Children's Books: Audio Read-Alongs, Activity Pages, and Parental Guides",

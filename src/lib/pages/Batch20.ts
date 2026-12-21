@@ -218,7 +218,7 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-code-for-travel-agencies',
     'QR Codes for Travel Agencies: Itineraries, Visa Info and Emergency Contacts',
     'qr code travel agency itinerary',
@@ -344,9 +344,9 @@ Clients should also be told, briefly, to treat their itinerary code like their d
           'At least 25 x 25 mm on an A4 or A5 itinerary sheet, and at least 20 x 20 mm on a wallet-sized emergency card. Keep the link short so the pattern stays coarse, and test the printed pack with two phones before printing for every client.',
       },
       {
-        question: "Is it safe to put a client's itinerary behind a QR code?",
+        question: 'Is it safe to put a client\'s itinerary behind a QR code?',
         answer:
-          "Treat the link as personal data. Use an unguessable address, keep it out of public listings, and take the trip page down after travel ends. Never place a code that opens a named client's documents anywhere public, such as a transfer pickup sign.",
+          'Treat the link as personal data. Use an unguessable address, keep it out of public listings, and take the trip page down after travel ends. Never place a code that opens a named client\'s documents anywhere public, such as a transfer pickup sign.',
       },
       {
         question: 'Can clients use the itinerary code without internet access?',
@@ -356,7 +356,7 @@ Clients should also be told, briefly, to treat their itinerary code like their d
       {
         question: 'How do we handle visa information responsibly in a QR code?',
         answer:
-          "Summarise briefly, date the summary, and link to the official government source for the destination. Entry requirements change, and the official source is the authority — the agency's role is to make it easy to reach, not to replace it.",
+          'Summarise briefly, date the summary, and link to the official government source for the destination. Entry requirements change, and the official source is the authority — the agency\'s role is to make it easy to reach, not to replace it.',
       },
       {
         question: 'What happens to the codes if our agency changes booking systems?',
@@ -364,7 +364,7 @@ Clients should also be told, briefly, to treat their itinerary code like their d
           'Codes pointing at addresses on the old system will break unless redirects are put in place. Treat itinerary addresses as permanent, add redirects during any migration, and test the oldest printed code you can find before switching the old system off.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'qr-code-for-plumbing-and-heating',
     'QR Codes for Plumbing and Heating Engineers: Boiler Manuals, Gas Safety Records, and Service Reminders',

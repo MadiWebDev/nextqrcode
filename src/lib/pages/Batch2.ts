@@ -578,7 +578,7 @@ The most common mistakes are easy to avoid once you know them. Long payloads mak
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-code-size-for-product-packaging',
     'QR Code Size for Product Packaging: Module Size and Surface Rules',
     'qr code size packaging',
@@ -736,5 +736,5 @@ Check the link as a customer would, on a phone with no login.
           'Proof on the real substrate, at final size, using the real print process. Scan with several phones, including an older one, at the intended distance and in real lighting. Test start and end of run samples and handled packs. If any proof needs repeated attempts, resize and proof again.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
 ];

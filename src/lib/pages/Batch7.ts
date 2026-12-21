@@ -368,7 +368,7 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
       },
     ]
   ),
-  art(
+  { ...art(
     'kenya-mpesa-qr-code',
     'Kenya M-Pesa QR Codes: Merchant Payments and Lipa na M-Pesa',
     'mpesa qr code kenya',
@@ -501,7 +501,7 @@ One more boundary worth stating: a QR code is a display convenience, not a payme
           'Immediately. Replace every displayed copy on the same day and destroy the old prints. A static code keeps pointing at the old number forever, so a leftover card at a second entrance would keep collecting payments to the wrong till.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'saudi-arabia-stc-pay-qr-code',
     'Saudi Arabia STC Pay and mada QR Codes: Local Payment Standards',

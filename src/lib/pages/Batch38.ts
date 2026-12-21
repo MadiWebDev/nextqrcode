@@ -2,7 +2,7 @@ import type { Article } from '../articles';
 import { art } from './helper';
 
 export const batch38: Article[] = [
-  art(
+  { ...art(
     'qr-code-for-hotels-and-hospitality',
     'QR Codes for Hotels: Check-In, Menus and Guest Services',
     'qr code hotel digital check-in room service',
@@ -102,12 +102,12 @@ A six-room B&B does not need a suite of codes, and should not imitate a resort's
       {
         question: 'How big should in-room QR codes be?',
         answer:
-          "30 to 40 mm on desk and tent cards, scanned at arm's length in warm, dim light. Key-card wallets take 20 to 25 mm with a short payload, and lobby or lift posters need 80 to 120 mm. Use a matte finish — bedside lamps reflect badly off gloss.",
+          '30 to 40 mm on desk and tent cards, scanned at arm\'s length in warm, dim light. Key-card wallets take 20 to 25 mm with a short payload, and lobby or lift posters need 80 to 120 mm. Use a matte finish — bedside lamps reflect badly off gloss.',
       },
       {
         question: 'How do we handle guests who do not speak the local language?',
         answer:
-          "Offer language choice on the first screen of every guest page, with the property's main guest languages professionally translated. Keep the printed instruction line on each card in at least the top three guest languages. Safety information should always be human-checked.",
+          'Offer language choice on the first screen of every guest page, with the property\'s main guest languages professionally translated. Keep the printed instruction line on each card in at least the top three guest languages. Safety information should always be human-checked.',
       },
       {
         question: 'Is it safe to print the WiFi password as a QR code in rooms?',
@@ -117,12 +117,12 @@ A six-room B&B does not need a suite of codes, and should not imitate a resort's
       {
         question: 'What information should an in-room QR code never open?',
         answer:
-          "It must be generic to the room or property — never the guest. No names, stay dates or booking details behind an in-room code. Request forms should ask for the room number, not personal details. Anything personalised belongs behind the guest's own booking link.",
+          'It must be generic to the room or property — never the guest. No names, stay dates or booking details behind an in-room code. Request forms should ask for the room number, not personal details. Anything personalised belongs behind the guest\'s own booking link.',
       },
       {
         question: 'Should the review code go straight to Google reviews?',
         answer:
-          "Offer the hotel's own feedback form first, so a fixable problem reaches the hotel while it can still be fixed, then the public review page. A code at checkout and a link in the follow-up message cover both moments.",
+          'Offer the hotel\'s own feedback form first, so a fixable problem reaches the hotel while it can still be fixed, then the public review page. A code at checkout and a link in the follow-up message cover both moments.',
       },
       {
         question: 'How often should hotel QR codes be checked?',
@@ -130,7 +130,7 @@ A six-room B&B does not need a suite of codes, and should not imitate a resort's
           'The pages can change daily — that is the point of linking instead of printing details. Review the printed layer itself quarterly: check every code still opens the right page, the designs are current, and cards for retired pages have been removed from rooms.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'qr-code-for-museums-and-heritage-sites',
     'QR Codes at Museums and Heritage Sites: Self-Guided Tours, Accessibility, and Donor Recognition',

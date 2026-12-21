@@ -2,91 +2,133 @@ import type { Article } from '../articles';
 import { art } from './helper';
 
 export const batch48: Article[] = [
-  art(
+  { ...art(
     'qr-code-for-nonprofit-fundraising',
     'QR Codes for Nonprofits: Fundraising, Donation Drives, and Volunteer Sign-Ups',
     'qr code nonprofit fundraising donation',
     'Use QR codes to supercharge nonprofit fundraising campaigns, donation drives, and volunteer recruitment with real-world placement strategies.',
     'Business & Regional',
-    '5 min read',
+    '14 min read',
     '2027-02-01',
     `
-### Why Nonprofits Need QR Codes
+A supporter who wants to give should not have to hunt for a donation page, type a long web address from a poster, or wonder whether a payment form is genuine. A QR code on a collection tin, event banner, leaflet, shop counter, or annual report can open the right giving page in seconds, while the moment of goodwill is still fresh. The code itself does not handle money, though. It is a doorway, and the donation page and payment provider behind it must do the serious work safely.
 
-Nonprofits depend on reaching people at the exact moment generosity is highest — at an event, in front of a display, or holding a flyer. QR codes bridge that moment directly to a donation page or sign-up form, eliminating the friction of typing a URL or searching online. Every extra step between intention and action costs you donors.
+### 1. Start with the giving moment, not the technology
 
-### Donation Page QR
+People give in specific moments: after hearing a story at an event, seeing a poster in a cafe, receiving a leaflet through the door, finishing a sponsored run, or reading an appeal from a charity they already trust. Each moment needs a destination that matches it. A code at a fun run should open that event fundraising page, not a general homepage. A code on a food bank poster should explain what is needed this week and offer donation and volunteering routes clearly.
 
-Encode your donation landing page URL in a static QR. Print it on:
-- **Collection buckets and tins** — people who see the physical bucket but have no cash can donate digitally on the spot
-- **Event programmes and leaflets** — scan from seat to donate before the emotional momentum fades
-- **Posters in partner venues** — coffee shops, libraries, community centres
+Write the promise beside the code in plain words, such as Scan to donate, Scan to fundraise for this appeal, or Scan to volunteer. Say which organisation the supporter is giving to, using the same name and branding they see on the poster. If a suggested amount is printed, make clear that people can choose another amount or give nothing. Pressure and confusion damage trust, and trust is the asset a nonprofit can least afford to spend carelessly.
 
-The landing page must load in under 3 seconds on mobile (most donors scan from a phone in a public place). Keep the donation form to three fields: amount, email, card details. Every additional field reduces completion rate by approximately 10%.
+Make the first screen of the destination calm and specific. Show the charity name, the appeal, what donations support, and a clear donation button. Explain regular giving separately from one-off gifts, so nobody signs up for a monthly payment by misunderstanding a button. Offer a short typed address under the code for people who prefer a computer, cannot scan, or want to check the domain before they give.
 
-### Volunteer Sign-Up QR
+### 2. Let the donation page and payment provider handle the money
 
-A QR at events, on job boards, or in local press links directly to your volunteer registration form. Pre-fill URL parameters where possible (event name, date) so the form is partially completed when the page loads — this significantly boosts completion.
+A QR code should never ask a supporter to type card details into a page you built casually, and it should never encode payment details in the printed pattern itself. The code opens a donation page, and a reputable payment provider processes the card, bank, or wallet payment on secure systems designed for that job. Your organisation receives confirmation and reporting from the provider, rather than handling raw card numbers.
 
-### Gift Aid QR (UK Nonprofits)
+Choose the donation route before designing any poster. Confirm which provider you use, what fees apply, how Gift Aid or tax-deductible receipt processes work in your country, how refunds and failed regular payments are handled, and who in your team can access donor reports. Test a small real donation if your provider allows it, then check the receipt, thank-you message, finance record, and supporter-care process that follow.
 
-UK charities can claim 25p Gift Aid for every £1 donated by a UK taxpayer. A QR on receipts or thank-you cards links to a standalone Gift Aid declaration form. Capturing Gift Aid declarations digitally reduces admin and increases total income by 25% on eligible donations.
+Keep financial language honest. If a page says a gift could provide a specific item or service, that wording should reflect real costs and allow for funds being used where need is greatest, according to your policies and local fundraising rules. This guide is general information, not legal or financial advice. Check charity, fundraising, tax, and data-protection requirements in each place where you solicit donations.
 
-### Campaign-Specific QR Codes
+### 3. Create donation codes step by step
 
-For major campaigns (Christmas appeal, annual marathon fundraiser), use a unique QR per campaign:
-- **Unique UTM parameter** per campaign: ${`utm_campaign=christmas-appeal-2027`}
-- **Track scan-to-donation conversion** in Google Analytics 4
-- **Compare campaigns** year-over-year to identify which print placements convert best
+First, finalise the destination address and open it on a phone while signed out of your systems. Check that the organisation name, appeal, amounts, regular-giving wording, and payment provider pages all look correct. Then open the [donation QR code generator](/donation-qr-code-generator), enter the full address including https, and generate the code. Our generators run in your browser, so the address is not uploaded to us and no account is needed.
 
-### QR on Thank-You Cards
+For an event or appeal with many fundraisers, individual pages usually work better than one shared page. Each fundraiser can share their own link and code on posters, shirts, or social posts, while donations still flow through the same secure provider. The [fundraiser QR code generator](/fundraiser-qr-generator) can help create codes for those pages, and the [bulk donation QR generator](/bulk-donation-qr-generator) is useful when a campaign needs many distinct codes prepared consistently.
 
-A QR on the physical thank-you card sent to donors links to an impact report video or photo gallery showing what their donation achieved. Donors who see their impact are 3× more likely to give again. This is the highest-ROI QR placement for donor retention.
+Download a vector file for print where possible, place the code with a clear call to action and typed address, and proof it at exact final size. Scan the proof, follow the full journey to the payment provider screen, and stop before paying unless you are making a planned test gift. Repeat the check for every new appeal, venue, and print batch, because a correct code for last year's event is the wrong code for this year's.
 
-### Print Placement Priority
+### 4. Design for counters, posters, and outdoor use
 
-| Placement | Expected Scan Rate | Notes |
-|---|---|---|
-| Collection bucket label | High | Scanned at peak giving moment |
-| Event programme | Medium-High | Scan during emotional programme content |
-| Leaflet (street) | Low | Low intent; use strong visual CTA |
-| Poster (venue) | Medium | Dwell time increases scan rate |
-| Thank-you card | High | High motivation; existing relationship |
+Size depends on scanning distance. A table card or collection tin scanned at arm's length can carry a smaller code than a banner across a hall or a poster behind a shop window. As a starting point, hand-held materials often work around 25 to 30 millimetres square, while posters need to grow with distance and viewing conditions. Use the [QR code size calculator](/qr-size-calculator) to check size rather than judging from a bright office screen.
 
-### Technical Notes
+Keep dark modules on a light background, with a clear quiet zone on all four sides. Do not run text, logos, photos, or decorative borders into that margin. Avoid pale brand colours, white codes on coloured backgrounds, and glossy finishes that reflect sunlight or shop lights. Outdoor posters face rain, fading, and dirt, so choose materials and inks that survive the placement, and inspect codes during the campaign rather than assuming they still scan.
 
-- Use a static QR for permanent donation pages; use a dynamic QR (redirect) only if you expect the donation page URL to change between campaigns
-- Always include a clear call-to-action around the QR: "Scan to donate in 30 seconds" performs better than a bare QR with no context
-- Test on both iOS and Android before printing at scale
-    
+Placement should respect the setting. A code on a cafe counter needs the venue's permission and should not block payment terminals or menus. A code on a collection tin must not cover required charity information or make the tin look like it belongs to someone else. Compare positions carefully before committing, and run a final printed proof check before a large print run.
 
-### Related tools and guides
+### 5. Run donation drives that people can follow
 
-- For local payments, the [Pakistan payment QR](/pakistan-payment-qr) page explains the regional flow and what customers see.
-- The [regional payment QR](/regional-payment-qr) guide covers payment codes used across different markets.
-- The [UPI QR code generator](/upi-qr-code-generator) builds payment codes for UPI-based transfers.
-- The [bulk generator](/bulk-generator) builds many codes from a table when one-off generation would take too long.
-- Test every code with the [QR scanner](/qr-scanner) on more than one phone before you publish or print it.
-- The [UTM builder](/utm-builder) adds campaign parameters so scans show up separately in your analytics.
+A donation drive works when supporters understand the goal, the deadline, and what happens next. The linked page can show progress honestly, explain what has already been funded, and update the total at sensible intervals. Avoid inventing urgency or implying that a gift will be matched, doubled, or restricted unless that is genuinely arranged and documented. If a match funder sets conditions, state them plainly.
+
+Different drives need different pages. A winter appeal, a sponsored challenge, a school fundraiser, and an emergency response should not all land on the same generic form with different posters. Specific pages let you thank people appropriately, report back on that appeal, and avoid confusion about where money was intended to go. They also make finance reconciliation easier when donations arrive through several campaigns at once.
+
+Printed materials should carry enough context for someone who photographs the poster and scans later at home. Include the charity name, appeal name, closing date if there is one, and the typed address. If the appeal closes, update the destination page to explain what happened, thank supporters, and offer a current giving route. Printed codes keep circulating after campaigns end, so the page behind them must never become a dead end or a misleading appeal.
+
+### 6. Use codes for volunteers, events, and supporters
+
+Fundraising is not the only nonprofit use. A code on a volunteer poster can open a sign-up form that explains roles, time commitment, location, training, and any checks required before someone starts. Be clear about what happens after the form is submitted, who will contact the volunteer, and how their personal data will be used. A form that collects more information than you need at first contact will put people off and create extra data-protection risk.
+
+Events benefit from separate codes for separate jobs. One code can open registration or RSVP, another can open the donation page, and a third can open feedback after the event. The [event RSVP QR code generator](/event-rsvp-qr-code-generator) can support sign-ups, while a survey code can gather honest feedback. Label each code clearly so guests do not think an RSVP scan was a donation, or that a donation scan reserved them a seat.
+
+Supporter care can also sit behind a code. Annual reports, thank-you cards, and impact updates can link to a short story, a video with captions, or a page showing how funds were used. That reporting closes the loop for donors and gives volunteers something proud to share. Keep the tone specific and grateful, name real outcomes your organisation can evidence, and avoid stock-photo sentiment that could belong to any charity anywhere.
+
+### 7. Protect supporters from sticker-swap and lookalike fraud
+
+Any printed code can be covered by a sticker placed by someone else, redirecting generous people to a fraudulent page. This risk is highest on unattended posters, collection points, parking machines, and public noticeboards. Reduce it by printing the code directly into the poster where possible, using tamper-evident materials for tins and counter cards, inspecting placements regularly, and giving venue staff a simple way to report damage or suspicious stickers.
+
+Teach supporters one easy check: after scanning, look at the destination domain before entering payment details. It should be your organisation's real domain or the recognised domain of your donation and payment provider, spelled exactly as expected. Print that domain in text beside the code, and repeat it in campaign publicity. Urge people to stop if the page asks for unusual payment methods, gift cards, bank transfers to a personal account, or card details on a page that does not look like your provider.
+
+Protect your own accounts with the same seriousness. Use strong passwords and multi-factor authentication for the website, donation platform, and payment provider. Limit who can change destination pages or payout details, and require a second person to approve changes to bank information. The [QR safety checker](/qr-safety-checker) can help review where a code leads during checks, but regular physical inspection of public placements remains essential.
+
+### 8. Common mistakes and how to fix them
+
+The most common mistake is linking every poster to a homepage and hoping supporters will find the donate button. Fix it with appeal-specific pages and a clear call to action beside each code. Another mistake is reusing last year's code because the poster design is ready, even though the appeal, amounts, or provider have changed. Keep a register of codes, destinations, locations, owners, and review dates, and retire old materials deliberately.
+
+Design mistakes are familiar: codes too small for the distance, pale colours, missing quiet zones, glossy lamination, and placement behind reflective glass. Fix them with real-size proofs in the actual venue, matte finishes, strong contrast, and a typed address. Test with older phones and in poor light, not only with the newest phone in the office. If staff or volunteers struggle to scan a proof, supporters will struggle too.
+
+Message mistakes matter as much. Do not promise that every penny goes to a narrow purpose unless your accounting truly works that way. Do not hide regular giving behind a one-off donation button. Do not collect volunteer or donor data without explaining why. Clear wording may feel less dramatic than a slogan, but it prevents refunds, complaints, and the quiet loss of supporters who no longer trust your appeals.
+
+### 9. Privacy, accessibility, and honest tracking
+
+A static QR code is a printed pattern carrying text, usually a web address. It never expires, cannot be edited after printing, and carries no scan tracking by itself. When a supporter opens the link, the destination website and payment provider may log the visit and process the data needed to complete a donation. Explain that in privacy information, collect only what you need, and be careful with marketing consent, which should be a genuine choice rather than a pre-ticked surprise.
+
+If you add campaign tags to addresses so reports can show which poster or event produced visits, do so transparently and keep the data proportionate. Aggregate campaign reporting is usually enough to improve placement and wording. You do not need to identify every person who scanned a poster but chose not to give. Respecting that boundary is part of treating supporters as people, not as targets to be followed around the internet.
+
+Accessibility widens the door. Some supporters cannot scan a code, read small print, or complete a long form on a phone. Offer a typed address, a phone number or postal route where appropriate, large-print materials for events, and donation pages that work with screen readers and keyboard navigation. Captions on videos and plain-language summaries help everyone, including people reading in a second language or in a noisy hall.
+
+### 10. Conclusion: make giving easy and verification easier
+
+A good nonprofit QR code does two things at once. It makes the generous action effortless, opening the right appeal page at the moment someone wants to help, and it makes verification easy, with a recognisable organisation name, a printed domain, and a secure payment provider handling the money. Add regular inspection for sticker fraud, honest campaign wording, and pages that stay current after appeals close, and the code becomes a trustworthy part of fundraising rather than a risky shortcut.
+
+Start with one appeal or event. Prepare the donation page, create the code with the [donation QR code generator](/donation-qr-code-generator), proof it where supporters will scan it, and test the full journey through to the payment screen. Brief venue staff on what the genuine poster should look like, then roll the same pattern to volunteer sign-ups and future drives. Small, checked, and honest beats a wall of codes nobody has tested.
 `,
     [
       {
-        question: 'Can a QR code be used to set up a recurring donation?',
+        question: 'Does a QR code itself process donations or hold card details?',
         answer:
-          'Yes. Link the QR to a recurring donation landing page with a monthly giving option pre-selected. Platforms like JustGiving, Donorbox, and Stripe allow pre-set recurring amounts via URL parameters. Recurring donors have a lifetime value 5–10× higher than one-off donors, so optimising for this is worth the setup effort.',
+          'No. The code only opens a web address. Your donation page and payment provider handle the money, card details, receipts, and reporting on secure systems. Never encode payment details in a printed code or ask supporters to enter card information on an improvised page. Test the full journey to the provider screen before printing posters.',
       },
       {
-        question: 'Is it safe to put a donation QR on a public poster?',
+        question: 'How can supporters check a donation QR code is genuine?',
         answer:
-          'Yes, as long as the QR links to your genuine charity website or a recognised payment platform. The risk is QR code fraud — someone placing a sticker with a fraudulent QR over yours. Inspect outdoor posters periodically and use tamper-evident labels where possible. Your donors can verify the URL before completing payment.',
+          'After scanning, check the destination domain before entering payment details. It should match the organisation domain printed beside the code, or the recognised domain of its donation and payment provider, spelled exactly. Stop if the page requests gift cards, personal bank transfers, or unusual payment methods, and contact the charity through a known address.',
       },
       {
-        question: 'What is the best QR placement for a charity street collection?',
+        question: 'What is sticker-swap fraud and how do we prevent it?',
         answer:
-          'On the front of the collection bucket or tin at eye level, with a visible "No cash? Donate online" label. Pair it with a shortened URL as text fallback. This placement catches people who want to give but have no physical cash — a growing proportion of the UK population.',
+          'Sticker-swap fraud happens when someone covers a genuine code with their own, sending donors to a fraudulent page. Print codes directly into posters where possible, use tamper-evident materials on tins and counter cards, inspect public placements regularly, and brief venue staff to report suspicious stickers. Printing the real domain beside the code helps supporters spot mismatches.',
+      },
+      {
+        question: 'Should every appeal use the same donation QR code?',
+        answer:
+          'Separate codes and pages usually work better. Appeal-specific pages match the poster promise, make thanking and reporting back easier, and help finance teams reconcile campaigns. Keep a register of each code, destination, location, owner, and review date. When an appeal closes, update its page to explain the outcome and offer a current giving route.',
+      },
+      {
+        question: 'How big should a QR code be on a fundraising poster?',
+        answer:
+          'Size depends on scanning distance. Table cards and collection tins can use smaller codes, often around 25 to 30 millimetres, while posters and banners need to be larger. Keep dark modules on a light background, protect the quiet zone, avoid glossy reflections, and proof the code at final size in the actual venue lighting.',
+      },
+      {
+        question: 'Can QR codes help with volunteer sign-ups as well as donations?',
+        answer:
+          'Yes. A volunteer poster code can open a form explaining roles, time commitment, location, training, and required checks. Say what happens after submission and how personal data will be used, and collect only what you need at first contact. Keep volunteer, RSVP, feedback, and donation codes clearly labelled so supporters know which job each scan does.',
+      },
+      {
+        question: 'Does a static donation QR code track supporters?',
+        answer:
+          'A static code never expires, cannot be edited after printing, and carries no scan tracking by itself. The destination website and payment provider may log visits and process data needed for a donation. If you add campaign tags for aggregate reporting, explain that in privacy information and avoid identifying people who scanned but chose not to give.',
       },
     ]
-  ),
+  ), updatedAt: '2026-12-11' },
   art(
     'qr-code-for-trade-shows-exhibitions',
     'QR Codes at Trade Shows and Exhibitions: Lead Capture, Product Info, and Follow-Up',
