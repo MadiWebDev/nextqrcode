@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllArticleMeta, getArticleMetaBySlug, getArticleBySlugAsync } from '@/lib/articles';
 import { renderBlogMarkdown } from '@/lib/blog-markdown';
+import { getRelatedArticles } from '@/lib/related-articles';
 import { hydrateLongFormArticle } from '@/lib/long-form-articles';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/ads/AdSlot';
@@ -68,6 +69,7 @@ export default async function ArticlePage({ params }: Props) {
   }
 
   const article = await hydrateLongFormArticle(baseArticle);
+  const relatedArticles = getRelatedArticles(article, getAllArticleMeta(), 6);
   const renderedContent = renderBlogMarkdown(article.content);
   const showTableOfContents =
     article.content.length >= 20000 || renderedContent.headings.length >= 10;
@@ -232,6 +234,35 @@ export default async function ArticlePage({ params }: Props) {
         format="leaderboard"
         eligible={auditVerdict('/blog/' + slug).passed}
       />
+
+      {/* Related guides — contextual internal links so deep articles are
+          discoverable from their topical neighbours, not only via blog
+          pagination. Deterministic selection, real anchors, no self-link. */}
+      {relatedArticles.length > 0 && (
+        <section aria-label="Related guides" className="mt-12 pt-8 border-t border-border/60">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight mb-6">Related guides</h2>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {relatedArticles.map((related) => (
+              <li
+                key={related.slug}
+                className="rounded-xl border border-border/70 bg-card p-5 hover:border-primary/40 transition-colors"
+              >
+                <span className="text-[11px] font-medium text-muted-foreground">
+                  {related.category} · {related.readTime}
+                </span>
+                <h3 className="font-semibold text-base text-foreground mt-1 leading-snug">
+                  <Link href={`/blog/${related.slug}`} className="hover:text-primary">
+                    {related.title}
+                  </Link>
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mt-2 line-clamp-2">
+                  {related.description}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Internal Linking Box: Direct link to related tool */}
       <section className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/20">

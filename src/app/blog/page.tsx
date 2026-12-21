@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getAllArticleMeta } from '@/lib/articles';
+import { getAllArticleMeta, getArticleMetaBySlug } from '@/lib/articles';
+import { getCategoryHubs } from '@/lib/related-articles';
 import { isRemoved } from '@/lib/seo/indexing-policy';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
@@ -30,6 +31,36 @@ export default async function BlogIndexPage({
   const page = Math.min(Math.max(Number.isNaN(requested) ? 1 : requested, 1), totalPages);
   const articles = allArticles.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const pageHref = (n: number) => (n <= 1 ? '/blog' : `/blog?page=${n}`);
+
+  // Discovery hubs (page 1 only): category samples + recently updated +
+  // start-here guides link far deeper than the 24-article first page,
+  // without creating any new templated URLs.
+  const categoryHubs = page === 1 ? getCategoryHubs(allArticles, 6) : [];
+  const recentlyUpdated =
+    page === 1
+      ? [...allArticles]
+          .sort(
+            (a, b) =>
+              b.updatedAt.localeCompare(a.updatedAt) || a.slug.localeCompare(b.slug),
+          )
+          .slice(0, 8)
+      : [];
+  const startHere =
+    page === 1
+      ? [
+          'how-qr-codes-work',
+          'qr-code-sizes-for-printing',
+          'static-vs-dynamic-qr-codes',
+          'qr-code-error-correction',
+          'how-to-make-wifi-qr-code',
+          'qr-code-security-best-practices',
+        ]
+          .map((slug) => getArticleMetaBySlug(slug))
+          .filter(
+            (a): a is NonNullable<typeof a> =>
+              a !== undefined && !isRemoved(`/blog/${a.slug}`),
+          )
+      : [];
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
@@ -139,6 +170,79 @@ export default async function BlogIndexPage({
       )}
 
       <AdSlot id="blog-bottom" format="horizontal-banner" />
+
+      {page === 1 && startHere.length > 0 && (
+        <section aria-label="Start here" className="mt-12 pt-10 border-t border-border/60">
+          <h2 className="text-lg font-bold text-foreground mb-1">Start here</h2>
+          <p className="text-sm text-muted-foreground mb-5">
+            The core guides most readers need first.
+          </p>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {startHere.map((article) => (
+              <li key={article.slug}>
+                <Link
+                  href={`/blog/${article.slug}`}
+                  className="block rounded-lg border border-border/60 bg-card hover:border-primary/40 hover:bg-primary/5 transition-colors px-3 py-2.5 text-sm font-medium text-foreground hover:text-primary"
+                >
+                  {article.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {page === 1 && recentlyUpdated.length > 0 && (
+        <section aria-label="Recently updated guides" className="mt-12 pt-10 border-t border-border/60">
+          <h2 className="text-lg font-bold text-foreground mb-1">Recently updated guides</h2>
+          <p className="text-sm text-muted-foreground mb-5">
+            Guides rewritten or reviewed most recently.
+          </p>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {recentlyUpdated.map((article) => (
+              <li key={article.slug}>
+                <Link
+                  href={`/blog/${article.slug}`}
+                  className="block rounded-lg border border-border/60 bg-card hover:border-primary/40 hover:bg-primary/5 transition-colors px-3 py-2.5 text-sm font-medium text-foreground hover:text-primary"
+                >
+                  {article.title}
+                  <span className="block text-[11px] text-muted-foreground mt-0.5">
+                    Updated {article.updatedAt}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {page === 1 &&
+        categoryHubs.map((hub) => (
+          <section
+            key={hub.category}
+            id={`category-${hub.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+            aria-label={`${hub.category} guides`}
+            className="mt-12 pt-10 border-t border-border/60"
+          >
+            <h2 className="text-lg font-bold text-foreground mb-1">{hub.category}</h2>
+            <p className="text-sm text-muted-foreground mb-5">
+              {hub.count} guides in this category — recently updated examples below, full list
+              via the pages above.
+            </p>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {hub.sample.map((article) => (
+                <li key={article.slug}>
+                  <Link
+                    href={`/blog/${article.slug}`}
+                    className="block rounded-lg border border-border/60 bg-card hover:border-primary/40 hover:bg-primary/5 transition-colors px-3 py-2.5 text-sm font-medium text-foreground hover:text-primary"
+                  >
+                    {article.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
 
       {/* Featured Tools — internal link section to boost discovery of key tools from blog */}
       <section className="mt-12 pt-10 border-t border-border/60">
