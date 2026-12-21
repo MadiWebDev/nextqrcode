@@ -22,29 +22,41 @@ if (process.platform === 'linux') {
     } catch {}
     process.env.SWC_NATIVE_BINDING_CACHE = cache;
   }
-  // OpenNext's server bundling phase spikes above 3 GiB private memory on this repo
-  // (3,589 inputs, 372 client-reference manifests, ast-grep patching minified runtimes).
-  // Allow Node to use up to 6 GiB of the 8 GiB Cloudflare Workers Builds container.
+  // Leave headroom inside the 8 GiB Cloudflare Workers Builds container for
+  // native allocations (@ast-grep/napi Rust ASTs + esbuild Go runtime).
+  // Setting 6144 caused V8 to delay GC and hit SIGKILL sooner.
   const nodeOpts = process.env.NODE_OPTIONS || '';
   if (!nodeOpts.includes('--max-old-space-size')) {
-    process.env.NODE_OPTIONS = `${nodeOpts} --max-old-space-size=6144`.trim();
+    process.env.NODE_OPTIONS = `${nodeOpts} --max-old-space-size=4096`.trim();
   }
 }
 
-const bin = path.join(
+function run(label, cmd, args) {
+  const result = spawnSync(cmd, args, {
+    stdio: 'inherit',
+    env: process.env,
+    shell: process.platform === 'win32' && cmd.endsWith('.cmd'),
+  });
+  if (result.error) {
+    console.error(`[build-cloudflare] ${label} spawn error:`, result.error);
+  }
+  if (result.signal) {
+    console.error(`[build-cloudflare] ${label} killed by signal: ${result.signal}`);
+    process.exit(1);
+  }
+  if (result.status !== 0) {
+    console.error(`[build-cloudflare] ${label} exited with status: ${result.status}`);
+    process.exit(result.status ?? 1);
+  }
+}
+
+// Run Next.js build in its own process first so its memory is fully released
+// before OpenNext's server bundling phase starts.
+const nextBin = path.join(process.cwd(), 'node_modules/next/dist/bin/next');
+run('next build', process.execPath, [nextBin, 'build']);
+
+const openNextBin = path.join(
   process.cwd(),
   'node_modules/@opennextjs/cloudflare/dist/cli/index.js',
 );
-const result = spawnSync(process.execPath, [bin, 'build'], {
-  stdio: 'inherit',
-  env: process.env,
-});
-if (result.error) {
-  console.error('[build-cloudflare] Spawn error:', result.error);
-}
-if (result.signal) {
-  console.error(`[build-cloudflare] OpenNext build killed by signal: ${result.signal}`);
-} else if (result.status !== 0) {
-  console.error(`[build-cloudflare] OpenNext build exited with status: ${result.status}`);
-}
-process.exit(result.status ?? 1);
+run('opennextjs-cloudflare build', process.execPath, [openNextBin, 'build', '--skipNextBuild']);

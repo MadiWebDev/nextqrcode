@@ -8,6 +8,7 @@
     "build:local": "next build",
     "build:vercel": "npm run content:audit && next build",
     "build:cloudflare": "node scripts/build-cloudflare.cjs",
+    "deploy:cloudflare": "opennextjs-cloudflare deploy",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
@@ -22,7 +23,7 @@
     "lhci": "lhci autorun",
     "new:template": "node scripts/new-resume-template.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "deploy": "npm run build:cloudflare && npm run deploy:cloudflare",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
