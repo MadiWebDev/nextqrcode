@@ -10,7 +10,15 @@ if (!process.env.SWC_NATIVE_BINDING_CACHE) {
   process.env.SWC_NATIVE_BINDING_CACHE = path.join(process.cwd(), '.swc-cache');
 }
 
-const bin = require.resolve('@opennextjs/cloudflare/dist/cli/index.js');
+const bin = path.join(
+  process.cwd(),
+  'node_modules',
+  '@opennextjs',
+  'cloudflare',
+  'dist',
+  'cli',
+  'index.js',
+);
 const result = spawnSync(process.execPath, [bin, 'build'], {
   stdio: 'inherit',
   env: process.env,
