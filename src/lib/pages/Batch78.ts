@@ -188,7 +188,7 @@ The most common mistake is trusting the customer phone screen alone. A screensho
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-payments-with-mobilepay',
     'QR Payments with Mobilepay: Setup, Fees, and Best Uses',
     'qr payments with mobilepay',
@@ -359,7 +359,7 @@ We claim no partnership or integration with MobilePay or Vipps MobilePay. Your p
           'Use our generators, which run entirely in your browser with no account, for supporting material only: a static code to your payment information page, price list, menu, ordering page, or receipt information. Those codes never expire, we do not track their scans, and they never replace your provider payment code.',
       },
     ]
-  ),
+  ), updatedAt: '2026-11-25' },
   art(
     'qr-payments-with-bizum',
     'QR Payments with Bizum: Setup, Fees, and Best Uses',
