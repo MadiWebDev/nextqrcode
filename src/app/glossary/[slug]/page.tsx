@@ -57,7 +57,7 @@ function renderInline(escaped: string): string {
       let t = segments[i];
       t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
       t = t.replace(
-        /\[([^\]]+)\]\((https?:[^)\s]+)\)/g,
+        /\[([^\]]+)\]\(((?:https?:|\/(?!\/))[^)\s]+)\)/g,
         '<a href="$2" class="text-blue-700 underline hover:text-blue-900">$1</a>'
       );
       out += t;

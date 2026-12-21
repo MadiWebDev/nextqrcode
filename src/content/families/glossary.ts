@@ -46,8 +46,6 @@ const KNOWN_STATIC_ROUTES = new Set([
   '/contact',
 ]);
 
-const LAST_REVIEWED = '2026-10-19';
-
 /** Truncate to maxLen at a word boundary, appending an ellipsis. */
 function truncateWords(s: string, maxLen: number): string {
   if (s.length <= maxLen) return s;
@@ -93,7 +91,7 @@ function toContentEntry(entry: GlossaryEntry): ContentEntry {
     faqs: entry.faqs.map((f) => ({ question: f.question, answer: f.answer })),
     internalLinks: buildInternalLinks(entry),
     author: entry.author,
-    lastReviewed: LAST_REVIEWED,
+    lastReviewed: entry.updatedAt,
     sources: (entry.sources ?? []).map((s) => ({ label: s.label, url: s.url })),
     status: 'published' as const,
     // Read by scripts/content-audit.ts: factual-claim entries must list sources.

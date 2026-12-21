@@ -17,6 +17,13 @@
  *     that batch's full articles. Each batch stays its own chunk and
  *     is loaded only when one of its articles is actually rendered.
  *
+ *   src/lib/articles-sitemap-meta.generated.ts
+ *     ARTICLE_SITEMAP_META — slug + publishedAt + updatedAt only,
+ *     projected from the same post-override metadata array. The sitemap
+ *     route is a nodejs-runtime route handler; importing the full
+ *     ARTICLE_META there compiled a second ~0.83 MB copy of the index
+ *     into the Worker startup graph for three fields per article.
+ *
  * Run after adding/editing any src/lib/pages/Batch*.ts or seed article:
  *   npx tsx scripts/generate-article-meta.ts
  */
@@ -46,12 +53,10 @@ function toMeta(a: Article): ArticleMeta {
 async function main() {
   const order = batchOrder();
   const meta: ArticleMeta[] = [];
-  const batchBySlug: Record<string, number> = {};
   const articlesOutDir = join(ROOT, 'public', '_articles');
   mkdirSync(articlesOutDir, { recursive: true });
-
-  const seedResolved = ARTICLES.map((a) => applyMetaOverrides(a));
-  writeFileSync(join(articlesOutDir, 'batch-0.json'), JSON.stringify(seedResolved));
+  writeFileSync(join(articlesOutDir, 'batch-0.json'), JSON.stringify(ARTICLES.map((a) => applyMetaOverrides(a))));
+  const batchBySlug: Record<string, number> = {};
 
   for (const a of ARTICLES) {
     meta.push(toMeta(a));
@@ -64,8 +69,7 @@ async function main() {
     };
     const batch = mod[`batch${n}`];
     if (!Array.isArray(batch)) throw new Error(`Batch${n}.ts does not export batch${n}`);
-    const batchResolved = batch.map((a) => applyMetaOverrides(a));
-    writeFileSync(join(articlesOutDir, `batch-${n}.json`), JSON.stringify(batchResolved));
+    writeFileSync(join(articlesOutDir, `batch-${n}.json`), JSON.stringify(batch.map((a) => applyMetaOverrides(a))));
     for (const a of batch) {
       meta.push(toMeta(a));
       if (!(a.slug in batchBySlug)) batchBySlug[a.slug] = n;
@@ -82,6 +86,17 @@ async function main() {
     `export const ARTICLE_META: ArticleMeta[] = ${JSON.stringify(meta, null, 1)};\n\n` +
     `export const ARTICLE_BATCH_BY_SLUG: Record<string, number> = ${JSON.stringify(batchBySlug, null, 1)};\n`;
   writeFileSync(join(ROOT, 'src/lib/articles-meta.generated.ts'), metaFile);
+
+  const sitemapMeta = meta.map((m) => ({
+    slug: m.slug,
+    publishedAt: m.publishedAt,
+    updatedAt: m.updatedAt,
+  }));
+  const sitemapMetaFile =
+    header +
+    'export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedAt: string }[] = ' +
+    `${JSON.stringify(sitemapMeta, null, 1)};\n`;
+  writeFileSync(join(ROOT, 'src/lib/articles-sitemap-meta.generated.ts'), sitemapMetaFile);
 
   const loadersFile =
     header +

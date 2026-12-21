@@ -11,8 +11,6 @@ import { DEVICE_GUIDES, type DeviceScanGuide } from '../../data/devices';
  * minimum with unique content.
  */
 
-const LAST_REVIEWED = '2026-10-19';
-
 /** h1 = title up to the first colon (every guide title follows "Topic: Angle"). */
 function deriveH1(title: string): string {
   const idx = title.indexOf(':');
@@ -92,7 +90,7 @@ function toEntry(g: DeviceScanGuide, index: number): ContentEntry {
     faqs: g.faqs.map((f) => ({ question: f.question, answer: f.answer })),
     internalLinks: buildInternalLinks(g.slug, index),
     author: g.author,
-    lastReviewed: LAST_REVIEWED,
+    lastReviewed: g.updatedAt,
     // Content describes observable device behavior only; no external
     // factual claims requiring citations.
     sources: [],
