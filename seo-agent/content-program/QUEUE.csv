@@ -1,16 +1,4 @@
 queue_order,planned_batch,url,type,class,treatment,content_location,gsc_clicks,gsc_impressions,gsc_position
-37,5,https://freeqrcode.tools/blog/qr-code-future-trends-2027,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch45.ts,0,4,91
-38,5,https://freeqrcode.tools/blog/qr-payments-in-kenya,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch74.ts,0,4,92.25
-39,5,https://freeqrcode.tools/glossary/structured-append,glossary,IMPROVE,rewrite-full,src/content/families/glossary.ts (slug: structured-append),0,3,24.67
-40,5,https://freeqrcode.tools/bulk-vcard-qr,bulk tool page,IMPROVE,rewrite-full,src/app/bulk-vcard-qr/page.tsx,0,3,25.33
-41,5,https://freeqrcode.tools/blog/bulk-qr-codes-for-parking-permits-setup,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch157.ts,0,3,38.67
-42,5,https://freeqrcode.tools/blog/mistakes-printing-qr-codes-on-glow-in-the-dark-film,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch88.ts,0,3,63
-43,5,https://freeqrcode.tools/blog/qr-payments-with-fps,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch78.ts,0,2,38
-44,5,https://freeqrcode.tools/blog/printing-bulk-feedback-cards-qr-codes,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch154.ts,0,2,54
-45,5,https://freeqrcode.tools/blog/cost-of-bulk-business-cards-qr-codes,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch153.ts,0,2,58.5
-46,5,https://freeqrcode.tools/blog/cost-of-bulk-invoices-qr-codes,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch158.ts,0,2,63
-47,5,https://freeqrcode.tools/blog/how-to-set-an-expiry-date-on-a-qr-code,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch117.ts,0,2,70.5
-48,5,https://freeqrcode.tools/blog/printing-bulk-price-tags-qr-codes,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch156.ts,0,2,87
 49,6,https://freeqrcode.tools/blog/qr-code-durability-on-coated-paper,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch80.ts,0,1,30
 50,6,https://freeqrcode.tools/blog/cost-of-bulk-feedback-cards-qr-codes,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch154.ts,0,1,44
 51,6,https://freeqrcode.tools/blog/ai-anti-counterfeit-qr-verification,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch36.ts,,,

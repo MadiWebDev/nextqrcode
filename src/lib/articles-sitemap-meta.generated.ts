@@ -2271,7 +2271,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-future-trends-2027",
   "publishedAt": "2027-01-07",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-25"
  },
  {
   "slug": "qr-code-for-outdoor-advertising",
@@ -3116,7 +3116,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-payments-in-kenya",
   "publishedAt": "2027-01-14",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-25"
  },
  {
   "slug": "qr-payments-in-ghana",
@@ -3356,7 +3356,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-payments-with-fps",
   "publishedAt": "2027-01-30",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-25"
  },
  {
   "slug": "qr-payments-with-fast",
@@ -3846,7 +3846,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "mistakes-printing-qr-codes-on-glow-in-the-dark-film",
   "publishedAt": "2027-03-04",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-25"
  },
  {
   "slug": "how-to-print-qr-codes-on-waterproof-synthetic",
@@ -5296,7 +5296,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "how-to-set-an-expiry-date-on-a-qr-code",
   "publishedAt": "2027-06-09",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-25"
  },
  {
   "slug": "how-to-password-protect-a-qr-code",
@@ -7081,7 +7081,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "cost-of-bulk-business-cards-qr-codes",
   "publishedAt": "2027-10-06",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-25"
  },
  {
   "slug": "bulk-qr-codes-for-coupons-setup",
@@ -7151,7 +7151,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "printing-bulk-feedback-cards-qr-codes",
   "publishedAt": "2027-10-10",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-25"
  },
  {
   "slug": "cost-of-bulk-feedback-cards-qr-codes",
@@ -7226,7 +7226,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "printing-bulk-price-tags-qr-codes",
   "publishedAt": "2027-10-15",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-25"
  },
  {
   "slug": "cost-of-bulk-price-tags-qr-codes",
@@ -7261,7 +7261,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "bulk-qr-codes-for-parking-permits-setup",
   "publishedAt": "2027-10-18",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-25"
  },
  {
   "slug": "csv-formatting-for-bulk-parking-permits-qr-codes",
@@ -7356,7 +7356,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "cost-of-bulk-invoices-qr-codes",
   "publishedAt": "2027-10-24",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-25"
  },
  {
   "slug": "bulk-qr-codes-for-shipping-labels-setup",
