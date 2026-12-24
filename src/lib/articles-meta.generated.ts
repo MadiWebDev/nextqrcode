@@ -5052,11 +5052,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "slug": "qr-code-future-trends-2027",
   "title": "The Future of QR Codes: Trends Shaping 2027 and Beyond",
   "primaryKeyword": "qr code future trends 2027",
-  "description": "Explore the emerging trends shaping QR code technology in 2027: GS1 Digital Link, eSIM QRs, AI-integrated scanning, and Web3 applications.",
+  "description": "QR code trends for 2027 explained plainly: GS1 Digital Link, product passports, payments, eSIM and signed codes — and what will not change.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-01-07",
-  "updatedAt": "2026-10-05",
-  "readTime": "7 min read",
+  "updatedAt": "2026-12-25",
+  "readTime": "14 min read",
   "category": "Fundamentals"
  },
  {
@@ -6919,11 +6919,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "slug": "qr-payments-in-kenya",
   "title": "QR Payments in Kenya: How They Work and How to Accept Them",
   "primaryKeyword": "qr payments in kenya",
-  "description": "A plain-language guide to accepting QR payments in Kenya: the scan-to-pay flow, setup steps, and daily reconciliation.",
+  "description": "Accept QR payments in Kenya safely: M-PESA till and paybill codes, provider setup, counter display, confirmation checks and sticker-swap fraud.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-01-14",
-  "updatedAt": "2026-10-05",
-  "readTime": "7 min read",
+  "updatedAt": "2026-12-25",
+  "readTime": "13 min read",
   "category": "Business & Regional"
  },
  {
@@ -7451,11 +7451,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "slug": "qr-payments-with-fps",
   "title": "QR Payments with FPS: Setup, Fees, and Best Uses",
   "primaryKeyword": "qr payments with fps",
-  "description": "A plain-language guide to accepting FPS by QR: the scan-to-pay flow, setup steps, fees to check, and pitfalls.",
+  "description": "Accept FPS QR payments in Hong Kong: HKQR merchant codes, setup through your bank, fees to check, confirmation routine and fraud defences.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-01-30",
-  "updatedAt": "2026-10-05",
-  "readTime": "7 min read",
+  "updatedAt": "2026-12-25",
+  "readTime": "13 min read",
   "category": "Business & Regional"
  },
  {
@@ -8529,11 +8529,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "slug": "mistakes-printing-qr-codes-on-glow-in-the-dark-film",
   "title": "Common Mistakes Printing QR Codes on Glow In The Dark Film",
   "primaryKeyword": "mistakes printing qr codes on glow in the dark film",
-  "description": "The most common mistakes when printing QR codes on glow in the dark film, why each one breaks scanning, and how to catch them before a full run.",
+  "description": "Why QR codes on glow-in-the-dark film fail to scan: reversed contrast, weak charge, ink coverage and size — and how to test before a full run.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-03-04",
-  "updatedAt": "2026-10-05",
-  "readTime": "6 min read",
+  "updatedAt": "2026-12-25",
+  "readTime": "13 min read",
   "category": "Printing & Sizing"
  },
  {
@@ -11727,13 +11727,13 @@ export const ARTICLE_META: ArticleMeta[] = [
  },
  {
   "slug": "how-to-set-an-expiry-date-on-a-qr-code",
-  "title": "How to Set an expiry date on a QR code",
+  "title": "How to Set an Expiry Date on a QR Code",
   "primaryKeyword": "how to set an expiry date on a qr code",
-  "description": "Learn how to set up an expiry date on a QR code properly, from planning and testing to a small pilot before you rely on it.",
+  "description": "Set a QR code expiry date that works: static codes never expire, so use a managed link or your own redirect — setup, testing and customer wording.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-06-09",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
+  "updatedAt": "2026-12-25",
+  "readTime": "13 min read",
   "category": "Fundamentals"
  },
  {
@@ -15662,11 +15662,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "slug": "cost-of-bulk-business-cards-qr-codes",
   "title": "Cost of Bulk Business Cards QR Codes",
   "primaryKeyword": "cost of bulk business cards qr codes",
-  "description": "Estimate the full cost of bulk business cards, including preparation, printing, and reprints, with a simple per-unit method.",
+  "description": "Work out the true cost of bulk business cards with QR codes: design, stock, finishes, per-card maths, waste and the reprint trap.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-10-06",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
+  "updatedAt": "2026-12-25",
+  "readTime": "13 min read",
   "category": "Business & Regional"
  },
  {
@@ -15816,11 +15816,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "slug": "printing-bulk-feedback-cards-qr-codes",
   "title": "Printing Bulk Feedback Cards QR Codes",
   "primaryKeyword": "printing bulk feedback cards qr codes",
-  "description": "Print bulk feedback cards with the right size, material, and print setup, plus a proof stage that catches failures before the full run.",
+  "description": "Print bulk feedback cards that get scanned: card size, QR placement, material, proofing and batch checks for tables, counters and parcels.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-10-10",
-  "updatedAt": "2026-10-05",
-  "readTime": "7 min read",
+  "updatedAt": "2026-12-25",
+  "readTime": "13 min read",
   "category": "Business & Regional"
  },
  {
@@ -15981,11 +15981,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "slug": "printing-bulk-price-tags-qr-codes",
   "title": "Printing Bulk Price Tags QR Codes",
   "primaryKeyword": "printing bulk price tags qr codes",
-  "description": "Print bulk price tags with the right size, material, and print setup, plus a proof stage that catches failures before the full run.",
+  "description": "Print bulk price tags with QR codes that scan on the shelf: tag size, code placement, variable data, materials and batch proofing.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-10-15",
-  "updatedAt": "2026-10-05",
-  "readTime": "7 min read",
+  "updatedAt": "2026-12-25",
+  "readTime": "13 min read",
   "category": "Business & Regional"
  },
  {
@@ -16058,11 +16058,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "slug": "bulk-qr-codes-for-parking-permits-setup",
   "title": "Bulk QR Codes for Parking Permits: Setup Guide",
   "primaryKeyword": "bulk qr codes for parking permits setup",
-  "description": "Set up a bulk run of parking permits from clean source data, with payload, layout, and filing steps that keep the batch repeatable.",
+  "description": "Set up bulk parking permit QR codes that wardens can verify: clean permit data, unique links, print layout, issue records and renewal rules.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-10-18",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
+  "updatedAt": "2026-12-25",
+  "readTime": "13 min read",
   "category": "Business & Regional"
  },
  {
@@ -16267,11 +16267,11 @@ export const ARTICLE_META: ArticleMeta[] = [
   "slug": "cost-of-bulk-invoices-qr-codes",
   "title": "Cost of Bulk Invoices QR Codes",
   "primaryKeyword": "cost of bulk invoices qr codes",
-  "description": "Estimate the full cost of bulk invoices, including preparation, printing, and reprints, with a simple per-unit method.",
+  "description": "Estimate the real cost of bulk invoices with QR codes: paper, print runs, payment codes, postage, reprints and cost per paid invoice.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-10-24",
-  "updatedAt": "2026-10-05",
-  "readTime": "6 min read",
+  "updatedAt": "2026-12-25",
+  "readTime": "13 min read",
   "category": "Business & Regional"
  },
  {
