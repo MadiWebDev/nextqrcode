@@ -2,75 +2,123 @@ import type { Article } from '../articles';
 import { art } from './helper';
 
 export const batch157: Article[] = [
-  art(
+  { ...art(
     'bulk-qr-codes-for-parking-permits-setup',
     'Bulk QR Codes for Parking Permits: Setup Guide',
     'bulk qr codes for parking permits setup',
-    'Set up a bulk run of parking permits from clean source data, with payload, layout, and filing steps that keep the batch repeatable.',
+    'Set up bulk parking permit QR codes that wardens can verify: clean permit data, unique links, print layout, issue records and renewal rules.',
     'Business & Regional',
-    '5 min read',
+    '13 min read',
     '2027-10-18',
     `
+A parking permit has one job: to prove, quickly and in bad weather, that this vehicle is allowed to be here. A QR code can make that proof faster — a warden scans and sees the permit record instead of squinting at a faded sticker — but only if the system behind the code is honest about what a printed square can and cannot do. A QR code can be photocopied. It cannot, by itself, prove the car in front of the warden is the car the permit was issued to. Design the setup around that fact and bulk permits become a tidy, repeatable operation. Ignore it and you have printed hundreds of transferable passes.
 
-### Getting the batch ready
+This guide walks through setting up a bulk run of parking permit QR codes for a workplace, campus, hospital, residential block or small car park: the data to collect, how to structure each code, how to generate and print the batch, how wardens verify, and how renewals, replacements and revocations are handled. It assumes no specialist software — a spreadsheet, a browser-based generator and a lookup page or register you control.
 
-A bulk run of parking permits goes smoothly when the preparation happens before any code is generated. Start by listing every item that needs a code and deciding what each code should open, because a permit record for one vehicle or bay is the decision that shapes the rest of the work. Collect the source data in one place, agree who owns it, and freeze a copy once it is checked, so late edits do not create two versions of the truth. If the destination pages are not finished yet, finish them first or use clearly marked placeholder pages that you control, because codes printed against a moving destination cause reprints. Write down the label size, the material, and where each parking permit will be used, since those facts decide how large the code must be and how much contrast it needs. A short written brief, even a few lines, keeps everyone working from the same plan.
+### 1. Decide what the scan must prove
 
-### Designing the payload and the layout
+Start with the warden's moment of decision. Standing beside a car, they need three answers: is this permit valid today, does it belong to this vehicle, and is it valid in this zone or bay? Every design choice follows from those questions. If the scan opens a page showing permit number, vehicle registration, zone and expiry date, the warden can compare the registration against the number plate in seconds. If the scan merely opens your parking rules page, it proves nothing and will be ignored within a week.
 
-Keep each payload short, stable, and specific to one item. One code should represent one parking permit, and the destination should be the page or record that a scanner actually needs, not a homepage that forces extra navigation. Put the human-readable details on the printed item itself, such as the name, the reference, and a short instruction, so people can check the code without scanning it. Leave a clear quiet zone around the symbol on every side, and keep logos, borders, and text out of that margin. If the layout includes a logo, keep it small and centred, and test the result on real phones before approving it. Choose colours with strong contrast, with dark modules on a light background, and avoid placing the code over a photograph, pattern, or gradient that breaks up its edges.
+That means each permit needs a unique code. One shared code for all staff is a poster, not a permit. Unique codes also give you revocation: when someone leaves or a permit is lost, that one record can be marked invalid without reprinting everyone else's. Decide now whether verification needs to work offline. A static code containing the permit details as text works with no signal, but cannot be revoked and shows whatever was printed. A code containing a unique link to a lookup page can be revoked and updated, but needs connectivity or a cached register. Most managed car parks choose the link; remote sites with no signal may choose signed text plus a printed expiry. Be explicit about which you chose and why.
 
-### Generating, checking, and filing the batch
+### 2. Build clean source data before generating anything
 
-Generate a small sample first, covering the longest names, the longest URLs, and any special characters in your data. Print that sample at the final size on the final material, scan every code on two different phones, and confirm that each one opens the right destination. Check the printed text beside each code as well, since a correct code next to a wrong name is still a failure. When the sample passes, generate the full batch, and name the files predictably so each file maps back to one row in the source data. Save the source file, the generated images, and the print file together in one dated folder, and record which version was approved. That folder becomes the reference for reprints, audits, and the next run, and it stops the team from rebuilding the batch from memory.
+Bulk generation amplifies whatever is in your spreadsheet, including the errors. Create one row per permit with columns you will actually use: permit number, holder name, vehicle registration, zone or bay, start date, expiry date, and a unique verification link or token. Keep names minimal — a warden needs the registration and validity, not the holder's home address or phone number, and every extra field printed or exposed is a privacy liability if a permit is photographed.
 
-### Putting this into practice
+Clean the data before generation. Standardise registration formats, remove duplicate permit numbers, check that every expiry date is a real date in the future, and confirm each zone name matches the signs in the car park. Sort the sheet in the order permits will be issued, and freeze a copy as the issue record. Our [bulk generator](/bulk-generator) works from structured rows like this, and the [QR batch validator](/qr-batch-validator) and [batch duplicate detector](/qr-batch-duplicate-detector) help catch repeated or malformed entries before they become printed mistakes. Five minutes of checking here saves reissuing a whole department's permits later.
 
-Start with a small, real test. Build the batch from a handful of rows, generate the codes, and print them at the exact size and on the exact material you plan to use. Scan each code with two different phones in the lighting where the parking permit will live, and confirm that the destination, the printed text, and the layout all match the brief. Fix anything that fails in the source file or the layout, then re-test, because a fix that is not re-tested is only a guess. Once the small test passes, run the full batch from the same checked inputs, and keep the source file, the proof, and the print file together so a reprint uses the same approved version.
+### 3. Structure each code: short link, big print
+
+Encode the shortest thing that does the job. A unique verification address on a domain you control — your organisation's site with a permit path and a hard-to-guess token — keeps the symbol sparse and easy to scan through a windscreen. Long addresses with tracking parameters make dense codes that fail at exactly the distance and angle a warden stands. Avoid encoding personal data directly in the code; the lookup page should show only what verification requires, and ideally require the warden to be signed in, or at least show a masked record that confirms validity without broadcasting the holder's details to anyone who scans a windscreen.
+
+Print for the windscreen, not the desk. Permits are read through glass, often with reflections, condensation and a dashboard's curve. Use a generous symbol size, strong black-on-white contrast, a full quiet zone, and the permit number and registration in large human-readable text beside the code, so verification still works when a phone battery dies. Matte material beats gloss. If permits hang from a mirror or sit in a holder, test the finished item in a real car, from outside, in bright sun and at dusk, before the full run. The [QR size calculator](/qr-size-calculator) and [printed QR tester](/printed-qr-tester) help set size and catch contrast problems early.
+
+### 4. Generate the batch in a repeatable way
+
+Work in batches you can verify: one zone, one department or one expiry cohort at a time. Generate the codes, then sample-check the output against the source sheet — scan the first, a middle one and the last, and confirm each opens the correct record. Keep file names tied to permit numbers so a reprint request can be matched to exactly one code. Store the generated files and the frozen source sheet together, with the date and the name of the person who ran the batch. When a permit is replaced six months later, that folder is the difference between a two-minute reprint and an argument.
+
+Privacy during generation matters because the source sheet is a list of your staff or residents and their vehicles. Browser-based generation keeps that data on your machine: the tools on this site process rows locally without uploading them or requiring an account. That does not remove your responsibility for the spreadsheet itself — store it where only parking administrators can reach it, and never email the full register to a print shop when a file of finished permit artwork would do.
+
+### 5. Issue, record and handle the exceptions
+
+Issue against a record: permit number, holder, registration, date issued, and signature or system confirmation where your rules require it. The exceptions will arrive immediately, so decide the answers in advance. A holder changes car: update the registration on the record, and reissue if the registration is printed on the permit. A permit is lost: mark that record invalid and issue a new number, never a silent duplicate. A visitor needs temporary parking: use a separate, clearly dated visitor permit rather than lending a staff permit, and consider a [parking spot QR generator](/parking-spot-qr-generator) style temporary pass with a short validity window.
+
+Expiry needs the same discipline. Permits that never expire accumulate in gloveboxes and get reused by people who left years ago. Print the expiry date large, set the lookup record to show expired plainly after that date, and run renewals as a fresh batch with new numbers where your rules allow. Our guide to [setting an expiry date on a QR code](/blog/how-to-set-an-expiry-date-on-a-qr-code) explains why the expiry lives in your system, not in the printed symbol, and how to communicate it so holders renew before they are ticketed.
+
+### 6. Warden workflow and enforcement fairness
+
+Give wardens a workflow that takes seconds: scan, compare registration, check zone and expiry, act. If the page takes half a minute to load on car-park signal, wardens will stop scanning and enforcement becomes guesswork. Keep the verification page light, make the valid/expired state unmistakable in colour and words, and provide the human-readable fallback for dead zones. Agree what happens when the system and the windscreen disagree — for example, a valid record but an expired printed permit during renewal week — and write it down so enforcement is consistent and defensible if challenged.
+
+Fairness also means not punishing people for your system's failures. If the lookup page is down, wardens should fall back to the printed number, registration and expiry. If a batch was printed with an error, reissue proactively rather than ticketing holders. Keep a simple log of verification problems; a pattern of failed scans in one zone usually means light, placement or print size, not dishonest drivers. Related reading: [QR codes for car parks and parking](/blog/qr-code-for-car-parks-and-parking) covers driver-facing payment and information codes, which should be visually distinct from permits so nobody confuses paying with permission.
+
+### 7. Security: copies, sharing and revocation
+
+Assume permits will be photographed and shared if sharing is profitable. Your defences are the registration check, unique revocable records, printed expiry, and materials that make casual copying obvious — a permit printed on distinctive stock, with the registration large, is harder to pass off than a plain paper square. Do not rely on the code being secret; rely on the record being current. When a holder leaves, revoke the record the same day as their access ends, and collect or invalidate the physical permit.
+
+Also protect the lookup itself. A verification page that lets anyone enumerate permit numbers and harvest registrations is a privacy incident in waiting. Use unguessable tokens in links, show minimal data, and rate-limit or sign-in-protect bulk access where your platform allows. The permit system knows where your staff park and when; treat that register with the same care as any other personnel record.
+
+### 8. Visitors, contractors and temporary permits
+
+Permanent staff permits are only half the car park. Visitors, contractors, delivery drivers and event guests need temporary permission that expires cleanly and cannot drift into permanent use. Design temporary permits as a separate family: different colour, large printed date or date range, and a code whose record shows the validity window and the host or department responsible. A visitor permit that looks like a staff permit will be treated like one, including by the visitor who keeps it.
+
+Issue temporary permits against a simple log — date, registration, host, expiry — and make the host responsible for the guest's parking behaviour. For recurring contractors, issue a dated permit per engagement rather than a standing pass, and revoke the record when the work ends. Event parking needs volume handling: pre-generated batches with sequential numbers, issued at entry against registration capture where feasible, and a clear end-of-event expiry so yesterday's event permit does not become today's free parking.
+
+Temporary permits also solve the fairness problem that undermines permanent schemes. When staff see visitors and contractors controlled by the same system, with visible dates and real expiry, compliance with their own permits rises. When temporary parking is a handwritten note and permanent permits are strictly enforced, the scheme reads as revenue protection rather than management, and every ticket becomes an argument. Consistency is a feature of the system, not a courtesy.
+
+Plan capacity honestly as part of setup. Count bays, count permits issued by zone, and decide the oversell ratio, if any, with eyes open. A permit scheme that sells or issues far more permits than spaces, without telling holders, converts a management tool into a daily lottery and destroys trust in the QR system that merely reports the problem. The code can verify permission; it cannot create space.
+
+### 9. Reviewing the scheme after the first term
+
+A permit scheme should be reviewed after its first full cycle, with evidence: scan success and failure reports from wardens, disputes and their outcomes, permits issued versus bays by zone, revocations processed, and the register's accuracy when sampled against holders. Walk the car park with a warden and watch real verifications, including the awkward ones — low sun, rain, a permit half-hidden by a dashboard ornament. The fixes that emerge are usually small: a larger symbol, a different holder, a lighter verification page, a clearer zone sign.
+
+Publish the review's outcomes to holders: what changed, when renewals open, what to do with old permits. Schemes lose legitimacy when rules change silently and enforcement surprises people. A short, honest review that fixes visible problems and explains the rest converts the QR system from something done to drivers into something that visibly works for them — which, in the end, is what makes a bulk permit run worth printing.
 
 ### Common mistakes to avoid
 
-The most common mistakes in bulk parking permits are easy to avoid once they are named. Generating codes from an uncleaned file produces duplicates, broken destinations, and wrong names. Crowding the quiet zone with text, borders, or cut marks makes codes fail even when the print is otherwise good. Printing the full run before testing a proof turns a small fix into a large reprint. Using a long payload on a small parking permit makes modules tiny and hard to read. Skipping a second phone test hides failures that only appear on some devices. Review each of these points on the proof copy, and treat any failure as a reason to adjust the file, the size, or the material.
+One shared code for everyone. Personal data encoded in the symbol. Dense codes from long addresses, printed small, on gloss, read through windscreens. No expiry date, no revocation process, and no issue record, so nobody can tell a genuine permit from last year's. Generating from a dirty spreadsheet and discovering duplicate numbers after printing. And launching without testing in a real car — the single cheapest step, and the one most often skipped. Each mistake is fixable at setup; most are painful after five hundred permits are in windscreens.
 
-### Quick checklist
+### The bottom line
 
-- Confirm every row has the right destination and a unique identifier where one is needed.
-- Keep payloads short and put readable details in the printed text around the code.
-- Leave a clear quiet zone on all four sides of every symbol.
-- Print a proof at the final size on the final material and scan it on two phones.
-- Check the first and last items on every sheet or batch for alignment and drift.
-- File the source data, the proof, and the print file together with a dated note.
-
-### Related tools and guides
-
-- Generate the batch with the [bulk URL QR generator](/bulk-url-qr-generator) and check the output before printing.
-- Validate every destination with the [QR batch validator](/qr-batch-validator) so broken or duplicate URLs are caught early.
-- Package the finished files with the [QR ZIP packager](/qr-zip-packager) so print gets one tidy handoff with a manifest.
-- Build the source list with the [bulk generator](/bulk-generator) when the batch starts from pasted rows.
-- Size the printed code with the [QR size calculator](/qr-size-calculator) for the real scan distance.
-- Test every proof with the [QR scanner](/qr-scanner) on more than one phone.
-- Check proofs on paper with the [printed QR tester](/printed-qr-tester) before the full run.
-
+Bulk parking permits work when each code is unique, points to a current record, prints large and matte with human-readable details, and is issued, renewed and revoked against a register someone owns. Build clean data, generate in verifiable batches with the [bulk generator](/bulk-generator), test through a real windscreen, and give wardens a scan that answers their three questions in seconds. Do that, and the QR code earns its place on the dashboard instead of becoming one more sticker nobody trusts.
 `,
     [
       {
-        question:
-          'How many rows should I test before generating the full batch of parking permits?',
+        question: 'Can a parking permit QR code be photocopied and reused?',
         answer:
-          'Start with a small sample of five to ten rows that covers every variation in your data, including the longest names, the longest URLs, and any special characters. Generate those codes, print them at the final size, and scan each one on two different phones. Only generate the full batch once every sample code opens the right destination and the layout looks clean.',
+          'Yes, any printed code can be copied, which is why the scan must check a current record and the warden must compare the vehicle registration on the record with the number plate. Unique, revocable permits with printed expiry dates make copies far less useful.',
       },
       {
-        question: 'What should each QR code encode for parking permits?',
+        question: 'Should each permit have its own QR code?',
         answer:
-          'Each code should encode one clear destination or record, such as a permit record for one vehicle or bay for a single item. Keep the payload as short as practical, because shorter payloads produce simpler symbols that stay readable at small sizes. Avoid packing extra text into the code itself, since anything people need to read belongs in the printed label around it.',
+          'Yes. A unique code per permit lets you verify the vehicle, zone and expiry, and revoke one permit when someone leaves or loses it. One shared code for all holders proves nothing and cannot be withdrawn from an individual.',
       },
       {
-        question: 'How do I keep a bulk run of parking permits organised?',
+        question: 'What information should the scan show?',
         answer:
-          'Give every row a stable filename or reference before you generate anything, and keep the source file, the generated images, and the print file together in one dated folder. Record which file version was printed and who approved it, so a reprint uses the same inputs instead of a rebuilt guess. A short readme in the folder saves more time than it costs.',
+          'Only what verification needs: permit number, vehicle registration, zone or bay, and validity or expiry. Avoid home addresses and phone numbers. Ideally the full record sits behind a warden sign-in, with minimal data visible to anyone else who scans.',
+      },
+      {
+        question: 'How big should the code be on a windscreen permit?',
+        answer:
+          'Generous, high-contrast and matte, with its white margin intact and the permit number and registration printed large beside it. Test the finished permit through a real windscreen in bright sun and at dusk before printing the full batch.',
+      },
+      {
+        question: 'What happens when a permit expires or a holder leaves?',
+        answer:
+          'The lookup record should show expired or invalid immediately, and renewals should be issued as a fresh batch, ideally with new numbers. Print the expiry date large so holders renew in time and wardens can judge without scanning.',
+      },
+      {
+        question: 'Does verification work without mobile signal?',
+        answer:
+          'A link-based permit needs connectivity or a cached register, while a static code containing the details works offline but cannot be revoked. Choose deliberately, and always print human-readable details as the fallback for dead zones and flat batteries.',
+      },
+      {
+        question: 'Is my permit spreadsheet uploaded when I generate codes here?',
+        answer:
+          'No. Generation on this site happens in your browser, so your holder and vehicle data is not uploaded or stored by us. You remain responsible for storing the register securely and sharing only finished artwork with printers.',
       },
     ]
-  ),
+  ), updatedAt: '2026-12-25' },
   art(
     'csv-formatting-for-bulk-parking-permits-qr-codes',
     'CSV Formatting for Bulk Parking Permits QR Codes',

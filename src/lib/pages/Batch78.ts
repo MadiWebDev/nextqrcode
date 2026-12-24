@@ -918,97 +918,127 @@ Three mistakes cause most QR payment trouble. The first is a code printed too sm
       },
     ]
   ),
-  art(
+  { ...art(
     'qr-payments-with-fps',
     'QR Payments with FPS: Setup, Fees, and Best Uses',
     'qr payments with fps',
-    'A plain-language guide to accepting FPS by QR: the scan-to-pay flow, setup steps, fees to check, and pitfalls.',
+    'Accept FPS QR payments in Hong Kong: HKQR merchant codes, setup through your bank, fees to check, confirmation routine and fraud defences.',
     'Business & Regional',
-    '7 min read',
+    '13 min read',
     '2027-01-30',
     `
-If your customers use FPS, a QR code at the till can be a short path to a completed sale. The customer opens the app they already use, scans your code, checks the payee and amount, and confirms. FPS is a faster-payment system associated with Hong Kong. Customers often pay using a phone number, email, or account identifier, so the merchant code replaces sharing account details. The sections below cover the flow, the setup steps, fees to check, and the mistakes that cause failed payments.
+In Hong Kong, a customer who wants to pay by scanning is most likely reaching for a banking app or e-wallet connected to the Faster Payment System — FPS. The appeal is obvious: money moves between banks and stored-value facilities quickly, at any hour, using identifiers as simple as a mobile number. For a merchant, though, the practical questions are narrower. Which code do you display? Who issues it? What will the customer see before confirming? How do you know the money arrived, and what does it cost you?
 
-### How a QR payment with FPS works
+This guide answers those questions for small shops, cafes, service businesses and online sellers considering FPS QR payments. It is general information, not financial advice: FPS is operated under the Hong Kong Monetary Authority's framework, participating banks and wallet providers set their own merchant terms, and fees and limits change. Confirm current details with your bank or payment provider before you print anything.
 
-The flow has the same four steps in almost every setting:
+### 1. What FPS is, in merchant language
 
-1. **The merchant shows a code.** This can be a printed code fixed to the counter, a code on a small stand, or a code generated for one specific sale with the amount already filled in.
-2. **The customer scans it.** The customer opens the FPS app or a participating bank app, points the camera at the code, and the app reads the payment details.
-3. **The customer checks and confirms.** The app shows the payee name and the amount. The customer confirms the payment, often with a PIN, fingerprint, or face check.
-4. **Both sides see a confirmation.** The customer sees a success screen, and the merchant checks their own confirmation before handing over the goods.
+FPS is Hong Kong's real-time payment infrastructure, launched in 2018, connecting banks and stored-value facility operators so customers can transfer Hong Kong dollars — and, for participating institutions, renminbi — quickly between accounts. A payer can address a payment to a mobile number, an email address, an FPS Identifier, or an account number, depending on what the payee has registered and what the payer's app supports. The system runs around the clock, which is why it suits both counter sales and person-to-person transfers.
 
-Two details make the difference between a smooth till and a disputed sale. First, a code with the amount already filled in removes the most common error, which is the customer typing the wrong amount. Second, the merchant should confirm the payment in their own app or on their own receipt record, not only by glancing at the customer phone screen. A customer screen can be faked or can show an older payment, so your own confirmation is the one that counts.
+For merchants, the important layer is the common QR code standard, HKQR, which lets a single merchant code be scanned by different participating apps. Instead of a counter covered in separate codes for every wallet, one standards-based code can serve customers across providers, provided your acquirer or bank issues it that way. When you talk to providers, ask explicitly whether the code they will give you is an HKQR merchant code and which customer apps can scan it. Acceptance is the product; a beautiful code that half your customers' apps reject is a queue with extra steps.
 
-If your setup supports both a printed merchant code and a customer-presented code, learn which one your provider expects for each sale type. A printed merchant code suits counter sales, while a customer-presented code suits situations where the merchant scans the customer phone. Mixing them up is a common cause of a failed first attempt.
+### 2. How an FPS QR payment flows at the counter
 
-### Setting up QR payments with FPS
+You display your merchant code, or present a code generated for the specific sale with the amount included. The customer opens their banking or wallet app, scans, and sees the payee name and amount. They confirm with their usual authentication. The payment settles through FPS to your account or merchant balance, and you receive confirmation through your provider's app, terminal, notification or statement. The whole exchange is designed to take seconds, which is precisely why the confirmation habit matters: speed tempts staff to release goods on the strength of the customer's screen.
 
-Follow these steps in order, and test with a small real payment before you rely on the code for a full day of trade:
+Your record is the proof. Check your own confirmation, match the amount, and only then complete the sale. A screenshot can be old or edited, and a genuine payment to a similarly named business looks identical on a customer's phone. Train everyone who takes money, including part-time and weekend staff, because fraud and honest confusion both choose the busiest moment.
 
-1. **Check what your provider supports.** Your bank, wallet provider, or payment provider can tell you whether it issues FPS merchant codes, what the customer sees, and how merchant confirmations arrive.
-2. **Complete verification.** Most providers ask for business or identity details before issuing a merchant code. Gather the documents first so the application is not left half finished.
-3. **Get your merchant code.** Ask for a code that shows your business name as the payee. A code that shows a bare account number or an unfamiliar name will make customers hesitate.
-4. **Decide between a fixed code and per-sale codes.** A fixed printed code suits a counter where customers enter the amount. A per-sale code with the amount filled in suits invoices, deliveries, and higher-value sales where a typo would be costly.
-5. **Print and place it.** Print at a size that scans comfortably from a normal standing distance, keep the code flat and glare-free, and place it where the customer naturally stands to pay.
-6. **Run a live test.** Pay yourself a small amount with a different phone, check that the merchant confirmation arrives, and confirm the money lands in the expected account.
-7. **Train anyone who takes payments.** Everyone at the till should know the confirmation routine, the fallback when a confirmation is slow, and how to handle a customer who says the payment went through but your side shows nothing.
-8. **Reconcile daily.** Compare the day QR receipts against your provider statement. A short daily check catches a missing or duplicated payment while the details are still fresh.
+### 3. Setting up through your bank or provider
 
-On fees, do not guess. Ask your provider for the current fee schedule, including any per-transaction charge, monthly charge, payout timing, and refund handling, and read it before you set prices. Fee terms change, and a fee quoted by another merchant may not match your own agreement.
+1. **Choose the receiving arrangement.** A business bank account with FPS merchant services, or a payment provider that acquires FPS QR payments for you. Compare settlement timing, reporting and support, not just the headline fee.
+2. **Complete merchant onboarding.** Expect business registration and identity checks. The name customers see when they scan should be your trading name; confirm exactly how it will display.
+3. **Register your FPS identifiers deliberately.** Decide which mobile number, email or FPS Identifier is linked to which account, and keep personal and business identifiers separate so takings do not land in a personal account by habit.
+4. **Obtain your merchant QR code from the provider.** A generic QR generator cannot create a code that settles FPS payments into your account; the merchant identity and routing come from the provider. Print the issued code exactly as supplied.
+5. **Decide fixed versus per-sale codes.** A fixed counter code suits variable amounts the customer enters. Per-sale codes with the amount encoded suit invoices, deliveries and higher values, where they remove typing errors.
+6. **Test with real money in a small amount**, using a different bank or wallet app if possible, and confirm the payee name, your notification and where the funds land.
+7. **Write the counter routine down**: how staff confirm, what to do when confirmation is slow, and how refunds are handled.
 
-### Where FPS fits best
+Our [payment QR codes overview](/payment-qr) and [regional payment QR guide](/regional-payment-qr) place FPS alongside other national schemes, which helps if you also take payments from visitors using non-Hong Kong apps.
 
-FPS fits best where your customers already use it. Counter sales are the natural starting point: the customer is standing in front of you, the amount is clear, and the scan takes seconds. It also suits invoices and deliveries, where a code on the invoice lets the customer pay from their phone without a return visit, and a code on a delivery note covers payment on handover.
+### 4. Fees and costs: questions that matter more than rates
 
-It suits less well where the amount is not known until late, where several people share one till, or where the customer needs a formal receipt from a separate system. In those cases, keep FPS as one option alongside your existing method, and decide in advance which method is the default for each sale type. A mixed setup works when staff know the rule; it fails when every sale becomes a negotiation about how to pay.
+Merchants often ask for "the FPS fee" as if there were one number. In practice, what you pay depends on your bank or acquirer, your business type, transaction sizes and whether you use a terminal, an app or a printed code. Person-to-person FPS transfers are commonly free for retail customers, but merchant acceptance is a commercial service and may carry per-transaction charges, minimums, setup or monthly costs, and charges for refunds or chargeback-like handling where applicable.
 
-If some customers do not use FPS, keep a second option available and signpost both. A customer who cannot pay is a lost sale, and a short sign that names each accepted method prevents an awkward conversation at the till.
+Ask for the full schedule in writing: per-transaction fee and any percentage component, minimum charge, settlement timing and cut-offs, refund fees, terminal or app costs, and what happens if you exceed a limit. Then model it against your real basket: a fee that is trivial on a HK$500 sale can be material on a HK$30 drink. Also ask about limits — daily or per-transaction caps on your receiving arrangement — before a busy festival weekend teaches you the answer. Revisit the comparison yearly; merchant pricing in Hong Kong's payment market moves as providers compete.
 
-### Putting this into practice
+### 5. Display, print and the physical counter
 
-Before you print a full batch, test one code end to end. Generate it, print it at the real size, scan it with two different phones in the real lighting, and confirm the payee name and amount look right. Then run one genuine small payment and reconcile it against your statement. A twenty-minute test now saves a day of untangling payments later.
+Print the provider code large, matte and flat, with its quiet zone intact, where customers naturally stand to pay. Glossy lamination under spotlights is the classic self-inflicted wound: the code is present, the glare makes it unreadable, and the queue grows. Label it with your trading name and a short instruction in the languages your customers read, and show your FPS identifier or account reference in text for customers who prefer to pay by entering details rather than scanning.
+
+Protect the code physically. A frame or fixed clear cover makes sticker-swap tampering visible, and a morning scan check — scan your own code, confirm your name appears — catches the fraud where someone pastes their code over yours. That check takes ten seconds at opening and is the cheapest security control in this entire guide. Our [QR size calculator](/qr-size-calculator) helps with sizing, and the [printed QR tester](/printed-qr-tester) catches contrast and margin problems before lamination.
+
+### 6. Confirmation, reconciliation and refunds
+
+Reconcile daily. Compare FPS receipts against sales records and your bank or provider statement, and chase gaps while the day is still memorable. Note the reference details your provider gives each transaction; they are what support will ask for when a customer disputes a payment or claims to have paid twice. Decide the refund process in advance: who may approve a refund, to which account it returns, and how it is recorded. Refunding to a different account than the one that paid is a classic fraud pattern; your provider's guidance on refund routing should be followed exactly.
+
+Slow confirmations need a script, not improvisation. The customer waits while staff check the merchant record; if nothing arrives within the agreed window, the customer pays another way or leaves contact details against a noted reference. Staff should never be pressured into releasing high-value goods against an unconfirmed payment because a queue is watching. Speed is the benefit of FPS, but your confirmation is still the gate.
+
+### 7. Best uses — and where FPS QR fits less well
+
+FPS QR suits counter sales where the customer is present and the amount is clear: cafes, bakeries, small retail, salons, repair shops, market stalls and service counters. It suits invoices and delivery payment, where a per-sale code with the amount encoded removes typing errors and the reference ties payment to the bill. It suits businesses that want to reduce cash handling without a card terminal, and sellers whose customers already live in banking apps.
+
+It fits less well where you need guaranteed pre-authorisation, deposits held against damage, or complex split payments — card products and platform escrow exist for those jobs. It also depends on the customer's app and limits; a visitor without a Hong Kong bank or wallet account cannot pay you by FPS, so keep an alternative for tourists. And a printed fixed code with customer-entered amounts invites underpayment errors on high-value sales; use per-sale codes there. Matching the tool to the transaction is the whole skill.
+
+### 8. What a free generator can and cannot do here
+
+Use a browser generator for everything around the payment: a code to your menu, price list, booking page, feedback form or shop directions. Our [URL QR code generator](/url-qr-code-generator) creates those codes privately, with no upload and no account, and static codes never expire. Do not use a generic generator to fabricate a payment code, and do not redesign, recolour or crop the merchant code your provider issued. If you sell online and want customers to pay by FPS from an invoice or checkout page, ask your provider how they support that flow rather than screenshotting a counter code onto a web page, where it cannot be scanned by the phone displaying it.
+
+Security habits complete the picture. Verify unfamiliar codes with our [QR safety checker](/qr-safety-checker) before scanning them yourself, be sceptical of messages claiming your merchant account needs "verification" by scanning a code, and contact your bank through official channels when anything looks off. Teach customers to check your trading name before confirming; a small sign at the till protects both sides.
+
+### 9. Online, invoice and remote payments with FPS
+
+FPS is not only a counter method. For invoices, the pattern that works is a per-invoice code or payment instruction carrying the amount and a reference, presented in the invoice document and, where your provider supports it, as a tappable payment link for customers reading on the same phone. That last point matters: a QR code displayed on a phone screen cannot be scanned by that phone, so mobile invoices need a link or copyable FPS identifier alongside the code for desktop readers. Providers differ in how they support this, so ask rather than improvising with screenshots of a counter code.
+
+Remote and delivery payment needs the confirmation discipline in its strictest form. The rider or driver should confirm receipt in the merchant record before releasing goods, with an agreed fallback when connectivity fails. For higher values, consider payment before dispatch, with the reference tying the FPS receipt to the order. Deposits and part-payments should be recorded against the order, not held in someone's memory of a notification.
+
+Online sellers should also think about reconciliation at volume. If FPS receipts arrive in a bank account mixed with other income, matching them to orders becomes manual work that grows with success. Merchant arrangements that provide structured references, notifications or reporting exports are worth comparing on that basis alone. The cheapest acceptance method is the one whose records match themselves, and the fee comparison that ignores staff matching time is incomplete.
+
+Finally, keep the customer-facing instructions short and bilingual where your customers need it: who they are paying, how to confirm the name, and what reference to include. Most remote payment failures are reference failures — money arrives, nobody knows whose it is — and a clear instruction line prevents more of them than any system feature.
 
 ### Common mistakes to avoid
 
-Watch out for a code that has been swapped or covered. In a public space, check the code at the start of each day and compare it with a spare copy you keep behind the counter. Also watch for amount errors: when customers type the amount by hand, a missing digit is easy. Where your provider supports it, generate per-sale codes with the amount filled in for anything above a trivial sum. And keep the code away from the edge of a sign where it can be trimmed or folded.
+Displaying a personal FPS identifier for business takings, so money and records mix. Accepting screenshots as proof. A glossy, undersized code under spotlights. No morning scan check, leaving a swapped sticker to collect your takings. Comparing providers on headline fees while ignoring settlement timing and limits. And printing a counter code on invoices or web pages where customers cannot scan it. Each is avoidable at setup, and most are embarrassing to discover from a customer.
 
-### Quick checklist
+### The bottom line
 
-- Your FPS merchant code shows your business name as the payee.
-- The code is printed large enough to scan from a normal standing distance.
-- The code sits flat, glare-free, and clear of folds or stickers.
-- You have tested a live payment and confirmed it in your own account.
-- Staff know the confirmation routine and the slow-confirmation fallback.
-- Per-sale codes with the amount filled in are used for higher-value sales.
-- You have read the current fee schedule, payout timing, and refund handling.
-
-### Related tools and guides
-
-- [bulk ticket QR generator](/bulk-ticket-qr-generator)
-- [church QR suite](/church-qr-suite)
-- [QR consent note builder](/qr-consent-note-builder)
-- [payment QR codes](/payment-qr)
-- [bulk generator](/bulk-generator)
-- [QR scanner](/qr-scanner)
-- [QR size guide](/qr-size-guide)
+FPS QR payments give Hong Kong merchants fast, around-the-clock settlement through the apps customers already use, provided the setup is done properly: a provider-issued HKQR merchant code showing your trading name, fees and limits understood in writing, a matte and protected display, and confirmation in your own records before goods change hands. Add free browser-generated codes for menus and feedback around the payment, reconcile daily, and scan your own code every morning. That routine is quick for customers, traceable for you, and hard for a sticker-swapper to beat.
 `,
     [
       {
-        question: 'Can I put a FPS QR code on an invoice?',
+        question: 'What is FPS and what is HKQR?',
         answer:
-          'Yes, a code on an invoice lets the customer pay from their phone without a return visit. Where your provider supports it, generate a per-sale code with the amount already filled in, so the customer cannot mistype it. Print the business name beside the code so the customer can confirm the payee before confirming.',
+          'FPS is Hong Kong\'s Faster Payment System, connecting banks and stored-value facilities for quick transfers at any hour. HKQR is the common QR standard that lets one merchant code be scanned by different participating banking and wallet apps.',
       },
       {
-        question: 'How do refunds work with FPS?',
+        question: 'Can I make an FPS merchant code with a free generator?',
         answer:
-          'Refunds usually go through the same provider that processed the original payment, following that provider refund process. Ask your provider how refunds are started, how long they take, and whether the customer sees the refund in the same app. Keep the original payment reference, because it is what the provider will ask for.',
+          'No. The code that settles FPS payments into your account is issued by your bank or payment provider after merchant onboarding. Free generators are for menus, feedback forms and links around the payment, not the payment credential itself.',
       },
       {
-        question: 'Do I need a separate code for each till?',
+        question: 'What fees will I pay to accept FPS QR payments?',
         answer:
-          'A separate code per till makes reconciliation easier, because you can tell which till took each payment. A single shared code is simpler to print, but it makes it harder to trace a disputed payment to one counter. For two or more tills, separate codes are usually worth the small extra effort.',
+          'It depends on your bank or acquirer, business type and transaction sizes. Ask for per-transaction charges, minimums, settlement timing, refund fees and limits in writing, then compare the total against your typical sale value.',
+      },
+      {
+        question: 'How do I know an FPS payment really arrived?',
+        answer:
+          'Check your own provider app, terminal, notification or statement and match the amount and reference. A customer\'s screen or screenshot is only a prompt to check, never proof. Release goods only after your record shows the payment.',
+      },
+      {
+        question: 'Should I use a fixed code or per-sale codes?',
+        answer:
+          'A fixed printed code suits counter sales where customers enter the amount. Per-sale codes with the amount encoded suit invoices, deliveries and higher-value sales because they remove amount-typing errors and tie payment to a reference.',
+      },
+      {
+        question: 'How do I prevent sticker-swap fraud?',
+        answer:
+          'Mount the code in a frame or under a fixed cover, scan it yourself each morning to confirm your trading name appears, and ask customers to verify your name before confirming. Remove old codes immediately when you change providers.',
+      },
+      {
+        question: 'Can visitors without Hong Kong accounts pay by FPS?',
+        answer:
+          'Generally no; FPS is for customers of participating Hong Kong banks and stored-value facilities. Keep an alternative payment method for tourists and for transactions needing pre-authorisation or deposits.',
       },
     ]
-  ),
+  ), updatedAt: '2026-12-25' },
 ];
