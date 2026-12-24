@@ -17,6 +17,21 @@ import { routing, rtlLocales } from '@/i18n/routing';
 import { isTranslatedLocale } from '@/i18n/metadata';
 import { siteConfig } from '@/config/site';
 
+/**
+ * Prerender every locale at build time. Without this, /[locale] and its
+ * children render on demand in the Worker on every request (full React
+ * render + message catalog), which exceeds the Workers Free 10 ms CPU
+ * budget (Error 1102). setRequestLocale is already called in this layout
+ * and in every child page, which is the next-intl static-rendering
+ * contract. dynamicParams=false makes unknown single-segment paths 404
+ * without a render attempt; the hasLocale check below stays as backstop.
+ */
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
 export async function generateMetadata({
   params,
 }: {

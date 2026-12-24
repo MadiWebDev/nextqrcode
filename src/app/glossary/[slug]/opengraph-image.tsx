@@ -6,6 +6,20 @@ export const runtime = 'nodejs';
 export const contentType = 'image/png';
 export const size = { width: 1200, height: 630 };
 
+/**
+ * Prerender one OG image per entry at build time (the page segment is SSG
+ * with dynamicParams=false; without this the image renders at request
+ * time in the Worker — ImageResponse/satori is far over the Workers
+ * Free 10 ms CPU budget and returns Error 1102). Params mirror the
+ * page's generateStaticParams exactly — same loader, same slugs.
+ * Unknown slugs 404 cheaply instead of rendering fallback art.
+ */
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return loadGlossary().map((entry) => ({ slug: entry.slug }));
+}
+
 const FAMILY_LABEL = 'GLOSSARY';
 const FALLBACK_TITLE = 'QR Code Glossary';
 

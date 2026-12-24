@@ -17,6 +17,15 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+/**
+ * Every article slug is known at build time (generateStaticParams below
+ * enumerates the full corpus), so unknown slugs must 404 without an
+ * on-demand render attempt in the Worker (CPU/Error 1102 budget).
+ * New articles already require a rebuild (generated meta), so this
+ * removes no publishing path.
+ */
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const articles = getAllArticleMeta();
   return articles.map((article) => ({
