@@ -297,3 +297,40 @@ Programme state: 46 of 144 IMPROVE rewrites landed-or-staged (Batches 1–4);
 QUEUE.csv now 2,012 rows (batches 5–172). Staged at
 `~/workspace/seo-push/content-batch4/`; not pushed (owner taps required),
 not live until owner deploys.
+
+## 9. Batch 5 (DONE, gated, staged 2026-12-25)
+
+10 blog articles + 1 glossary entry + 1 bulk tool page rewritten to the
+standard (blog 2,410–2,707 words; glossary structured-append ~1,876;
+bulk-vcard-qr tool page expanded with 7 FAQs; FAQs 3–4 → 7; meta title
+<60 / description <155 in the article fields and glossary shortDefinition,
+no META_OVERRIDES needed). Slug, category and publishedAt preserved;
+`updatedAt` 2026-12-25 for exactly these 12 (batch entries use the
+`{ ...art(...), updatedAt }` override; no blanket date bump). Payment
+articles (Kenya, FPS) keep the honest framing: merchant codes are
+provider-issued, verify on the payer screen and in your own settlement
+record, sticker-swap fraud covered, no invented fees or statistics. Cost
+articles teach a per-usable-unit method with clearly illustrative
+arithmetic, no invented price lists. Expiry article states plainly that
+static codes never expire and expiry lives in the destination system.
+
+| Slug | Before | After | FAQs |
+|---|---:|---:|---|
+| qr-code-future-trends-2027 | 947 | 2,707 | 3→7 |
+| qr-payments-in-kenya | 1,374 | 2,513 | 3→7 |
+| glossary/structured-append | ~650 | ~1,876 | 4→7 |
+| bulk-vcard-qr (tool page) | ~736 | ~1,555 | 3→7 |
+| bulk-qr-codes-for-parking-permits-setup | 1,136 | 2,532 | 3→7 |
+| mistakes-printing-qr-codes-on-glow-in-the-dark-film | 1,325 | 2,445 | 3→7 |
+| qr-payments-with-fps | 1,356 | 2,418 | 3→7 |
+| printing-bulk-feedback-cards-qr-codes | 1,084 | 2,431 | 3→7 |
+| cost-of-bulk-business-cards-qr-codes | 1,061 | 2,430 | 3→7 |
+| cost-of-bulk-invoices-qr-codes | 1,047 | 2,493 | 3→7 |
+| how-to-set-an-expiry-date-on-a-qr-code | 1,100 | 2,470 | 3→7 |
+| printing-bulk-price-tags-qr-codes | 1,083 | 2,410 | 3→7 |
+
+Programme state: 58 of 144 IMPROVE rewrites landed-or-staged (Batches
+1–5); QUEUE.csv now 2,000 rows (batches 6–172). Staged at
+`~/workspace/seo-push/batch5/`; not pushed (owner taps required), not
+live until owner deploys. Reconciled against remote main d415a515:
+all touched files matched remote blob SHAs before editing.

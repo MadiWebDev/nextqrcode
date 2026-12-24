@@ -546,74 +546,123 @@ The most common mistakes in bulk feedback cards are easy to avoid once they are 
       },
     ]
   ),
-  art(
+  { ...art(
     'printing-bulk-feedback-cards-qr-codes',
     'Printing Bulk Feedback Cards QR Codes',
     'printing bulk feedback cards qr codes',
-    'Print bulk feedback cards with the right size, material, and print setup, plus a proof stage that catches failures before the full run.',
+    'Print bulk feedback cards that get scanned: card size, QR placement, material, proofing and batch checks for tables, counters and parcels.',
     'Business & Regional',
-    '7 min read',
+    '13 min read',
     '2027-10-10',
     `
+A feedback card has about three seconds to earn a scan. It sits on a cafe table, in a hotel room, in a parcel or beside a till, competing with the customer's phone, their companions and the door. If the card does not say instantly what the scan does, why it is worth doing, and where the code is, it goes in the bin with the receipt. Printing hundreds of them multiplies both outcomes: a good card quietly collects reviews and useful complaints for months, and a bad one becomes a box of expensive litter.
 
-### Choosing size, material, and finish
+This guide covers printing bulk feedback cards with QR codes properly: deciding what the code opens, card size and layout, code size and placement, materials and finishes, generating the batch, proofing, and the checks that catch failures before the full run. It is written for cafes, restaurants, hotels, clinics, salons, retailers and any business that hands a customer a card and hopes for a response.
 
-Printing bulk feedback cards starts with three choices that shape everything else: size, material, and finish. Size follows scan distance, so a code scanned at arm's length can be smaller than one scanned across a room, and small cards left on tables, counters, or in rooms needs a size tested in the real setting. Material follows the environment, including moisture, sunlight, handling, and cleaning, so short-lived indoor items can use plain paper while handled or outdoor items need laminated or synthetic stock. Finish affects glare, so a matte finish often scans more reliably than a glossy one under bright lights. Agree these three choices in writing before artwork is built, because changing material or size after layout means rebuilding the file.
+### 1. Decide what the scan opens before designing anything
 
-### Setting up the print file
+The destination decides whether the card works. A code that opens a long survey with mandatory fields will be abandoned; a code that opens a short form, a review page or a messaging thread gets completed. Be honest about which you want. If you want public reviews, link to the review page and accept that unhappy customers can post there too — asking only happy customers to review while diverting unhappy ones elsewhere is review gating, which platforms prohibit and customers resent. If you want private feedback you can act on, link to a short form that asks what happened, where and when, with contact details optional.
 
-Build the print file from the checked source data, not from a hand-edited copy, so the printed codes match the approved batch. Keep the quiet zone clear on all four sides of every symbol, and keep text, borders, and cut marks out of that margin. Use high-resolution exports for print, and avoid stretching or resampling the code image, because distortion blurs the module edges that scanners rely on. Place the human-readable details, such as the name and reference, where they stay visible after cutting, folding, or lamination. If the run uses sheets, check the sheet layout for alignment, margins, and cut guides before the full run, and confirm that the first and last positions on the sheet are correct, since alignment drift shows up at the edges first.
+One code per card is the rule. Cards offering a choice of five codes — review, survey, social media, menu, loyalty — get scanned for none of them. If different locations need different destinations, print location-specific batches and label the boxes clearly; a card for the wrong branch collects feedback you cannot use and reviews for a shop the customer never visited. Our [feedback QR code generator](/feedback-qr-code-generator) and [bulk feedback QR generator](/bulk-feedback-qr-generator) create the codes in your browser, and the [Google review QR generator](/google-review-qr-generator) is there when a review page is genuinely the destination.
 
-### Checking the first sheets
+### 2. Card size, layout and the three-second test
 
-Print a small proof run on the final stock, at the final size, and inspect it before the full run. Scan every code on the proof with two different phones, and compare each scanned destination with the source row. Look at the print itself for ink spread, faint modules, banding, or misalignment, and check that the quiet zone survived cutting and trimming. If anything fails, stop and fix the file, the settings, or the material, rather than hoping the rest of the run will improve. Once the proof passes, approve it in writing, keep a copy as the reference, and spot-check sheets during the run, especially after any paper change, ink change, or pause. A short proof stage is the cheapest insurance a print run has.
+Standard business-card size works at counters and in parcels; table cards can be larger, tent-folded or in a stand where they survive spills and clearing. Whatever the format, the layout hierarchy is the same: a short headline saying what the scan does, the code itself large and unobstructed, one line of instruction, and your business name. "Tell us how we did — scan to leave feedback in 30 seconds" outperforms a logo and the words "QR code" every time, because it answers the customer's silent question: what do I get, and how long will it take?
 
-### Putting this into practice
+Keep the code away from edges, folds and busy artwork. It needs its full white quiet zone, strong dark-on-light contrast, and enough size to scan from where the customer actually sits — across a table, not held in the hand. For a table card scanned at arm's length, print the symbol generously and test from the far side of the table. Include a short printed address beneath the code for customers who cannot or will not scan; accessibility is not a favour, it is how you avoid excluding the customers most likely to have something important to tell you.
 
-Start with a small, real test. Build the batch from a handful of rows, generate the codes, and print them at the exact size and on the exact material you plan to use. Scan each code with two different phones in the lighting where the feedback card will live, and confirm that the destination, the printed text, and the layout all match the brief. Fix anything that fails in the source file or the layout, then re-test, because a fix that is not re-tested is only a guess. Once the small test passes, run the full batch from the same checked inputs, and keep the source file, the proof, and the print file together so a reprint uses the same approved version.
+### 3. Material and finish: surviving the real environment
+
+Feedback cards live hard lives. Table cards meet coffee, cleaning spray and constant handling; counter cards get bent into wallets; parcel cards travel through sorting machinery. Choose stock that survives the setting: heavier card for table tents, a wipeable matte lamination where spills are routine, and avoid gloss finishes that reflect ceiling lights into the camera. Rounded corners survive wallets and pockets better than sharp ones. If cards will be reused — hotel rooms, clinic waiting areas — lamination or a rigid stand pays for itself in replacements not printed.
+
+Finish choices also affect scanning. Metallic foils, spot gloss over the code, dark backgrounds and brand-coloured modules all eat contrast. Keep the symbol plain black on white even if the rest of the card is designed, and keep finishes off the code area. The card can be beautiful around the code; the code itself should be boring. Our [QR contrast checker](/qr-contrast-checker) screens colour pairs, and the [printed QR tester](/printed-qr-tester) checks a proof before you commit to thousands.
+
+### 4. Generating the batch: one destination or many
+
+For a single destination, one code serves the whole run, and the print job is simple. For multiple locations, tables or staff members, generate a code per destination and keep the mapping in a spreadsheet: code, destination, location, date printed. Table-level codes can tell you which table had a problem; staff-level codes can recognise good service, but they can also feel like surveillance, so use them only where the team understands and agrees the purpose. Never encode personal data in the code itself — the destination address carries an identifier, nothing more.
+
+Generation should be private and repeatable. Browser-based tools keep your destination list on your machine, with no upload and no account, and static codes never expire — which also means the destination must be an address you control and can redirect if the form or review page moves. Point cards at your own domain path that forwards to the current form, and a change of survey provider becomes a redirect edit instead of a reprint. Keep the generated files with the artwork and the mapping sheet, so a reprint in six months matches the cards already in circulation.
+
+### 5. Proofing: the stage that saves the run
+
+Proof on the actual stock and finish, not on office paper. Scan the proof with two ordinary phones, in the actual setting — the dim corner table, the bright counter, the hotel room lamp — at the distance customers will use. Check the destination opens the right form for the right location, loads quickly on mobile data, and can be completed without creating an account. Read the card aloud: headline, instruction, business name, short address. Typos on a feedback card are uniquely damaging, because the card's whole purpose is to invite judgement of your attention to detail.
+
+Proof the batch, not just the design. If codes differ per location or table, scan a sample from each variant and check the mapping. Count the variants against the order. Confirm quantities per location before boxes are sealed and labelled. Most bulk-print disasters are logistics, not design: right cards, wrong branch; right code, wrong form; a thousand cards for a location that closed. A signed proof and a labelled sample from each variant, kept with the job record, make reprints and disputes straightforward.
+
+### 6. Placement and the human moment
+
+Where the card sits matters as much as how it prints. Table cards work when they are present before the bill arrives, not handed over with the change. Counter cards work beside the till where customers wait, not behind the card machine. Parcel cards work on top of the contents, not under the packing paper. Staff behaviour matters more than placement: a genuine "if anything was not right, that card reaches the manager directly" collects more honest feedback than any design, and it collects it while you can still fix the problem.
+
+Do not bribe for positive reviews. Offering a discount for feedback in general is a commercial decision to make carefully and disclose; offering it for a five-star review specifically is against platform rules and, in many places, consumer-protection law. Ask for honesty, make it easy, and respond to what arrives. A business that visibly acts on feedback — replying to reviews, fixing the recurring complaint — gives the next customer a reason to bother scanning.
+
+### 7. Quantities, cost control and reprints
+
+Estimate quantities from usage, not optimism: covers per week, rooms, parcels, appointments, multiplied by the weeks the design will stay current, plus a margin for damage and loss. Overprinting is the quiet waste in bulk cards — a destination change, a rebrand or a closed location turns the surplus into recycling. Where destinations may change, smaller runs or print-on-demand cost more per card and less per year. Keep artwork, code files and the mapping sheet together so reprints are identical, and record which batch went to which location, so a faulty batch can be withdrawn precisely.
+
+When cards come back — returned, damaged, or found in a drawer — check whether the code still resolves and the form still works. A quarterly scan of one card from each location catches dead destinations before customers do. That small routine is the difference between a feedback system and a feedback hope.
+
+### 8. Reading the responses and closing the loop
+
+Printing the cards is the start of the system, not the system. Decide before the run who reads responses, how often, and what happens next: acknowledgement to the customer where contact details were given, a fix for the recurring issue, a note to the team member praised. Feedback that disappears into an unmonitored inbox teaches customers that scanning was pointless, and response rates decay accordingly. A weekly review of themes, with one visible change made and communicated, does more for future response rates than any card redesign.
+
+Watch the mix, not just the volume. A sudden cluster of complaints about one location, shift or product is operational information; a slow decline in responses may mean cards are not being placed, the destination has broken, or staff have stopped mentioning them. Scan a card from each location monthly and complete the form yourself, timing it. If it takes more than a minute or demands an account, shorten it before blaming customers for silence.
+
+Handle personal data in responses properly. Feedback forms collect names, contact details and sometimes sensitive complaints; store them where only those who need them can see them, keep them no longer than your policy states, and never print response data on anything. The card itself should promise only what you will do: "read by the manager" is a commitment, so make sure it is true.
+
+Measure the card's performance like any other print: responses per hundred cards placed, by location and placement. That ratio tells you where cards earn their cost and where they are litter. Move placement, change the headline, shorten the form, and measure again. Bulk printing then becomes a managed channel with evidence behind each reprint, rather than a hopeful box in the storeroom.
+
+### 9. Alternatives and complements to the printed card
+
+Cards are one channel among several, and bulk printing should be compared honestly with the alternatives. A code on the receipt reaches every customer at no extra print cost, though receipts are crumpled and discarded quickly. A table tent or counter sign is permanent and reusable, but less personal than a card handed over. A follow-up message after a booking or delivery reaches customers when the experience is complete, but requires contact details and consent. Each channel collects a different slice of opinion, and the mix matters: card respondents are present and motivated, message respondents are reflective, receipt respondents are numerous and brief.
+
+Use the card where its strengths matter — the moment of service, the named location, the customer who would never type an address — and let other channels carry the rest. Review response mix by channel before each reprint, and put the bulk budget where responses per unit of cost and effort are highest. A smaller, well-placed card run inside a measured feedback system beats a large run printed from habit.
 
 ### Common mistakes to avoid
 
-The most common mistakes in bulk feedback cards are easy to avoid once they are named. Generating codes from an uncleaned file produces duplicates, broken destinations, and wrong names. Crowding the quiet zone with text, borders, or cut marks makes codes fail even when the print is otherwise good. Printing the full run before testing a proof turns a small fix into a large reprint. Using a long payload on a small feedback card makes modules tiny and hard to read. Skipping a second phone test hides failures that only appear on some devices. Review each of these points on the proof copy, and treat any failure as a reason to adjust the file, the size, or the material.
+Five codes on one card. A code linking to a long, account-walled survey. Gloss over the symbol, brand-coloured modules, or a code squeezed into a corner without its quiet zone. Cards printed for the wrong location or pointing at a form nobody monitors. No printed short address. Proofing on office paper under office light. And ordering a year's supply before testing whether customers scan at all — run a small batch, measure responses, then scale what works.
 
-### Quick checklist
+### The bottom line
 
-- Confirm every row has the right destination and a unique identifier where one is needed.
-- Keep payloads short and put readable details in the printed text around the code.
-- Leave a clear quiet zone on all four sides of every symbol.
-- Print a proof at the final size on the final material and scan it on two phones.
-- Check the first and last items on every sheet or batch for alignment and drift.
-- File the source data, the proof, and the print file together with a dated note.
-
-### Related tools and guides
-
-- Generate the batch with the [bulk feedback QR generator](/bulk-feedback-qr-generator) and check the output before printing.
-- Validate every destination with the [QR batch validator](/qr-batch-validator) so broken or duplicate URLs are caught early.
-- Package the finished files with the [QR ZIP packager](/qr-zip-packager) so print gets one tidy handoff with a manifest.
-- Build the source list with the [bulk generator](/bulk-generator) when the batch starts from pasted rows.
-- Size the printed code with the [QR size calculator](/qr-size-calculator) for the real scan distance.
-- Test every proof with the [QR scanner](/qr-scanner) on more than one phone.
-- Check proofs on paper with the [printed QR tester](/printed-qr-tester) before the full run.
-
+Bulk feedback cards succeed when the destination is short and honest, the card passes the three-second test, the code is large, plain and matte, and the batch is proofed on real stock in the real setting. Generate codes privately with the [bulk feedback QR generator](/bulk-feedback-qr-generator), point them at addresses you control, label variants carefully, and place cards where the moment of judgement actually happens. Then read what comes back and act on it — the printing is the easy part, and customers can tell the difference.
 `,
     [
       {
-        question: 'What size should QR codes be on feedback cards?',
+        question: 'What should a feedback card QR code link to?',
         answer:
-          "Size depends on scan distance, so start from how far away a person will stand when scanning. A code scanned at arm's length can be much smaller than one scanned across a room or from a doorway. Print a test at the size you plan to use, scan it in the real lighting, and only then approve the run, rather than trusting a size that looked fine on screen.",
+          'A short form, a review page, or a messaging thread that can be completed without an account. Decide whether you want public reviews or private feedback, link to one destination per card, and make sure someone actually monitors what arrives.',
       },
       {
-        question: 'Which material works best for feedback cards?',
+        question: 'How big should the QR code be on a feedback card?',
         answer:
-          'Choose the material from the environment the item will live in, including moisture, sunlight, handling, and cleaning. Paper suits short-lived indoor items, while laminated or synthetic stock suits items that are handled, wiped, or used outdoors. The right choice is the one that keeps contrast and edges intact for the whole life of the feedback card, not just the day it is printed.',
+          'Large enough to scan from where the customer sits, with its full white margin and strong black-on-white contrast. Table cards need a more generous symbol than counter cards. Test a proof across a real table with ordinary phones.',
       },
       {
-        question: 'Why do printed QR codes fail when the on-screen version scans?',
+        question: 'Can each location or table have its own code?',
         answer:
-          'Printing changes the code in ways a screen preview hides, including ink spread on absorbent stock, glare on glossy stock, and colour shifts on a press. A proof printed on the final stock, at the final size, and scanned with real phones is the only reliable check. If the proof fails, adjust size, contrast, or material before the full run, and keep the proof as the reference for the batch.',
+          'Yes. Generate a code per destination and keep a mapping spreadsheet of code, destination and location. Label boxes clearly so cards reach the right branch, and proof a sample from each variant before the run is sealed.',
+      },
+      {
+        question: 'What finish is best for table feedback cards?',
+        answer:
+          'Heavier stock with a wipeable matte lamination survives spills and handling. Avoid gloss over the code, metallic foils and dark backgrounds, all of which reduce scanning contrast under venue lighting.',
+      },
+      {
+        question: 'Is it acceptable to offer a discount for reviews?',
+        answer:
+          'Offering an incentive for a positive review specifically breaches platform rules and may breach consumer law. Ask for honest feedback, make it easy, and never divert unhappy customers away from public review pages while sending happy ones there.',
+      },
+      {
+        question: 'Do feedback card codes expire?',
+        answer:
+          'Static codes generated here never expire and carry no scan tracking. The destination must stay live, so point cards at an address you control that can redirect if your form or review page moves.',
+      },
+      {
+        question: 'How many cards should I print?',
+        answer:
+          'Estimate from weekly covers, rooms or parcels over the period the design will stay current, plus a damage margin. Test a small batch first, measure responses, and avoid overprinting against a destination that may change.',
       },
     ]
-  ),
+  ), updatedAt: '2026-12-25' },
   art(
     'cost-of-bulk-feedback-cards-qr-codes',
     'Cost of Bulk Feedback Cards QR Codes',

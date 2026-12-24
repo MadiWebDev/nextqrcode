@@ -206,74 +206,125 @@ The most common mistakes in bulk price tags are easy to avoid once they are name
       },
     ]
   ),
-  art(
+  { ...art(
     'printing-bulk-price-tags-qr-codes',
     'Printing Bulk Price Tags QR Codes',
     'printing bulk price tags qr codes',
-    'Print bulk price tags with the right size, material, and print setup, plus a proof stage that catches failures before the full run.',
+    'Print bulk price tags with QR codes that scan on the shelf: tag size, code placement, variable data, materials and batch proofing.',
     'Business & Regional',
-    '7 min read',
+    '13 min read',
     '2027-10-15',
     `
+A price tag already has a demanding job: show the price, identify the product, survive handling, and be replaced quickly when the price changes. Adding a QR code — to a product page, stock check, reviews, instructions or a larger range — only helps if the tag still does its first job and the code scans under shop lighting, at shelf distance, through the plastic holder or lamination you actually use. Bulk printing multiplies small errors: a wrong price, a mismatched code or an unscannable symbol repeated across a whole range is a trading problem, not a print problem.
 
-### Choosing size, material, and finish
+This guide covers printing bulk price tags with QR codes properly: deciding what the code is for, tag size and layout, variable data discipline, materials and holders, generating and proofing the batch, and the shelf-edge checks that catch failures before customers do. It is written for retailers, market traders, garden centres, pharmacies, delis and any shop printing tags in quantity.
 
-Printing bulk price tags starts with three choices that shape everything else: size, material, and finish. Size follows scan distance, so a code scanned at arm's length can be smaller than one scanned across a room, and small tags read at close range on a shelf needs a size tested in the real setting. Material follows the environment, including moisture, sunlight, handling, and cleaning, so short-lived indoor items can use plain paper while handled or outdoor items need laminated or synthetic stock. Finish affects glare, so a matte finish often scans more reliably than a glossy one under bright lights. Agree these three choices in writing before artwork is built, because changing material or size after layout means rebuilding the file.
+### 1. Decide what the scan does that the tag cannot
 
-### Setting up the print file
+The printed tag must carry the essentials without a scan: product name, price, unit price where required, and any legally required information. A QR code must never be the only place the price lives. What the code adds is depth the tag has no room for: full specifications, ingredients or allergens, care instructions, stock at other branches, reviews, a wider size or colour range, or a reorder link for consumables. If the scan merely repeats the tag, customers will scan once, feel tricked, and never scan your tags again.
 
-Build the print file from the checked source data, not from a hand-edited copy, so the printed codes match the approved batch. Keep the quiet zone clear on all four sides of every symbol, and keep text, borders, and cut marks out of that margin. Use high-resolution exports for print, and avoid stretching or resampling the code image, because distortion blurs the module edges that scanners rely on. Place the human-readable details, such as the name and reference, where they stay visible after cutting, folding, or lamination. If the run uses sheets, check the sheet layout for alignment, margins, and cut guides before the full run, and confirm that the first and last positions on the sheet are correct, since alignment drift shows up at the edges first.
+Choose one destination per tag type. A code to the product page is the usual answer, provided the page loads fast on shop connectivity, shows the same price as the tag, and works without an account. Price consistency between tag and page is a trust and, in many places, a legal issue: if they differ, the customer will believe the lower one and resent the argument. Our [price tag maker](/price-tag-maker) and [bulk shelf label QR generator](/bulk-shelf-label-qr-generator) create the codes in your browser; keeping the destination pages accurate is the retail discipline behind them.
 
-### Checking the first sheets
+### 2. Tag size, layout and code placement
 
-Print a small proof run on the final stock, at the final size, and inspect it before the full run. Scan every code on the proof with two different phones, and compare each scanned destination with the source row. Look at the print itself for ink spread, faint modules, banding, or misalignment, and check that the quiet zone survived cutting and trimming. If anything fails, stop and fix the file, the settings, or the material, rather than hoping the rest of the run will improve. Once the proof passes, approve it in writing, keep a copy as the reference, and spot-check sheets during the run, especially after any paper change, ink change, or pause. A short proof stage is the cheapest insurance a print run has.
+Shelf-edge tags are small, and the code competes with price digits that must stay large. Resist shrinking the price to fit a code; instead, use a larger tag format where codes are wanted, or place codes only on ranges where the extra information earns its space — high-consideration goods, technical products, items with variants. A code squeezed into a corner at a few millimetres, encoding a long address, will not scan from a standing customer's distance and will teach shoppers that your codes do not work.
 
-### Putting this into practice
+Keep the symbol plain black on white with its full quiet zone, away from tag edges, perforations, holder lips and folds. Encode the shortest product address you control, ideally a short path on your own domain per product, so the symbol stays sparse. Add a one-line instruction — "Scan for sizes and stock" — because a bare code gives no reason to act. Print the product identifier in human-readable text beside the code, so staff can verify a tag without scanning and customers without phones are not excluded.
 
-Start with a small, real test. Build the batch from a handful of rows, generate the codes, and print them at the exact size and on the exact material you plan to use. Scan each code with two different phones in the lighting where the price tag will live, and confirm that the destination, the printed text, and the layout all match the brief. Fix anything that fails in the source file or the layout, then re-test, because a fix that is not re-tested is only a guess. Once the small test passes, run the full batch from the same checked inputs, and keep the source file, the proof, and the print file together so a reprint uses the same approved version.
+### 3. Variable data: the discipline that prevents mismatches
+
+Bulk price tags are variable-data printing: every tag differs by product, price and code. The failure mode is mismatch — the code for one product printed under the price of another — and it is invisible until a customer scans or a till dispute starts. Build the batch from one clean source: a spreadsheet or export from your product system with product identifier, name, price, unit price and destination address per row. Generate codes from that same source, never by retyping addresses into artwork.
+
+Check the source before generation. Duplicate identifiers, missing prices, stale destinations and products no longer stocked all become printed errors at scale. Our [bulk generator](/bulk-generator), [QR batch validator](/qr-batch-validator) and [batch duplicate detector](/qr-batch-duplicate-detector) help catch malformed and repeated rows. Freeze the source file for the run, name it with the date and range, and keep it with the print files, so a query about a tag can be traced to the exact data that produced it.
+
+### 4. Materials, holders and shop conditions
+
+Tags live in shelf-edge holders, pinned to boards, tied to products, or stuck to packaging. Each setting attacks the code differently: holder lips cover quiet zones, clear plastic adds reflections, pins and ties bend the tag, adhesive labels on curved packaging distort the module grid. Choose matte stock or matte lamination where handling is heavy, test the tag inside its actual holder, and keep the code clear of anything that overlaps it.
+
+Environment matters. Garden centres and market stalls add sunlight, moisture and dust; delis and pharmacies add cleaning and refrigeration condensation. In those settings, larger symbols, stronger stock and a protective matte finish are not upgrades, they are the specification. Test a proof tag in place for a week — handled, wiped, sunlit — and scan it at the end of the week, not just on the day it was printed. The [printed QR tester](/printed-qr-tester) and [QR size calculator](/qr-size-calculator) help set size and contrast before the run.
+
+### 5. Generating and proofing the batch
+
+Generate in ranges you can verify: one department, one fixture, one supplier. Proof a sample from each variant on the actual stock, in the actual holder, under shop lighting, scanning with ordinary phones at customer distance. Verify three things per sample: the price and name match the product, the code opens that product's page, and the page price matches the tag. Count variants against the order and label bundles by location, so tags reach the right fixture.
+
+Proofing must include the unglamorous details: unit pricing, currency formatting, promotional dates, and the small print your jurisdiction requires. A bulk run with a formatting error is a bulk reprint. Keep a signed proof and one sample tag from each variant with the job record. When a price changes next month, that record tells you exactly which tags to replace and which code files to reuse.
+
+### 6. Price changes, promotions and tag lifecycle
+
+Price tags change more often than any other print in the shop, so design the lifecycle before the first run. If prices change weekly, small digital batches or in-store printing beat a large outsourced run, whatever the unit price says. Promotional tags need start and end dates printed plainly, a removal routine, and a destination page that does not keep advertising the expired offer. A code pointing at a product page whose price has reverted, under a tag still showing the promotion, manufactures disputes.
+
+Decide who owns tag accuracy: who updates the source data, who prints, who replaces tags on the shelf, and who checks. A weekly spot-check — scan a sample of tags, compare tag, page and till price — catches drift while it is a correction, not a complaint. When a product is discontinued, remove its tags and redirect its page to the successor or a clear discontinued message; a code that leads to a dead page teaches customers not to scan the next one.
+
+### 7. Staff workflow and customer trust
+
+Staff need a simple routine: how to print a replacement tag, how to verify a tag matches its product, and what to do when tag, page and till disagree — honour the customer-facing price according to your policy and law, then fix the source. Customers need consistency: the code works, the page matches, the price is the price. That consistency is the entire return on printing codes on tags; without it, the code is decoration that occasionally creates arguments.
+
+Accessibility belongs in the design. Prices must be readable without scanning, instructions should be plain, and tag placement should not require bending or reaching to scan. A short printed address or product code helps customers who cannot scan but want the information later. Retail trust is built from these small accuracies, repeated across every shelf.
+
+### 8. Measuring whether shelf-edge codes earn their space
+
+Not every range needs a code, and the honest way to decide is measurement. Compare ranges with and without codes on the outcomes you care about: product page visits from the shop, stock-check enquiries, conversion on high-consideration items, staff time answering questions the page answers. You do not need scan tracking inside the code — static codes have none — because destination page analytics, tagged by the short address used on tags, can show visits that arrived from shelf-edge links without identifying individual shoppers.
+
+Run the comparison fairly. A code on a technical product with variants, sizes and compatibility questions has something to offer; a code on a commodity item everyone understands does not, and printing it wastes tag space that price digits need. Where codes do not earn space, remove them at the next reprint and give the price room to breathe. Where they do, invest in the destination page: fast loading on shop connectivity, current stock, clear pricing that matches the shelf.
+
+Customer behaviour in the aisle is the real test. Watch whether shoppers scan, whether the page answers before they give up, and whether staff can explain the code in one sentence. A code nobody scans after a fair trial is information, not failure: it tells you the tag's job is price and identification, and the money is better spent on larger print, better holders or more frequent price checks.
+
+Review the whole tag estate twice a year: ranges, formats, holders, destination accuracy, and the source-data routine. Retail print decays by drift — a page moved, a range renamed, a holder replaced with a deeper lip that covers quiet zones. The review catches drift while it is still a list of small corrections, and it keeps the bulk printing decision grounded in evidence rather than habit.
+
+### 9. In-store printing versus outsourced bulk runs
+
+The production route shapes what is possible. In-store printing on a label or card printer gives same-day replacement tags, small batches per price change, and immediate correction of errors, at a higher cost per tag and with quality dependent on the printer, stock and operator. Outsourced bulk runs give consistent quality, better stock and finishes, and lower unit cost, at the price of lead time and minimum quantities that punish frequent changes. Many retailers run both: outsourced tags for stable ranges and planned promotions, in-store printing for corrections, new lines and urgent price changes.
+
+Whichever route you choose, the code discipline is identical: generate from the product source, proof in the holder, verify tag against page and till. In-store printing adds one risk — whoever is on shift becomes the print department — so templates must be locked, stock specified, and the replacement routine written down. A tag printed on the wrong stock, at the wrong size, with the code cropped by the holder, is a small error repeated at every fixture where a helpful colleague improvised. Standardisation is what makes bulk, in either route, cheaper than chaos.
+
+Keep one reference tag from every bulk run, filed with its source data and proof record. When a customer queries a price months later, or a reprint must match tags already on the shelf, that single filed tag answers questions that memory and email threads cannot. Bulk printing rewards businesses that can reproduce exactly what they printed, and punishes those that must guess. The reference tag costs nothing and is the cheapest insurance in the whole process.
 
 ### Common mistakes to avoid
 
-The most common mistakes in bulk price tags are easy to avoid once they are named. Generating codes from an uncleaned file produces duplicates, broken destinations, and wrong names. Crowding the quiet zone with text, borders, or cut marks makes codes fail even when the print is otherwise good. Printing the full run before testing a proof turns a small fix into a large reprint. Using a long payload on a small price tag makes modules tiny and hard to read. Skipping a second phone test hides failures that only appear on some devices. Review each of these points on the proof copy, and treat any failure as a reason to adjust the file, the size, or the material.
+Hiding the price behind the code. Shrinking price digits to fit a symbol. Long addresses making dense, unscannable codes. Codes under holder lips or gloss. Variable data typed by hand into artwork. No sample proofing per variant. Promotional tags with no removal routine. Product pages whose prices drift from the shelf. And bulk-ordering a season of tags for a range whose prices change weekly. Each is a process error, and each is cheaper to fix in the source data than on the shelf.
 
-### Quick checklist
+### The bottom line
 
-- Confirm every row has the right destination and a unique identifier where one is needed.
-- Keep payloads short and put readable details in the printed text around the code.
-- Leave a clear quiet zone on all four sides of every symbol.
-- Print a proof at the final size on the final material and scan it on two phones.
-- Check the first and last items on every sheet or batch for alignment and drift.
-- File the source data, the proof, and the print file together with a dated note.
-
-### Related tools and guides
-
-- Generate the batch with the [retail QR suite](/retail-qr-suite) and check the output before printing.
-- Validate every destination with the [QR batch validator](/qr-batch-validator) so broken or duplicate URLs are caught early.
-- Package the finished files with the [QR ZIP packager](/qr-zip-packager) so print gets one tidy handoff with a manifest.
-- Build the source list with the [bulk generator](/bulk-generator) when the batch starts from pasted rows.
-- Size the printed code with the [QR size calculator](/qr-size-calculator) for the real scan distance.
-- Test every proof with the [QR scanner](/qr-scanner) on more than one phone.
-- Check proofs on paper with the [printed QR tester](/printed-qr-tester) before the full run.
-
+Bulk price tags with QR codes work when the tag still shows the price plainly, the code is large, plain and matte, the batch is generated from one clean source, and every variant is proofed in its holder under shop lighting. Generate codes privately with the [bulk shelf label QR generator](/bulk-shelf-label-qr-generator), point them at product pages you keep accurate, and spot-check tag, page and till prices weekly. Do that, and the code earns its space on the shelf edge instead of becoming one more thing for customers to distrust.
 `,
     [
       {
-        question: 'What size should QR codes be on price tags?',
+        question: 'Should the price be inside the QR code instead of printed?',
         answer:
-          "Size depends on scan distance, so start from how far away a person will stand when scanning. A code scanned at arm's length can be much smaller than one scanned across a room or from a doorway. Print a test at the size you plan to use, scan it in the real lighting, and only then approve the run, rather than trusting a size that looked fine on screen.",
+          'No. The printed tag must show the product name and price plainly, with unit pricing where required. The code adds depth — specifications, stock, reviews, variants — and must never be the only place the price lives.',
       },
       {
-        question: 'Which material works best for price tags?',
+        question: 'How big should the code be on a price tag?',
         answer:
-          'Choose the material from the environment the item will live in, including moisture, sunlight, handling, and cleaning. Paper suits short-lived indoor items, while laminated or synthetic stock suits items that are handled, wiped, or used outdoors. The right choice is the one that keeps contrast and edges intact for the whole life of the price tag, not just the day it is printed.',
+          'Large enough to scan at customer distance under shop lighting, with its full white margin, plain black on white. If the tag format cannot fit a scannable code without shrinking the price, use a larger tag or skip codes on that range.',
       },
       {
-        question: 'Why do printed QR codes fail when the on-screen version scans?',
+        question: 'How do I stop codes being matched to the wrong products?',
         answer:
-          'Printing changes the code in ways a screen preview hides, including ink spread on absorbent stock, glare on glossy stock, and colour shifts on a press. A proof printed on the final stock, at the final size, and scanned with real phones is the only reliable check. If the proof fails, adjust size, contrast, or material before the full run, and keep the proof as the reference for the batch.',
+          'Generate the batch from one clean source file containing product, price and destination per row, never by retyping addresses. Proof a sample of each variant, verifying tag, destination page and till price all agree.',
+      },
+      {
+        question: 'What material survives shelf-edge holders and handling?',
+        answer:
+          'Matte stock or matte lamination, tested inside the actual holder so lips and plastic do not cover the quiet zone or add reflections. In sunny, wet or refrigerated settings, choose stronger stock and larger symbols.',
+      },
+      {
+        question: 'What happens when prices change?',
+        answer:
+          'Replace the tags and update the destination page together, and remove promotional tags on their end date. Small frequent batches suit ranges with weekly price changes better than one large run, whatever the unit price.',
+      },
+      {
+        question: 'Do price tag codes expire or track scans?',
+        answer:
+          'Static codes generated here never expire and carry no scan tracking. The destination page is yours to maintain, so redirect discontinued products to a successor or a clear message rather than leaving dead links.',
+      },
+      {
+        question: 'Is my product data uploaded when generating tags here?',
+        answer:
+          'No. Generation happens in your browser, so your product and price data is not uploaded or stored by us. Keep the frozen source file with the print record so any tag can be traced to its data.',
       },
     ]
-  ),
+  ), updatedAt: '2026-12-25' },
   art(
     'cost-of-bulk-price-tags-qr-codes',
     'Cost of Bulk Price Tags QR Codes',

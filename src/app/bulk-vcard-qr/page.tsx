@@ -117,20 +117,40 @@ END:VCARD`;
   };
 
   const faqs = [
-    {
+{
       question: 'How many vCard QR codes can I generate at once?',
       answer:
-        'Our client-side engine can process dozens of rows in seconds. For maximum performance and memory stability in browser tabs, we recommend batches of up to 100 contacts at a time.',
+        'The tool processes rows in your browser and renders each code locally. For smooth performance and a printable layout, work in batches of up to about 100 contacts at a time, then download or print that batch before starting the next.',
     },
     {
-      question: 'Will these business card QR codes import directly on iPhones and Androids?',
+      question: 'What CSV format does the bulk vCard generator expect?',
       answer:
-        'Yes. By adhering strictly to the RFC 2426 vCard 3.0 standard, pointing the native camera at the code opens the device’s default Contacts app with fields populated.',
+        'A header row followed by one contact per row, in this order: FirstName, LastName, Organization, Title, Phone, Email, URL. Download the sample CSV from the tool to see the exact layout, and keep commas out of individual fields, because the parser splits each row on commas.',
     },
     {
-      question: 'Is my employee directory uploaded to your server?',
+      question: 'Will these codes import on iPhones and Android phones?',
       answer:
-        'Never. The entire CSV parsing and QR rendering takes place client-side in your local browser sandbox. No corporate contact data is ever transmitted over the network.',
+        'Each code contains a standard vCard 3.0 contact, so pointing a phone camera at it offers to save the name, organisation, title, phone, email and website. Test one printed card with both an iPhone and an Android phone before a full print run.',
+    },
+    {
+      question: 'Is my employee directory uploaded to a server?',
+      answer:
+        'No. CSV parsing and QR rendering happen in your browser on your device. Your contact list is not uploaded, stored or tracked by this site, which is why the tool works without an account.',
+    },
+    {
+      question: 'Can I update a contact after the cards are printed?',
+      answer:
+        'No. A vCard QR code contains the details directly, so it never expires but also cannot be edited. If a number or title changes, that card must be reprinted. For details that change often, consider a code linking to a profile page you control instead.',
+    },
+    {
+      question: 'How should I print the generated cards?',
+      answer:
+        'Download individual PNG files for design software, or use Print All Cards for a quick sheet. Keep each code at least about 25 mm square on the finished card, black on white with its white margin intact, and scan a printed proof before ordering a full run.',
+    },
+    {
+      question: 'What should I check before generating a whole team batch?',
+      answer:
+        'Confirm names, titles, phone numbers in international format, email addresses and URLs in the spreadsheet, remove duplicate rows, and generate a small test batch first. Scan two or three codes and check the saved contact fields exactly as a recipient would see them.',
     },
   ];
 
@@ -281,26 +301,88 @@ END:VCARD`;
 
       {/* 800+ Words Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
-        <h2 className="text-2xl font-bold text-foreground">
-          Deploying Bulk vCard 3.0 QR Codes for Corporate Conferences and Teams
+<h2 className="text-2xl font-bold text-foreground">
+          Bulk vCard QR Codes for Teams, Events and Conferences
         </h2>
         <p className="text-base leading-relaxed">
-          At corporate exhibitions and networking events, physical paper business cards are
-          routinely discarded or lost within 24 hours. Placing a standardized vCard QR code on
-          attendee badges allows potential clients to instantly save clean contact records directly
-          into their smartphone address books.
+          Printing business cards or event badges for a whole team usually means the same
+          contact details typed into design software dozens of times, with a different typo in
+          every third card. This tool takes the spreadsheet you already have — names, titles,
+          phone numbers, emails — and turns each row into a standard vCard QR code that a phone
+          camera can save straight into contacts. One batch covers a department, a conference
+          delegation or a trade-show team, with every card generated the same way from the same
+          source data.
+        </p>
+        <p className="text-base leading-relaxed">
+          The codes are static vCard 3.0 contacts. They work offline, need no account, never
+          expire and carry no scan tracking, because the contact details are inside the symbol
+          itself. The trade-off is permanence: if a phone number or job title changes, that
+          printed card is wrong and must be reprinted. For people whose details change often, a
+          code linking to a profile page you control may suit better; for stable team details,
+          a vCard is the simplest thing a recipient can scan and save.
         </p>
 
         <AdSlot id="bulk-vcard-qr-in-content" format="in-article" />
 
+        <h3 className="text-xl font-semibold text-foreground">How to use the bulk generator</h3>
+        <p className="text-base leading-relaxed">
+          Start with the sample CSV so the column order is exact: FirstName, LastName,
+          Organization, Title, Phone, Email, URL, one contact per row under the header. Paste
+          your rows into the box or upload the CSV file, then choose Generate All vCards. Each
+          contact appears as a card with its QR code, ready to download as an individual PNG for
+          your designer or print shop, or to print as a sheet with Print All Cards. Work in
+          batches of up to about 100 contacts so the page stays responsive and the print layout
+          stays manageable.
+        </p>
+        <p className="text-base leading-relaxed">
+          Two data rules prevent most failures. First, keep commas out of individual fields —
+          write a job title without commas, or the row will split in the wrong place and fields
+          will shift. Second, use international phone format with country code, so contacts
+          save correctly for recipients in other countries. Before a full run, generate a small
+          test batch, scan two or three codes with different phones, and check the saved
+          contact field by field: name order, organisation, title, number, email and website.
+        </p>
+
         <h3 className="text-xl font-semibold text-foreground">
-          Why Client-Side Bulk Generation Protects Enterprise Security
+          Why client-side generation protects your directory
         </h3>
         <p className="text-base leading-relaxed">
-          Uploading company employee spreadsheets—complete with direct cell phone numbers, corporate
-          titles, and internal email addresses—to third-party cloud generators introduces serious
-          data leakage risks. Our generator executes 100% within your local browser sandbox,
-          ensuring that your corporate personnel directory never touches an external server.
+          An employee spreadsheet is sensitive: direct phone numbers, internal emails and job
+          titles for the whole organisation. Uploading it to an unknown generator to make
+          business cards is a data-protection incident waiting for a date. This tool parses the
+          CSV and renders every QR code in your browser, on your device. Nothing is uploaded,
+          stored or tracked, and no account is needed. You remain responsible for the
+          spreadsheet itself — store it where only the people who need it can reach it, and send
+          your print shop finished artwork rather than the raw directory.
+        </p>
+
+        <h3 className="text-xl font-semibold text-foreground">Printing and proofing the batch</h3>
+        <p className="text-base leading-relaxed">
+          On a finished business card, keep the code at least about 25 mm square, plain black
+          on white, with its full white margin and no logo or finish over the symbol. Matte
+          stock scans more reliably than gloss under venue lighting. Print one proof sheet,
+          scan several codes from the printed page — not the screen — and confirm the saved
+          contacts. Only then release the full run, and keep the source spreadsheet with the
+          artwork so a single reprint for a new starter matches the rest of the team. Our{' '}
+          <a href="/blog/how-to-make-a-qr-code-for-a-business-card" className="text-primary underline">
+            business card QR guide
+          </a>{' '}
+          and{' '}
+          <a href="/vcard-qr-code-generator" className="text-primary underline">
+            single vCard generator
+          </a>{' '}
+          cover one-off cards, and the{' '}
+          <a href="/bulk-vcard-generator" className="text-primary underline">
+            bulk vCard generator
+          </a>{' '}
+          offers an alternative batch workflow.
+        </p>
+        <p className="text-base leading-relaxed">
+          Common mistakes are all in the data: duplicate rows, a former employee left in the
+          sheet, titles with commas shifting fields, local-format phone numbers, and email
+          addresses typed from memory. Clean the spreadsheet first, generate second, proof
+          third. A batch produced that way gives every recipient the same experience — scan,
+          save, done — which is the entire point of putting the code on the card.
         </p>
       </article>
 
