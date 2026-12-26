@@ -84,7 +84,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           aria-label="Breadcrumb"
           className="flex items-center gap-1.5 text-xs text-muted-foreground"
         >
-          <Link href="/" className="hover:text-foreground">
+          <Link href="/image-resizer" className="hover:text-foreground">
             Home
           </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden />
@@ -104,7 +104,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           {tools.map((tool) => (
             <Link
               key={tool.slug}
-              href={`/${tool.slug}`}
+              href={`/image-resizer/${tool.slug}`}
               className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/60"
             >
               <span className="font-semibold">{tool.name}</span>
@@ -123,7 +123,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             {otherCategories.map((c) => (
               <Link
                 key={c}
-                href={`/categories/${c}`}
+                href={`/image-resizer/categories/${c}`}
                 className="rounded-full border border-border px-3.5 py-1.5 text-sm hover:border-primary/60"
               >
                 {CATEGORY_LABELS[c]}

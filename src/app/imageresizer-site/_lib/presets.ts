@@ -50,6 +50,16 @@ export function savePreset(scope: string, name: string, data: unknown): void {
   writeAll(all);
 }
 
+/** Every preset across all scopes (preset-bridge import/export). */
+export function listAllPresets(): StoredPreset[] {
+  return readAll();
+}
+
+/** Replace the whole preset store (preset-bridge merge result). */
+export function writeAllPresets(presets: StoredPreset[]): void {
+  writeAll(presets);
+}
+
 export function deletePreset(scope: string, name: string): void {
   writeAll(readAll().filter((p) => !(p.scope === scope && p.name === name)));
 }
@@ -58,7 +68,7 @@ export function deletePreset(scope: string, name: string): void {
 export function exportPresetsJson(scope: string): string {
   return JSON.stringify(
     {
-      app: 'imageresizer.freeqrcode.tools',
+      app: 'freeqrcode.tools/image-resizer',
       kind: 'presets',
       version: 1,
       scope,

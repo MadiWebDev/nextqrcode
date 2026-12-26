@@ -10,14 +10,14 @@ import { Expand, Menu, X } from 'lucide-react';
  * Phase 15). Phase B added the essential tools; later phases extend this.
  */
 const NAV_LINKS = [
-  { href: '/resize-image', label: 'Resize' },
-  { href: '/compress-image', label: 'Compress' },
-  { href: '/crop-image', label: 'Crop' },
-  { href: '/image-converter', label: 'Convert' },
-  { href: '/image-editor', label: 'Editor' },
-  { href: '/bulk-image-resizer', label: 'Bulk Tools' },
-  { href: '/guides', label: 'Guides' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/image-resizer/resize-image', label: 'Resize' },
+  { href: '/image-resizer/compress-image', label: 'Compress' },
+  { href: '/image-resizer/crop-image', label: 'Crop' },
+  { href: '/image-resizer/image-converter', label: 'Convert' },
+  { href: '/image-resizer/image-editor', label: 'Editor' },
+  { href: '/image-resizer/bulk-image-resizer', label: 'Bulk Tools' },
+  { href: '/image-resizer/guides', label: 'Guides' },
+  { href: '/image-resizer#faq', label: 'FAQ' },
 ];
 
 export function ImageHeader() {
@@ -28,7 +28,7 @@ export function ImageHeader() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center gap-4">
           <Link
-            href="/"
+            href="/image-resizer"
             className="flex items-center gap-3 shrink-0"
             aria-label="Image Resizer — home"
           >
@@ -57,7 +57,7 @@ export function ImageHeader() {
 
           <div className="ml-auto flex items-center gap-2">
             <Link
-              href="/#resize"
+              href="/image-resizer#resize"
               className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-4 py-2.5 text-sm font-semibold hover:opacity-90 transition-opacity"
             >
               <Expand className="w-4 h-4" />

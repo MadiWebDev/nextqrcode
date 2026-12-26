@@ -38,6 +38,16 @@ export function listHistory(): HistoryEntry[] {
   }
 }
 
+/** Replace the whole history log (preset-bridge merge result). */
+export function writeHistory(entries: HistoryEntry[]): void {
+  try {
+    if (typeof window === 'undefined') return;
+    window.localStorage.setItem(KEY, JSON.stringify(entries.slice(0, MAX_ENTRIES)));
+  } catch {
+    // ignore
+  }
+}
+
 export function clearHistory(): void {
   try {
     if (typeof window === 'undefined') return;

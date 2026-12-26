@@ -8,11 +8,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: 'About — Image Resizer',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://imageresizer.freeqrcode.tools/about' },
+  alternates: { canonical: 'https://freeqrcode.tools/image-resizer/about' },
   openGraph: {
     title: 'About — Image Resizer by QR Studio',
     description: DESCRIPTION,
-    url: 'https://imageresizer.freeqrcode.tools/about',
+    url: 'https://freeqrcode.tools/image-resizer/about',
     type: 'website',
     siteName: 'Free QR Code Tools – Image Resizer',
   },
@@ -118,7 +118,7 @@ export default function AboutPage() {
         </ul>
         <p className="mt-6 text-muted-foreground leading-relaxed">
           The{' '}
-          <Link href="/guides" className="text-primary underline underline-offset-2">
+          <Link href="/image-resizer/guides" className="text-primary underline underline-offset-2">
             guides
           </Link>{' '}
           walk through the common jobs end to end — preparing a passport photo, getting a photo
@@ -144,7 +144,7 @@ export default function AboutPage() {
             start to finish.
           </p>
           <Link
-            href="/"
+            href="/image-resizer"
             className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
           >
             <Images className="w-4 h-4" /> Browse the tools

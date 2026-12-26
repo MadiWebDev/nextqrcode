@@ -7,7 +7,9 @@ import type { ToolDef } from './registry';
 import { CATEGORY_LABELS } from './registry';
 import type { Guide } from './guides';
 
-export const SITE_URL = 'https://imageresizer.freeqrcode.tools';
+import { SITE_URL } from './base-path';
+
+export { SITE_URL };
 
 export function toolJsonLd(tool: ToolDef): Record<string, unknown>[] {
   const url = `${SITE_URL}/${tool.slug}`;
@@ -25,7 +27,7 @@ export function toolJsonLd(tool: ToolDef): Record<string, unknown>[] {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
         {
           '@type': 'ListItem',
           position: 2,
@@ -54,7 +56,7 @@ export function homeJsonLd(faqs: Array<{ q: string; a: string }>): Record<string
     {
       '@type': 'WebApplication',
       name: 'Image Resizer — Free Online Image Tools',
-      url: `${SITE_URL}/`,
+      url: SITE_URL,
       applicationCategory: 'MultimediaApplication',
       operatingSystem: 'Any (modern web browser)',
       description:
@@ -97,7 +99,7 @@ export function guideJsonLd(guide: Guide): Record<string, unknown>[] {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
         { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE_URL}/guides` },
         { '@type': 'ListItem', position: 3, name: guide.title, item: url },
       ],
@@ -115,7 +117,7 @@ export function categoryJsonLd(
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
         { '@type': 'ListItem', position: 2, name: label, item: url },
       ],
     },

@@ -31,7 +31,7 @@ import ColorBlindTool from '../_components/ColorBlindTool';
 import OgCardTool from '../_components/OgCardTool';
 import GifMakerTool from '../_components/GifMakerTool';
 
-const SITE = 'https://imageresizer.freeqrcode.tools';
+const SITE = 'https://freeqrcode.tools/image-resizer';
 
 export function generateStaticParams() {
   return TOOLS.map((tool) => ({ tool: tool.slug }));

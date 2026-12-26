@@ -26,11 +26,11 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: ReactNo
           aria-label="Breadcrumb"
           className="flex items-center gap-1.5 text-xs text-muted-foreground"
         >
-          <Link href="/" className="hover:text-foreground">
+          <Link href="/image-resizer" className="hover:text-foreground">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden />
-          <Link href={`/categories/${tool.category}`} className="hover:text-foreground">
+          <Link href={`/image-resizer/categories/${tool.category}`} className="hover:text-foreground">
             {CATEGORY_LABELS[tool.category]}
           </Link>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden />
@@ -95,7 +95,7 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: ReactNo
               {related.map((rel) => (
                 <Link
                   key={rel.slug}
-                  href={`/${rel.slug}`}
+                  href={`/image-resizer/${rel.slug}`}
                   className="rounded-xl border border-border bg-card p-4 hover:border-primary/60 transition-colors"
                 >
                   <span className="font-semibold text-sm">{rel.name}</span>

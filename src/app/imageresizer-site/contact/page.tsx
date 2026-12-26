@@ -10,11 +10,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: 'Contact — Image Resizer',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://imageresizer.freeqrcode.tools/contact' },
+  alternates: { canonical: 'https://freeqrcode.tools/image-resizer/contact' },
   openGraph: {
     title: 'Contact — Image Resizer',
     description: DESCRIPTION,
-    url: 'https://imageresizer.freeqrcode.tools/contact',
+    url: 'https://freeqrcode.tools/image-resizer/contact',
     type: 'website',
     siteName: 'Free QR Code Tools – Image Resizer',
   },
@@ -37,7 +37,7 @@ export default function ContactPage() {
           We are a small team, and we read everything ourselves. Whether a tool handled your file
           badly, a size you need is missing, or you have a privacy concern — write to us and a
           person who works on this product will answer. Before you write, the{' '}
-          <Link href="/#faq" className="text-primary underline underline-offset-2">
+          <Link href="/image-resizer#faq" className="text-primary underline underline-offset-2">
             FAQ on the home page
           </Link>{' '}
           answers the most common questions instantly, including how processing works (in your
@@ -81,7 +81,7 @@ export default function ContactPage() {
           see them, and a description usually helps us more than the file itself. If a tool
           misbehaves, tell us the tool, your browser, and the image&rsquo;s format and size — and
           please do not email images you need to keep private. The{' '}
-          <Link href="/guides" className="text-primary underline underline-offset-2">
+          <Link href="/image-resizer/guides" className="text-primary underline underline-offset-2">
             guides
           </Link>{' '}
           cover the common jobs step by step.

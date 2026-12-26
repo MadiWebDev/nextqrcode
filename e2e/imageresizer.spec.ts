@@ -202,23 +202,39 @@ test.describe('imageresizer responsive + console sweep', () => {
 });
 
 test.describe('imageresizer host routing (Host header)', () => {
-  test('subdomain serves the site, logos and sitemap section 9', async ({ baseURL }) => {
+  test('legacy subdomain 301s to apex /image-resizer; sitemap section 9 is apex', async ({
+    baseURL,
+  }) => {
     const ctx = await pwRequest.newContext({
       baseURL,
       extraHTTPHeaders: { Host: 'imageresizer.freeqrcode.tools' },
     });
-    const home = await ctx.get('/');
-    expect(home.status()).toBe(200);
-    expect(await home.text()).toContain('imageresizer-site-root');
+    const home = await ctx.get('/', { maxRedirects: 0 });
+    expect(home.status()).toBe(301);
+    expect(home.headers()['location']).toBe('https://freeqrcode.tools/image-resizer');
+    const tool = await ctx.get('/passport-photo-maker', { maxRedirects: 0 });
+    expect(tool.status()).toBe(301);
+    expect(tool.headers()['location']).toBe(
+      'https://freeqrcode.tools/image-resizer/passport-photo-maker'
+    );
     const logo = await ctx.get('/imageresizer-logo.svg');
     expect(logo.status()).toBe(200);
     expect(logo.headers()['content-type']).toContain('image/svg+xml');
     const sitemap = await ctx.get('/sitemap/9.xml');
     expect(sitemap.status()).toBe(200);
     expect(await sitemap.text()).toContain(
-      'https://imageresizer.freeqrcode.tools/passport-photo-maker'
+      'https://freeqrcode.tools/image-resizer/passport-photo-maker'
     );
     await ctx.dispose();
+
+    const apex = await pwRequest.newContext({
+      baseURL,
+      extraHTTPHeaders: { Host: 'freeqrcode.tools' },
+    });
+    const apexHome = await apex.get('/image-resizer');
+    expect(apexHome.status()).toBe(200);
+    expect(await apexHome.text()).toContain('imageresizer-site-root');
+    await apex.dispose();
   });
 
   test('invoice logo still serves on the invoice host (static-asset guard)', async ({
