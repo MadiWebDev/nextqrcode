@@ -61,12 +61,12 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
         >
           Q
         </div>
-        <div style={{ fontSize: 26, fontWeight: 700, letterSpacing: 6, opacity: 0.85 }}>
+        <div style={{ display: 'flex', fontSize: 26, fontWeight: 700, letterSpacing: 6, opacity: 0.85 }}>
           {FAMILY_LABEL}
         </div>
       </div>
-      <div style={{ fontSize: 62, fontWeight: 800, lineHeight: 1.15, maxWidth: 1020 }}>{title}</div>
-      <div style={{ marginTop: 36, fontSize: 28, opacity: 0.7 }}>
+      <div style={{ display: 'flex', fontSize: 62, fontWeight: 800, lineHeight: 1.15, maxWidth: 1020 }}>{title}</div>
+      <div style={{ display: 'flex', marginTop: 36, fontSize: 28, opacity: 0.7 }}>
         {siteConfig.name} · {siteConfig.url.replace('https://', '')}
       </div>
     </div>,
