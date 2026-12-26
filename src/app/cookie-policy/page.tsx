@@ -57,7 +57,7 @@ export default function CookiePolicyPage() {
       <header>
         <h1 className="text-3xl font-extrabold tracking-tight">Cookie Policy</h1>
         <p className="text-sm text-muted-foreground mt-2">
-          Last updated: <time dateTime="2026-10-05">October 5, 2026</time>
+          Last updated: <time dateTime="2026-12-26">December 26, 2026</time>
         </p>
       </header>
 
@@ -77,9 +77,13 @@ export default function CookiePolicyPage() {
             essential preferences rather than traditional cookies. localStorage stores data directly
             on your device and is never transmitted to any server during normal browsing. The
             distinction matters: localStorage data stays local unless JavaScript code explicitly
-            sends it elsewhere — and no QR Code Tools code does that. Third-party advertising and
-            analytics platforms (Google) may set traditional cookies if you give consent via the
-            banner at the bottom of the page.
+            sends it elsewhere. Some features do send data to a server — optional accounts,
+            dynamic (editable) QR codes, hosted cards and uploads — and those are explained in
+            the Privacy Policy. Third-party advertising and analytics platforms (Google, and
+            Ahrefs after you accept) may set traditional cookies as described below: analytics
+            and ad personalisation follow your consent choice via the banner at the bottom of
+            the page, while the AdSense script itself loads when an ad client is configured so
+            ads can be served and measured.
           </p>
         </div>
       </section>
@@ -131,7 +135,7 @@ export default function CookiePolicyPage() {
                 <td className="p-2 border-b border-border/50 font-mono text-xs">_ga</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">Analytics</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">
-                  Google Analytics visitor ID (not yet active)
+                  Google Analytics visitor ID, when analytics is configured; storage follows your consent choice
                 </td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">2 years</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">Google</td>
@@ -140,7 +144,7 @@ export default function CookiePolicyPage() {
                 <td className="p-2 border-b border-border/50 font-mono text-xs">_ga_*</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">Analytics</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">
-                  Google Analytics session data (not yet active)
+                  Google Analytics session data, when analytics is configured; storage follows your consent choice
                 </td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">1 year</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">Google</td>
@@ -149,7 +153,7 @@ export default function CookiePolicyPage() {
                 <td className="p-2 border-b border-border/50 font-mono text-xs">NID, IDE, DSID</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">Advertising</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">
-                  Google AdSense ad personalisation (not yet active)
+                  Google AdSense ad serving and, with your consent, ad personalisation
                 </td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">6–13 months</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">Google</td>
@@ -158,10 +162,32 @@ export default function CookiePolicyPage() {
                 <td className="p-2 font-mono text-xs">ar_debug</td>
                 <td className="p-2 text-muted-foreground">Advertising</td>
                 <td className="p-2 text-muted-foreground">
-                  Google AdSense ad serving (not yet active)
+                  Google AdSense ad serving and measurement
                 </td>
                 <td className="p-2 text-muted-foreground">Session</td>
                 <td className="p-2 text-muted-foreground">Google</td>
+              </tr>
+              <tr>
+                <td className="p-2 border-b border-border/50 font-mono text-xs">
+                  authjs.session-token
+                </td>
+                <td className="p-2 border-b border-border/50 text-muted-foreground">Necessary</td>
+                <td className="p-2 border-b border-border/50 text-muted-foreground">
+                  Keeps you signed in to an optional account (only set if you sign in)
+                </td>
+                <td className="p-2 border-b border-border/50 text-muted-foreground">Session</td>
+                <td className="p-2 border-b border-border/50 text-muted-foreground">
+                  QR Code Tools
+                </td>
+              </tr>
+              <tr>
+                <td className="p-2 font-mono text-xs">Ahrefs analytics</td>
+                <td className="p-2 text-muted-foreground">Analytics</td>
+                <td className="p-2 text-muted-foreground">
+                  Website analytics script that loads only after you accept cookies
+                </td>
+                <td className="p-2 text-muted-foreground">Varies</td>
+                <td className="p-2 text-muted-foreground">Ahrefs</td>
               </tr>
             </tbody>
           </table>
