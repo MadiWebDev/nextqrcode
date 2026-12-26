@@ -334,3 +334,38 @@ Programme state: 58 of 144 IMPROVE rewrites landed-or-staged (Batches
 `~/workspace/seo-push/batch5/`; not pushed (owner taps required), not
 live until owner deploys. Reconciled against remote main d415a515:
 all touched files matched remote blob SHAs before editing.
+
+## 10. Batch 6 (DONE, gated, staged 2026-12-26)
+
+12 blog articles rewritten to the 2027-ready standard (2,604–2,777
+content+FAQ words; FAQs 3–4 → 7; meta title <60 / description <155 in
+article fields, no META_OVERRIDES needed). Slug, category, primaryKeyword
+and publishedAt preserved; `updatedAt` 2026-12-26 for exactly these 12
+(`{ ...art(...), updatedAt }` override; no blanket date bump). Honest
+framing throughout: cost article teaches cost drivers/formula with no
+invented prices; AI articles state QR alone is not proof and
+personalisation needs consent/dynamic routing; medical articles say
+never encode full records, access control is the real protection, not
+medical/legal advice; payment fees left to the provider; Lightning
+invoices expiry/single-use; bank-alert rule is never scan to verify.
+Static-vs-dynamic limits stated (static: no expiry/edit/tracking).
+
+| Slug | Before | After | FAQs |
+|---|---:|---:|---:|
+| qr-code-durability-on-coated-paper | 1,136 | 2,714 | 3→7 |
+| cost-of-bulk-feedback-cards-qr-codes | 838 | 2,769 | 3→7 |
+| ai-anti-counterfeit-qr-verification | 789 | 2,770 | 3→7 |
+| ai-personalization-qr-campaigns | 765 | 2,674 | 3→7 |
+| payment-qr-codes-for-small-shops-guide | 637 | 2,734 | 4→7 |
+| qr-code-medical-records-access | 756 | 2,750 | 3→7 |
+| qr-code-patient-wristband | 763 | 2,696 | 3→7 |
+| qr-code-pet-id-tag | 747 | 2,718 | 3→7 |
+| wedding-rsvp-qr-code-guide | 659 | 2,761 | 4→7 |
+| bitcoin-qr-vs-lightning-invoice | 1,221 | 2,757 | 3→7 |
+| how-to-measure-qr-location-mix | 745 | 2,604 | 3→7 |
+| how-to-spot-fake-bank-alert | 564 | 2,743 | 3→7 |
+
+Programme state: 70 of 144 IMPROVE rewrites landed-or-staged (Batches
+1–6); 74 remain (batches 7–12). QUEUE.csv now 1,988 rows. Staged at
+`~/workspace/seo-push/batch6/`; not pushed (owner taps required), not
+live until owner deploys. Based on remote main 5b0f8381.
