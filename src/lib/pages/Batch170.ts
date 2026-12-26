@@ -150,80 +150,157 @@ The code is only half the experience. The network behind it decides whether gues
       },
     ]
   ),
-  art(
-    'wedding-rsvp-qr-code-guide',
-    'Wedding QR Codes: RSVPs, Directions, and Photo Sharing Done Simply',
-    'wedding rsvp qr code',
-    'How couples use QR codes on wedding invitations: RSVP forms, venue directions, and shared photo albums, plus sizing and wording that guests actually understand.',
-    'Business & Regional',
-    '5 min read',
-    '2026-10-22',
+    { ...art(
+    "wedding-rsvp-qr-code-guide",
+    "Wedding RSVP QR Code Guide: Setup, Print & Tips",
+    "wedding rsvp qr code",
+    "Create a wedding RSVP QR code guests can actually scan: build the form first, print it right, test it, and chase replies kindly.",
+    "Business & Regional",
+    "14 min read",
+    "2026-10-22",
     `
-### One small square that replaces three inserts
+The reply cards are printed, the envelopes are stamped, and half of them will still come back late, blank, or not at all. That is the real wedding RSVP problem: not collecting a yes or no, but collecting it in time to give your venue and caterer a number you can trust. Guests lose cards, forget deadlines, write illegibly, or assume a text to a cousin counts as a reply. A QR code on the invitation fixes the friction, not the manners. One scan takes a guest straight to your RSVP form, where names, meal choices, and plus-ones are captured in a format you can actually count.
 
-Traditional invitation suites carry separate cards for the RSVP, the directions, the hotel block, and the gift registry. Each card costs money, adds weight, and still gets lost. A single QR code on the invitation can carry all of it: guests scan to open one tidy page with the RSVP form, a map to the venue, and the day's schedule. Response rates climb because replying takes twenty seconds instead of a trip to a postbox. This guide shows how to set it up so every guest, including the least technical, succeeds on the first try.
+This guide shows how to set that up with the free tools on this site, how to print the code so every phone can scan it, and how to avoid the mistakes that quietly break RSVP counts. It is written for weddings planned now and into 2027, when most guests will expect to reply from a phone in under a minute, and paper reply cards increasingly feel like homework.
 
-<a href="/calendar-event-qr-code-generator" style="display:inline-block;background:#4F46E5;color:#ffffff;padding:12px 24px;border-radius:10px;font-weight:600;text-decoration:none;margin:12px 0">Create your wedding QR code →</a>
+## What a wedding RSVP QR code actually does
 
-### Setting up your wedding code
+A QR code is just a printed shortcut to a destination. For RSVPs, that destination is usually a web page: an RSVP form, a wedding website page, or a simple form you control. The code itself does not collect answers, store guest names, or send you notifications. The form behind it does that work. Keeping that distinction clear helps you choose the right setup and set honest expectations.
 
-Build the destination page first, print second. The code is the easy part; the page it opens decides whether guests complete the RSVP.
+There are two broad types. A static QR code encodes the final web address directly in the pattern. It does not expire, and there is nothing to renew, but it also cannot be edited after printing and it does not track scans. If the address changes, the printed code points to the old address forever. A dynamic QR code points to a redirect you can update later, and dynamic services may also offer scan tracking. That flexibility can help if your form link might change, but it depends on the redirect service staying active.
 
-- **Build one mobile page for everything** Put the RSVP form at the top, then the ceremony time, venue address with a map link, parking notes, and the registry. Keep it to one page so guests never get lost between links.
-- **Generate the code from the final URL** Use the exact address of the finished page. If you use a save-the-date first, give the invitation its own code pointing at the final page rather than reusing the early one.
-- **Add a save-the-date code for the calendar** A calendar-event code lets guests add the day to their phone calendar in one tap. Place it beside the date on the invitation so it is impossible to miss.
-- **Write the instruction in plain words** Print a short line under the code: Scan with your phone camera to RSVP by 12 May. Guests who have never scanned a code need the verb, the tool, and the deadline.
-- **Test with a relative's phone** Hand the printed proof to someone outside the wedding planning bubble, ideally an older relative, and watch them complete the RSVP unaided. Fix anything they hesitate on.
+For most weddings, static is the calmer choice, provided you finalise the form address before printing and test it properly. Your RSVP deadline is weeks away, not years, and a stable form link rarely needs to change. If you are still deciding between form providers, finish that decision first, then print. The worst RSVP setup is a beautiful invitation pointing to a form you abandon a week later.
 
-### Helping every guest succeed
+If you want the background first, [how QR codes work](/blog/how-qr-codes-work) explains the encoding, error correction, and scanning basics in plain language.
 
-Your guest list spans every age and every comfort level with technology. Design for the least confident scanner and everyone is covered.
+## Step 1: Build the RSVP form before the code
 
-- Keep a paper RSVP card in a few invitations for guests you know will not scan. Inclusion costs little and prevents silent non-responses.
-- Use the code again on the day: table cards can link to the seating plan, the menu, and a shared photo album for guest pictures.
-- Make the code at least 2.5 centimetres wide on the invitation. Invitations are read at arm's length in good light, but small codes still fail on older cameras.
-- Check the page on mobile data, not just home Wi-Fi. Guests will open it from trains, offices, and kitchens.
-- Set the RSVP form to send you an email or spreadsheet entry for every response, so nothing is lost in a dashboard you forget to check.
+Start with the destination, not the design. Decide exactly what you need from each guest:
 
-### Common mistakes to avoid
+- Full name of the person replying, spelled as it should appear on a place card
+- Attending or not attending, as a clear required choice
+- Names of everyone in their party, not just a headcount
+- Meal choice for each person, if your caterer needs it
+- Dietary requirements and allergies, in a free-text field
+- A song request or message field, if you want one, kept optional
+- A contact email or phone number, in case plans change
 
-- Printing the code without the words RSVP anywhere near it, so guests do not know what it does.
-- Linking to a page that is still under construction when invitations are posted.
-- Encoding a short link that expires or a preview URL from the website builder.
-- Skipping the test scan of the final printed proof and trusting the screen version.
+Keep the form short. Every extra required field costs you replies, especially from older guests replying on a phone. Ask for what the venue, caterer, and seating plan genuinely need, and make everything else optional.
 
-### Related tools and guides
+Set a deadline on the form itself, and say what happens after it. Guests respect a date they can see. Also decide how you will read the answers: a spreadsheet export, an email per response, or a dashboard. Test one full submission yourself and check that the answers arrive where you expect, in a form you can sort by name.
 
-- Use the [calendar event QR generator](/calendar-event-qr-code-generator) so guests can add your wedding day to their phone calendar with one scan.
-- Use the [bulk RSVP QR generator](/bulk-rsvp-qr-generator) to create matching codes for every invitation, table card, and sign in the set.
-- Use the [URL QR code generator](/url-qr-code-generator) to encode your wedding page address as a clean static code.
-- Use the [QR size calculator](/qr-size-calculator) to size the code correctly for invitation card stock.
-- Use the [QR scanner](/qr-scanner) to test the printed proof exactly as a guest will.
-- Use the [blog](/blog) for more event and invitation QR code guides.
+One practical tip: allow one submission per household rather than per guest, but require the names of each attendee. That mirrors how invitations are sent, reduces duplicate half-finished replies, and still gives the caterer an exact count.
+
+## Step 2: Create the QR code
+
+Once the form address is final and tested, create the code. The [event RSVP QR code generator](/event-rsvp-qr-code-generator) is built for this job: paste your RSVP form link, add a short label if you want one, and download the code. If you simply need a code for any web address, the [URL QR code generator](/url-qr-code-generator) does the same core job, and the [tools directory](/tools) lists the other generators on the site.
+
+A few settings matter more than decoration:
+
+- **Use the full, final address.** Copy it from the browser after opening the live form, not from a draft or preview link. Preview links can expire or require a login your guests do not have.
+- **Keep contrast high.** Dark code on a light background scans fastest. Pale gold on cream may match your palette and still fail in dim light, so test before committing.
+- **Leave the quiet zone.** The blank margin around the code is part of how scanners find it. Do not crop it away or place text and borders tight against the pattern.
+- **Download a print-ready file.** Use the largest, sharpest download offered, and place that file in your design rather than screenshotting the preview. Screenshots soften edges and can make small codes unreliable.
+
+If you are sending invitations to many households and want a personalised code or link per household, look at the [bulk RSVP QR generator](/bulk-rsvp-qr-generator) and the general [bulk generator](/bulk-generator). Personalised links can pre-fill a household name and make chasing non-replies easier, but they add printing complexity: each invitation must carry the right code. For most couples, one shared code plus a required name field is simpler and just as accurate.
+
+## Step 3: Design the invitation around the scan
+
+Guests should understand the code in two seconds. Put a short instruction directly beside it, such as "Scan to RSVP by 14 June" with your real date. Do not rely on guests guessing, and do not hide the code on the back of a card with no explanation.
+
+Print the destination address in small text under the code as well. Some guests prefer typing, some phones have damaged cameras, and a printed address is also your insurance if a code is damaged in the post. A short, readable address helps; if your form link is long and ugly, use a tidy page on your wedding website that links onward to the form, and point the code there.
+
+Size matters. For an invitation held in the hand, a code around 2 to 2.5 centimetres square is a sensible starting point, larger if the design allows. The [QR size guide](/qr-size-guide) explains how scanning distance and print size relate, which also helps if you plan a larger code on a welcome sign or order-of-service card.
+
+Keep the code away from folds, embossing, foil stamping, and busy background artwork. Shiny foil over a code can reflect light and defeat a camera. If your stationery uses those finishes, keep the code on a plain panel or a separate RSVP card with a matte finish.
+
+## Step 4: Test like a guest, not like the designer
+
+Before printing the full run, print one proof at final size, on the final paper if possible, and scan it:
+
+- With two or three different phones, including an older one
+- In bright light and in a dim room
+- From the distance a guest would naturally hold it
+- After folding it into the envelope and taking it out again
+
+Then complete the form from the scan and confirm the response lands in your spreadsheet or inbox correctly. Check spelling of names, meal options, and the deadline. Ask a friend who has not seen the design to scan and reply without instructions. If they hesitate, the instruction text needs work, not the guest.
+
+Also test the failure paths. What does a guest see if they open the form after the deadline? What if they reply twice because they changed a meal choice? Decide whether the latest reply wins, and say so on the form. Small clarities like that prevent a week of confused messages.
+
+## Step 5: Send, remind, and chase kindly
+
+A QR code lowers friction; it does not remove the need for a reminder. Plan the chase before you send:
+
+- Send invitations with enough time before the deadline for post, holidays, and forgetfulness.
+- A week before the deadline, send one friendly reminder through the channel each guest actually reads. A short message with the same form link works well, because it reaches people who have misplaced the invitation.
+- After the deadline, contact non-responders personally and give a final date. Tell the caterer a realistic range rather than pretending silence means no.
+
+Keep a simple list of households, who has replied, and the final count per household. Update it from the form export rather than from memory or scattered texts. If someone replies by text instead, enter it into the same list yourself so there is one source of truth.
+
+For 2027 weddings, expect a mix: most guests scanning happily, a few replying by message, and a small number needing a phone call. Design for the mix instead of insisting on one channel. The goal is an accurate count, not perfect compliance with your system.
+
+## Practical tips that save real stress
+
+**Put the code in more than one place.** Invitation, wedding website, and a reminder message can all carry the same link. Guests lose paper; they rarely lose their phone.
+
+**Name your files clearly.** Save the final code image with the form name and date, and keep it with your stationery files. If you reprint, you will not accidentally use an earlier draft code pointing at a test form.
+
+**Check the form on a small screen.** Most replies will come from phones. Buttons should be easy to tap, text should not require zooming, and the submit button should be obvious.
+
+**Ask about children and plus-ones explicitly.** Ambiguity here causes the most awkward conversations. State on the invitation and the form who is invited, and let the form capture names accordingly.
+
+**Plan for guests without smartphones.** Offer a phone number or email for replies, printed beside the code. A grandparent who can call you is better than a silent non-reply.
+
+**Do a final count check.** A week before confirming numbers, reconcile the form export against your household list. Look for duplicates, unnamed plus-ones, and meal choices that do not add up to the headcount.
+
+## Use cases beyond the main invitation
+
+The same setup works for engagement parties, rehearsal dinners, and next-day brunches, each with its own form and code so counts do not blur together. It also works for destination weddings, where you may need travel details, hotel nights, and airport transfers alongside attendance. Add those fields only if you will actually use the answers.
+
+For a large wedding with several events, one form with a section per event is usually kinder than three separate codes. Guests reply once, and you export one list. Separate codes suit separate guest lists, such as a small ceremony and a larger evening reception.
+
+Charity galas, school reunions, and community events can use the identical pattern: one form, one code, printed instructions, and a reminder. The [blog](/blog) has more guides in this style if you are planning several events at once.
+
+## Common mistakes and how to fix them
+
+**Printing before the form is final.** The code points to a draft, a preview, or a provider you later leave. Fix: finalise the form, open the live link in a private browser window, and only then generate and print the code. A static code cannot be edited afterwards, so this order matters.
+
+**Low contrast or decorative colours.** Pale codes on textured paper fail quietly. Fix: dark on light, matte finish, and a real printed proof scanned in poor light.
+
+**Code too small or cropped.** Tiny codes and missing margins defeat older cameras. Fix: print at a comfortable size, keep the quiet zone, and check the [QR size guide](/qr-size-guide) before ordering.
+
+**No instruction text.** Guests see a pattern and ignore it. Fix: "Scan to RSVP by [date]" beside the code, plus the printed address underneath.
+
+**Form asks too much.** Long forms get abandoned halfway. Fix: required fields only for what catering and seating need; everything else optional.
+
+**No reminder plan.** Silence gets mistaken for a no. Fix: schedule the reminder and the personal chase when you send the invitations, not after the deadline passes.
+
+**Counting from memory.** Texts, calls, and form replies diverge. Fix: one list, updated from the form export, with manual entries for off-form replies.
+
+## Privacy and security, honestly
+
+An RSVP form collects personal information: names, contact details, dietary needs, sometimes health-related allergy notes. Collect only what you need, keep access to the responses limited to the people planning the wedding, and delete the export when it is no longer needed. Do not publish the response list or share it beyond vendors who genuinely need names or meal counts.
+
+A static QR code itself contains only the address you encoded. It does not track who scanned it, and it cannot be changed after printing. That also means anyone who sees the invitation can open the form, so do not put anything sensitive on the form page itself, and review responses for obvious junk entries before trusting the count.
+
+Be careful with lookalike codes. Only print codes you generated yourself from your own form link, and scan your printed proof to confirm it opens your form, not somewhere else. If a vendor or printer supplies a code, verify its destination the same way before it goes on a hundred invitations.
+
+## Conclusion
+
+A wedding RSVP QR code works when the form is finished first, the code is printed large and plain, the instruction is unmissable, and you still send a kind reminder. Do those four things and the reply count becomes a list you can hand to your caterer with confidence, instead of a pile of cards and guesses.
+
+Start with the [event RSVP QR code generator](/event-rsvp-qr-code-generator), paste in your finished form link, download the code, and print one proof to scan before the full run. For bulk or personalised invitations, the [bulk RSVP QR generator](/bulk-rsvp-qr-generator) is the next step. Then enjoy the rare wedding task that gets easier the earlier you do it.
 `,
     [
-      {
-        question: 'Is a QR code on a wedding invitation considered rude?',
-        answer:
-          'Etiquette has caught up with practice: a code that makes replying easier is a kindness, not a shortcut. Keep the invitation itself beautifully printed, present the code neatly with a clear instruction, and offer a paper option for anyone who prefers it.',
-      },
-      {
-        question: 'What should the wedding QR code link to?',
-        answer:
-          'One mobile page that holds the RSVP form first, then venue directions, the schedule, and registry details. A single page avoids guests getting lost, and it keeps printing simple because one code does every job.',
-      },
-      {
-        question: 'How do I collect guest photos with a QR code?',
-        answer:
-          'Create a shared album that allows uploads, generate a code for its link, and print it on table cards at the reception. Guests scan and add their photos on the night, while they still have them open on their phones.',
-      },
-      {
-        question: 'When should the RSVP code stop working?',
-        answer:
-          'It should not stop. Keep the page live well past the wedding so late responders, direction-checkers on the day, and photo uploaders afterwards all reach something useful rather than a dead page.',
-      },
+      { question: "Do wedding guests need an app to scan an RSVP QR code?", answer: "No. Most modern phones scan QR codes with the built-in camera: point it at the code and tap the link that appears. Print a short instruction and the form address under the code for anyone whose phone or camera struggles." },
+      { question: "Should I use a static or dynamic QR code for wedding RSVPs?", answer: "Static suits most weddings if your form link is final before printing: it does not expire, but it cannot be edited or track scans. Dynamic codes can be redirected later and may offer tracking, but depend on the redirect service staying active." },
+      { question: "What size should an RSVP QR code be on an invitation?", answer: "Around 2 to 2.5 centimetres square is a sensible starting point for a card held in the hand, larger if the design allows. Keep the blank margin around it, use dark on light, and scan a printed proof before the full run." },
+      { question: "Can one QR code work for every guest?", answer: "Yes. One shared code pointing to your form works well when the form requires each household to enter the names of everyone attending. Personalised codes per household are possible with bulk tools, but add printing complexity." },
+      { question: "What if a guest does not have a smartphone?", answer: "Print a phone number or email address beside the code so they can reply that way, and enter their answer into your master list yourself. Designing for a mix of reply channels gives you a more accurate final count." },
+      { question: "Can I change the RSVP form after invitations are printed?", answer: "You can edit the form itself, but a static printed code still points to the original address. That is fine if the address stays the same. If you move to a different form link entirely, the printed code cannot follow, so finalise the link first." },
+      { question: "How do I stop duplicate or fake RSVP responses?", answer: "Require names and a contact detail, review responses against your household list, and treat the latest reply from a household as the current one. Anyone with the invitation can open the form, so a quick manual check before final numbers is wise." },
     ]
-  ),
+  ), updatedAt: '2026-12-26' },
   art(
     'google-reviews-qr-code-for-businesses',
     'Review QR Codes: How Local Businesses Turn Happy Customers Into Five-Star Reviews',
@@ -668,78 +745,107 @@ Queue speed is mostly design, not effort. Small choices at the door compound int
       },
     ]
   ),
-  art(
-    'payment-qr-codes-for-small-shops-guide',
-    'Payment QR Codes for Small Shops: Taking Money at the Counter Without a Card Machine',
-    'payment qr code small business',
-    'How small shops and stalls use payment QR codes: choosing the right code type, printing a counter sign that gets used, and reconciling payments at day end.',
-    'Business & Regional',
-    '5 min read',
-    '2026-10-22',
+    { ...art(
+    "payment-qr-codes-for-small-shops-guide",
+    "Payment QR Codes for Small Shops: A Practical Guide",
+    "payment qr code small business",
+    "Set up a payment QR code for your small shop, test it safely, display it well, and avoid scams, wrong amounts and stale codes at the counter.",
+    "Business & Regional",
+    "14 min read",
+    "2026-10-22",
     `
-### The counter code that replaces 'cash only'
+The queue is building, a customer is holding out a phone, and the card terminal has lost its connection again. Or the customer has no cash, the till has no change, and the bank details are on a scrap of paper nobody can read. A payment QR code solves that everyday problem: it turns 'type this long account number correctly' into 'point your camera here and check the name before you pay'. Done well, it is faster and less error-prone. Done badly, it points to the wrong account, gets swapped by a scammer, or quietly stops working. This guide covers choosing, testing, displaying, and protecting one, with an eye on payment habits into 2027.
 
-For a small shop, market stall, or solo trader, a payment QR code is often the cheapest way to accept digital money: no card machine rental, no monthly terminal fees, just a printed sign that customers scan to pay. It suits counters, delivery handovers, invoices, and market days. It also has failure modes that cost sales: the wrong code type, a sign nobody notices, or payments the owner cannot match to customers at day end. This guide explains how to set it up properly for a small business.
+## What a payment QR code actually is
 
-<a href="/upi-qr-code-generator" style="display:inline-block;background:#4F46E5;color:#ffffff;padding:12px 24px;border-radius:10px;font-weight:600;text-decoration:none;margin:12px 0">Create your payment QR code →</a>
+A QR code is a printed pattern a phone camera can read. What matters is what is inside it. Your bank or provider may issue an official merchant QR code: scanned inside a banking or wallet app, it shows your business name and lets the customer enter or confirm an amount. A code may instead contain a payment link that opens a checkout page. Or it may contain plain account text the customer copies, which is weakest because copying reintroduces typing errors and gives no built-in confirmation of who they are paying.
 
-### Setting up counter payments
+A general QR generator cannot move money by itself. The [payment QR generator](/payment-qr) turns a payment link or details you already have into a clean, printable code; it does not open an account, process payments, or make an unsupported app accept a format. If your provider issued a merchant code, display that as issued unless the provider confirms a redrawn version still works. If you sell through a provider payment link, encoding that link is a sensible use. Unsure which kind you have? Ask the provider before printing. [How QR codes work](/blog/how-qr-codes-work) explains why contents, not the pattern, decide what a scan does.
 
-The right setup depends on how your payment provider issues codes in your country. The principles below hold across providers.
+## Static codes, dynamic codes, and honest limits
 
-- **Use your provider's official code** Generate the payment code inside your bank or payment app, or order the official printed kit the provider offers. A code made from your account details by a third-party site is a risk you do not need.
-- **Choose static or dynamic deliberately** A static counter code encodes your account and the customer types the amount. A dynamic code, shown per sale, includes the exact amount and reference. Counters usually start static; delivery and invoice payments reconcile better with dynamic.
-- **Print a sign designed to be used** The code should be the biggest thing on the sign, at least 5 centimetres wide, with your business name above it and one line of instruction: Scan to pay with your banking app. Customers pay faster when they are sure the code is yours.
-- **Confirm before handing over goods** Teach staff to see the customer's success screen or your own payment notification before the bag leaves the counter. A screenshot can be old or fake; your notification cannot.
-- **Reconcile every evening** Match the day's payment notifications against the till or order book while the day is fresh. Unmatched payments are easy to resolve on the day and painful a month later.
+A static QR code contains fixed information: print it once and it always shows the same link or details. It does not expire on its own, cannot be edited after printing, and does not report scans. That simplicity suits a shop counter. The trade-off is that if the destination changes, every printed copy is wrong until replaced. A dynamic code points to a redirect service that may allow updates and scan tracking, depending on provider and plan, but adds a dependency: if the service or subscription stops, the printed code can stop too.
 
-### Getting customers to actually use it
+No QR code guarantees a payment has cleared or that a provider will not charge fees under its own terms. Fees, settlement, refunds, and supported apps belong to your bank or provider, not the pattern. Read those terms from the provider directly. The code is the signpost; the provider is the road, the toll, and the receipt.
 
-A payment option nobody sees is not an option. Placement and habit do the work.
+## Step by step: set up a payment QR code for your shop
 
-- Put the sign where the payment conversation happens: at the till, facing the customer, at hand height, not taped to the side of the counter facing staff.
-- Mention it during busy times: Card or QR is fastest today. Queue-weary customers act on permission.
-- Keep a second copy for the delivery driver or the market stall table. Payments happen in more places than the till.
-- Check the code weekly by making a tiny real payment to yourself. Provider changes and damaged signs are silent failures.
-- Display the name the customer will see in their banking app on the sign, so the confirmation screen matches their expectation.
+1. **Decide what the customer should reach.** If your provider issued a merchant QR, start there. If you have a payment page link, copy it from inside your provider account, not from an old message or a screenshot. If you only have account details, consider asking your bank whether a proper merchant code or payment link is available before resorting to a text code.
 
-### Common mistakes to avoid
+2. **Check the destination yourself.** Open the link in a private browser window or scan the provider code with the app a customer would use. Confirm the business name shown is yours, spelled the way customers expect, and that the amount field behaves the way you intend. If the name looks like a personal name when customers expect a shop name, fix that with the provider first, because hesitation at the counter costs sales and trust.
 
-- Printing a code generated by an unknown website from typed account details.
-- Releasing goods on the customer's word or screenshot without a notification on your side.
-- Letting the sign fade, get covered by stock, or end up behind the till where customers cannot scan it.
-- Never reconciling, so refunds, duplicates, and missed payments surface months later as a mystery.
+3. **Create the printable code.** For a payment link, open the [payment QR tool](/payment-qr), paste the link exactly as copied, and generate the code. Avoid shortening the link through an unfamiliar service just to make the pattern look simpler; every extra redirect is another thing that can break or look suspicious. Keep the design plain and high-contrast. A logo in the middle may look branded, but it also covers part of the pattern, so test it thoroughly or skip it for payments.
 
-### Related tools and guides
+4. **Download at print quality.** Use the largest, sharpest file the tool offers, preferably a vector or high-resolution image if available, and keep the original file with your shop documents. Name it clearly with the date and destination, for example by shop name and month, so a future staff member can tell the current code from an old one.
 
-- Use the [UPI QR code generator](/upi-qr-code-generator) to build a payment code from your UPI ID for counter use.
-- Use the [QR size calculator](/qr-size-calculator) to size your counter sign for scanning across the till.
-- Use the [QR scanner](/qr-scanner) to test your sign exactly as a customer will.
-- Use the [QR safety checker](/qr-safety-checker) to review what any payment code actually contains before trusting it.
-- Use the [bulk invoice QR generator](/bulk-invoice-qr-generator) to add matching payment codes to every invoice you send.
-- Use the [blog](/blog) for more small-business payment and counter guides.
+5. **Print a proof and test the proof, not the screen.** Screens are forgiving; paper under shop lighting is not. Print at the size you will display, place it where customers will stand, and scan it with more than one phone if you can. Test at a natural arm's length, at a slight angle, and with the counter lights on. If scanning takes more than a moment, increase the size, improve contrast, or reduce glare before you go live.
+
+6. **Make a small test payment.** Where your provider allows it, pay a tiny amount to yourself through the printed code and confirm where the money lands, how long confirmation takes, what the customer sees, and what record you receive. Then refund or record it properly according to your normal bookkeeping. This one test answers questions no guide can: whose name appears, whether notifications arrive, and whether staff can match the payment to a sale.
+
+7. **Label the sign in plain words.** Under the code, print your shop name, what the code is for, and a short instruction such as 'Scan, check our name, enter the amount, show staff the confirmation'. If the amount is fixed for a particular product or service, say so. If customers enter the amount themselves, say that too, and train staff to state the total clearly before the customer confirms.
+
+8. **Put a backup plan beside it.** Keep your normal card, cash, or transfer option available. A QR code should reduce friction, not become a single point of failure when a phone battery dies, mobile data drops, or a customer's app does not support your provider.
+
+## Choosing size, placement, and print material
+
+Size decides whether the code scans first time. A small code behind scratched plastic under a spotlight will frustrate the customers you hoped to help. Use the [QR size guide](/qr-size-guide) to match size to scanning distance, then err larger for a counter sign. Leave the blank quiet zone around the pattern, print black on white, avoid glossy lamination that reflects lights, and place the sign where customers need not lean over others to reach it.
+
+Match the sign to the setting: a bakery counter, barber chair, market stall, and repair desk differ in distance, light, and weather. Outdoor stalls need fade- and rain-resistant material. If you run several locations, the [bulk generator](/bulk-generator) can produce consistent codes in batches, but each destination still needs its own test payment and label so takings reconcile to the right place.
+
+## A staff workflow that prevents disputes
+
+Most payment QR problems are workflow problems, not technology problems. Agree a simple routine and write it where staff can see it. Staff state the total, the customer scans and checks the business name, the customer enters or confirms the amount, and the customer shows the confirmation screen or staff wait for the provider notification, whichever your provider recommends as proof. A screenshot alone can be old or edited, so for higher-value sales, wait for the notification or check the provider record before handing over goods. That is not distrust; it is the same care you would take counting cash.
+
+Reconcile daily, matching QR payments to sales as you would card payments, with refunds noted separately. Decide in advance how staff handle underpayments and overpayments, ideally correcting through the provider so records stay clean. Keep notifications on a shop device, not only one person's phone, so a day off does not become a day without confirmation.
+
+## Practical tips from real counters
+
+Make the name check part of your script. 'Please check it says our shop name before you confirm' protects the customer, protects you, and quietly defeats the most common scam, a swapped sticker. Say it warmly and briefly.
+
+Keep one current version. When you change provider, link, or account, replace every copy on the same day: counter, window, menus, receipts, delivery bags, social posts, and the photo of the code pinned in a chat. Old codes left in circulation are how money ends up in a closed account.
+
+Test after every reprint. A new printer, a resized image, or a helpful relative 'tidying up' the sign can distort the pattern. Stretching a QR code to fit a rectangle is a classic silent failure; keep it square and let the sign design adapt.
+
+## Use cases that work well
+
+A grocery shop can speed up small purchases when change is short. A cafe or bakery can place a code at the till for takeaway orders. A barber, salon, or repair shop can print it on the price list and receipt so the amount is agreed before the scan. A market stall can display a weatherproof sign and confirm from provider notifications. A tradesperson can put a payment-link code on an invoice so customers pay without copying bank details. A shop taking deposits can use a fixed-amount link if its provider supports one, clearly labelled. In each case the code removes typing and the human routine provides trust.
+
+Keep related codes separate and labelled. A [URL QR code](/url-qr-code-generator) can point to your menu, ordering, or booking page, and a [vCard QR code](/vcard-qr-code-generator) on a receipt lets customers save your contact details. A customer who scans a contact code expecting to pay will blame the shop, not the sign. Browse the [tools page](/tools) or start from the [home page](/) for other code types.
+
+## Common mistakes and how to fix them
+
+**Customers see the wrong name.** The provider account name may be a personal or former trading name. Fix: update it with the provider; do not cover the problem with a bigger shop logo on the sign, because the app screen is what the customer trusts.
+
+**Amounts are often wrong.** Free-amount codes rely on careful typing. Fix: state totals clearly, show the amount on a customer-facing display or receipt first, and consider fixed-amount links for standard items if your provider offers them.
+
+**The code scans slowly or not at all.** The print may be too small, glossy, faded, stretched, or missing its quiet zone. Fix: reprint larger, matte, square, and high-contrast, then test under real lighting with more than one phone.
+
+**An old code is still in circulation.** A photo shared months ago keeps collecting payments to a closed destination. Fix: replace every copy when details change, tell regular customers, and ask the provider what happens to payments sent to the old destination.
+
+**A sticker appeared over your code.** This is a known fraud pattern in many places: someone places their own code over yours. Fix: check the sign daily, use a printed sign rather than a loose sticker where possible, make the name-check script routine, and report suspected tampering to your provider and, where appropriate, local authorities.
+
+## Privacy and security, stated plainly
+
+A static payment code contains only what you put in it, and anyone who sees the sign can scan it. Never encode passwords, PINs, private notes, or account details beyond what the payment method requires and your provider advises displaying. A payment link is meant to be shared; your provider login is not. Protect that login with a strong, unique password and two-factor authentication where available, and limit who can change payout details, because changing where money lands is the sensitive action.
+
+Customers should check recipient name and amount inside their own app before confirming. You should check the sign daily, read provider notifications, and replace damaged or suspicious prints promptly. Beware messages claiming to be your provider asking you to scan a code, share a one-time code, or 'verify' by sending money; contact the provider through the app or number you already trust. If something looks wrong, pause that code, keep evidence, and contact the provider.
+
+## Getting ready for 2027 without chasing every trend
+
+Payment habits will keep shifting towards phones and instant confirmation. A small shop does not need every new option; it needs one reliable code, one clear routine, one backup method, and records that reconcile. Review the setup when you change provider, bank, name, or premises, and check a few times a year that the printed code still reaches the right place, because static codes do not warn you when destinations change. If you later need editable destinations or scan reporting, weigh dynamic options against their subscription and dependency. For more guides, browse the [blog](/blog).
+
+## Conclusion
+
+A payment QR code earns its place on your counter when it removes typing, shows the customer your correct name, and fits a staff routine that confirms and records each payment. Start with the code or link your provider actually supports, create a clean print with the [payment QR generator](/payment-qr), test the printed proof with a real small payment, label it plainly, and check it daily. Keep the honest limits in mind: a static code will not update itself, track scans, or settle money; your provider does that part. Do those few things consistently and the code stops being a novelty sticker and becomes what it should be, a quiet, reliable way for customers to pay and for your shop to get paid.
 `,
     [
-      {
-        question: 'Is a printed payment QR code safe for my shop?',
-        answer:
-          'A code from your own bank or payment provider that simply encodes your receiving details is safe to display; it can only be used to pay you. The risks are operational: fake confirmation screenshots and damaged signs. Verify each payment in your own app and test the sign weekly.',
-      },
-      {
-        question: 'What is the difference between static and dynamic payment codes?',
-        answer:
-          'A static code identifies only your account, so the customer enters the amount. A dynamic code is created per transaction with the amount and a reference included, which makes reconciliation automatic. Static suits a fixed counter; dynamic suits invoices, deliveries, and anywhere amounts vary.',
-      },
-      {
-        question: 'Can customers pay me if my phone is off or out of signal?',
-        answer:
-          "With a static printed code, yes: the customer's phone does the work and the payment lands in your account regardless of your phone's state. You will confirm it when you next check your app, which is why high-value handovers deserve a live confirmation first.",
-      },
-      {
-        question: "Why do some customers' apps fail to scan my sign?",
-        answer:
-          "Usually the sign: too small, glossy under lights, damaged, or partly covered. Occasionally the customer is using a banking app that only reads its own network's codes. Reprint the sign cleanly at a bigger size and test with two different apps.",
-      },
+      { question: "Can a free QR generator process payments for my shop?", answer: "No. A generator turns a payment link or details you already have into a printable code. Your bank or payment provider processes the payment, sets any fees and settlement times, and provides confirmation and records. If your provider issued an official merchant QR code, display that code as issued unless the provider confirms a re-encoded version still works." },
+      { question: "Should I use a static or dynamic payment QR code?", answer: "For most small shop counters, a static code pointing to a stable payment link or provider destination is simple and reliable. It does not expire on its own, but it also cannot be edited or report scans, so you must replace every print if the destination changes. Dynamic codes may allow editing and tracking through a provider, but add a subscription and redirect dependency." },
+      { question: "How do I stop customers paying the wrong amount?", answer: "State the total clearly before the scan, show it on a receipt or display, and ask the customer to check the shop name and amount inside their app before confirming. For standard-priced items, ask your provider about fixed-amount payment links. Agree in advance how staff handle underpayments and overpayments so records stay clean." },
+      { question: "How big should a counter payment QR code be?", answer: "Big enough to scan first time at the distance customers naturally stand, with a clear blank margin around the pattern. Use the QR size guide to match size to distance, print matte and high-contrast, keep the code square, and test the printed proof under real shop lighting with more than one phone before relying on it." },
+      { question: "What if someone sticks their own QR code over mine?", answer: "Check the sign daily, prefer a printed sign over a loose sticker, and make checking the recipient name part of your staff script. If you find tampering, remove the sign, keep evidence, contact your payment provider promptly, and report it where appropriate. Customers who check the name in their app are much harder to divert." },
+      { question: "What proof of payment should staff accept?", answer: "Follow your provider's guidance. For small sales a confirmation screen plus a provider notification may be enough; for higher-value goods, wait for the notification or check the provider record before handing items over, because screenshots can be old or edited. Reconcile QR payments against sales daily." },
+      { question: "What should I do when I change bank or payment provider?", answer: "Replace every copy of the old code on the same day, including counter signs, windows, menus, receipts, and photos shared online or in chats. A static code cannot be redirected after printing. Tell regular customers, test the new printed code with a small payment, and ask the old provider what happens to any payments sent to the old destination." },
     ]
-  ),
+  ), updatedAt: '2026-12-26' },
 ];

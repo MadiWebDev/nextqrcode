@@ -81,85 +81,116 @@ Start with a single proof on the exact stock you plan to use, printed at the exa
       },
     ]
   ),
-  art(
-    'qr-code-durability-on-coated-paper',
-    'Durability of QR Codes on coated paper',
-    'qr code durability on coated paper',
-    'How QR codes on coated paper wear over time, and the design, protection, and placement choices that keep them scanning.',
-    'Printing & Sizing',
-    '7 min read',
-    '2027-02-03',
+    { ...art(
+    "qr-code-durability-on-coated-paper",
+    "QR Code Durability on Coated Paper: Print Guide",
+    "qr code durability on coated paper",
+    "Make QR codes last on coated paper: choose finish, size, contrast and lamination, test scans, and avoid fading, glare and peeling before you print.",
+    "Printing & Sizing",
+    "14 min read",
+    "2027-02-03",
     `
-A QR code that scans on the day it is printed has only passed the first test. The harder question is whether it still scans after weeks or months of handling, sunlight, cleaning, and weather. Durability on coated paper depends less on the code itself and more on how the printed symbol holds up against the specific wear that this surface invites. Plan for that wear from the start and the code keeps working long after a quick print would have faded, peeled, or blurred.
+A QR code can look perfect on screen, print beautifully on coated paper, and still fail a week later. The gloss that makes a menu, tent card, label or flyer feel premium can also create glare under shop lighting. A smooth coating can make some inks sit on the surface instead of bonding, so the black modules rub, scratch or flake. Lamination can protect the print, yet the wrong film can add reflections or bubbles. If the code is small, close to a fold, or printed in a pale brand colour, ordinary wear quickly turns a working code into decoration.
 
-### What wears a code down on coated paper
+That is the real durability problem: not whether a QR code can be printed on coated paper, but whether it will still scan quickly after handling, cleaning, sunlight, moisture and repeated use. This guide explains how coated stock behaves, how to choose size, contrast, error correction and finishing, and how to test a proof before you commit to a full run. It is written for practical 2027-ready print work, where customers expect a code to open first time on an ordinary phone, not after tilting, zooming and trying three times.
 
-Coated paper faces glare from a glossy finish, scuffing during handling, smudging if sheets are stacked before the ink sets, and moisture creeping in at cut edges. Each of those slowly attacks a different part of the symbol. Fading lowers contrast until the camera can no longer separate dark modules from light ones. Abrasion wears away module edges. Moisture softens the surface or lifts the print. Dirt and grime fill in light modules and blur the pattern. None of these failures usually happens all at once. A code gets a little harder to scan, then a little harder again, until one day a customer holds up a phone and nothing happens.
+## What coated paper does to a QR code
 
-The typical uses show why this matters. Coated Paper is used for product packaging, brochures, catalogues, and retail inserts. Many of those pieces are expected to keep working for a long time, often without anyone checking them. A menu that stops scanning is an annoyance. A safety sign or an asset tag that stops scanning can block a task entirely. Match the durability of the code to the life the piece is expected to have, and be honest about whether a short-life print is acceptable for a long-life job.
+Coated paper has a surface layer that makes it smoother and less absorbent than uncoated stock. That smoothness can produce sharper dots and richer colour, which sounds ideal for the crisp squares in a QR code. The trade-off is adhesion and reflection. On gloss-coated paper, light bounces back toward the camera. A phone may see a bright patch instead of part of the pattern, especially under ceiling spotlights, near windows, or when the card is held at an angle. Matte and silk coatings usually reduce that glare while keeping a polished feel, so they are often the safer choice for anything people must scan in place.
 
-### Design choices that extend the life of the code
+## Start with the job, not the finish
 
-Start with size. A larger code has larger modules, and larger modules tolerate more wear before they become unreadable. If the piece will live somewhere rough, print the code larger than the minimum that scans on day one, because the extra size is a buffer against everything that follows. Keep the payload short for the same reason: fewer modules mean larger modules at any given size, and larger modules survive longer.
+Before choosing paper, describe where the code will live. A one-week event flyer handled indoors needs less protection than a table tent wiped daily, a product card inside packaging, a window poster in sunlight, or a label near steam and cleaning spray. Write down four things: expected life, likely moisture and cleaning, light conditions, and how far away the scanner will be. Those answers decide size, coating and protection far better than a general preference for gloss.
 
-Choose strong contrast and a higher error-correction level. Contrast gives the camera a clear signal even as the print ages, and error correction lets the scanner rebuild the symbol when some modules are damaged or dirty. Check the planned colour pair with the [QR error budget calculator](/qr-error-budget-calculator) if the design brief calls for anything beyond black on white. Neither choice makes a code indestructible, but together they buy a meaningful margin against the wear that real life delivers.
+## Step by step: create a print-ready code
 
-### Protection: laminate, overprint, and placement
+### 1. Decide what the code opens
 
-Protection is often cheaper than reprinting. A laminate or protective overprint shields the symbol from abrasion, moisture, and cleaning, and it keeps dirt from settling into the print. Placement protects too. A code mounted where it avoids direct sun, standing water, and constant rubbing will outlast an identical code mounted in the worst spot on the same surface. When you can, choose a sheltered position that still gets the light and viewing angle a scanner needs, rather than the most exposed position available.
+Choose the destination before you design the artwork. For a web page, menu, review form or booking link, use the [URL QR code generator](/url-qr-code-generator). For customer feedback, use the feedback QR code generator so the call to action and destination match. For guest Wi-Fi, use the Wi-Fi QR code generator, and for contact details use the vCard QR code generator. If you need many unique codes, start from the [bulk generator](/bulk-generator) rather than copying and editing one image by hand.
 
-Think about how the piece will be cleaned. A code that sits where it will be wiped, scrubbed, or pressure-washed needs a protection layer rated for that cleaning, and a code that will be handled daily needs a surface that resists skin oils and friction. If you cannot control cleaning, pick a marking method that survives it, and write the cleaning guidance into the handover notes so the next person does not undo your work with the wrong cloth or chemical.
+Keep the destination short and stable where you can. A shorter link usually produces a less dense QR pattern, and a less dense pattern has larger modules at the same printed size. Larger modules are easier to print sharply and easier for a camera to resolve after minor wear. Avoid stuffing tracking parameters, long campaign strings or unnecessary text into a static code unless you truly need them. If the destination may change, understand the difference between static and dynamic codes before printing, because a static code contains its content directly and cannot be edited after print.
 
-### Test durability before you commit
+### 2. Set size for the real scanning distance
 
-Do not trust a fresh proof. Make a sample on the real stock, then subject it to a realistic version of its future life: leave it in sunlight, wipe it, handle it, and expose it to the moisture or cleaning it will actually meet. Scan it again after each round, and note when it starts to struggle. That test tells you whether the design, the protection, and the placement are good enough, and it costs far less than discovering the answer after a full production run has been installed.
+Size is a durability feature. A code printed too small has no margin for ink spread, scratches, glare or a low-end camera. As a starting point for close-range cards and packaging, many printers work around 20 to 30 mm square for the code itself, then test at the real distance. Posters, window signs and table displays viewed from farther away need to be larger. Use the [QR size guide](/qr-size-guide) to plan, then print a physical proof at final size. A screen zoom tells you nothing about how the code behaves in a customer's hand.
 
-### Putting this into practice
+Remember that the quiet zone, the blank margin around the code, is part of the working size. Do not crop it to squeeze the code into a corner. Keep clear space on all four sides, away from text, logos, borders, folds, die-cut edges and holes. If the artwork feels crowded, enlarge the card or simplify the design rather than shrinking the code and stealing its margin.
 
-Start with a single proof on the exact stock you plan to use, printed at the exact size you plan to ship. Scan it with two different phones in the lighting where it will live, and check that the destination page loads quickly on a mobile connection. Write down the stock, the print settings, the size, and the placement that worked, because that note becomes the starting point for the next batch. If anything feels slow or unclear, fix it before you print a full run, since reprints cost more than a short test.
+### 3. Use maximum contrast and a simple style
 
-### Common mistakes to avoid
+Black modules on a white background remain the most forgiving combination. Dark navy or very dark brand colours can work if contrast stays high, but pale gold, light grey, pastel gradients and reversed white-on-colour codes are risky on coated stock, especially under glare. Avoid gradients inside the modules, thin decorative frames touching the pattern, and logos placed over the centre unless the code has been tested with that exact obstruction. A logo may look branded while quietly removing the redundancy you need when the surface wears.
 
-The most common durability mistake on coated paper is assuming a code that scans on day one will scan for the life of the piece. Other frequent failures are skipping protection to save a small amount per piece, placing the code in direct sun or in the path of cleaning, and printing at the smallest size that works when new. Treat durability as a design input from the start, not as something to check after the job is finished, and retest ageing samples whenever the stock, the ink, or the placement changes.
+Error correction helps a code survive damage, dirt or a small obstruction. Higher levels add redundancy but also make the pattern denser for the same content. That trade-off matters: a dense code printed small can be harder to scan than a simpler code with moderate correction printed larger. For handled cards, choose a balanced setting, keep the content short, print generously sized, and test with a deliberately scuffed proof rather than assuming the highest setting is always best.
 
-### Quick checklist
+### 4. Export for print, not for a slide
 
-- Print the code larger than the day-one minimum to build in a wear buffer.
-- Keep the payload short so modules stay large.
-- Use strong contrast and a higher error-correction level.
-- Add protection where the code will be handled, cleaned, or exposed.
-- Place the code away from direct sun, standing water, and constant rubbing.
-- Age-test a sample under realistic conditions before the full run.
+Download the highest-quality file the tool provides for print, preferably a vector format such as SVG or PDF if available, or a large PNG if that is what your workflow accepts. Do not screenshot a code, paste it into a document, stretch it unevenly, or let office software compress it. Keep the code square, lock its aspect ratio, and place it at the intended physical size in the artwork. If a printer asks for a particular format, colour mode or bleed, follow that specification and ask them to check the code in the proof.
 
-### Related tools and guides
+### 5. Choose coating and protection deliberately
 
-- Score outdoor exposure with the [QR fade risk checker](/qr-fade-risk-checker) and see which protections are worth adding.
-- Work through the [QR print proof checklist](/qr-print-proof-checklist) on a proof copy and sign off each check before the full run.
-- Test your colour pair with the [QR contrast checker](/qr-contrast-checker) before you print, because contrast problems are cheap to fix on screen and costly to fix on paper.
-- The [QR error budget calculator](/qr-error-budget-calculator) shows how much damage each error-correction level can absorb for a given code.
-- Test every proof with the [QR scanner](/qr-scanner) on more than one phone.
-- Run printed proofs through the [printed QR tester](/printed-qr-tester) so problems show up before the full run.
-- Match size to scan distance with the [QR size calculator](/qr-size-calculator) before you approve artwork.
-- The [blog](/blog) collects more guides on sizing, printing, security, and payments for QR codes.
+For most scan-in-place items, start with matte or silk coated stock rather than high gloss. It keeps colour looking professional while reducing mirror-like reflections. If the item will be handled or wiped, ask about matte lamination, a protective varnish, or another finish your printer recommends for that stock and ink. Spot gloss over the QR code itself is usually a poor idea because it can create a bright patch exactly where the camera needs contrast. If a design uses spot gloss elsewhere, keep it away from the code and quiet zone.
+
+### 6. Proof like a customer, then abuse the proof
+
+Print one proof on the final stock, with the final finish, at final size. Scan it with more than one phone if possible, including an older or lower-cost device. Test in bright light, dim light, at arm's length, at a slight angle, and while the card sits where it will actually be used. Time how quickly it opens. A code that eventually scans after repeated attempts is already failing the customer experience.
+
+Then simulate wear. Rub the code firmly with a dry cloth, wipe it as staff would, handle the edges, bend the card gently if it will be carried, and leave a sample in the light conditions it will face. Scan again. If performance drops, change one variable at a time: larger size, darker modules, shorter destination, matte instead of gloss, different laminate, or a different stock. This small test costs far less than reprinting a batch that customers cannot use.
+
+## Practical tips that prevent most failures
+
+- Keep a plain white panel behind the code even if the rest of the card is coloured or photographic.
+- Put a short human-readable instruction beside it, such as “Scan for the menu,” and include a short web address or alternative where the item is important.
+- Do not place the code across a fold, score line, perforation, seal, or curved edge.
+- Keep codes away from the trimmed edge so handling wear and cutting tolerance do not eat the quiet zone.
+- Ask the printer to confirm ink adhesion and drying or curing time before lamination, folding or stacking.
+- Store finished cards flat, dry and out of direct sunlight; heat and humidity can warp coated sheets and stress finishes.
+- Keep the source file, destination and print specification together so a reprint matches the tested version.
+- If many codes are involved, test the first, middle and last sheets from the run, not only the approved proof.
+
+## Use cases and sensible specifications
+
+Restaurant table tents need to survive wiping, spills and bright lighting. A matte finish, generous size and sealed protection usually matter more than a glossy photograph. Place the code where a seated customer can aim comfortably, not low behind condiments or reflective acrylic that adds another glare layer. If acrylic holders are used, test through the holder, because the holder becomes part of the optical system.
+
+Feedback and review cards are handled briefly but often printed in quantity. Silk-coated card with black-on-white code, clear wording and enough quiet zone is a sensible starting point. If cards will sit on counters for months, protection against edge wear and cleaning becomes more important. For many locations or staff members, the bulk feedback QR generator can help keep destinations organised, but each printed variant still needs a scan test.
+
+## Common mistakes and how to fix them
+
+**The code scans on screen but not in print.** The printed size, contrast, quiet zone or file quality changed. Reprint a physical proof, enlarge the code, restore the margin, and use the original high-quality file rather than a screenshot.
+
+**Gloss glare blocks the pattern.** Move to matte or silk stock, remove spot gloss from the code, change the display angle, or relocate the sign away from spotlights and windows. Test at the times of day when light is worst.
+
+**Modules rub off or crack.** The ink, toner, coating and finishing combination is wrong for the handling. Ask the printer about adhesion, curing, protective matte film, or a different stock. Do not keep reprinting the same specification and hoping for a different result.
+
+**The code is dense and fragile.** The content is probably too long. Shorten the destination, remove unnecessary parameters, increase printed size, and reconsider error correction and logo overlays. Read [how QR codes work](/blog/how-qr-codes-work) if you need the underlying reason density matters.
+
+**Lamination made scanning worse.** The film may be too glossy, bubbled, or poorly bonded. Compare matte film, varnish and unlaminated proofs side by side under real light, then choose by scan performance rather than appearance alone.
+
+**The destination changed after printing.** A static code cannot be edited and does not expire by itself; it will keep pointing to the content encoded in it. If the page moved, use a redirect you control where possible, or reprint. A dynamic, account-based code may allow destination changes, but it may also depend on that account or service remaining active and may track scans. Decide that trade-off before print, not after thousands of cards exist.
+
+## Privacy, security and honest limits
+
+A printed QR code is visible to anyone who can see it, so do not encode private information you would not display in public. A static code contains its destination or text directly; scanning it does not magically identify the scanner to the code itself, although the destination website may collect ordinary visit data under its own privacy policy. Dynamic codes that route through a service may record scan time, device or approximate location depending on that service, so read its terms and tell users where appropriate.
+
+Durability is not authenticity. A long-lasting code can still be covered by a fraudulent sticker, copied, or replaced. Inspect public codes regularly, make tampering obvious where the risk justifies it, and show the destination in plain text so people can check it. For payments, Wi-Fi and contact sharing, label the action clearly and test that the code opens exactly what the label promises. No finish, laminate or error-correction setting can make an unsafe destination safe.
+
+## A simple pre-print checklist
+
+Before approving the run, confirm the destination, spelling and call to action. Confirm the code is square, large enough, black or very dark on white, and surrounded by a clear quiet zone. Confirm the stock and finish were tested together, the file is print quality, and the proof scans quickly on ordinary phones in real light. Finally, confirm who owns the destination page and what happens if it moves. That last question protects the print investment as much as any coating.
+
+## Conclusion
+
+Coated paper can produce excellent QR codes when the finish serves scanning rather than fighting it. Choose matte or silk over high gloss for most handled items, keep content short, print larger than your first instinct, protect the surface only with a tested finish, and abuse a proof before the full run. Start with the [free QR code tools](/tools) or the [homepage generator](/), create the code for your exact destination, and then let a physical proof make the final decision. A code that scans quickly after real handling is the only durability claim that matters.
 `,
     [
-      {
-        question: 'Will sunlight damage a QR code on coated paper?',
-        answer:
-          'Sunlight fades many inks and can weaken some surfaces over time, so an exposed code will usually age faster than a sheltered one. Protection and placement are the main defences: keep the code out of direct sun where you can, and add a protective layer when exposure is unavoidable.',
-      },
-      {
-        question: 'Should I use a higher error-correction level for coated paper?',
-        answer:
-          'A higher error-correction level helps the scanner rebuild the symbol when some modules are damaged or dirty, which is useful on surfaces that will be handled or exposed. It makes the symbol denser, so pair it with a larger print size and a short payload.',
-      },
-      {
-        question: 'How often should I check QR codes on coated paper?',
-        answer:
-          'Check codes that matter on a regular walk-through of the places where they live, and recheck after any change to stock, ink, placement, or cleaning routine. A quick scan test during a normal visit is usually enough to catch a code that is starting to fail.',
-      },
+      { question: "Is gloss or matte coated paper better for QR codes?", answer: "Matte or silk coating is usually safer because it reduces glare under lights and near windows. Gloss can look premium, but reflections may hide part of the pattern from a phone camera. If gloss is essential to the design, keep the code on a plain matte-looking white panel, print it larger, and test the finished proof at several angles in the real location before approving the run." },
+      { question: "Does lamination make a QR code last longer?", answer: "It can protect against handling, moisture and wiping, but only if the film suits the ink and stock. Glossy lamination may add glare, while poor bonding can bubble or peel. Ask for a matte protective finish where appropriate and compare laminated and unlaminated proofs after rubbing and cleaning tests. Choose the version that still scans quickly, not simply the version that feels toughest." },
+      { question: "What size should a QR code be on coated card?", answer: "For close-range cards, 20 to 30 mm square for the code itself is a common starting point, plus a clear quiet zone around it. Posters and signs scanned from farther away need more. Final size depends on content density, camera quality, light and distance, so use the size guide for planning and always scan a proof printed at exact final size." },
+      { question: "Why does my printed code scan slowly when the screen version works?", answer: "Printing can introduce glare, ink spread, soft edges, low contrast, a cropped quiet zone or a code that is simply too small. Screenshots and stretched images make matters worse. Use the original high-quality file, keep it square, darken the modules, restore the margin, enlarge it, and test on the final coated stock with the final finish." },
+      { question: "Can error correction fix scratches and wear?", answer: "Error correction adds redundancy, so it can help when part of the code is dirty, scratched or obscured. It is not a substitute for size, contrast or suitable materials, and higher correction can make the pattern denser. Keep the encoded content short, print generously, and test a worn proof rather than relying on a setting alone." },
+      { question: "Will a static QR code on coated paper expire or be editable?", answer: "A static code does not expire by itself and cannot be edited after printing; it contains its destination or text directly. If that destination moves, you may need a redirect you control or a reprint. Dynamic account-based codes may allow changes and scan tracking, but they can depend on the account or service staying active." },
+      { question: "How should I test durability before a bulk print run?", answer: "Print a proof on the exact stock with the exact finish and size. Scan it with different phones in real lighting and at the real distance. Then rub, wipe, handle and bend it as customers or staff will, and scan again. If it slows down, change size, contrast, coating or protection and repeat the test before ordering quantity." },
     ]
-  ),
+  ), updatedAt: '2026-12-26' },
   art(
     'qr-label-cost-on-coated-paper',
     'Cost of QR Labels on coated paper',

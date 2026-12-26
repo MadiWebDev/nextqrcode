@@ -336,88 +336,139 @@ Audit your current device mix reporting against the five mistakes above. For eac
       },
     ]
   ),
-  art(
-    'how-to-measure-qr-location-mix',
-    'How to Measure QR Location Mix',
-    'how to measure qr location mix',
-    'Learn how to measure location mix for QR campaigns, including the formula, the data you need, and a worked example with clearly labelled illustrative numbers.',
-    'Business & Regional',
-    '5 min read',
-    '2027-11-05',
+    { ...art(
+    "how-to-measure-qr-location-mix",
+    "How to Measure QR Location Mix That Works",
+    "how to measure qr location mix",
+    "Tell which QR placements earn their keep: one labelled link per location, equal offers, one test window, and honest static-code limits.",
+    "Business & Regional",
+    "13 min read",
+    "2027-11-05",
     `
-### What location mix tells you
+You put QR codes on the counter, the window, the receipt, the table tents, and the flyer in the bag. Scans and sales go up, or they do not, and you have no idea which placement earned its keep. That is the location-mix problem: several codes, one destination, and no way to tell them apart. Guessing leads to printing more of what looks busy and removing what quietly works.
 
-Location mix is the breakdown of scans by where each code is placed. It shows which rooms, shelves, streets, or pages earn their keep and which placements are decoration.
+This guide shows how to measure which QR placements actually perform, using a separate code per location and simple tracking labels on the destination link. It also states the honest limit up front: a plain static QR code does not track scans, cannot be edited after printing, and does not expire. Measurement comes from how you structure the links and what your website analytics records, not from magic inside the printed pattern. Set it up once, properly, and by the time you plan 2027 print runs you will be deciding from evidence instead of hunches.
 
-A quiet location can still be valuable if its scanners convert at a much higher rate, so read location mix beside conversion rate.
+## Why one shared code cannot answer the question
 
-### How to compute location mix
+If every placement carries the identical code pointing to the identical address, every scan looks the same when it arrives. Your website may record that visits happened, but not whether the visitor came from the window or the receipt. Even a rise in total scans after adding a new placement proves little, because weather, weekends, paydays, and promotions move the numbers too.
 
-Location share = scans from one location divided by total scans, multiplied by 100.
+The fix is boring and reliable: give each location its own distinguishable link, print a code for that link, and compare results over the same period. Two common ways to make links distinguishable are tracking parameters on the address, often called UTM parameters, and separate redirect links per location, which dynamic QR services may provide along with scan counts.
 
-Illustrative example numbers, not real-world data: 180 of 400 scans came from the front entrance, giving 180 / 400 x 100 = 45% for that location. The remaining scans split across three other spots, which makes the entrance the clear winner in this example.
+UTM parameters are extra labels added to the end of a web address, such as a source, medium, and campaign name. The page itself stays the same; your analytics reads the labels and groups visits by them. Because the labels live in the address, a static QR code can carry them perfectly well. The code still does not track anything by itself; your analytics does the counting when the page loads.
 
-### How to collect the data
+Dynamic QR codes take the other route: each printed code points to a redirect you control, and the service may count scans and let you change the destination later. That can be convenient, especially if destinations change often, but it depends on the redirect service staying active, and scan counts from a redirect are not the same as visits, sign-ups, or sales on your site. Many businesses use UTM-labelled static codes for measurement and skip the dependency entirely.
 
-Give every location its own destination or UTM tag. Without per-location tagging, you cannot attribute a single shared link to the place that produced the scan.
+## Step 1: Define the locations and the decision
 
-Keep the raw counts, not just the final percentage. Raw counts let you recompute the metric if you later fix the definition, and they make it possible to spot a denominator problem, such as a week where exposures were estimated instead of counted. Store the counts in one place with the date range, the placements included, and the name of the person who pulled them. That small discipline turns a spreadsheet into an audit trail.
+Start by listing every placement you want to compare, in plain words a staff member would recognise: front window, till counter, receipt footer, table tent, takeaway bag flyer, delivery box, staff badge, market stall banner. Then write down the decision the measurement will inform. Examples: which two placements to keep when print costs rise, whether the window code deserves a bigger sign, or whether receipt codes earn a reprint.
 
-### Reading the result
+Define one success measure before you print anything. Scans or visits are the easiest, but they are not the goal. Better measures, in rising order of value, are visits to the target page, a meaningful action such as viewing a menu or starting an order, a completed sign-up or purchase, and revenue attributed to that visit. Pick the furthest step your analytics can record reliably, and keep visits as a supporting number.
 
-Never judge location mix as a single number. Break it down by store, floor, shelf, poster position, and city. A campaign that looks average overall may be strong in one segment and weak in another, and the fix is completely different in each case. Compare the same placement against its own past, and compare different placements only when their audiences and contexts are genuinely similar. A short trend over four or more comparable periods is worth far more than a single snapshot, because it separates a real shift from weekly noise.
+Also decide the comparison window. A fair test runs placements side by side for the same days, covering at least one full weekly cycle so weekday and weekend behaviour both appear. Comparing the window in December with the counter in January measures the season, not the location.
 
-Also check the relationship between location mix and the metrics around it. If scans rise while conversions fall, the new scanners may be less interested visitors, or the landing page may have changed. If cost rises while location mix stays flat, you are paying more for the same outcome. Metrics make sense in groups, not in isolation, and the habit of reading two or three together prevents most misreadings.
+## Step 2: Build one labelled link per location
 
-### Putting this into practice
+Take the destination page address and add consistent labels for each location. A typical pattern names the source as the placement, the medium as qr, and the campaign as the promotion or season. Keep the naming scheme short, lowercase, and identical in structure across locations, so reports group cleanly instead of splintering into near-duplicates.
 
-Start with one code and one placement. Define location mix in one sentence, collect the two numbers it needs for two full weeks, and compute the result by hand once so you trust the pipeline. Then set up the same measurement for your other placements, using identical definitions and identical date ranges. When the numbers arrive, write down the one action they suggest, the owner of that action, and the date you will recheck. Measurement without a decision attached is bookkeeping, and bookkeeping does not improve campaigns.
+Practical rules that save pain later:
 
-### Common mistakes to avoid
+- **One variable at a time.** If the window and counter codes point to different pages with different offers, you are measuring the offer and the page as well as the location. Keep destination and offer the same while testing placement.
+- **Write the scheme down.** A simple list mapping each location to its exact link prevents the classic error of printing the counter code on the window sign.
+- **Keep links as short as reasonable.** Long addresses make denser QR patterns that need larger print sizes to scan reliably. Use only the labels you will actually report on.
+- **Test each link in a browser.** Confirm the page loads, the labels survive any redirect your site performs, and your analytics records a test visit under the expected source. A redirect that strips parameters silently destroys the whole experiment.
 
-- Using one shared link for every location and then guessing which worked.
-- Judging a location after a few days instead of a full trading cycle.
-- Judging a result after two days and changing a working placement.
-- Comparing placements with different audiences as if they were equal.
-- Reporting a percentage without the raw counts behind it.
+If you prefer redirect-based measurement, the same discipline applies: one distinct dynamic code per location, named clearly in the service, with destinations kept equal during the test. Remember that dynamic scan counts record scans, including accidental and repeat scans, while analytics records page loads; expect the numbers to differ and decide in advance which one you will trust for the decision.
 
-### Quick checklist
+## Step 3: Generate and label the codes
 
-- Define location mix in one sentence and keep the definition stable.
-- Collect both sides of the ratio for the same period and placements.
-- Segment by store, floor, shelf, poster position, and city.
-- Compare against your own past before judging the number.
-- Record the raw counts, date range, and method with every reading.
-- Attach one decision, one owner, and one recheck date to each report.
+Create one code per labelled link. The [URL QR code generator](/url-qr-code-generator) handles a single address at a time, which suits a handful of locations. For many locations, stores, or table numbers, the [bulk generator](/bulk-generator) creates codes in batches from a list, which reduces copy-and-paste errors. The [tools directory](/tools) lists the other generators if your destination is something other than a web page.
 
-### Related tools and guides
+Label every downloaded file with its location before it leaves your computer, and keep that label through design and print. Most location-mix experiments fail at this mundane step: five identical-looking squares in a folder, one of them printed in the wrong place, and a month of data quietly misattributed.
 
-- Model the numbers before you commit with the [QR analytics simulator](/qr-analytics-simulator), which shows every formula behind the projection.
-- Plan goals, placements, quantities, and QA with the [QR campaign planner](/qr-campaign-planner) before the first print run.
-- Tag every destination consistently with the [UTM builder](/utm-builder) so each scan can be traced to its placement.
-- Match printed size to viewing distance with the [QR size calculator](/qr-size-calculator) before you approve artwork.
-- Test every code in the real location with the [QR scanner](/qr-scanner) on more than one phone.
-- Check proofs under real conditions with the [printed QR tester](/printed-qr-tester) before a full run.
-- The [blog](/blog) collects more guides on sizing, printing, security, and measurement for QR codes.
+Print each code at a size suited to its scanning distance. A receipt code is scanned close; a window code may be scanned from the pavement. The [QR size guide](/qr-size-guide) explains the relationship, and [how QR codes work](/blog/how-qr-codes-work) covers contrast and margins. Keep dark codes on light backgrounds, preserve the blank margin, and add a short instruction plus the offer in words, because the words are what make a passer-by bother scanning.
+
+Where staff handle the materials, add a tiny location label under each code in the design itself. It helps staff place signs correctly, helps you audit placements later, and costs nothing in scan performance.
+
+## Step 4: Place, verify, and freeze the test
+
+Install every placement on the same day if you can, so the comparison window is clean. Photograph each placement in situ. The photos become your audit record when results look odd, and they remind you what customers actually saw, including glare, obstruction, and competing signage.
+
+Then scan every printed code yourself, in place, with an ordinary phone. Confirm each opens the right page and that a test visit appears in analytics under the right location label. This five-minute check catches swapped signs, stripped parameters, and codes that are too small or too shiny before they cost you a month.
+
+During the test window, freeze the variables. Do not change the offer, the destination page, or the sign wording mid-test unless something is broken. Note unavoidable changes, such as a placement being removed for a day or a local event flooding one location, in the same document as your link list. Those notes are what stop you misreading the results later.
+
+## Step 5: Read the results like an operator, not a gambler
+
+At the end of the window, compare locations on the measure you chose in step 1, over identical dates. Look at both volume and rate where you can: a counter code seen by every customer should out-scan a flyer in a bag, so raw counts alone flatter high-traffic spots. If you know roughly how many people passed each placement, such as transactions at the till or covers served, scans per hundred opportunities is a fairer comparison than scans alone.
+
+Interpret with care:
+
+- **Small numbers swing wildly.** A location with a handful of scans can double or halve on one family's behaviour. Extend the window rather than over-reacting.
+- **Scans are not sales.** A placement that attracts curious scans but no orders may be worse than a quieter placement that produces buyers. Follow the chain to the action you care about.
+- **Position and wording are part of the placement.** If the window wins, it may be the headline, the height, or the pavement flow, not the window itself. Change one element in the next test to find out.
+- **Check for contamination.** Staff test scans, your own checks, and a code photographed and shared online all pollute location data. Exclude your test visits where analytics allows, and treat sudden spikes from one label with suspicion.
+
+Then act: keep and possibly enlarge the winners, fix or remove the losers, and record what you decided and why. The record matters because next season's argument will otherwise start from memory again.
+
+## Practical tips
+
+**Name locations for humans.** Labels staff recognise get placed correctly and reported honestly. Cryptic codes invite mix-ups.
+
+**Reuse the scheme across seasons.** Consistent source and medium labels with a changing campaign name let you compare this year's window with last year's, which is where location-mix knowledge compounds.
+
+**Mind the destination page.** A slow or confusing landing page suppresses every location equally and can make a good placement look dead. Test the page on a mid-range phone over mobile data, not just office Wi-Fi.
+
+**Give each store its own set.** If you run several sites, include the store in the label scheme. Otherwise a strong store masks a weak placement everywhere else.
+
+**Budget print by evidence.** Once you know which placements produce orders, larger signs, better materials, and reprints go there first. That is the financial point of the exercise.
+
+## Use cases
+
+A cafe comparing window, counter, and table tents learns whether passers-by or seated customers drive online orders, and sizes its next sign accordingly. A retailer putting codes on receipts, bags, and shelf edges learns which prompt produces review visits or loyalty sign-ups. A gym testing codes on equipment, mirrors, and the entrance learns where class-booking scans actually happen. A market trader with one banner and one counter card learns whether the banner earns its pitch fee. In each case the method is identical: distinct labelled links, equal offers, same window, one chosen measure.
+
+For events, the same approach separates entrance signage from programme codes and stage screens, provided each carries its own label. If the destination is an RSVP form, the [event RSVP QR code generator](/event-rsvp-qr-code-generator) and [bulk RSVP QR generator](/bulk-rsvp-qr-generator) cover that side, while your labels handle the measurement.
+
+## Common mistakes and fixes
+
+**One code everywhere.** The original sin; nothing can be attributed. Fix: one labelled link and code per location, even if the destination page is shared.
+
+**Expecting a static code to report scans.** It cannot; it does not track, expire, or update. Fix: measure in analytics via labelled links, or use a dynamic service knowingly, understanding its counts and dependency.
+
+**Inconsistent labels.** Window, Window, and front-window become three locations in reports. Fix: a written naming scheme, lowercase, reused exactly.
+
+**Redirects stripping parameters.** The page loads but the labels vanish. Fix: test every link end to end and check analytics before printing.
+
+**Changing the offer mid-test.** Results become uninterpretable. Fix: freeze variables, note exceptions, and test the new offer as its own comparison.
+
+**Judging on scans alone.** Curiosity is not revenue. Fix: choose the furthest reliable action as the headline measure.
+
+**Swapped print files.** Identical squares, wrong places, false conclusions. Fix: location-labelled filenames, tiny printed labels, and an in-place scan check with photos.
+
+## Privacy and security, honestly
+
+Labelled links record that a visit came from a placement, not who the visitor is, provided you keep personal information out of the labels. Never put names, email addresses, order numbers, or other personal details into tracking parameters; they end up in analytics, browser history, and shared links. Location labels such as counter or window are about your signage, not about tracking individuals, and that distinction should stay clean.
+
+Be transparent where your site already explains analytics, and respect consent choices your analytics setup requires. Measurement that depends on ignoring a visitor's refusal is neither necessary for placement decisions nor worth the trust it costs.
+
+On security, print only codes you generated from your own links, and re-scan public placements periodically. A swapped sticker over your window code can send customers anywhere; your own scan check is how you would notice.
+
+## Conclusion
+
+Measuring QR location mix is not about clever codes. It is about distinct labelled links per placement, equal offers, a shared test window, and reading results against the action that matters. Static codes carry those labels faithfully but track nothing themselves; dynamic codes may count scans and allow destination changes, at the cost of depending on the redirect service. Either way, the discipline is the same.
+
+Start by listing your placements, build one labelled link each, and generate the set with the [URL QR code generator](/url-qr-code-generator) or the [bulk generator](/bulk-generator) for larger batches. Verify each printed code in place, run one clean comparison window, and let the evidence decide your next print run. More guides are on the [blog](/blog), and the [homepage](/) is the quickest route back to the generators.
 `,
     [
-      {
-        question: 'What data do I need to measure location mix?',
-        answer:
-          'You need both sides of the ratio: the count of the event, such as scans, and the base it is measured against, such as exposures. Without the base, the count cannot be compared across placements or periods. Record the date range and the exact definition you used, so a later reading is comparable.',
-      },
-      {
-        question: 'How often should I check location mix?',
-        answer:
-          'Check it on a fixed cadence that matches the campaign, such as weekly for active campaigns and monthly for always-on codes. More frequent checks help during a launch, when problems are cheapest to fix. Avoid reacting to a single day of data, since daily numbers swing for reasons that have nothing to do with quality.',
-      },
-      {
-        question: 'Why does location mix look different across placements?',
-        answer:
-          'Placements differ in audience, dwell time, lighting, and intent, so the same code can perform very differently in two spots. Segment the numbers by placement before judging them. A placement that looks weak in aggregate may be strong once you compare it only with similar placements.',
-      },
+      { question: "Can a static QR code track which location was scanned?", answer: "Not by itself. A static code does not track scans, expire, or update after printing. Measurement comes from giving each location its own labelled link, such as UTM parameters, and reading the results in your website analytics." },
+      { question: "What is the difference between UTM labels and dynamic QR codes?", answer: "UTM labels are text added to the destination address; analytics groups visits by them while the page stays the same. Dynamic codes point to a redirect that may count scans and allow destination changes, but depend on that service staying active." },
+      { question: "How long should a location test run?", answer: "Long enough to cover at least one full weekly cycle with all placements live on the same days, and longer if scan numbers are small. Comparing locations across different weeks mostly measures the calendar, not the placement." },
+      { question: "Should each location point to a different page?", answer: "Usually no, not while testing placement. Keep the destination and offer identical so location is the only variable. Different pages or offers measure those differences as well and muddy the comparison." },
+      { question: "Why do scan counts and analytics visits differ?", answer: "A scan count records the code being read, including repeats and accidents, while analytics records the page actually loading, subject to consent and connection. Decide in advance which number drives your decision and use it consistently." },
+      { question: "How do I compare a busy counter with a quiet flyer fairly?", answer: "Compare rates as well as totals where you can, such as scans or orders per hundred transactions or customers who saw each placement. Raw counts alone always flatter the highest-traffic spot." },
+      { question: "What personal data should stay out of tracking labels?", answer: "Names, email addresses, order numbers, and anything identifying a person. Labels should describe your signage, such as counter or window, because parameters appear in analytics, browser history, and any link a visitor shares." },
     ]
-  ),
+  ), updatedAt: '2026-12-26' },
   art(
     'how-to-improve-qr-location-mix',
     'How to Improve QR Location Mix',
