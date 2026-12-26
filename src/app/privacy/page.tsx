@@ -5,12 +5,12 @@ import { AdSlot } from '@/components/AdSlot';
 export const metadata: Metadata = {
   title: 'Privacy Policy — QR Code Tools',
   description:
-    'QR Code Tools privacy policy. We generate all QR codes in your browser — no data is sent to servers. Learn how we use cookies and Google AdSense.',
+    'QR Code Tools privacy policy: static QR codes are generated in your browser; optional accounts, dynamic links, uploads, analytics and ads are explained feature by feature.',
   alternates: { canonical: 'https://freeqrcode.tools/privacy' },
   openGraph: {
     title: 'Privacy Policy — QR Code Tools',
     description:
-      'QR Code Tools privacy policy. We generate all QR codes in your browser — no data is sent to servers.',
+      'Static QR codes are generated in your browser. What optional accounts, dynamic links, uploads, analytics and ads store — explained plainly.',
     url: 'https://freeqrcode.tools/privacy',
   },
 };
@@ -55,12 +55,13 @@ export default function PrivacyPage() {
       <header>
         <h1 className="text-3xl font-extrabold tracking-tight">Privacy Policy</h1>
         <p className="text-sm text-muted-foreground mt-2">
-          Last updated: <time dateTime="2026-10-05">October 5, 2026</time>
+          Last updated: <time dateTime="2026-12-26">December 26, 2026</time>
         </p>
       </header>
 
       {/* Top AdSlot */}
       <AdSlot id="privacy-top" format="horizontal-banner" />
+
 
       {/* Introduction */}
       <section>
@@ -78,6 +79,14 @@ export default function PrivacyPage() {
             agree to the practices described here. If you do not agree, please stop using the site
             and clear any locally stored data using your browser settings.
           </p>
+          <p>
+            <strong className="text-foreground">The short version:</strong> static QR codes are
+            generated in your browser and what you type into a static generator is not sent to us.
+            If you choose an account, a dynamic (editable) link, a hosted card or a media upload,
+            the data that feature needs is stored on our servers — each case is listed below.
+            Analytics and advertising scripts from third parties may also run, as described under
+            Cookies, Analytics and Advertising.
+          </p>
         </div>
       </section>
 
@@ -90,30 +99,81 @@ export default function PrivacyPage() {
               Data You Enter into QR Tools
             </h3>
             <p>
-              All QR codes are generated entirely inside your browser. Content you type into any QR
-              generator — WiFi passwords, contact details, payment references, medical information,
-              URLs — is processed by JavaScript running on your device. This data is never
-              transmitted to our servers in any form. We have no technical capability to see, log,
-              or store it.
+              Static QR codes are generated entirely inside your browser. Content you type into a
+              static generator — WiFi passwords, contact details, payment references, medical
+              information, URLs — is processed by JavaScript running on your device and is not
+              transmitted to our servers. One caution: the shareable-link feature puts your design
+              state in the page URL. Anyone who has that link can see it, and URLs can appear in
+              server logs, so do not put secrets in a shareable link.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-xl font-semibold mb-3 text-foreground">
+              Accounts and Saved / Dynamic QR Codes (opt-in)
+            </h3>
+            <p>
+              Creating an account is optional and is never required to make a static code. If you
+              sign in (Google sign-in or an email magic link, depending on what is enabled), we
+              store your email address and, where your sign-in provider supplies them, your name
+              and profile image, plus session and verification records needed to keep you signed
+              in. If you save a QR code or create a dynamic link, we store what that feature
+              needs: the payload or destination URL, design settings, title and tags, visibility,
+              status, any expiry date you set, a hash of any unlock password you set (not the
+              password itself), and a running scan count. Dynamic links work by redirecting
+              through this site, so the destination is stored on our servers and the link depends
+              on the service and your account remaining active. A static code, by contrast, has
+              no expiry and keeps working independently of us.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-xl font-semibold mb-3 text-foreground">
+              Scan Events for Dynamic Links
+            </h3>
+            <p>
+              When someone opens a dynamic short link, we log a scan event so the code&apos;s
+              owner can see scan analytics: the time, country (from a hosting-provider header),
+              device type, operating system and browser family derived from the user-agent, the
+              referring site&apos;s hostname where the browser sends one, and a hashed form of
+              the IP address (the raw IP is not stored in the scan record). Raw scan events are
+              automatically deleted after 400 days; the aggregate scan count stays with the code
+              until the code or account is deleted. Static codes carry no scan tracking by
+              themselves — but if a static code points at a website, that website may log the
+              visit like any other visit.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-xl font-semibold mb-3 text-foreground">
+              Hosted Cards and Media Uploads (opt-in)
+            </h3>
+            <p>
+              Some features publish content for you — for example a hosted digital card, or media
+              attached to a code. If you use them, the details you submit (such as name, contact
+              details and links on a card) and any files you upload are stored on our servers or
+              with our media-storage provider so the page or file can be served to people who
+              open the link. Treat anything you publish this way as public to anyone who has the
+              link, and do not upload anything you would not want shared.
             </p>
           </div>
           <div>
             <h3 className="text-xl font-semibold mb-3 text-foreground">Analytics Data</h3>
             <p>
-              We may collect anonymous, aggregated analytics — page views, country of visit (derived
-              from IP and immediately discarded), and broad device category (desktop/mobile/tablet).
-              No personal identifiers, no fingerprinting, no tracking across sites. Analytics data
-              is used solely to understand which tools are most useful and to prioritise
-              development.
+              When configured, we use Google Analytics 4 to understand which tools are used. It
+              records page views (the page path, which can include query-string parameters — see
+              the shareable-link caution above) and standard visit information Google collects.
+              Consent Mode is set to denied by default until you accept cookies in the banner. A
+              further analytics script (Ahrefs) loads only after you accept cookies. Analytics is
+              used to prioritise development; it is not used to read what you type into a static
+              generator, which never leaves your browser.
             </p>
           </div>
           <div>
             <h3 className="text-xl font-semibold mb-3 text-foreground">Server Log Data</h3>
             <p>
-              Our hosting provider automatically records standard server logs containing your IP
-              address, browser user-agent, request timestamp, and HTTP status code. These logs are
-              used only for security monitoring and abuse prevention and are retained for a maximum
-              of 30 days before automatic deletion.
+              Our hosting and network providers automatically record standard server logs, which
+              can include your IP address, browser user-agent, the requested URL (including any
+              query string), timestamp and HTTP status code. These logs are used for security
+              monitoring, abuse prevention and diagnosing errors, and are retained according to
+              the provider&apos;s settings.
             </p>
           </div>
         </div>
@@ -124,24 +184,28 @@ export default function PrivacyPage() {
         <h2 className="text-2xl font-bold mb-4 text-foreground">Cookies and Local Storage</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
           <p>
-            QR Code Tools uses browser localStorage (not cookies) for essential preferences. The
-            keys
-            <code className="mx-1 px-1 py-0.5 rounded bg-muted text-sm">qrs_theme</code> (your
-            colour scheme preference) and
-            <code className="mx-1 px-1 py-0.5 rounded bg-muted text-sm">
-              qrs_cookie_consent
-            </code>{' '}
-            (your cookie consent decision) are stored locally on your device. These values are never
-            sent to a server and you can delete them at any time via your browser settings.
+            QR Code Tools uses browser localStorage for preferences and for tool state that
+            belongs on your device. Examples include
+            <code className="mx-1 px-1 py-0.5 rounded bg-muted text-sm">qrs_theme</code> (colour
+            scheme),
+            <code className="mx-1 px-1 py-0.5 rounded bg-muted text-sm">qrs_cookie_consent</code>{' '}
+            (your consent decision), and — depending on the tool — saved settings, drafts,
+            histories or logs that a tool keeps for you locally. Local storage stays on your
+            device unless a feature you choose (saving to an account, a dynamic link, a hosted
+            card, an upload) sends data to our servers. You can delete local storage at any time
+            via your browser settings; note that some tools&apos; drafts and histories exist only
+            there and will be lost. If you sign in, session cookies are also used to keep you
+            signed in.
           </p>
           <p>
-            If you accept analytics or advertising cookies via the consent banner, third-party
-            cookies from Google may be set. These are described in detail in the{' '}
-            <Link href="/cookie-policy" className="text-primary hover:underline">
+            If you accept cookies via the consent banner, third-party cookies from Google
+            (analytics/advertising) may be set, as described in the{' '}
+            <a href="/cookie-policy" className="text-primary hover:underline">
               Cookie Policy
-            </Link>
-            . If you reject non-essential cookies, only the two localStorage keys listed above are
-            used.
+            </a>
+            . If you reject non-essential cookies, consent-controlled storage stays denied,
+            although the advertising script itself may still load in a non-personalised mode
+            where advertising is configured.
           </p>
         </div>
       </section>
@@ -154,10 +218,11 @@ export default function PrivacyPage() {
         <h2 className="text-2xl font-bold mb-4 text-foreground">Google AdSense and Advertising</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
           <p>
-            We participate in Google AdSense to display advertisements that help fund the free
-            operation of QR Code Tools. Google may use cookies and web beacons to serve ads based on
-            your prior visits to this website or other websites. This is subject to your cookie
-            consent choice made via the banner.
+            Where advertising is configured, we use Google AdSense to display advertisements that
+            help fund the free operation of QR Code Tools. The AdSense script loads when an ad
+            client is configured; whether ads are personalised follows your cookie consent choice
+            (Consent Mode defaults to denied until you accept). Google may use cookies and web
+            beacons to serve and measure ads.
           </p>
           <p>
             You can opt out of personalised advertising by visiting{' '}
@@ -183,9 +248,8 @@ export default function PrivacyPage() {
             beyond what Google&apos;s platform provides.
           </p>
           <p>
-            Note: advertising is not yet active. When it becomes active, ad slots will be displayed
-            in reserved, clearly marked areas that do not overlap with any tool interface or cause
-            layout shift.
+            Ad slots are placed in reserved areas that do not overlap the tool interface. If no
+            ad client is configured on a given deployment, no ads are served.
           </p>
         </div>
       </section>
@@ -212,7 +276,7 @@ export default function PrivacyPage() {
                   Aggregate page-view analytics
                 </td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">
-                  Not yet active
+                  When configured; consent-controlled
                 </td>
                 <td className="p-2 border-b border-border/50">
                   <a
@@ -228,7 +292,7 @@ export default function PrivacyPage() {
               <tr>
                 <td className="p-2 text-muted-foreground">Google AdSense</td>
                 <td className="p-2 text-muted-foreground">Display advertising</td>
-                <td className="p-2 text-muted-foreground">Not yet active</td>
+                <td className="p-2 text-muted-foreground">When configured; consent-controlled</td>
                 <td className="p-2">
                   <a
                     href="https://adssettings.google.com"
@@ -240,6 +304,33 @@ export default function PrivacyPage() {
                   </a>
                 </td>
               </tr>
+              <tr>
+                <td className="p-2 border-t border-border/50 text-muted-foreground">Ahrefs Analytics</td>
+                <td className="p-2 border-t border-border/50 text-muted-foreground">
+                  Aggregate traffic analytics
+                </td>
+                <td className="p-2 border-t border-border/50 text-muted-foreground">
+                  Loads only after cookie consent is accepted
+                </td>
+                <td className="p-2 border-t border-border/50 text-muted-foreground">
+                  Reject cookies in the banner
+                </td>
+              </tr>
+              <tr>
+                <td className="p-2 border-t border-border/50 text-muted-foreground">
+                  Media storage / database / hosting providers
+                </td>
+                <td className="p-2 border-t border-border/50 text-muted-foreground">
+                  Store account, dynamic-link, card and uploaded-media data; serve the site and
+                  its logs
+                </td>
+                <td className="p-2 border-t border-border/50 text-muted-foreground">
+                  Only for the opt-in features described above, plus normal site operation
+                </td>
+                <td className="p-2 border-t border-border/50 text-muted-foreground">
+                  Do not use those features; delete saved items or your account
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -249,7 +340,12 @@ export default function PrivacyPage() {
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">How We Use Your Data</h2>
         <ul className="space-y-2 text-muted-foreground text-sm list-disc list-inside">
-          <li>Anonymous analytics data: to understand usage patterns and improve the tools.</li>
+          <li>Analytics data: to understand usage patterns and improve the tools.</li>
+          <li>
+            Account, saved-code, dynamic-link, card and upload data: only to provide the feature
+            you chose, including redirecting dynamic links and showing owners their scan counts.
+          </li>
+          <li>Abuse reports and moderation records: to block phishing or malware links.</li>
           <li>Server log data: to detect and prevent abuse, DDoS, and security threats.</li>
           <li>
             Advertising cookies (if consented): to display relevant advertisements that fund the
@@ -307,10 +403,13 @@ export default function PrivacyPage() {
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Data Retention</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Server log data is retained for a maximum of 30 days and then permanently deleted.
-          localStorage data is stored on your device and is entirely within your control — delete it
-          at any time via your browser settings. We do not maintain any server-side database of user
-          data.
+          Raw dynamic-link scan events are automatically deleted after 400 days. Account data,
+          saved codes, dynamic links, hosted cards and uploaded media are kept until you delete
+          the item or your account, or until the feature is discontinued; deleting your account
+          deletes your saved codes and their scan events. Server and provider logs are retained
+          according to the provider&apos;s settings. localStorage data is stored on your device
+          and is entirely within your control — delete it at any time via your browser settings,
+          bearing in mind that locally kept drafts and histories will be lost.
         </p>
       </section>
 
@@ -319,8 +418,9 @@ export default function PrivacyPage() {
         <h2 className="text-2xl font-bold mb-4 text-foreground">Children&apos;s Privacy</h2>
         <p className="text-muted-foreground leading-relaxed">
           QR Code Tools is not directed at children under 13. We do not knowingly collect any
-          information from children. If you believe a child has submitted personal information via
-          our contact form, please notify us at{' '}
+          information from children. Our contact form opens your own mail client rather than
+          submitting to our servers. If you believe a child has sent us personal information,
+          please notify us at{' '}
           <a href="mailto:privacy@freeqrcode.tools" className="text-primary hover:underline">
             privacy@freeqrcode.tools
           </a>{' '}

@@ -55,7 +55,7 @@ export default function TermsPage() {
       <header>
         <h1 className="text-3xl font-extrabold tracking-tight">Terms of Service</h1>
         <p className="text-sm text-muted-foreground mt-2">
-          Last updated: <time dateTime="2026-10-05">October 5, 2026</time>
+          Last updated: <time dateTime="2026-12-26">December 26, 2026</time>
         </p>
       </header>
       <AdSlot id="terms-top" format="horizontal-banner" />
@@ -66,9 +66,9 @@ export default function TermsPage() {
         <p className="text-muted-foreground leading-relaxed">
           By accessing or using QR Code Tools (freeqrcode.tools), you agree to be bound by these
           Terms of Service and our{' '}
-          <Link href="/privacy" className="text-primary hover:underline">
+          <a href="/privacy" className="text-primary hover:underline">
             Privacy Policy
-          </Link>
+          </a>
           . If you do not agree to these terms, please do not use the service. These terms apply to
           all visitors and users of the service. QR Code Tools is provided by codexengr, an
           independent developer.
@@ -79,12 +79,17 @@ export default function TermsPage() {
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Description of Service</h2>
         <p className="text-muted-foreground leading-relaxed">
-          QR Code Tools provides a free, browser-based QR code generation toolset. All QR code
-          generation happens entirely in your browser — no account is required, no input data is
-          transmitted to or stored on our servers. The service includes QR code generators for 40+
-          types, customisation options, download in multiple formats, and a suite of specialist
-          tools (barcode generators, WiFi sign generators, payment QR generators, and others).
-          Service availability is provided on a best-effort basis without any uptime guarantee.
+          QR Code Tools provides a free QR code generation toolset. Static QR codes are generated
+          entirely in your browser and need no account; what you type into a static generator is
+          not transmitted to our servers, and a static code does not expire. Optional features —
+          accounts, saved and dynamic (editable) codes, hosted cards and media uploads — store the
+          data they need on our servers, as described in the Privacy Policy. A dynamic link can be
+          changed, paused or given an expiry date by its owner, and depends on this service and the
+          owner&apos;s account remaining active; it is not guaranteed to work forever. The service
+          includes QR code generators for 40 types, customisation options, download in multiple
+          formats, and a suite of specialist tools (barcode generators, WiFi sign generators,
+          payment QR generators, and others). Service availability is provided on a best-effort
+          basis without any uptime guarantee.
         </p>
       </section>
 
@@ -123,9 +128,9 @@ export default function TermsPage() {
             </li>
           </ul>
           <p>
-            We reserve the right to block access to users who appear to be using the service for
-            prohibited purposes, though we have no technical ability to inspect the content you
-            encode.
+            We reserve the right to flag, pause or block dynamic links and accounts that appear to
+            be used for prohibited purposes. Static codes are generated in your browser and cannot
+            be inspected, edited or taken down by us after you create them.
           </p>
         </div>
       </section>
@@ -147,9 +152,11 @@ export default function TermsPage() {
             permission. You may link to QR Code Tools from your own website without permission.
           </p>
           <p>
-            You grant us no rights or licence to the data you input into QR generator tools. Your
-            input data is processed locally in your browser and is never transmitted to or accessed
-            by us.
+            You grant us no rights or licence to the data you input into QR generator tools beyond
+            what is needed to operate a feature you choose. Static input data is processed locally
+            in your browser. If you save a code, create a dynamic link, publish a hosted card or
+            upload media, you allow us to store and serve that content solely to provide that
+            feature, until you delete it or your account.
           </p>
         </div>
       </section>
@@ -209,9 +216,9 @@ export default function TermsPage() {
           </p>
           <p>
             See the{' '}
-            <Link href="/disclaimer" className="text-primary hover:underline">
+            <a href="/disclaimer" className="text-primary hover:underline">
               Disclaimer page
-            </Link>{' '}
+            </a>{' '}
             for additional specific limitations relating to Medical ID QR codes and payment QR
             codes.
           </p>
@@ -226,13 +233,13 @@ export default function TermsPage() {
           governed by Google&apos;s own terms and privacy policies. We do not endorse the content of
           third-party advertisements. Google&apos;s use of advertising cookies is subject to your
           cookie consent choice. See the{' '}
-          <Link href="/privacy" className="text-primary hover:underline">
+          <a href="/privacy" className="text-primary hover:underline">
             Privacy Policy
-          </Link>{' '}
+          </a>{' '}
           and{' '}
-          <Link href="/cookie-policy" className="text-primary hover:underline">
+          <a href="/cookie-policy" className="text-primary hover:underline">
             Cookie Policy
-          </Link>{' '}
+          </a>{' '}
           for details.
         </p>
       </section>

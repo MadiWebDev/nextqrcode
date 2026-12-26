@@ -6,7 +6,7 @@ import { AdSlot } from '@/components/AdSlot';
 export const metadata: Metadata = {
   title: 'Contact QR Code Tools — Get in Touch',
   description:
-    'Contact the QR Code Tools team. Report bugs, request features, or ask questions. We respond within 48 hours.',
+    'Contact QR Code Tools, run by codexengr. Report bugs, request features, or ask privacy and security questions.',
   alternates: { canonical: 'https://freeqrcode.tools/contact' },
   openGraph: {
     title: 'Contact QR Code Tools — Get in Touch',
@@ -69,10 +69,14 @@ export default function ContactPage() {
         </p>
         <p>
           You&apos;re welcome to ask about anything on the site: how a specific QR type works, why a
-          barcode checksum is failing, whether a payment spec is supported, or how the Medical ID
-          tool handles data storage (short answer: it doesn&apos;t — everything stays in the QR code
-          itself). Accessibility-related feedback is especially valued and will always be
-          prioritised.
+          barcode checksum is failing, whether a payment spec is supported, or how a tool handles
+          your data. In short: static codes are generated in your browser, while accounts, dynamic
+          links, hosted cards and uploads store data on our servers — the{' '}
+          <Link href="/privacy" className="text-primary hover:underline">
+            Privacy Policy
+          </Link>{' '}
+          explains each case. Accessibility-related feedback is especially valued. Please do not
+          email passwords, payment credentials or other secrets — we will never ask for them.
         </p>
       </section>
 
@@ -216,12 +220,31 @@ export default function ContactPage() {
         </div>
       </section>
 
+      <section>
+        <h2 className="text-2xl font-bold mb-4 text-foreground">
+          Reporting a Harmful Dynamic Link
+        </h2>
+        <p className="text-muted-foreground leading-relaxed">
+          If a dynamic short link from this site (an address containing{' '}
+          <code className="px-1 py-0.5 rounded bg-muted text-sm">/r/</code>) leads to phishing,
+          malware or other abuse, email{' '}
+          <a href="mailto:security@freeqrcode.tools" className="text-primary hover:underline">
+            security@freeqrcode.tools
+          </a>{' '}
+          with the full link and what it led to. Reported links can be flagged with a warning page
+          or blocked. For a static code, the destination is printed in the pattern itself and
+          cannot be changed or taken down by us — report it to the site it points to, or to your
+          browser&apos;s safe-browsing service.
+        </p>
+      </section>
+
       {/* Contact form */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Send a Message</h2>
         <p className="text-muted-foreground text-sm mb-6">
-          The form below opens your mail client with the message pre-filled. No account or
-          third-party service needed — your message goes directly by email.
+          The form below opens your mail client with the message pre-filled; nothing is submitted
+          to or stored on our servers by the form itself. If no mail client opens, email us
+          directly at one of the addresses above.
         </p>
         <ContactForm />
       </section>

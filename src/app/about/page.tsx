@@ -5,12 +5,12 @@ import { AdSlot } from '@/components/AdSlot';
 export const metadata: Metadata = {
   title: 'About QR Code Tools — Built by codexengr | Free Browser-Based QR Tools',
   description:
-    'QR Code Tools is a free, privacy-first QR code generator built by codexengr. 40+ QR types, no sign-up, no server uploads. Learn our story and mission.',
+    'QR Code Tools is a free QR code generator built by codexengr. Static codes are generated in your browser with no sign-up needed; optional account and dynamic-link features are explained honestly.',
   alternates: { canonical: 'https://freeqrcode.tools/about' },
   openGraph: {
     title: 'About QR Code Tools — Built by codexengr | Free Browser-Based QR Tools',
     description:
-      'QR Code Tools is a free, privacy-first QR code generator built by codexengr. 40+ QR types, no sign-up, no server uploads.',
+      'Free QR code generator by codexengr. Static codes are made in your browser — no sign-up needed. Optional dynamic links explained.',
     url: 'https://freeqrcode.tools/about',
   },
 };
@@ -20,12 +20,12 @@ export default function AboutPage() {
     {
       question: 'Is QR Code Tools really free?',
       answer:
-        'Yes, completely free forever. No sign-up, no premium tier, no watermarks. Every feature — custom colours, logo upload, SVG/PDF download — is available to everyone at no cost.',
+        'The static QR generators are free to use, with no sign-up and no watermark on the codes you download — custom colours, logo upload and SVG/PDF download included. An optional free account exists for people who want saved or dynamic (editable) codes. We do not promise that pricing or features will never change; if they do, static codes you have already printed keep working because the data is in the pattern itself.',
     },
     {
       question: 'Do you store my QR code data?',
       answer:
-        'Never. All QR codes are generated entirely in your browser using JavaScript. No data ever reaches our servers. Your WiFi passwords, contact details, payment references, and medical information stay on your device.',
+        'Static codes: no — they are generated entirely in your browser, and what you type (WiFi passwords, contact details, payment references, medical information) is not sent to our servers. Two exceptions are opt-in and labelled where they happen: if you create an account and save a code, or use a dynamic link, card or media-upload feature, the data needed for that feature is stored on our servers so the link can work. The Privacy Policy lists exactly what is stored in each case.',
     },
     {
       question: 'Can I use QR Code Tools QR codes commercially?',
@@ -40,7 +40,7 @@ export default function AboutPage() {
     {
       question: 'Does QR Code Tools work offline?',
       answer:
-        'After your first visit, QR Code Tools is fully functional offline. All QR generation logic is bundled into the page — there are no external API calls required at generation time.',
+        'Partly. A service worker caches the home-page shell and pages you have visited, so static generation can keep working offline after a first visit. Account sign-in, dynamic links, uploads, ads and analytics need a network connection, and a page you have never opened may not be available offline.',
     },
   ];
 
@@ -107,7 +107,7 @@ export default function AboutPage() {
           <p className="text-sm text-muted-foreground leading-relaxed">
             I build tools that respect your privacy. QR Code Tools started as a personal project
             after frustration with paywalled generators that upload your data to servers you
-            don&apos;t control. The goal was simple: every feature, free, in the browser, forever.
+            don&apos;t control. The goal was simple: the core generators free, in the browser, with no sign-up wall.
           </p>
         </div>
       </div>
@@ -129,16 +129,14 @@ export default function AboutPage() {
             generator — custom colours, dot styles, eye shapes, logo embedding, multiple formats —
             could be built entirely client-side without any compromises on quality. The{' '}
             <code>qrcode</code> library handles the low-level matrix generation; everything else —
-            styling, rendering, export — is handled by the browser. No server receives any input
-            data, ever.
+            styling, rendering, export — is handled by the browser. For a static code, no server receives the input data.
           </p>
           <p>
-            Since that first version, QR Code Tools has grown to cover 40+ QR types and serve users
+            Since that first version, QR Code Tools has grown to cover 40 QR types and serve users
             internationally. The tools now include region-specific payment formats (UPI for India;
             Raast, JazzCash, and Easypaisa for Pakistan), multilingual WiFi sign generators with RTL
             support for Urdu and Arabic, bulk vCard generation for teams, and specialised formats
-            like emergency medical ID cards and pet tag QR codes. Every new tool follows the same
-            rule: if it touches your data, it stays in your browser.
+            like emergency medical ID cards and pet tag QR codes. The default rule for new tools is the same: if it can work in your browser, it does. The exceptions — optional accounts, dynamic links, hosted cards and media uploads — exist only where a server is what makes the feature work, and they are described in the Privacy Policy.
           </p>
         </div>
       </section>
@@ -156,11 +154,12 @@ export default function AboutPage() {
             businesses, students, and individuals can rely on without compromising their data.
           </p>
           <p>
-            Privacy-first means more than a checkbox in a settings panel. It means the architecture
-            itself makes data collection structurally impossible: there is no backend service to log
-            your inputs, no analytics SDK phoning home with your content, no account system to
-            breach. No registration is required for any tool on this site, and that will never
-            change.
+            Privacy-first means the default path collects as little as possible. Static generation
+            runs locally, so there is no backend logging what you type into a static generator.
+            No registration is required to make a static code. Where the site does use a server —
+            optional accounts, dynamic links and their scan counts, hosted cards, uploads — or
+            third-party analytics and advertising scripts, the Privacy Policy says so plainly
+            instead of hiding behind a blanket &quot;we collect nothing&quot; claim.
           </p>
         </div>
       </section>
@@ -177,11 +176,13 @@ export default function AboutPage() {
             not on any server.
           </p>
           <p>
-            There is no backend QR generation API. When you configure a QR code and click download,
-            the browser itself renders the QR matrix to a canvas element and exports it as PNG, SVG,
-            or PDF using browser-native APIs. No data leaves the tab. The shareable-link feature
-            encodes your complete design state into the URL query string — the server never sees the
-            content, only the page request.
+            There is no backend API for static QR generation. When you configure a static code and
+            click download, the browser itself renders the QR matrix and exports it as PNG, SVG or
+            PDF. The shareable-link feature encodes your design state into the URL query string:
+            anyone who has that link can see the design, and the URL may appear in server logs, so
+            do not put secrets in a shareable link. Dynamic codes are different by design — the
+            printed code points at a short link on this site, which redirects to the destination
+            stored in your account.
           </p>
         </div>
       </section>
@@ -193,14 +194,14 @@ export default function AboutPage() {
         <h2 className="text-2xl font-bold mb-4 text-foreground">Key Features</h2>
         <ul className="space-y-2 text-muted-foreground">
           {[
-            '40+ QR code types: URL, vCard, WiFi, WhatsApp, UPI, Bitcoin, Raast, JazzCash, Easypaisa, SEPA, and more',
+            '40 QR code types: URL, vCard, WiFi, WhatsApp, UPI, Bitcoin, Raast, JazzCash, Easypaisa, SEPA, and more',
             'Custom colours, dot styles, eye shapes, and logo upload with live preview',
             'Download as PNG (standard or 4× HD), SVG, JPEG, or print-ready PDF',
             'Shareable link — your entire design state encoded in the URL, no account needed',
-            'Offline-capable after first load — no external API calls at generation time',
-            'WCAG 2.2 AA accessible with full keyboard navigation and screen-reader support',
+            'Static generation can work offline after a first visit (cached shell); account and dynamic features need a connection',
+            'Keyboard navigation and screen-reader support are design goals — tell us where we fall short',
             'Dark, light, and system theme with no flash on load',
-            'No sign-up, no watermarks, no premium tier — every feature is free forever',
+            'No sign-up or watermark for static codes; optional free account for saved/dynamic codes',
           ].map((feature, index) => (
             <li key={index} className="flex items-start gap-2">
               <span className="text-primary mt-0.5 shrink-0">✓</span>
@@ -215,10 +216,12 @@ export default function AboutPage() {
         <h2 className="text-2xl font-bold mb-4 text-foreground">Why Trust Us?</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
           <p>
-            All QR generation happens locally in your browser. You can verify this by opening your
-            browser&apos;s network panel while generating a QR code — you will see no outbound
-            request carrying your content. The architecture enforces privacy rather than relying on
-            policy promises.
+            Static QR generation happens locally in your browser. You can verify this yourself:
+            open your browser&apos;s network panel while generating a static code and check that
+            no outbound request carries your content. That is a stronger guarantee than a policy
+            promise — and it is also why the exceptions matter: saving a code to an account,
+            creating a dynamic link, publishing a hosted card or uploading media does send that
+            data to our servers, because the feature cannot work otherwise.
           </p>
           <p>
             The QR generation core uses the well-established open-source <code>qrcode</code> npm
@@ -228,10 +231,43 @@ export default function AboutPage() {
             tool&apos;s page.
           </p>
           <p>
-            Medical ID data encoded with our Medical ID QR tool never leaves your device under any
-            circumstances. There is no account system, no sync feature, and no server-side storage.
-            The QR code itself contains everything — readable offline, by any standard QR scanner.
-            We are GDPR-friendly by architecture, not just by policy.
+            Medical ID data encoded as a static code stays on your device: the QR code itself
+            contains everything and is readable offline by any standard scanner. Do not save
+            medical details into an account or dynamic code unless you understand that they will
+            then be stored on our servers. The{' '}
+            <Link href="/privacy" className="text-primary hover:underline">
+              Privacy Policy
+            </Link>{' '}
+            sets out, feature by feature, what is stored, where, and for how long.
+          </p>
+        </div>
+      </section>
+
+      {/* Static vs dynamic — honest limits */}
+      <section>
+        <h2 className="text-2xl font-bold mb-4 text-foreground">
+          Static vs Dynamic — Honest Limits
+        </h2>
+        <div className="space-y-4 text-muted-foreground leading-relaxed">
+          <p>
+            A <strong className="text-foreground">static</strong> code has the data encoded
+            directly in the pattern. It does not expire, needs no account, carries no scan
+            tracking by itself, and keeps working even if this site disappears. In exchange, it
+            cannot be edited after printing — if the destination changes, you reprint.
+          </p>
+          <p>
+            A <strong className="text-foreground">dynamic</strong> code points at a short link on
+            this site. The destination can be changed, paused or given an expiry date by its
+            owner, and scans are counted. In exchange, it depends on this service and the
+            owner&apos;s account staying active, and scan events are logged as described in the
+            Privacy Policy. For anything permanent — packaging, signage, a building — a static
+            code is usually the safer choice.
+          </p>
+          <p>
+            Before printing in quantity, scan the actual proof with the phones your audience
+            uses, at the real size and distance. Colour contrast, logo size, print quality and
+            lighting all affect scanning, and no generator can guarantee a scan in every
+            environment.
           </p>
         </div>
       </section>
