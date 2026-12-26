@@ -4188,13 +4188,13 @@ export const ARTICLE_META: ArticleMeta[] = [
  },
  {
   "slug": "ai-anti-counterfeit-qr-verification",
-  "title": "AI-Based QR Code Authentication: Detecting Tampered and Forged Codes with Anomaly Detection",
+  "title": "AI Anti-Counterfeit QR Verification: Honest Limits",
   "primaryKeyword": "ai anti counterfeit qr verification",
-  "description": "Learn how AI anomaly detection and image forensics models identify counterfeit, tampered, and forged QR codes in supply chain, luxury goods, and document authentication.",
+  "description": "A QR code alone cannot prove a product is genuine. Learn signed links, dynamic checks, scan signals and the limits of AI verification claims.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-07-06",
-  "updatedAt": "2026-10-05",
-  "readTime": "7 min read",
+  "updatedAt": "2026-12-26",
+  "readTime": "14 min read",
   "category": "Security & Scanning"
  },
  {
@@ -4210,13 +4210,13 @@ export const ARTICLE_META: ArticleMeta[] = [
  },
  {
   "slug": "ai-personalization-qr-campaigns",
-  "title": "AI Personalization for QR Campaigns: Serving Tailored Landing Pages Based on Scan Context",
+  "title": "AI Personalisation for QR Campaigns, With Consent",
   "primaryKeyword": "ai personalization qr campaigns",
-  "description": "Learn how AI user profiling and scan context signals — device, location, time, behavior history — power personalized QR landing pages that convert 2-4x better.",
+  "description": "Personalise QR campaigns honestly: static vs dynamic codes, consent and privacy first, useful segments, testing, and what AI can and cannot do.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-07-08",
-  "updatedAt": "2026-10-05",
-  "readTime": "7 min read",
+  "updatedAt": "2026-12-26",
+  "readTime": "13 min read",
   "category": "Business & Regional"
  },
  {
@@ -5912,13 +5912,13 @@ export const ARTICLE_META: ArticleMeta[] = [
  },
  {
   "slug": "qr-code-patient-wristband",
-  "title": "QR Codes on Patient Wristbands: Improving Safety and Reducing Medication Errors",
+  "title": "QR Code Patient Wristbands: Safe Use Guide",
   "primaryKeyword": "qr code patient wristband hospital safety",
-  "description": "How QR codes on patient wristbands improve medication safety, reduce identification errors, and speed up clinical workflows in hospitals.",
+  "description": "How QR patient wristbands should work: scan to identify within secure systems, never print full records, and protect privacy at every step.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-04-11",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
+  "updatedAt": "2026-12-26",
+  "readTime": "13 min read",
   "category": "Security & Scanning"
  },
  {
@@ -5956,13 +5956,13 @@ export const ARTICLE_META: ArticleMeta[] = [
  },
  {
   "slug": "qr-code-medical-records-access",
-  "title": "QR Codes for Patient Medical Records: Secure Access in Emergency and Routine Care",
+  "title": "QR Codes for Medical Records Access: Safe Guide",
   "primaryKeyword": "qr code patient medical records access",
-  "description": "How QR codes can provide clinicians and patients with secure, rapid access to medical records — in emergencies and routine care settings.",
+  "description": "Use a QR code to reach a secure patient portal, never to store full medical records. Privacy, access control and safety checks explained plainly.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-04-15",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
+  "updatedAt": "2026-12-26",
+  "readTime": "14 min read",
   "category": "Security & Scanning"
  },
  {
@@ -6132,13 +6132,13 @@ export const ARTICLE_META: ArticleMeta[] = [
  },
  {
   "slug": "qr-code-pet-id-tag",
-  "title": "QR Code Pet ID Tags: A Smarter Alternative to Engraved Contact Details",
+  "title": "QR Code Pet ID Tags: How to Make One That Works",
   "primaryKeyword": "qr code pet id tag lost",
-  "description": "How QR code pet ID tags work — what data to include, how finders contact owners, and how QR tags compare to traditional engraved tags.",
+  "description": "Make a QR pet ID tag a finder can actually use: what to include, what to keep private, print and test it, and keep details current.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-05-01",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
+  "updatedAt": "2026-12-26",
+  "readTime": "14 min read",
   "category": "Business & Regional"
  },
  {
@@ -7581,13 +7581,13 @@ export const ARTICLE_META: ArticleMeta[] = [
  },
  {
   "slug": "qr-code-durability-on-coated-paper",
-  "title": "Durability of QR Codes on coated paper",
+  "title": "QR Code Durability on Coated Paper: Print Guide",
   "primaryKeyword": "qr code durability on coated paper",
-  "description": "How QR codes on coated paper wear over time, and the design, protection, and placement choices that keep them scanning.",
+  "description": "Make QR codes last on coated paper: choose finish, size, contrast and lamination, test scans, and avoid fading, glare and peeling before you print.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-02-03",
-  "updatedAt": "2026-10-05",
-  "readTime": "7 min read",
+  "updatedAt": "2026-12-26",
+  "readTime": "14 min read",
   "category": "Printing & Sizing"
  },
  {
@@ -9330,13 +9330,13 @@ export const ARTICLE_META: ArticleMeta[] = [
  },
  {
   "slug": "how-to-spot-fake-bank-alert",
-  "title": "How to Spot a Fake Bank Alert Before You Scan",
+  "title": "How to Spot a Fake Bank Alert and Stay Safe",
   "primaryKeyword": "how to spot fake bank alert",
-  "description": "Learn how to spot a fake bank alert before you scan: the red flags, the verification steps, and the habits that keep you safe.",
+  "description": "Fake bank alerts rush you to tap or scan to verify. Refuse that channel: open the app yourself or call the number on your card.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-03-28",
-  "updatedAt": "2026-10-05",
-  "readTime": "7 min read",
+  "updatedAt": "2026-12-26",
+  "readTime": "14 min read",
   "category": "Security & Scanning"
  },
  {
@@ -12226,13 +12226,13 @@ export const ARTICLE_META: ArticleMeta[] = [
  },
  {
   "slug": "bitcoin-qr-vs-lightning-invoice",
-  "title": "Bitcoin QR vs Lightning invoice",
+  "title": "Bitcoin QR vs Lightning Invoice: Which to Use",
   "primaryKeyword": "bitcoin qr vs lightning invoice",
-  "description": "Compare Bitcoin QR and Lightning Invoice on cost, speed, durability, compatibility, and effort, with a side-by-side table and a checklist for picking the right option.",
+  "description": "Bitcoin address QR codes are reusable; Lightning invoices expire and are usually single-use. Choose, create, and verify each safely.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-06-24",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
+  "updatedAt": "2026-12-26",
+  "readTime": "14 min read",
   "category": "Fundamentals"
  },
  {
@@ -15825,13 +15825,13 @@ export const ARTICLE_META: ArticleMeta[] = [
  },
  {
   "slug": "cost-of-bulk-feedback-cards-qr-codes",
-  "title": "Cost of Bulk Feedback Cards QR Codes",
+  "title": "Cost of Bulk Feedback Cards With QR Codes",
   "primaryKeyword": "cost of bulk feedback cards qr codes",
-  "description": "Estimate the full cost of bulk feedback cards, including preparation, printing, and reprints, with a simple per-unit method.",
+  "description": "Work out bulk feedback card costs without guesswork: paper, print, QR setup, finishing, delivery and replacement drivers, with a simple formula.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-10-11",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
+  "updatedAt": "2026-12-26",
+  "readTime": "14 min read",
   "category": "Business & Regional"
  },
  {
@@ -16652,13 +16652,13 @@ export const ARTICLE_META: ArticleMeta[] = [
  },
  {
   "slug": "how-to-measure-qr-location-mix",
-  "title": "How to Measure QR Location Mix",
+  "title": "How to Measure QR Location Mix That Works",
   "primaryKeyword": "how to measure qr location mix",
-  "description": "Learn how to measure location mix for QR campaigns, including the formula, the data you need, and a worked example with clearly labelled illustrative numbers.",
+  "description": "Tell which QR placements earn their keep: one labelled link per location, equal offers, one test window, and honest static-code limits.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2027-11-05",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
+  "updatedAt": "2026-12-26",
+  "readTime": "13 min read",
   "category": "Business & Regional"
  },
  {
@@ -17510,13 +17510,13 @@ export const ARTICLE_META: ArticleMeta[] = [
  },
  {
   "slug": "wedding-rsvp-qr-code-guide",
-  "title": "Wedding QR Codes: RSVPs, Directions, and Photo Sharing Done Simply",
+  "title": "Wedding RSVP QR Code Guide: Setup, Print & Tips",
   "primaryKeyword": "wedding rsvp qr code",
-  "description": "How couples use QR codes on wedding invitations: RSVP forms, venue directions, and shared photo albums, plus sizing and wording that guests actually understand.",
+  "description": "Create a wedding RSVP QR code guests can actually scan: build the form first, print it right, test it, and chase replies kindly.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2026-10-22",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
+  "updatedAt": "2026-12-26",
+  "readTime": "14 min read",
   "category": "Business & Regional"
  },
  {
@@ -17587,13 +17587,13 @@ export const ARTICLE_META: ArticleMeta[] = [
  },
  {
   "slug": "payment-qr-codes-for-small-shops-guide",
-  "title": "Payment QR Codes for Small Shops: Taking Money at the Counter Without a Card Machine",
+  "title": "Payment QR Codes for Small Shops: A Practical Guide",
   "primaryKeyword": "payment qr code small business",
-  "description": "How small shops and stalls use payment QR codes: choosing the right code type, printing a counter sign that gets used, and reconciling payments at day end.",
+  "description": "Set up a payment QR code for your small shop, test it safely, display it well, and avoid scams, wrong amounts and stale codes at the counter.",
   "author": "Codexengr, QR Systems Engineer",
   "publishedAt": "2026-10-22",
-  "updatedAt": "2026-10-05",
-  "readTime": "5 min read",
+  "updatedAt": "2026-12-26",
+  "readTime": "14 min read",
   "category": "Business & Regional"
  }
 ];
