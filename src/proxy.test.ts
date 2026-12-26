@@ -84,10 +84,6 @@ describe('existing hosts keep their routing', () => {
     expect(rewriteTarget(res)).toContain('/socialcalendar-site/guides');
   });
 
-  it('imageresizer host still rewrites into its tree', () => {
-    const res = proxy(req('imageresizer.freeqrcode.tools', '/resize'));
-    expect(rewriteTarget(res)).toContain('/imageresizer-site/resize');
-  });
 
   it('invoice host still rewrites into its tree', () => {
     const res = proxy(req('invoicegenerator.freeqrcode.tools', '/dashboard'));
@@ -109,5 +105,78 @@ describe('existing hosts keep their routing', () => {
     const res = proxy(req('freeqrcode.tools', '/tools'));
     expect(rewriteTarget(res)).toBeNull();
     expect(res.status).toBe(200);
+  });
+});
+
+describe('imageresizer subdomain → apex /image-resizer migration', () => {
+  it('301s the legacy subdomain home to the apex path', () => {
+    const res = proxy(req('imageresizer.freeqrcode.tools', '/'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/image-resizer');
+  });
+
+  it('301s legacy tool paths 1:1, preserving the query string', () => {
+    const res = proxy(req('imageresizer.freeqrcode.tools', '/resize-image?preset=a'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe(
+      'https://freeqrcode.tools/image-resizer/resize-image?preset=a'
+    );
+  });
+
+  it('does not double-prefix an already-prefixed legacy path', () => {
+    const res = proxy(req('imageresizer.freeqrcode.tools', '/image-resizer/resize-image'));
+    expect(res.headers.get('location')).toBe(
+      'https://freeqrcode.tools/image-resizer/resize-image'
+    );
+  });
+
+  it('serves only the preset-bridge on the legacy origin (noindex)', () => {
+    const res = proxy(req('imageresizer.freeqrcode.tools', '/preset-bridge?state=x'));
+    expect(res.status).toBe(200);
+    expect(rewriteTarget(res)).toContain('/imageresizer-site/preset-bridge');
+    expect(res.headers.get('x-robots-tag')).toBe('noindex');
+  });
+
+  it('still serves static assets on the legacy host', () => {
+    const res = proxy(req('imageresizer.freeqrcode.tools', '/imageresizer-logo.svg'));
+    expect(res.status).toBe(200);
+    expect(rewriteTarget(res)).toBeNull();
+  });
+
+  it('rewrites the apex /image-resizer home into the internal tree', () => {
+    const res = proxy(req('freeqrcode.tools', '/image-resizer'));
+    expect(rewriteTarget(res)).toContain('/imageresizer-site');
+    expect(res.status).toBe(200);
+  });
+
+  it('rewrites apex tool paths into the internal tree', () => {
+    const res = proxy(req('freeqrcode.tools', '/image-resizer/passport-photo-maker'));
+    expect(rewriteTarget(res)).toContain('/imageresizer-site/passport-photo-maker');
+  });
+
+  it('does not rewrite lookalike apex paths', () => {
+    const res = proxy(req('freeqrcode.tools', '/image-resizer-tools'));
+    expect(rewriteTarget(res)).toBeNull();
+  });
+
+  it('301s the internal tree on the apex to the public path', () => {
+    const res = proxy(req('freeqrcode.tools', '/imageresizer-site/resize-image'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe(
+      'https://freeqrcode.tools/image-resizer/resize-image'
+    );
+  });
+
+  it('301s the internal tree on the legacy host straight to the apex path', () => {
+    const res = proxy(req('imageresizer.freeqrcode.tools', '/imageresizer-site'));
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/image-resizer');
+  });
+
+  it('301s /image-resizer on a sibling subdomain to the apex', () => {
+    const res = proxy(req('invoicegenerator.freeqrcode.tools', '/image-resizer/resize-image'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe(
+      'https://freeqrcode.tools/image-resizer/resize-image'
+    );
   });
 });

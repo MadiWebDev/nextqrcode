@@ -46,10 +46,19 @@ const GONE_BODY = `<!doctype html>
 const INVOICE_SITE_HOST = 'invoicegenerator.freeqrcode.tools';
 
 /**
- * Image Resizer site: imageresizer.freeqrcode.tools serves the standalone
- * image toolkit (route /imageresizer-site) as its own site, same pattern.
+ * Image Resizer migration (subdomain → apex path): the toolkit's public
+ * home is now freeqrcode.tools/image-resizer (rewritten below into the
+ * internal /imageresizer-site tree — no file moves). The legacy subdomain
+ * stays routed to this worker ONLY to answer 301s to the apex path and to
+ * serve /preset-bridge, the consent page that hands a returning visitor's
+ * origin-scoped localStorage presets/history to the apex (see
+ * src/app/imageresizer-site/_lib/preset-bridge.ts). Keep the subdomain
+ * DNS/Worker route for at least 12 months.
  */
 const IMAGE_RESIZER_SITE_HOST = 'imageresizer.freeqrcode.tools';
+const APEX_HOST = 'freeqrcode.tools';
+const IMAGE_RESIZER_BASE_PATH = '/image-resizer';
+const IMAGE_RESIZER_BRIDGE_PATH = '/preset-bridge';
 
 /**
  * Social Media Calendar site: socialcalendar.freeqrcode.tools serves the
@@ -75,7 +84,8 @@ const RESUMEBUILDER_SITE_HOST = 'resumebuilder.freeqrcode.tools';
  */
 const SITE_TREE_HOSTS: Array<{ prefix: string; host: string }> = [
   { prefix: '/invoice-site', host: INVOICE_SITE_HOST },
-  { prefix: '/imageresizer-site', host: IMAGE_RESIZER_SITE_HOST },
+  // /imageresizer-site is handled separately below: its public home is the
+  // apex /image-resizer path, not a subdomain.
   { prefix: '/socialcalendar-site', host: SOCIALCALENDAR_SITE_HOST },
   { prefix: '/resumebuilder-site', host: RESUMEBUILDER_SITE_HOST },
 ];
@@ -160,6 +170,17 @@ export function proxy(request: NextRequest) {
   // invoice host with the tree prefix stripped. Runs before the rewrite
   // rules so a foreign prefix can never be rewritten into a local tree.
   if (!isStaticAsset && SITE_HOSTS.has(host)) {
+    // Internal image tree on any production host (apex, legacy subdomain or
+    // a sibling subdomain) → the public apex path, one 301 hop.
+    const p0 = request.nextUrl.pathname;
+    if (p0 === '/imageresizer-site' || p0.startsWith('/imageresizer-site/')) {
+      const url = request.nextUrl.clone();
+      url.protocol = 'https:';
+      url.hostname = APEX_HOST;
+      url.port = '';
+      url.pathname = IMAGE_RESIZER_BASE_PATH + p0.slice('/imageresizer-site'.length);
+      return NextResponse.redirect(url, 301);
+    }
     for (const tree of SITE_TREE_HOSTS) {
       const p = request.nextUrl.pathname;
       if ((p === tree.prefix || p.startsWith(tree.prefix + '/')) && host !== tree.host) {
@@ -185,18 +206,62 @@ export function proxy(request: NextRequest) {
     rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
     return rewriteResponse;
   }
-  if (
-    host === IMAGE_RESIZER_SITE_HOST &&
-    !isStaticAsset &&
-    !request.nextUrl.pathname.startsWith('/imageresizer-site')
-  ) {
+  // Legacy image subdomain: everything 301s 1:1 to the apex path (query
+  // preserved), EXCEPT the preset-bridge consent page, which must stay on
+  // this origin to read its localStorage. Static assets pass through so
+  // old logo/OG URLs keep answering.
+  if (host === IMAGE_RESIZER_SITE_HOST && !isStaticAsset) {
+    const p = request.nextUrl.pathname;
+    if (p === IMAGE_RESIZER_BRIDGE_PATH) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/imageresizer-site' + IMAGE_RESIZER_BRIDGE_PATH;
+      const rewriteResponse = NextResponse.rewrite(url, {
+        request: { headers: requestHeaders },
+      });
+      rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
+      rewriteResponse.headers.set('X-Robots-Tag', 'noindex');
+      return rewriteResponse;
+    }
     const url = request.nextUrl.clone();
-    url.pathname = '/imageresizer-site' + (url.pathname === '/' ? '' : url.pathname);
-    const rewriteResponse = NextResponse.rewrite(url, {
-      request: { headers: requestHeaders },
-    });
-    rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
-    return rewriteResponse;
+    url.protocol = 'https:';
+    url.hostname = APEX_HOST;
+    url.port = '';
+    // Tolerate an already-prefixed path instead of doubling the prefix.
+    const rest =
+      p === IMAGE_RESIZER_BASE_PATH
+        ? ''
+        : p.startsWith(IMAGE_RESIZER_BASE_PATH + '/')
+          ? p.slice(IMAGE_RESIZER_BASE_PATH.length)
+          : p === '/'
+            ? ''
+            : p;
+    url.pathname = IMAGE_RESIZER_BASE_PATH + rest;
+    return NextResponse.redirect(url, 301);
+  }
+  // Apex (and local/dev hosts, for e2e): /image-resizer/* rewrites into the
+  // internal tree. On a sibling subdomain the same path 301s to the apex
+  // so no host serves another site's pages.
+  {
+    const p = request.nextUrl.pathname;
+    if (
+      !isStaticAsset &&
+      (p === IMAGE_RESIZER_BASE_PATH || p.startsWith(IMAGE_RESIZER_BASE_PATH + '/'))
+    ) {
+      if (SITE_HOSTS.has(host) && host !== APEX_HOST) {
+        const url = request.nextUrl.clone();
+        url.protocol = 'https:';
+        url.hostname = APEX_HOST;
+        url.port = '';
+        return NextResponse.redirect(url, 301);
+      }
+      const url = request.nextUrl.clone();
+      url.pathname = '/imageresizer-site' + p.slice(IMAGE_RESIZER_BASE_PATH.length);
+      const rewriteResponse = NextResponse.rewrite(url, {
+        request: { headers: requestHeaders },
+      });
+      rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
+      return rewriteResponse;
+    }
   }
   if (
     host === SOCIALCALENDAR_SITE_HOST &&
