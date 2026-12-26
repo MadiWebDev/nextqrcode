@@ -3,7 +3,7 @@ import Link from 'next/link';
 const FAMILY = [
   { href: 'https://freeqrcode.tools/', label: 'Free QR Code Generator' },
   { href: 'https://invoicegenerator.freeqrcode.tools/', label: 'Invoice Generator' },
-  { href: 'https://imageresizer.freeqrcode.tools/', label: 'Image Resizer' },
+  { href: 'https://freeqrcode.tools/image-resizer', label: 'Image Resizer' },
 ];
 
 export function SocialFooter() {

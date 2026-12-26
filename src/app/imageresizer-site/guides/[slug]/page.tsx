@@ -56,11 +56,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           aria-label="Breadcrumb"
           className="flex items-center gap-1.5 text-xs text-muted-foreground"
         >
-          <Link href="/" className="hover:text-foreground">
+          <Link href="/image-resizer" className="hover:text-foreground">
             Home
           </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-          <Link href="/guides" className="hover:text-foreground">
+          <Link href="/image-resizer/guides" className="hover:text-foreground">
             Guides
           </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden />
@@ -121,7 +121,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               {tools.map((tool) => (
                 <Link
                   key={tool.slug}
-                  href={`/${tool.slug}`}
+                  href={`/image-resizer/${tool.slug}`}
                   className="rounded-lg border border-border p-3.5 transition-colors hover:border-primary/60"
                 >
                   <span className="text-sm font-semibold">{tool.name}</span>
@@ -140,7 +140,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <ul className="mt-3 space-y-2">
               {moreGuides.map((g) => (
                 <li key={g.slug}>
-                  <Link href={`/guides/${g.slug}`} className="font-medium text-blue-700 underline">
+                  <Link href={`/image-resizer/guides/${g.slug}`} className="font-medium text-blue-700 underline">
                     {g.title}
                   </Link>
                   <span className="text-sm text-muted-foreground"> — {g.description}</span>

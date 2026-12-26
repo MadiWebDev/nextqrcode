@@ -7,11 +7,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: 'Privacy Policy — Image Resizer',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://imageresizer.freeqrcode.tools/privacy' },
+  alternates: { canonical: 'https://freeqrcode.tools/image-resizer/privacy' },
   openGraph: {
     title: 'Privacy Policy — Image Resizer',
     description: DESCRIPTION,
-    url: 'https://imageresizer.freeqrcode.tools/privacy',
+    url: 'https://freeqrcode.tools/image-resizer/privacy',
     type: 'website',
     siteName: 'Free QR Code Tools – Image Resizer',
   },
@@ -83,7 +83,7 @@ export default function PrivacyPage() {
         <h1 className="text-4xl font-extrabold tracking-tight">Privacy policy</h1>
         <p className="mt-3 text-sm text-muted-foreground">
           Last updated: November 2026 · Applies to the Image Resizer at
-          imageresizer.freeqrcode.tools, provided by QR Studio as part of Free QR Code Tools.
+          freeqrcode.tools/image-resizer, provided by QR Studio as part of Free QR Code Tools.
         </p>
         {SECTIONS.map((section) => (
           <div key={section.heading}>
@@ -104,11 +104,11 @@ export default function PrivacyPage() {
         ))}
         <p className="mt-10 text-sm text-muted-foreground">
           See also our{' '}
-          <Link href="/terms" className="text-primary underline underline-offset-2">
+          <Link href="/image-resizer/terms" className="text-primary underline underline-offset-2">
             terms of use
           </Link>{' '}
           and{' '}
-          <Link href="/contact" className="text-primary underline underline-offset-2">
+          <Link href="/image-resizer/contact" className="text-primary underline underline-offset-2">
             contact page
           </Link>
           .

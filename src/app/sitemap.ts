@@ -17,7 +17,7 @@
  *   6 → families   (all /industries/*, /glossary/*, /scan-guide/*, /qr-size-guide/*, /templates/*)
  *   7 → labels     (all /qr-labels/*, /whatsapp-qr/*, /payment-qr/* scheme pages)
  *   8 → invoice    (invoicegenerator subdomain, absolute URLs)
- *   9 → imageresizer (imageresizer subdomain, absolute URLs)
+ *   9 → imageresizer (apex /image-resizer path, absolute URLs)
  *
  * Indexing policy (Step 5, 2026-11-17): every apex section (0–7) is
  * filtered through isIndexable() from src/lib/seo/indexing-policy.ts —
@@ -81,7 +81,7 @@ export async function generateSitemaps() {
     { id: 6 }, // families
     { id: 7 }, // labels
     { id: 8 }, // invoice-site (invoicegenerator subdomain, absolute URLs)
-    { id: 9 }, // imageresizer-site (imageresizer subdomain, absolute URLs)
+    { id: 9 }, // imageresizer-site (apex /image-resizer path)
     { id: 10 }, // socialcalendar-site (socialcalendar subdomain, absolute URLs)
     { id: 11 }, // resumebuilder-site (resumebuilder subdomain, absolute URLs)
   ];
@@ -587,15 +587,14 @@ function invoiceSiteEntries(): MetadataRoute.Sitemap {
   }));
 }
 
-// ── SECTION 9: Image Resizer site (imageresizer.freeqrcode.tools) ───────────
-// The image toolkit lives on its own subdomain but is served by this app
-// (the proxy rewrites the subdomain's paths to /imageresizer-site/*). Its
-// URLs are listed here with absolute subdomain URLs so search engines can
-// discover them; the site's canonical tags point at the subdomain. Tool
+// ── SECTION 9: Image Resizer site (freeqrcode.tools/image-resizer) ──────────
+// The image toolkit moved from its subdomain to the apex /image-resizer
+// path (the proxy rewrites that path to /imageresizer-site/* and 301s the
+// legacy subdomain 1:1). Canonical tags point at the apex path. Tool
 // slugs mirror src/app/imageresizer-site/_lib/registry.ts — when a tool is
 // added to the registry, add its slug here in the same change.
 function imageresizerSiteEntries(): MetadataRoute.Sitemap {
-  const IMG = 'https://imageresizer.freeqrcode.tools';
+  const IMG = 'https://freeqrcode.tools/image-resizer';
   const paths: Array<[string, number]> = [
     ['/', 1.0],
     ['/resize-image', 0.9],
@@ -661,7 +660,7 @@ function imageresizerSiteEntries(): MetadataRoute.Sitemap {
     ['/categories/utility', 0.5],
   ];
   return paths.map(([path, priority]) => ({
-    url: `${IMG}${path}`,
+    url: path === '/' ? IMG : `${IMG}${path}`,
     changeFrequency: 'monthly',
     priority,
   }));

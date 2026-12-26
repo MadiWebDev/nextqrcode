@@ -36,7 +36,7 @@ export default function OpengraphImage() {
         Resize, compress, crop and convert images — privately in your browser, nothing uploaded.
       </div>
       <div style={{ fontSize: '22px', marginTop: '44px', opacity: 0.75 }}>
-        imageresizer.freeqrcode.tools
+        freeqrcode.tools/image-resizer
       </div>
     </div>,
     size

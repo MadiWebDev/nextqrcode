@@ -32,7 +32,7 @@ export default function GuidesIndexPage() {
           {GUIDES.map((guide) => (
             <Link
               key={guide.slug}
-              href={`/guides/${guide.slug}`}
+              href={`/image-resizer/guides/${guide.slug}`}
               className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/60"
             >
               <h2 className="font-semibold leading-snug">{guide.title}</h2>

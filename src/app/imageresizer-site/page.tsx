@@ -66,7 +66,7 @@ export default function ImageResizerHome() {
             {TOOLS.map((tool) => (
               <Link
                 key={tool.slug}
-                href={`/${tool.slug}`}
+                href={`/image-resizer/${tool.slug}`}
                 className="rounded-xl border border-border bg-card p-4 hover:border-primary/60 transition-colors"
               >
                 <span className="font-semibold text-sm">{tool.name}</span>
@@ -89,7 +89,7 @@ export default function ImageResizerHome() {
               return (
                 <Link
                   key={category}
-                  href={`/categories/${category}`}
+                  href={`/image-resizer/categories/${category}`}
                   className="rounded-xl border border-border bg-card p-4 hover:border-primary/60 transition-colors"
                 >
                   <span className="font-semibold text-sm">{CATEGORY_LABELS[category]}</span>
@@ -108,7 +108,7 @@ export default function ImageResizerHome() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="flex items-baseline justify-between gap-4">
             <h2 className="text-2xl font-bold">Guides worth your five minutes</h2>
-            <Link href="/guides" className="shrink-0 font-medium text-blue-700 underline">
+            <Link href="/image-resizer/guides" className="shrink-0 font-medium text-blue-700 underline">
               All guides
             </Link>
           </div>
@@ -116,7 +116,7 @@ export default function ImageResizerHome() {
             {GUIDES.slice(0, 4).map((guide) => (
               <Link
                 key={guide.slug}
-                href={`/guides/${guide.slug}`}
+                href={`/image-resizer/guides/${guide.slug}`}
                 className="rounded-xl border border-border bg-card p-4 hover:border-primary/60 transition-colors"
               >
                 <span className="font-semibold text-sm leading-snug">{guide.title}</span>

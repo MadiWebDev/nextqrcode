@@ -27,7 +27,7 @@ const directLinks = [
 // Sibling tools on their own subdomains — linked from every page.
 const toolLinks = [
   { label: 'Invoice Generator', href: 'https://invoicegenerator.freeqrcode.tools' },
-  { label: 'Image Resizer', href: 'https://imageresizer.freeqrcode.tools' },
+  { label: 'Image Resizer', href: '/image-resizer' },
 ];
 
 export function AppHeader() {
