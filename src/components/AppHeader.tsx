@@ -16,7 +16,7 @@ import {
   NavigationMenuLink,
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
-import { primaryNav } from '@/config/site';
+import { primaryNav, suiteTools } from '@/config/site';
 
 const directLinks = [
   { label: 'Blog', href: '/blog' },
@@ -24,11 +24,10 @@ const directLinks = [
   { label: 'Contact', href: '/contact' },
 ];
 
-// Sibling tools on their own subdomains — linked from every page.
-const toolLinks = [
-  { label: 'Invoice Generator', href: 'https://invoicegenerator.freeqrcode.tools' },
-  { label: 'Image Resizer', href: '/image-resizer' },
-];
+// Suite tools — linked from every page. Destinations live in
+// `suiteTools` (src/config/site.ts): apex path where migrated,
+// subdomain until that tool's migration lands.
+const toolLinks = suiteTools;
 
 export function AppHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);

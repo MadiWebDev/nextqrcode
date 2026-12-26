@@ -9,7 +9,7 @@
  */
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { siteConfig } from '@/config/site';
+import { siteConfig, suiteTools } from '@/config/site';
 import { BreadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { AdSlot } from '@/components/AdSlot';
 
@@ -33,6 +33,12 @@ interface ToolCategory {
 }
 
 const categories: ToolCategory[] = [
+  {
+    heading: 'More Free Tools',
+    description:
+      'Our full free tools suite: invoice generator, image resizer, social media calendar and resume builder. Each runs in your browser with no sign-up needed.',
+    tools: suiteTools.map((tool) => ({ href: tool.href, label: tool.label })),
+  },
   {
     heading: 'Everyday Tools',
     description:

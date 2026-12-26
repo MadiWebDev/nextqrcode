@@ -72,6 +72,22 @@ export interface NavGroup {
   links: NavLink[];
 }
 
+/**
+ * Suite tools — single source of truth for navbar, footer and /tools links.
+ * Image Resizer migrated to the apex path (live). Invoice, Social Calendar
+ * and Resume Builder still live on their subdomains; when each migration
+ * lands, swap its href here only:
+ *   invoicegenerator… → /invoice-generator/app
+ *   socialcalendar…   → /social-media-calendar
+ *   resumebuilder…    → /resume-builder
+ */
+export const suiteTools: NavLink[] = [
+  { label: 'Invoice Generator', href: 'https://invoicegenerator.freeqrcode.tools' },
+  { label: 'Image Resizer', href: '/image-resizer' },
+  { label: 'Social Media Calendar', href: 'https://socialcalendar.freeqrcode.tools' },
+  { label: 'Resume Builder', href: 'https://resumebuilder.freeqrcode.tools' },
+];
+
 export const primaryNav: NavGroup[] = [
   {
     title: 'QR Generators',
@@ -166,6 +182,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     title: 'Specialty',
     links: [
       { href: '/tools', label: 'All Tools Directory' },
+      ...suiteTools,
       { href: '/medical-id-qr', label: 'Medical ID QR' },
       { href: '/pet-tag-qr', label: 'Pet Tag QR' },
       { href: '/pakistan-payment-qr', label: 'Pakistan Payment QR' },
