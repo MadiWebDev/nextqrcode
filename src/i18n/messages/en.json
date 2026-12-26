@@ -96,7 +96,7 @@
     "badge": "Free forever · No sign-up required",
     "primaryCta": "Start Generating",
     "secondaryCta": "Explore Tools",
-    "subtitle": "Create beautiful, custom QR codes for free. 40+ types, custom colors, logo upload. Download PNG, SVG, PDF instantly. No sign-up needed.",
+    "subtitle": "Create beautiful, custom QR codes for free. 40 types, custom colors, logo upload. Download PNG, SVG, PDF instantly. No sign-up needed.",
     "title": "Free QR Code Generator",
     "trustPoints": [
       "100% client-side — nothing leaves your browser",
@@ -114,11 +114,11 @@
     "faq": {
       "items": [
         {
-          "a": "Yes. QR Code Tools generates all QR codes directly in your browser with zero server communication. Static QR codes generated here never expire, cannot be disabled, and require no account or subscription. The code you download is permanently yours.",
+          "a": "Yes. The generator on this page creates static QR codes directly in your browser. Static codes encode your data directly, so they never expire, cannot be disabled, and require no account or subscription. Every download is also decoded and checked against your input before it is saved.",
           "q": "Is QR Code Tools really free with no hidden subscriptions?"
         },
         {
-          "a": "A static QR code encodes data directly into the module matrix and works permanently offline. A dynamic QR code encodes a proxy redirect URL that depends on an external server staying active — if the vendor shuts down or you stop paying, all printed codes break. QR Code Tools only generates static, permanent codes.",
+          "a": "A static QR code encodes data directly into the pattern and works permanently offline, but it cannot be edited after printing. A dynamic QR code encodes a redirect URL you can retarget, which depends on that redirect staying live, and account codes can carry an expiry date the owner sets. The generator on this page makes static codes; choose dynamic only when you need to change the destination later.",
           "q": "What is the difference between static and dynamic QR codes?"
         },
         {
@@ -189,7 +189,7 @@
       "title": "Deep-Dive Reference Libraries"
     },
     "meta": {
-      "description": "Generate beautiful, professional QR codes & barcodes 100% in your browser. 40+ types, instant vector SVG/PDF download, distance calculator, safety inspector, and offline file transfer. Zero tracking.",
+      "description": "Generate beautiful, professional QR codes & barcodes 100% in your browser. 40 types, instant vector SVG/PDF download, distance calculator, safety inspector, and offline file transfer. Zero tracking.",
       "title": "Free QR Code Generator & Optical Engineering Suite — QR Code Tools"
     },
     "payments": {

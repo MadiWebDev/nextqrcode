@@ -9,17 +9,19 @@ import { AdInContent } from '@/components/ads/AdInContent';
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
-  title: 'Free QR Code Generator — No Sign-Up, PNG, SVG & PDF',
+  // Phase 3 map (homepage row): exact title/meta/H1 alignment. `absolute`
+  // because the root layout template would otherwise append "| QR Studio".
+  title: { absolute: 'Free QR Code Generator – Create & Download | FreeQRCode' },
   description:
-    'Generate free QR codes for URLs, WiFi, WhatsApp, vCards, payments and more — with custom colors and logos. Download PNG, SVG or PDF. No sign-up.',
+    'Create free QR codes online with logo, colours and print-ready downloads. Static codes never expire.',
   alternates: {
     canonical: siteConfig.url,
     languages: localizedLanguages('/', '/'),
   },
   openGraph: {
-    title: 'Free QR Code Generator — No Sign-Up, PNG, SVG & PDF',
+    title: 'Free QR Code Generator – Create & Download | FreeQRCode',
     description:
-      'Generate free QR codes for URLs, WiFi, WhatsApp, vCards, payments and more — with custom colors and logos. Download PNG, SVG or PDF. No sign-up.',
+      'Create free QR codes online with logo, colours and print-ready downloads. Static codes never expire.',
     url: siteConfig.url,
     type: 'website',
   },

@@ -253,24 +253,28 @@ export async function HomePageContent() {
   const hubCards = t.raw('hubs.cards') as CopyCard[];
   const faqItems = t.raw('faq.items') as FaqItem[];
 
+  // Schema mirrors what is visible on this page (Phase 3 map: WebApplication
+  // + FAQPage). No ratings/reviews are claimed — none are shown on the page.
   const softwareSchema = {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'QR Studio',
+    '@type': 'WebApplication',
+    name: 'Free QR Code Generator',
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Web',
     url: 'https://freeqrcode.tools',
     description:
-      'Free online QR code generator suite with 40+ code types, optical size calculator, safety checker, and print-ready exports.',
+      'Create free QR codes online with logo, colours and print-ready downloads. Static codes never expire.',
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
     },
     featureList: [
-      'QR Code Generator (40+ types)',
+      'QR Code Generator (40 types)',
       'QR Size & Distance Calculator',
       'QR Safety & Phishing Checker',
+      'Scan-verified downloads (decoded and checked before delivery)',
+      'Print proof sheet at physical sizes',
       'Print-Ready SVG & PDF Export',
       'Label Sheet Grid Layout',
       'WhatsApp Country-Specific QR',
@@ -287,7 +291,7 @@ export async function HomePageContent() {
       {/* Hero headline — the page's single <h1>. Copy comes from the existing
           i18n `hero` namespace (previously unused by this component). The
           interactive generator below it is the hero tool, not a headline. */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-2 text-center">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary mb-4">
           <Sparkles className="w-3.5 h-3.5" />
           <span>{heroT('badge')}</span>
@@ -329,6 +333,58 @@ export async function HomePageContent() {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Honest limits: static vs dynamic, scan verification, print proof.
+          Claims here are code-verified: this generator encodes the payload
+          directly into the code (no redirect, no account), while dynamic
+          account codes elsewhere on the site can carry an owner-set expiry.
+          Plan/scan limits for dynamic codes are not stated — not verified. */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-border/60">
+        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+          Static codes, honest limits
+        </h2>
+        <p className="text-muted-foreground text-sm mt-2 max-w-3xl leading-relaxed">
+          Codes you create with the generator above are <strong>static</strong>: your link, WiFi
+          details or text are encoded directly into the pattern itself. There is no redirect
+          server and no account behind them, so they do not expire and cannot be switched off —
+          but the trade-off is real: once printed, a static code cannot be edited and it does not
+          report scans. If the destination changes, you print a new code.
+        </p>
+        <div className="grid gap-4 md:grid-cols-3 mt-6">
+          <div className="p-5 rounded-2xl border border-border/70 bg-card">
+            <h3 className="font-bold text-sm text-foreground">Checked before you download</h3>
+            <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+              Every PNG, SVG, JPEG and PDF download is decoded again in your browser and compared
+              to exactly what you entered. If the check fails — low contrast, an oversized logo —
+              you are told before the file is saved, not after it is printed.
+            </p>
+          </div>
+          <div className="p-5 rounded-2xl border border-border/70 bg-card">
+            <h3 className="font-bold text-sm text-foreground">Print proof at real sizes</h3>
+            <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+              The print proof sheet shows your exact code at 2, 3, 5 and 8 cm. Print it at 100%
+              scale, scan each size with your phone, and pick the smallest size that scans
+              reliably at the distance people will use — with a margin for print quality.
+            </p>
+          </div>
+          <div className="p-5 rounded-2xl border border-border/70 bg-card">
+            <h3 className="font-bold text-sm text-foreground">When you need dynamic instead</h3>
+            <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+              Dynamic codes point at a redirect you can retarget later; account codes on this site
+              can also carry an expiry date the owner sets. That flexibility depends on the
+              redirect staying live. Read the{' '}
+              <Link href="/blog/static-vs-dynamic-qr-codes" className="text-primary hover:underline">
+                static vs dynamic guide
+              </Link>{' '}
+              before choosing, and see{' '}
+              <Link href="/blog/how-qr-codes-work" className="text-primary hover:underline">
+                how QR codes work
+              </Link>{' '}
+              or browse <Link href="/tools" className="text-primary hover:underline">all QR tools</Link>.
+            </p>
+          </div>
         </div>
       </section>
 

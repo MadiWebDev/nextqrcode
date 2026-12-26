@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
-import jsQR from 'jsqr';
 import { getAutoECLevel } from '@/lib/qr-helpers';
 import { scoreScanability, type ScanabilityResult } from '@/lib/qr/scanability';
 
@@ -95,7 +94,8 @@ export default function ScanabilityPanel({ canvasRef, qrText, hasLogo }: Scanabi
   const [hasCanvas, setHasCanvas] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    let cancelled = false;
+    const timer = setTimeout(async () => {
       if (!qrText) {
         setDecode('idle');
         setReport(null);
@@ -114,6 +114,10 @@ export default function ScanabilityPanel({ canvasRef, qrText, hasLogo }: Scanabi
         const { width, height } = canvas;
         const imageData = ctx.getImageData(0, 0, width, height);
 
+        // Lazy-load the decoder so jsQR stays out of the homepage's
+        // initial bundle (CWV); it loads once, on first check.
+        const { default: jsQR } = await import('jsqr');
+        if (cancelled) return;
         const decoded = jsQR(imageData.data, width, height);
         setDecode(decoded?.data === qrText ? 'pass' : 'fail');
 
@@ -135,11 +139,15 @@ export default function ScanabilityPanel({ canvasRef, qrText, hasLogo }: Scanabi
           })
         );
       } catch {
+        if (cancelled) return;
         setDecode('fail');
         setReport(null);
       }
     }, DEBOUNCE_MS);
-    return () => clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [qrText, hasLogo, canvasRef]);
 
   if (!qrText || !hasCanvas) {
