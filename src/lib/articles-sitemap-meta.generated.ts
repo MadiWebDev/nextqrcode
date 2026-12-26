@@ -1881,7 +1881,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "ai-anti-counterfeit-qr-verification",
   "publishedAt": "2027-07-06",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-26"
  },
  {
   "slug": "voice-ai-qr-accessibility",
@@ -1891,7 +1891,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "ai-personalization-qr-campaigns",
   "publishedAt": "2027-07-08",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-26"
  },
  {
   "slug": "neural-network-qr-error-correction",
@@ -2661,7 +2661,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-patient-wristband",
   "publishedAt": "2027-04-11",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-26"
  },
  {
   "slug": "qr-code-prescription-label",
@@ -2681,7 +2681,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-medical-records-access",
   "publishedAt": "2027-04-15",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-26"
  },
  {
   "slug": "qr-code-car-dealership-inventory",
@@ -2761,7 +2761,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-pet-id-tag",
   "publishedAt": "2027-05-01",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-26"
  },
  {
   "slug": "qr-code-vet-records-access",
@@ -3416,7 +3416,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "qr-code-durability-on-coated-paper",
   "publishedAt": "2027-02-03",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-26"
  },
  {
   "slug": "qr-label-cost-on-coated-paper",
@@ -4211,7 +4211,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "how-to-spot-fake-bank-alert",
   "publishedAt": "2027-03-28",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-26"
  },
  {
   "slug": "what-to-do-if-you-scanned-fake-bank-alert",
@@ -5521,7 +5521,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "bitcoin-qr-vs-lightning-invoice",
   "publishedAt": "2027-06-24",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-26"
  },
  {
   "slug": "when-to-choose-bitcoin-qr-over-lightning-invoice",
@@ -7156,7 +7156,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "cost-of-bulk-feedback-cards-qr-codes",
   "publishedAt": "2027-10-11",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-26"
  },
  {
   "slug": "bulk-qr-codes-for-donation-slips-setup",
@@ -7531,7 +7531,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "how-to-measure-qr-location-mix",
   "publishedAt": "2027-11-05",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-26"
  },
  {
   "slug": "how-to-improve-qr-location-mix",
@@ -7921,7 +7921,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "wedding-rsvp-qr-code-guide",
   "publishedAt": "2026-10-22",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-26"
  },
  {
   "slug": "google-reviews-qr-code-for-businesses",
@@ -7956,6 +7956,6 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
  {
   "slug": "payment-qr-codes-for-small-shops-guide",
   "publishedAt": "2026-10-22",
-  "updatedAt": "2026-10-05"
+  "updatedAt": "2026-12-26"
  }
 ];

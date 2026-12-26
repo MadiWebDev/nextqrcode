@@ -1,16 +1,4 @@
 queue_order,planned_batch,url,type,class,treatment,content_location,gsc_clicks,gsc_impressions,gsc_position
-49,6,https://freeqrcode.tools/blog/qr-code-durability-on-coated-paper,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch80.ts,0,1,30
-50,6,https://freeqrcode.tools/blog/cost-of-bulk-feedback-cards-qr-codes,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch154.ts,0,1,44
-51,6,https://freeqrcode.tools/blog/ai-anti-counterfeit-qr-verification,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch36.ts,,,
-52,6,https://freeqrcode.tools/blog/ai-personalization-qr-campaigns,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch36.ts,,,
-53,6,https://freeqrcode.tools/blog/payment-qr-codes-for-small-shops-guide,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch170.ts,,,
-54,6,https://freeqrcode.tools/blog/qr-code-medical-records-access,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch60.ts,,,
-55,6,https://freeqrcode.tools/blog/qr-code-patient-wristband,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch60.ts,,,
-56,6,https://freeqrcode.tools/blog/qr-code-pet-id-tag,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch64.ts,,,
-57,6,https://freeqrcode.tools/blog/wedding-rsvp-qr-code-guide,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch170.ts,,,
-58,6,https://freeqrcode.tools/blog/bitcoin-qr-vs-lightning-invoice,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch122.ts,,,
-59,6,https://freeqrcode.tools/blog/how-to-measure-qr-location-mix,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch162.ts,,,
-60,6,https://freeqrcode.tools/blog/how-to-spot-fake-bank-alert,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch96.ts,,,
 61,7,https://freeqrcode.tools/blog/qr-code-vs-data-matrix-2,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch121.ts,,,
 62,7,https://freeqrcode.tools/blog/qr-pet-tag-vs-engraved-tag,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch127.ts,,,
 63,7,https://freeqrcode.tools/blog/qr-workflows-for-churches-advanced,blog article,IMPROVE,rewrite-full,src/lib/pages/Batch108.ts,,,
