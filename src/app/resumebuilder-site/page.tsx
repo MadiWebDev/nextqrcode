@@ -43,7 +43,7 @@ const FAQS = [
 const FEATURES = [
   {
     icon: LayoutTemplate,
-    title: '47 templates',
+    title: '59 templates',
     body: 'Structurally different designs for teachers, engineers, medical staff, trades, business and more — not recolours of one layout. Each states plainly whether it is ATS-safe or designed.',
   },
   {
@@ -108,7 +108,7 @@ export default function ResumeBuilderHomePage() {
             operatingSystem: 'Web browser',
             url: 'https://freeqrcode.tools/resume-builder',
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-            description: 'Free ATS-friendly resume and CV builder: 47 templates, real PDF and editable DOCX downloads, no sign-up, no watermark. Your data stays in your browser.',
+            description: 'Free ATS-friendly resume and CV builder: 59 templates, real PDF and editable DOCX downloads, no sign-up, no watermark. Your data stays in your browser.',
             featureList: FEATURES.map((f) => f.title),
           },
           {
@@ -161,7 +161,7 @@ export default function ResumeBuilderHomePage() {
             Free resume builder &amp; CV maker — no sign-up, no watermark
           </h1>
           <p className="mt-5 text-lg text-muted-foreground">
-            Pick from 47 templates designed for real professions, add your photo and an optional QR
+            Pick from 59 templates designed for real professions, add your photo and an optional QR
             code, check your resume against an explainable ATS checklist, and download a real PDF or
             editable Word file. Everything happens in your browser: your data never leaves your
             device.
@@ -273,7 +273,7 @@ export default function ResumeBuilderHomePage() {
           <li className="rounded-lg border border-border p-5">
             <h3 className="font-semibold">1. Pick a template for your profession</h3>
             <p className="mt-1.5 text-sm text-muted-foreground">
-              Start from one of the 47 templates above, or import an existing PDF, Word file or
+              Start from one of the 59 templates above, or import an existing PDF, Word file or
               LinkedIn export and review what was read before anything is saved.
             </p>
           </li>

@@ -74,9 +74,9 @@ test.describe('Resume Builder', () => {
     expect(res?.status()).toBe(404);
   });
 
-  test('gallery lists 47 templates and starting one opens the editor', async ({ page }) => {
+  test('gallery lists 59 templates and starting one opens the editor', async ({ page }) => {
     await page.goto('/resume-builder/templates');
-    await expect(page.getByText(/of 47 templates/)).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText(/of 59 templates/)).toBeVisible({ timeout: 20_000 });
     await page
       .getByRole('button', { name: /Use this template/ })
       .first()
@@ -177,6 +177,61 @@ test.describe('Resume Builder', () => {
       timeout: 10_000,
     });
   });
+
+  test('a Phase 11 template (Arc & Steel) renders its sample and opens in the editor', async ({ page }) => {
+    await page.goto('/resume-builder/templates');
+    await expect(page.getByText(/of 59 templates/)).toBeVisible({ timeout: 20_000 });
+    const card = page.locator('article', { has: page.getByRole('heading', { name: 'Arc & Steel' }) });
+    await expect(card).toContainText('Derek Boone', { timeout: 20_000 });
+    await expect(card).toContainText('Welder / Fabricator');
+    await card.getByRole('button', { name: /Use this template/ }).click();
+    await expect(page.getByRole('button', { name: 'Open', exact: true }).first()).toBeVisible({
+      timeout: 20_000,
+    });
+    await page.getByRole('button', { name: 'Open', exact: true }).first().click();
+    await expect(page.getByLabel('Full name')).toBeVisible({ timeout: 20_000 });
+    await page.getByLabel('Full name').fill(MARKER);
+    await showPreview(page);
+    await expect(page.locator('#resume-preview-root')).toContainText(MARKER, { timeout: 15_000 });
+  });
+
+  test('reference sheet builder: build, add a referee, DOCX downloads', async ({ page }) => {
+    test.setTimeout(90_000);
+    await createAndOpenResume(page);
+    await page.getByLabel('Full name').fill(MARKER);
+    const panel = page.locator('div', { has: page.getByRole('heading', { name: 'Reference sheet' }) }).last();
+    await panel.getByRole('button', { name: /Build from my resume/ }).click();
+    await expect(page.locator('.rb-refsheet-page')).toContainText(MARKER, { timeout: 15_000 });
+    await panel.getByRole('button', { name: 'Add a referee' }).click();
+    await panel.getByLabel('Name', { exact: true }).fill('Ref E2e Person');
+    await panel.getByLabel('Role / relationship').fill('Manager, Example Co');
+    await expect(page.locator('.rb-refsheet-page')).toContainText('Ref E2e Person', { timeout: 15_000 });
+    await expect(page.locator('.rb-refsheet-page')).toContainText('Manager, Example Co');
+    const downloadPromise = page.waitForEvent('download', { timeout: 60_000 });
+    await panel.getByRole('button', { name: 'DOCX', exact: true }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('reference-sheet.docx');
+  });
+
+  test('thank-you letter builder: starter from resume facts, DOCX downloads', async ({ page }) => {
+    test.setTimeout(90_000);
+    await createAndOpenResume(page);
+    await page.getByLabel('Full name').fill(MARKER);
+    const panel = page
+      .locator('div', { has: page.getByRole('heading', { name: 'Thank-you letter' }) })
+      .last();
+    await panel.getByLabel('Role').fill('Senior Nurse');
+    await panel.getByLabel('Company').fill('Example Trust');
+    await panel.getByRole('button', { name: 'Generate starter letter' }).click();
+    await expect(page.locator('.rb-thankyou-page')).toContainText('Thank you for', { timeout: 15_000 });
+    await expect(page.locator('.rb-thankyou-page')).toContainText('Senior Nurse');
+    await expect(page.locator('.rb-thankyou-page')).toContainText(MARKER);
+    const downloadPromise = page.waitForEvent('download', { timeout: 60_000 });
+    await panel.getByRole('button', { name: 'DOCX', exact: true }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('thank-you-letter.docx');
+  });
+
 
   test('works offline after first load (service worker)', async ({ page, context }) => {
     await page.goto('/resume-builder/app');

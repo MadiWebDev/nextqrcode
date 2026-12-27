@@ -55,7 +55,7 @@ const RESUME_FONT_CLASSES = [
 
 const TITLE = 'Free Resume Builder – ATS-Friendly Resumes & CV Maker';
 const DESCRIPTION =
-  'Free ATS-friendly resume and CV builder: 47 templates, real PDF and editable DOCX downloads, no sign-up, no watermark. Your data stays in your browser.';
+  'Free ATS-friendly resume and CV builder: 59 templates, real PDF and editable DOCX downloads, no sign-up, no watermark. Your data stays in your browser.';
 
 const OG_IMAGE = {
   url: 'https://freeqrcode.tools/resume-builder/opengraph-image',

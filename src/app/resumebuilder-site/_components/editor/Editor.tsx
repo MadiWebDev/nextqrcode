@@ -53,6 +53,8 @@ import { ExportBar } from './ExportBar';
 import { QrPanel } from './QrPanel';
 import { ReviewPanel } from './ReviewPanel';
 import { CoverLetterPanel } from './CoverLetterPanel';
+import { ReferenceSheetPanel } from './ReferenceSheetPanel';
+import { ThankYouPanel } from './ThankYouPanel';
 import { ResumePreview } from './Preview';
 import { TemplateView } from '../TemplateView';
 import { isAtsFriendly, loadTemplate, TEMPLATE_META } from '../../_lib/templates/registry';
@@ -1398,6 +1400,8 @@ export function Editor(props: {
               <QrPanel doc={doc} patch={patch} onQrReady={setQrUrl} />
               <ReviewPanel doc={doc} template={template} patch={patch} />
               <CoverLetterPanel doc={doc} store={store} />
+              <ReferenceSheetPanel doc={doc} store={store} />
+              <ThankYouPanel doc={doc} store={store} />
               {sectionsList}
               {addSectionMenu}
               {sensitivePanel}
