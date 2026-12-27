@@ -12,11 +12,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: 'https://socialcalendar.freeqrcode.tools/' },
+  alternates: { canonical: 'https://freeqrcode.tools/social-media-calendar' },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
-    url: 'https://socialcalendar.freeqrcode.tools/',
+    url: 'https://freeqrcode.tools/social-media-calendar',
     type: 'website',
     siteName: 'Social Media Calendar',
   },
@@ -52,7 +52,7 @@ export default function SocialCalendarLayout({ children }: { children: ReactNode
           '@context': 'https://schema.org',
           '@type': 'WebSite',
           name: 'Social Media Calendar',
-          url: 'https://socialcalendar.freeqrcode.tools',
+          url: 'https://freeqrcode.tools/social-media-calendar',
         }}
       />
       <SocialHeader />

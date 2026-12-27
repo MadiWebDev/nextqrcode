@@ -99,22 +99,30 @@ const guidePage = read('src/app/socialcalendar-site/guides/[slug]/page.tsx');
 if (!guidePage.includes('alternates: { canonical')) fail('Guide template: no canonical');
 if (!guidePage.includes("'FAQPage'") && !guidePage.includes('"FAQPage"') && !guidePage.includes('@type\': \'FAQPage'))
   fail('Guide template: no FAQPage schema');
-if (!guidePage.includes("href=\"/app\"") && !guidePage.includes('href="/app"'))
+if (!guidePage.includes('href="/social-media-calendar/app"'))
   fail('Guide template: no internal link to the workspace');
 if (!guidePage.includes('Related guides')) fail('Guide template: no related-guides internal links');
 
 /* ---- Landing page requirements ---- */
 const landing = read('src/app/socialcalendar-site/page.tsx');
-for (const needle of ['SoftwareApplication', 'FAQPage', 'WebSite']) {
+// The WebSite entity is emitted by the tree layout (every page), the
+// other two by the landing page itself.
+const layout = read('src/app/socialcalendar-site/layout.tsx');
+for (const needle of ['SoftwareApplication', 'FAQPage']) {
   if (!landing.includes(needle)) fail(`Landing page: missing ${needle} schema`);
 }
+if (!layout.includes('WebSite')) fail('Layout: missing WebSite schema');
 if (/aggregateRating|ratingValue/.test(landing)) fail('Landing page: fabricated rating schema is forbidden');
 if (!landing.includes('AdSlot')) fail('Landing page: AdSlot missing');
 
 /* ---- Sitemap section 10 matches the guide set exactly ---- */
 const sitemap = read('src/app/sitemap.ts');
 if (!sitemap.includes('{ id: 10 }')) fail('generateSitemaps: id 10 missing');
-const section10 = sitemap.slice(sitemap.indexOf('socialcalendarSiteEntries'));
+// Bound the slice to the section-10 function body: an unbounded slice
+// also matches other sections (e.g. invoice §8 lists ['/app', 1.0]).
+const s10Start = sitemap.indexOf('function socialcalendarSiteEntries');
+const s10End = sitemap.indexOf('// ── SECTION 11', s10Start);
+const section10 = sitemap.slice(s10Start, s10End === -1 ? undefined : s10End);
 for (const g of guides) {
   if (!section10.includes(`/guides/${g.slug}`)) fail(`Sitemap 10: guide ${g.slug} missing`);
 }

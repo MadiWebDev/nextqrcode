@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Guides — Social Media Calendar',
   description:
     'Practical, honest guides to planning social media content: content calendars, pillars, posting times, repurposing, and small-business workflows.',
-  alternates: { canonical: 'https://socialcalendar.freeqrcode.tools/guides' },
+  alternates: { canonical: 'https://freeqrcode.tools/social-media-calendar/guides' },
 };
 
 export default function GuidesIndexPage() {
@@ -21,7 +21,7 @@ export default function GuidesIndexPage() {
         {GUIDES.map((g) => (
           <li key={g.slug} className="rounded-xl border border-border bg-card p-5">
             <h2 className="text-lg font-semibold">
-              <Link href={`/guides/${g.slug}`} className="hover:underline">
+              <Link href={`/social-media-calendar/guides/${g.slug}`} className="hover:underline">
                 {g.h1}
               </Link>
             </h2>
@@ -32,7 +32,7 @@ export default function GuidesIndexPage() {
       </ul>
       <p className="mt-8 text-sm">
         Ready to plan?{' '}
-        <Link href="/app" className="font-medium text-primary underline">
+        <Link href="/social-media-calendar/app" className="font-medium text-primary underline">
           Open the free workspace
         </Link>{' '}
         — no sign-up, everything stored locally in your browser.

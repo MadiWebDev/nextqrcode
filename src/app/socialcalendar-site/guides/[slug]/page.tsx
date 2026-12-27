@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { AdSlot } from '@/components/AdSlot';
 import { GUIDES, type Guide } from '../../_data/guides';
 
-const BASE = 'https://socialcalendar.freeqrcode.tools';
+const BASE = 'https://freeqrcode.tools/social-media-calendar';
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -79,11 +79,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         dangerouslySetInnerHTML={{ __html: JSON.stringify(guideJsonLd(guide)) }}
       />
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/" className="hover:underline">
+        <Link href="/social-media-calendar" className="hover:underline">
           Home
         </Link>{' '}
         {' / '}
-        <Link href="/guides" className="hover:underline">
+        <Link href="/social-media-calendar/guides" className="hover:underline">
           Guides
         </Link>{' '}
         {' / '}
@@ -144,7 +144,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           your browser.
         </p>
         <Link
-          href="/app"
+          href="/social-media-calendar/app"
           className="mt-3 inline-block rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
         >
           Open the workspace
@@ -157,7 +157,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <ul className="mt-3 space-y-2">
             {related.map((g) => (
               <li key={g.slug}>
-                <Link href={`/guides/${g.slug}`} className="font-medium text-primary underline">
+                <Link href={`/social-media-calendar/guides/${g.slug}`} className="font-medium text-primary underline">
                   {g.h1}
                 </Link>
                 <span className="text-sm text-muted-foreground"> — {g.description}</span>

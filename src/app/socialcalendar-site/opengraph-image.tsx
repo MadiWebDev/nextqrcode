@@ -35,7 +35,7 @@ export default function OpengraphImage() {
         Plan every platform in one private calendar — free, no sign-up, data stays in your browser.
       </div>
       <div style={{ fontSize: '22px', marginTop: '44px', opacity: 0.75 }}>
-        socialcalendar.freeqrcode.tools
+        freeqrcode.tools/social-media-calendar
       </div>
     </div>,
     size

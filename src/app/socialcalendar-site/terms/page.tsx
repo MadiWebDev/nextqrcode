@@ -7,11 +7,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: 'Terms of Use — Social Media Calendar',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://socialcalendar.freeqrcode.tools/terms' },
+  alternates: { canonical: 'https://freeqrcode.tools/social-media-calendar/terms' },
   openGraph: {
     title: 'Terms of Use — Social Media Calendar',
     description: DESCRIPTION,
-    url: 'https://socialcalendar.freeqrcode.tools/terms',
+    url: 'https://freeqrcode.tools/social-media-calendar/terms',
     type: 'website',
     siteName: 'Social Media Calendar',
   },
@@ -88,7 +88,7 @@ export default function TermsPage() {
         <h1 className="text-4xl font-extrabold tracking-tight">Terms of use</h1>
         <p className="mt-3 text-sm text-muted-foreground">
           Last updated: November 2026 · Social Media Calendar by QR Studio
-          (socialcalendar.freeqrcode.tools)
+          (freeqrcode.tools/social-media-calendar)
         </p>
         {SECTIONS.map((section) => (
           <div key={section.heading}>
@@ -102,11 +102,11 @@ export default function TermsPage() {
         ))}
         <p className="mt-10 text-sm text-muted-foreground">
           Questions about these terms? See the{' '}
-          <Link href="/contact" className="text-primary underline underline-offset-2">
+          <Link href="/social-media-calendar/contact" className="text-primary underline underline-offset-2">
             contact page
           </Link>{' '}
           and the{' '}
-          <Link href="/privacy" className="text-primary underline underline-offset-2">
+          <Link href="/social-media-calendar/privacy" className="text-primary underline underline-offset-2">
             privacy policy
           </Link>
           .

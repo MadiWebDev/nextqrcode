@@ -3,7 +3,7 @@ import { JsonLd } from '@/lib/seo/jsonld';
 import { AdSlot } from '@/components/AdSlot';
 import { PLATFORMS, chipBackground } from './_lib/platforms';
 
-const BASE = 'https://socialcalendar.freeqrcode.tools';
+const BASE = 'https://freeqrcode.tools/social-media-calendar';
 
 const FAQS = [
   {
@@ -118,7 +118,7 @@ export default function LandingPage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="/app"
+              href="/social-media-calendar/app"
               className="rounded-md bg-primary px-5 py-3 font-medium text-primary-foreground hover:opacity-90"
             >
               Open the free calendar
@@ -257,7 +257,7 @@ export default function LandingPage() {
         </div>
         <div className="mt-8 text-center">
           <Link
-            href="/app"
+            href="/social-media-calendar/app"
             className="inline-block rounded-md bg-primary px-5 py-3 font-medium text-primary-foreground hover:opacity-90"
           >
             Start planning — it&rsquo;s free

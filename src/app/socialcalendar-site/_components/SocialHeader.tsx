@@ -5,11 +5,11 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
-  { href: '/app', label: 'Workspace' },
-  { href: '/guides', label: 'Guides' },
-  { href: '/#features', label: 'Features' },
-  { href: '/#privacy', label: 'Privacy' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/social-media-calendar/app', label: 'Workspace' },
+  { href: '/social-media-calendar/guides', label: 'Guides' },
+  { href: '/social-media-calendar#features', label: 'Features' },
+  { href: '/social-media-calendar#privacy', label: 'Privacy' },
+  { href: '/social-media-calendar#faq', label: 'FAQ' },
 ];
 
 export function SocialHeader() {
@@ -19,7 +19,7 @@ export function SocialHeader() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center gap-4">
           <Link
-            href="/"
+            href="/social-media-calendar"
             className="flex shrink-0 items-center gap-3"
             aria-label="Social Media Calendar — home"
           >
@@ -54,7 +54,7 @@ export function SocialHeader() {
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <Link
-              href="/app"
+              href="/social-media-calendar/app"
               className="hidden rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 sm:block"
             >
               Open the calendar

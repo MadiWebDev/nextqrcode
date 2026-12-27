@@ -22,27 +22,27 @@ export function SocialFooter() {
           <p className="font-semibold">Product</p>
           <ul className="mt-2 space-y-1 text-sm">
             <li>
-              <Link className="text-muted-foreground hover:text-foreground" href="/app">
+              <Link className="text-muted-foreground hover:text-foreground" href="/social-media-calendar/app">
                 Workspace
               </Link>
             </li>
             <li>
-              <Link className="text-muted-foreground hover:text-foreground" href="/guides">
+              <Link className="text-muted-foreground hover:text-foreground" href="/social-media-calendar/guides">
                 Guides
               </Link>
             </li>
             <li>
-              <Link className="text-muted-foreground hover:text-foreground" href="/#features">
+              <Link className="text-muted-foreground hover:text-foreground" href="/social-media-calendar#features">
                 Features
               </Link>
             </li>
             <li>
-              <Link className="text-muted-foreground hover:text-foreground" href="/#privacy">
+              <Link className="text-muted-foreground hover:text-foreground" href="/social-media-calendar#privacy">
                 Privacy
               </Link>
             </li>
             <li>
-              <Link className="text-muted-foreground hover:text-foreground" href="/#faq">
+              <Link className="text-muted-foreground hover:text-foreground" href="/social-media-calendar#faq">
                 FAQ
               </Link>
             </li>
@@ -52,22 +52,22 @@ export function SocialFooter() {
           <p className="font-semibold">Company</p>
           <ul className="mt-2 space-y-1 text-sm">
             <li>
-              <Link className="text-muted-foreground hover:text-foreground" href="/about">
+              <Link className="text-muted-foreground hover:text-foreground" href="/social-media-calendar/about">
                 About
               </Link>
             </li>
             <li>
-              <Link className="text-muted-foreground hover:text-foreground" href="/contact">
+              <Link className="text-muted-foreground hover:text-foreground" href="/social-media-calendar/contact">
                 Contact
               </Link>
             </li>
             <li>
-              <Link className="text-muted-foreground hover:text-foreground" href="/privacy">
+              <Link className="text-muted-foreground hover:text-foreground" href="/social-media-calendar/privacy">
                 Privacy
               </Link>
             </li>
             <li>
-              <Link className="text-muted-foreground hover:text-foreground" href="/terms">
+              <Link className="text-muted-foreground hover:text-foreground" href="/social-media-calendar/terms">
                 Terms
               </Link>
             </li>

@@ -4,7 +4,7 @@ const FAMILY_LINKS = [
   { href: 'https://freeqrcode.tools/', label: 'Free QR Code Generator' },
   { href: 'https://freeqrcode.tools/invoice-generator/app', label: 'Invoice Generator' },
   { href: 'https://freeqrcode.tools/image-resizer', label: 'Image Resizer' },
-  { href: 'https://socialcalendar.freeqrcode.tools/', label: 'Social Media Calendar' },
+  { href: 'https://freeqrcode.tools/social-media-calendar', label: 'Social Media Calendar' },
 ];
 
 const SITE_LINKS = [

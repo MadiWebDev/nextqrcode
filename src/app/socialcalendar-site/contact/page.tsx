@@ -10,11 +10,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: 'Contact — Social Media Calendar',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://socialcalendar.freeqrcode.tools/contact' },
+  alternates: { canonical: 'https://freeqrcode.tools/social-media-calendar/contact' },
   openGraph: {
     title: 'Contact — Social Media Calendar',
     description: DESCRIPTION,
-    url: 'https://socialcalendar.freeqrcode.tools/contact',
+    url: 'https://freeqrcode.tools/social-media-calendar/contact',
     type: 'website',
     siteName: 'Social Media Calendar',
   },
@@ -37,7 +37,7 @@ export default function ContactPage() {
           We are a small team, and we read everything ourselves. Whether a view is missing, a
           platform rule looks wrong, or you have a privacy concern — write to us and a person who
           works on this product will answer. Before you write, the{' '}
-          <Link href="/#faq" className="text-primary underline underline-offset-2">
+          <Link href="/social-media-calendar#faq" className="text-primary underline underline-offset-2">
             FAQ on the home page
           </Link>{' '}
           answers the most common questions instantly, including where your data lives (your browser
@@ -82,7 +82,7 @@ export default function ContactPage() {
           them, reset them or restore them. If a fix we suggest involves clearing your
           browser&rsquo;s site data, export a backup first — clearing that data deletes your
           calendar permanently, and the backup file is the only way back. The{' '}
-          <Link href="/guides" className="text-primary underline underline-offset-2">
+          <Link href="/social-media-calendar/guides" className="text-primary underline underline-offset-2">
             guides
           </Link>{' '}
           cover the planning workflows step by step.

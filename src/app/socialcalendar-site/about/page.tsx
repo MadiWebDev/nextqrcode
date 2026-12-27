@@ -8,11 +8,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: 'About — Social Media Calendar',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://socialcalendar.freeqrcode.tools/about' },
+  alternates: { canonical: 'https://freeqrcode.tools/social-media-calendar/about' },
   openGraph: {
     title: 'About — Social Media Calendar by QR Studio',
     description: DESCRIPTION,
-    url: 'https://socialcalendar.freeqrcode.tools/about',
+    url: 'https://freeqrcode.tools/social-media-calendar/about',
     type: 'website',
     siteName: 'Social Media Calendar',
   },
@@ -120,7 +120,7 @@ export default function AboutPage() {
         </ul>
         <p className="mt-6 text-muted-foreground leading-relaxed">
           The{' '}
-          <Link href="/guides" className="text-primary underline underline-offset-2">
+          <Link href="/social-media-calendar/guides" className="text-primary underline underline-offset-2">
             guides
           </Link>{' '}
           show the method behind the tool — building a month of content from pillars, batching a
@@ -143,7 +143,7 @@ export default function AboutPage() {
             nothing to install, nothing uploaded.
           </p>
           <Link
-            href="/app"
+            href="/social-media-calendar/app"
             className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
           >
             <CalendarRange className="w-4 h-4" /> Open the free workspace
