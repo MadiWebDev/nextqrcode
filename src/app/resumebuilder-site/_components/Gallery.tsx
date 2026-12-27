@@ -6,7 +6,7 @@
  * template's own fictional sample, and "Use this template" which
  * creates a real resume in the local store and opens the editor.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -16,27 +16,62 @@ import { getStore } from '../_lib/db';
 import { newResumeDoc } from '../_lib/defaults';
 import { TemplateView } from './TemplateView';
 
-function Thumb({ meta }: { meta: TemplateMeta }) {
+/**
+ * Lazy thumbnail: the template module (code + sample document) loads
+ * only when the card approaches the viewport, and the sample renders
+ * once. Before M3 the gallery loaded all 47 templates on mount just
+ * to filter and badge them.
+ */
+function Thumb({ meta, onLoad }: { meta: TemplateMeta; onLoad: (def: TemplateDef) => void }) {
   const [def, setDef] = useState<TemplateDef | null>(null);
+  const [near, setNear] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setNear(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '600px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!near) return;
     let cancelled = false;
     void loadTemplate(meta.id).then((d) => {
-      if (!cancelled) setDef(d);
+      if (!cancelled) {
+        setDef(d);
+        onLoad(d);
+      }
     });
     return () => {
       cancelled = true;
     };
-  }, [meta.id]);
-  if (!def) {
+    // onLoad is a stable setState wrapper in the parent.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [meta.id, near]);
+  const doc = useMemo(() => def?.sample(), [def]);
+  if (!def || !doc) {
     return (
-      <div className="flex h-64 items-center justify-center text-xs text-muted-foreground">
+      <div
+        ref={ref}
+        className="flex h-64 items-center justify-center text-xs text-muted-foreground"
+      >
         Loading preview…
       </div>
     );
   }
-  const doc = def.sample();
   return (
-    <div className="pointer-events-none h-64 overflow-hidden bg-neutral-100" aria-hidden>
+    <div ref={ref} className="pointer-events-none h-64 overflow-hidden bg-neutral-100" aria-hidden>
       <div style={{ transform: 'scale(0.30)', transformOrigin: 'top left', width: '333%' }}>
         <TemplateView doc={doc} template={def} />
       </div>
@@ -51,18 +86,9 @@ export function Gallery() {
   const [atsOnly, setAtsOnly] = useState(false);
   const [photoOnly, setPhotoOnly] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  // Only templates whose thumbnail has actually loaded (for the
+  // "why this design" line); filtering/badging uses static metadata.
   const [defs, setDefs] = useState<Record<string, TemplateDef>>({});
-
-  useEffect(() => {
-    let cancelled = false;
-    void Promise.all(TEMPLATE_META.map((m) => loadTemplate(m.id))).then((loaded) => {
-      if (cancelled) return;
-      setDefs(Object.fromEntries(loaded.map((d) => [d.id, d])));
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const categories = useMemo(
     () => Array.from(new Set(TEMPLATE_META.map((m) => m.category))).sort(),
@@ -70,12 +96,11 @@ export function Gallery() {
   );
 
   const filtered = TEMPLATE_META.filter((m) => {
-    const def = defs[m.id];
     if (category !== 'all' && m.category !== category) return false;
     if (query && !`${m.name} ${m.profession}`.toLowerCase().includes(query.toLowerCase()))
       return false;
-    if (atsOnly && def && !def.atsSafe) return false;
-    if (photoOnly && def && !def.supportsPhoto) return false;
+    if (atsOnly && !m.atsFriendly) return false;
+    if (photoOnly && !m.supportsPhoto) return false;
     return true;
   });
 
@@ -84,9 +109,9 @@ export function Gallery() {
     try {
       const store = await getStore();
       const doc = newResumeDoc({ templateId: meta.id, title: `${meta.profession} resume` });
-      const def = defs[meta.id];
-      if (def?.fontPair) doc.theme.fontPair = def.fontPair;
-      doc.theme.accent = def?.tokens.accent ?? doc.theme.accent;
+      const def = defs[meta.id] ?? (await loadTemplate(meta.id));
+      if (def.fontPair) doc.theme.fontPair = def.fontPair;
+      doc.theme.accent = def.tokens.accent;
       await store.putResume(doc);
       router.push('/resume-builder/app');
     } finally {
@@ -127,7 +152,7 @@ export function Gallery() {
             onChange={(e) => setAtsOnly(e.target.checked)}
             className="h-5 w-5"
           />
-          ATS-safe only
+          ATS-friendly only
         </label>
         <label className="flex min-h-11 items-center gap-2 text-sm">
           <input
@@ -146,8 +171,15 @@ export function Gallery() {
         {filtered.map((meta) => {
           const def = defs[meta.id];
           return (
-            <article key={meta.id} className="overflow-hidden rounded-lg border bg-card">
-              <Thumb meta={meta} />
+            <article
+              key={meta.id}
+              className="overflow-hidden rounded-lg border bg-card"
+              style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 480px' }}
+            >
+              <Thumb
+                meta={meta}
+                onLoad={(d) => setDefs((prev) => (prev[d.id] ? prev : { ...prev, [d.id]: d }))}
+              />
               <div className="space-y-2 p-4">
                 <h2 className="font-semibold">{meta.name}</h2>
                 <p className="text-sm text-muted-foreground">
@@ -155,15 +187,15 @@ export function Gallery() {
                 </p>
                 <p className="flex flex-wrap gap-1.5 text-xs">
                   <span
-                    className={`rounded-full px-2 py-0.5 ${def?.atsSafe ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900 dark:text-emerald-100' : 'bg-violet-100 text-violet-900 dark:bg-violet-900 dark:text-violet-100'}`}
+                    className={`rounded-full px-2 py-0.5 ${meta.atsFriendly ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900 dark:text-emerald-100' : 'bg-violet-100 text-violet-900 dark:bg-violet-900 dark:text-violet-100'}`}
                   >
-                    {def?.atsSafe ? 'ATS-safe' : 'Designed'}
+                    {meta.atsFriendly ? 'ATS-friendly' : 'Designed'}
                   </span>
-                  {def?.supportsPhoto ? (
+                  {meta.supportsPhoto ? (
                     <span className="rounded-full bg-muted px-2 py-0.5">Photo</span>
                   ) : null}
                   <span className="rounded-full bg-muted px-2 py-0.5">
-                    {def ? `${def.columns} column${def.columns > 1 ? 's' : ''}` : ''}
+                    {meta.columns} column{meta.columns > 1 ? 's' : ''}
                   </span>
                 </p>
                 {def ? <p className="text-sm text-muted-foreground">{def.why}</p> : null}

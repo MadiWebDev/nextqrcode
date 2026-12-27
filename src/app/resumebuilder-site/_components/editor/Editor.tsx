@@ -55,7 +55,7 @@ import { ReviewPanel } from './ReviewPanel';
 import { CoverLetterPanel } from './CoverLetterPanel';
 import { ResumePreview } from './Preview';
 import { TemplateView } from '../TemplateView';
-import { loadTemplate, TEMPLATE_META } from '../../_lib/templates/registry';
+import { isAtsFriendly, loadTemplate, TEMPLATE_META } from '../../_lib/templates/registry';
 import { buildBlocks } from '../../_lib/templates/build-blocks';
 import { paginate, usableHeight } from '../../_lib/templates/types';
 import { FONT_PAIRS } from '../../_lib/fonts';
@@ -728,8 +728,8 @@ export function Editor(props: {
       </label>
       {template ? (
         <p className="text-xs text-muted-foreground">
-          {template.atsSafe
-            ? 'ATS-safe template. '
+          {isAtsFriendly(template)
+            ? 'ATS-friendly template (single column, extracts in reading order). '
             : 'Designed template (best for human readers). '}
           {template.why}
         </p>
@@ -855,6 +855,130 @@ export function Editor(props: {
           </select>
         </label>
       </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="block space-y-1">
+          <span className="text-sm font-medium">Margins</span>
+          <select
+            aria-label="Margins"
+            value={doc.theme.margin}
+            onChange={(e) =>
+              patch((d) => ({
+                ...d,
+                theme: { ...d.theme, margin: e.target.value as ResumeDoc['theme']['margin'] },
+              }))
+            }
+            className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+          >
+            <option value="narrow">Narrow</option>
+            <option value="normal">Normal</option>
+            <option value="wide">Wide</option>
+          </select>
+        </label>
+        <label className="block space-y-1">
+          <span className="text-sm font-medium">Date format</span>
+          <select
+            aria-label="Date format"
+            value={doc.theme.dateFormat}
+            onChange={(e) =>
+              patch((d) => ({
+                ...d,
+                theme: {
+                  ...d.theme,
+                  dateFormat: e.target.value as ResumeDoc['theme']['dateFormat'],
+                },
+              }))
+            }
+            className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+          >
+            <option value="mmm-yyyy">Jan 2024</option>
+            <option value="mm-yyyy">01/2024</option>
+            <option value="yyyy">2024</option>
+          </select>
+        </label>
+        <label className="block space-y-1">
+          <span className="text-sm font-medium">Heading style</span>
+          <select
+            aria-label="Heading style"
+            value={doc.theme.headingCase}
+            onChange={(e) =>
+              patch((d) => ({
+                ...d,
+                theme: {
+                  ...d.theme,
+                  headingCase: e.target.value as ResumeDoc['theme']['headingCase'],
+                },
+              }))
+            }
+            className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+          >
+            <option value="upper">UPPERCASE</option>
+            <option value="title">Title Case</option>
+            <option value="asis">As typed</option>
+          </select>
+        </label>
+        <label className="block space-y-1">
+          <span className="text-sm font-medium">Bullet style</span>
+          <select
+            aria-label="Bullet style"
+            value={doc.theme.bulletStyle}
+            onChange={(e) =>
+              patch((d) => ({
+                ...d,
+                theme: {
+                  ...d.theme,
+                  bulletStyle: e.target.value as ResumeDoc['theme']['bulletStyle'],
+                },
+              }))
+            }
+            className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+          >
+            <option value="disc">• Round</option>
+            <option value="dash">– Dash</option>
+            <option value="arrow">→ Arrow</option>
+            <option value="none">No bullet</option>
+          </select>
+        </label>
+        <label className="block space-y-1">
+          <span className="text-sm font-medium">
+            Text size ({Math.round(doc.theme.fontScale * 100)}%)
+          </span>
+          <input
+            type="range"
+            aria-label="Text size"
+            min={0.85}
+            max={1.2}
+            step={0.01}
+            value={doc.theme.fontScale}
+            onChange={(e) =>
+              patch((d) => ({
+                ...d,
+                theme: { ...d.theme, fontScale: Number(e.target.value) },
+              }))
+            }
+            className="min-h-11 w-full"
+          />
+        </label>
+        <label className="block space-y-1">
+          <span className="text-sm font-medium">
+            Line spacing ({doc.theme.lineHeight.toFixed(2)})
+          </span>
+          <input
+            type="range"
+            aria-label="Line spacing"
+            min={1.2}
+            max={1.8}
+            step={0.05}
+            value={doc.theme.lineHeight}
+            onChange={(e) =>
+              patch((d) => ({
+                ...d,
+                theme: { ...d.theme, lineHeight: Number(e.target.value) },
+              }))
+            }
+            className="min-h-11 w-full"
+          />
+        </label>
+      </div>
       <FitToPage
         doc={doc}
         template={template}
@@ -865,9 +989,8 @@ export function Editor(props: {
           role="note"
           className="rounded-md bg-amber-50 p-2 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-100"
         >
-          This template does not show a photo (single-column ATS-safe designs skip photos so
-          applicant tracking systems read every word). Your photo is kept and will appear if you
-          switch to a photo template.
+          This template does not show a photo. Your photo is kept and will appear if you switch to a
+          photo template.
         </p>
       ) : null}
       <label className="block space-y-1">
@@ -1026,9 +1149,9 @@ export function Editor(props: {
         return (
           <div className="space-y-3">
             <p className="text-sm text-muted-foreground">
-              Pick a design. ATS-safe templates use a single column and standard headings, which
-              applicant tracking systems read most reliably. You can change this any time — your
-              words stay the same.
+              Pick a design. ATS-friendly templates use a single column that extracts in reading
+              order, which applicant tracking systems read most reliably. You can change this any
+              time — your words stay the same.
             </p>
             <div
               className="grid gap-2 sm:grid-cols-2"
@@ -1059,6 +1182,7 @@ export function Editor(props: {
                   <span className="font-medium">{t.name}</span>
                   <span className="block text-xs text-muted-foreground">
                     {t.profession} · {t.category}
+                    {t.atsFriendly ? ' · ATS-friendly' : ''}
                   </span>
                 </button>
               ))}

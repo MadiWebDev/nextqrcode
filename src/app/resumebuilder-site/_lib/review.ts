@@ -11,6 +11,7 @@ import { rt } from './schema';
 import type { TemplateDef } from './templates/types';
 import { buildBlocks } from './templates/build-blocks';
 import { paginate, usableHeight } from './templates/types';
+import { isAtsFriendly } from './templates/registry';
 import { DEFAULT_SECTION_TITLES } from './defaults';
 
 // ── Writing analysis ─────────────────────────────────────────────────────────
@@ -518,11 +519,11 @@ export function atsHealthCheck(doc: ResumeDoc, template: TemplateDef): AtsCheckI
   );
   push(
     'template',
-    template.atsSafe ? 'pass' : 'warn',
+    isAtsFriendly(template) ? 'pass' : 'warn',
     'Template parseability',
-    template.atsSafe
-      ? 'This is an ATS-safe template: single column, standard headings, no photo or graphics between the words.'
-      : 'This is a designed template. Two columns and photos look better to humans but some parsers read columns in the wrong order. For a big company portal, consider the ATS-safe version too — your words carry over when you switch.'
+    isAtsFriendly(template)
+      ? 'This is an ATS-friendly template: a single column that extracts in reading order, with standard headings.'
+      : 'This is a designed template. Side columns and label layouts look better to humans but some parsers read them in the wrong order. For a big company portal, consider an ATS-friendly template too — your words carry over when you switch.'
   );
   const blocks = buildBlocks(doc, template);
   const pages = paginate(blocks, usableHeight(doc.theme.pageSize, doc.theme.margin)).length;
