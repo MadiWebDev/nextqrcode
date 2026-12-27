@@ -485,9 +485,11 @@ export async function importLinkedInZip(file: File): Promise<ImportResult> {
   };
   const doc = newResumeDoc({ title: 'Imported from LinkedIn' });
   const sections: Section[] = [];
+  let profileRow: Record<string, string> = {};
   const profileCsv = await read('Profile.csv');
   if (profileCsv) {
     const profile = parseCsv(profileCsv)[0] ?? {};
+    profileRow = profile;
     doc.basics.name = [profile['First Name'], profile['Last Name']].filter(Boolean).join(' ');
     doc.basics.headline = profile['Headline'] ?? '';
     doc.basics.location = profile['Geo Location'] ?? '';
@@ -497,6 +499,38 @@ export async function importLinkedInZip(file: File): Promise<ImportResult> {
       sections.push(s);
     }
   } else warnings.push('No Profile.csv found in the ZIP — name and summary could not be imported.');
+  // Websites live on Profile.csv, wrapped in brackets ("[https://…]").
+  const websites = (profileRow['Websites'] ?? '')
+    .split(/[\s,]+/)
+    .map((w) => w.replace(/^\[/, '').replace(/\]$/, '').trim())
+    .filter((w) => w.includes('.'));
+  if (websites.length) {
+    doc.basics.website = websites[0];
+    doc.basics.links = websites.map((url) => {
+      let label = 'Website';
+      try {
+        label = new URL(url.includes('://') ? url : `https://${url}`).hostname.replace(/^www\./, '');
+      } catch {
+        label = 'Website';
+      }
+      return { id: uid('link'), label, url };
+    });
+  }
+  // Contact details are separate files in a LinkedIn export —
+  // Profile.csv itself carries no email address or phone number.
+  const emailsCsv = await read('Email Addresses.csv');
+  if (emailsCsv) {
+    const rows = parseCsv(emailsCsv);
+    const primary = rows.find((r) => /primary/i.test(r['Type'] ?? '')) ?? rows[0];
+    const email = (primary?.['Email Address'] ?? '').trim();
+    if (email) doc.basics.email = email;
+  }
+  const phonesCsv = (await read('PhoneNumbers.csv')) ?? (await read('Phone Numbers.csv'));
+  if (phonesCsv) {
+    const rows = parseCsv(phonesCsv);
+    const number = rows.map((r) => (r['Number'] ?? '').trim()).find(Boolean);
+    if (number) doc.basics.phone = number;
+  }
   const positionsCsv = await read('Positions.csv');
   if (positionsCsv) {
     const rows = parseCsv(positionsCsv);
@@ -546,6 +580,93 @@ export async function importLinkedInZip(file: File): Promise<ImportResult> {
       ];
       sections.push(s);
     }
+  }
+  const certsCsv = await read('Certifications.csv');
+  if (certsCsv) {
+    const rows = parseCsv(certsCsv);
+    if (rows.length) {
+      const s = makeSection('certifications');
+      s.certifications = rows
+        .map((r) => ({
+          id: uid('cert'),
+          name: r['Name'] ?? '',
+          issuer: r['Authority'] ?? '',
+          date: r['Started On'] ? parseDate(r['Started On']) : undefined,
+          expiry: r['Finished On'] ? parseDate(r['Finished On']) : undefined,
+          credentialId: r['License Number'] || undefined,
+          url: r['Url'] || undefined,
+        }))
+        .filter((c) => c.name);
+      if (s.certifications.length) sections.push(s);
+    }
+  }
+  const languagesCsv = await read('Languages.csv');
+  if (languagesCsv) {
+    const rows = parseCsv(languagesCsv);
+    if (rows.length) {
+      const s = makeSection('languages');
+      s.languages = rows
+        .map((r) => ({
+          id: uid('lang'),
+          language: r['Name'] ?? '',
+          fluency: r['Proficiency'] || undefined,
+        }))
+        .filter((l) => l.language);
+      if (s.languages.length) sections.push(s);
+    }
+  }
+  const coursesCsv = await read('Courses.csv');
+  if (coursesCsv) {
+    const rows = parseCsv(coursesCsv);
+    if (rows.length) {
+      const s = makeSection('courses');
+      s.entries = rows
+        .map((r) => ({
+          id: uid('entry'),
+          title: r['Name'] ?? '',
+          organization: r['Author'] || undefined,
+          bullets: [],
+        }))
+        .filter((e) => e.title);
+      if (s.entries.length) sections.push(s);
+    }
+  }
+  const projectsCsv = await read('Projects.csv');
+  if (projectsCsv) {
+    const rows = parseCsv(projectsCsv);
+    if (rows.length) {
+      const s = makeSection('projects');
+      s.projects = rows
+        .map((r) => ({
+          id: uid('proj'),
+          name: r['Title'] ?? '',
+          url: r['Url'] || undefined,
+          description: r['Description'] ? [rt.p(r['Description'])] : [],
+          stack: [],
+          start: r['Started On'] ? parseDate(r['Started On']) : undefined,
+          end: r['Finished On'] ? parseDate(r['Finished On']) : undefined,
+        }))
+        .filter((p) => p.name);
+      if (s.projects.length) sections.push(s);
+    }
+  }
+  if (
+    ![
+      profileCsv,
+      positionsCsv,
+      educationCsv,
+      skillsCsv,
+      emailsCsv,
+      phonesCsv,
+      certsCsv,
+      languagesCsv,
+      coursesCsv,
+      projectsCsv,
+    ].some(Boolean)
+  ) {
+    warnings.push(
+      'No recognised LinkedIn CSV files were found in this ZIP. In LinkedIn, open Settings → Data privacy → “Get a copy of your data” and request the full archive, then import that ZIP.'
+    );
   }
   if (sections.length) doc.sections = sections;
   return { doc, warnings, source: 'LinkedIn export' };

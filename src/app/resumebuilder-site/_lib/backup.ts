@@ -1,6 +1,6 @@
 import type { ResumeStore } from './db';
 import { migrateToCurrent } from './migrations';
-import type { CoverLetter, ResumeDoc, TrackerItem } from './schema';
+import type { CoverLetter, ReferenceSheet, ResumeDoc, ThankYouLetter, TrackerItem } from './schema';
 
 export const BACKUP_FORMAT = 'resumebuilder-backup';
 export const ENCRYPTED_FORMAT = 'resumebuilder-backup-encrypted';
@@ -29,6 +29,9 @@ export interface BackupFile {
   resumes: ResumeDoc[];
   coverLetters: CoverLetter[];
   trackerItems: TrackerItem[];
+  /** Phase 11 additions — optional so pre-Phase-11 backups still parse. */
+  referenceSheets?: ReferenceSheet[];
+  thankYouLetters?: ThankYouLetter[];
   photos: Array<{
     id: string;
     resumeId: string;
@@ -71,6 +74,8 @@ export async function buildBackup(store: ResumeStore): Promise<BackupFile> {
   const resumes = await store.listResumes();
   const coverLetters = await store.listCoverLetters();
   const trackerItems = await store.listTrackerItems();
+  const referenceSheets = await store.listReferenceSheets();
+  const thankYouLetters = await store.listThankYouLetters();
   const photos: BackupFile['photos'] = [];
   const photoIds = new Set<string>();
   for (const r of resumes) {
@@ -96,6 +101,8 @@ export async function buildBackup(store: ResumeStore): Promise<BackupFile> {
     resumes,
     coverLetters,
     trackerItems,
+    referenceSheets,
+    thankYouLetters,
     photos,
   };
 }
@@ -150,6 +157,12 @@ export async function importBackup(
   }
   for (const item of file.trackerItems ?? []) {
     await store.putTrackerItem(item);
+  }
+  for (const sheet of file.referenceSheets ?? []) {
+    await store.putReferenceSheet(sheet);
+  }
+  for (const letter of file.thankYouLetters ?? []) {
+    await store.putThankYouLetter(letter);
   }
   for (const photo of file.photos ?? []) {
     const bytes = base64ToBytes(photo.base64);

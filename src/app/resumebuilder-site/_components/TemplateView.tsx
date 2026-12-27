@@ -501,6 +501,58 @@ function BlockView({
       );
     case 'skills': {
       const p = block.payload as SkillsPayload;
+      if (template.skillsStyle === 'bars') {
+        // Bars are decoration on top of the text, never a replacement:
+        // every bar carries its level as visible text ("4/5") and an
+        // accessible name, so parsers, printers and screen readers all
+        // get the same information as the text rendering.
+        return (
+          <div style={{ marginBottom: t.entryGap }}>
+            {p.groups.map((g) => (
+              <div key={g.name} style={{ marginBottom: 6 }}>
+                {g.name ? <p style={{ fontWeight: 700, marginBottom: 3 }}>{g.name}</p> : null}
+                {g.skills.map((s) =>
+                  s.level ? (
+                    <div
+                      key={s.name}
+                      style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 3 }}
+                    >
+                      <span style={{ flex: '0 0 42%' }}>{s.name}</span>
+                      <span
+                        role="img"
+                        aria-label={`${s.name}: level ${s.level} of 5`}
+                        style={{
+                          flex: 1,
+                          height: 7,
+                          borderRadius: 4,
+                          background: `${t.muted}33`,
+                          overflow: 'hidden',
+                        }}
+                      >
+                        <span
+                          aria-hidden
+                          style={{
+                            display: 'block',
+                            height: '100%',
+                            width: `${s.level * 20}%`,
+                            background: doc.theme.accent || t.accent,
+                            borderRadius: 4,
+                          }}
+                        />
+                      </span>
+                      <span style={{ color: t.muted, fontSize: t.baseSize - 1.5 }}>{s.level}/5</span>
+                    </div>
+                  ) : (
+                    <p key={s.name} style={{ marginBottom: 3 }}>
+                      {s.name}
+                    </p>
+                  )
+                )}
+              </div>
+            ))}
+          </div>
+        );
+      }
       return (
         <div style={{ marginBottom: t.entryGap }}>
           {p.groups.map((g) => (

@@ -1,5 +1,12 @@
 import Dexie, { type Table } from 'dexie';
-import type { CoverLetter, ResumeDoc, Snapshot, TrackerItem } from './schema';
+import type {
+  CoverLetter,
+  ReferenceSheet,
+  ResumeDoc,
+  Snapshot,
+  ThankYouLetter,
+  TrackerItem,
+} from './schema';
 import { migrateToCurrent } from './migrations';
 
 export interface PhotoRecord {
@@ -35,6 +42,12 @@ export interface ResumeStore {
   listCoverLetters(): Promise<CoverLetter[]>;
   putCoverLetter(letter: CoverLetter): Promise<void>;
   deleteCoverLetter(id: string): Promise<void>;
+  listReferenceSheets(): Promise<ReferenceSheet[]>;
+  putReferenceSheet(sheet: ReferenceSheet): Promise<void>;
+  deleteReferenceSheet(id: string): Promise<void>;
+  listThankYouLetters(): Promise<ThankYouLetter[]>;
+  putThankYouLetter(letter: ThankYouLetter): Promise<void>;
+  deleteThankYouLetter(id: string): Promise<void>;
   listTrackerItems(): Promise<TrackerItem[]>;
   putTrackerItem(item: TrackerItem): Promise<void>;
   deleteTrackerItem(id: string): Promise<void>;
@@ -63,6 +76,8 @@ class ResumeDatabase extends Dexie {
   snapshots!: Table<Snapshot, string>;
   photos!: Table<PhotoRecord, string>;
   coverLetters!: Table<CoverLetter, string>;
+  referenceSheets!: Table<ReferenceSheet, string>;
+  thankYouLetters!: Table<ThankYouLetter, string>;
   trackerItems!: Table<TrackerItem, string>;
   settings!: Table<{ key: string; value: unknown }, string>;
 
@@ -75,6 +90,12 @@ class ResumeDatabase extends Dexie {
       coverLetters: 'id, resumeId, updatedAt',
       trackerItems: 'id, status, updatedAt',
       settings: 'key',
+    });
+    // Phase 11: reference sheets + thank-you letters join the store.
+    // Additive only — every v1 table carries over unchanged.
+    this.version(2).stores({
+      referenceSheets: 'id, resumeId, updatedAt',
+      thankYouLetters: 'id, resumeId, updatedAt',
     });
   }
 }
@@ -148,6 +169,24 @@ class DexieStore implements ResumeStore {
   async deleteCoverLetter(id: string): Promise<void> {
     await this.db.coverLetters.delete(id);
   }
+  async listReferenceSheets(): Promise<ReferenceSheet[]> {
+    return this.db.referenceSheets.toArray();
+  }
+  async putReferenceSheet(sheet: ReferenceSheet): Promise<void> {
+    await this.db.referenceSheets.put(sheet);
+  }
+  async deleteReferenceSheet(id: string): Promise<void> {
+    await this.db.referenceSheets.delete(id);
+  }
+  async listThankYouLetters(): Promise<ThankYouLetter[]> {
+    return this.db.thankYouLetters.toArray();
+  }
+  async putThankYouLetter(letter: ThankYouLetter): Promise<void> {
+    await this.db.thankYouLetters.put(letter);
+  }
+  async deleteThankYouLetter(id: string): Promise<void> {
+    await this.db.thankYouLetters.delete(id);
+  }
   async listTrackerItems(): Promise<TrackerItem[]> {
     return this.db.trackerItems.toArray();
   }
@@ -188,6 +227,8 @@ export class MemoryStore implements ResumeStore {
   private snapshots = new Map<string, Snapshot>();
   private photos = new Map<string, PhotoRecord>();
   private letters = new Map<string, CoverLetter>();
+  private refSheets = new Map<string, ReferenceSheet>();
+  private thanksLetters = new Map<string, ThankYouLetter>();
   private items = new Map<string, TrackerItem>();
   private settings = new Map<string, unknown>();
 
@@ -248,6 +289,24 @@ export class MemoryStore implements ResumeStore {
   async deleteCoverLetter(id: string) {
     this.letters.delete(id);
   }
+  async listReferenceSheets() {
+    return [...this.refSheets.values()];
+  }
+  async putReferenceSheet(sheet: ReferenceSheet) {
+    this.refSheets.set(sheet.id, sheet);
+  }
+  async deleteReferenceSheet(id: string) {
+    this.refSheets.delete(id);
+  }
+  async listThankYouLetters() {
+    return [...this.thanksLetters.values()];
+  }
+  async putThankYouLetter(letter: ThankYouLetter) {
+    this.thanksLetters.set(letter.id, letter);
+  }
+  async deleteThankYouLetter(id: string) {
+    this.thanksLetters.delete(id);
+  }
   async listTrackerItems() {
     return [...this.items.values()];
   }
@@ -268,6 +327,8 @@ export class MemoryStore implements ResumeStore {
     this.snapshots.clear();
     this.photos.clear();
     this.letters.clear();
+    this.refSheets.clear();
+    this.thanksLetters.clear();
     this.items.clear();
     this.settings.clear();
   }
