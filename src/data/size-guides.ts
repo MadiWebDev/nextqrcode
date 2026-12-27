@@ -1339,66 +1339,90 @@ Plaques are anodized aluminum, acrylic, or dibond panels with UV direct print or
       'Reflective sheeting can interfere with scanning — test at night with a phone, not just in daylight',
       'Keep the listing link live until well after settlement — dead links on sold signs embarrass the brand',
     ],
-    title: 'QR Code Size for Real Estate Signs: Curbside Guide',
+    title: "QR Code Size for Real Estate Signs: Curbside Guide",
     metaDescription:
-      'Real estate sign QR codes: 300mm for curbside scanning. UV-fade protection, sidewalk-facing placement, reflective sheeting tests, and live-link tips.',
+      "Real estate sign QR codes: print 300mm for curbside scanning, face the sidewalk, use UV-stable inks, and keep the listing link live after sale.",
     content: `
-### Real-Estate Signs: The Curbside Glance
+The short answer: print the QR code at 300 mm square, about 12 inches, on a real estate yard sign, and face it toward the sidewalk. That size lets a pedestrian standing at the curb, roughly 2 to 4 metres away, scan without stepping onto the lawn. Anything much smaller turns into decoration. A business-card-sized code on a yard sign can only be read by someone already standing next to it, and that person could have read the phone number instead.
 
-Yard signs and site boards are viewed from 3 to 10 meters — by pedestrians on the sidewalk and drivers slowing past. Nobody stops their car, gets out, and walks up to scan a 25 mm code; the code must work from the curb, which means it must be big. Real-estate codes compete with everything else on the sign — price, agent photo, phone number — so the code has to earn a large, uncluttered panel.
+## Why yard signs need such a large code
 
-### The 10:1 Rule of Thumb
+Scanning distance drives QR code size. The usual rule of thumb is a 10:1 ratio: the code should be at least one tenth as wide as the distance it will be scanned from. At 3 metres that suggests 300 mm. At 5 metres it suggests 500 mm, which will not fit a standard yard sign alongside the agent's name, photo, and phone number.
 
-At 5 m the rule suggests 500 mm, which is impractical on a standard yard sign. The practical compromise: 250–300 mm codes target pedestrians and slow traffic at 2–4 m, which is honestly where scans happen. Anyone viewing from farther away was never going to scan anyway. On large site hoardings viewed from across the street, scale up proportionally — hoardings have the space, so use it.
+So be honest about who scans a real estate sign. It is not a driver moving past. Drivers should never be scanning anything, and a code aimed at the road invites exactly the wrong behaviour. The realistic scanner is a pedestrian on the sidewalk, a neighbour walking a dog, or someone who has pulled over and got out. Those people stand 2 to 4 metres away, which is why 250 to 300 mm is the practical range and 300 mm is the safer target. If your sign sits behind a deep front garden or a fence, measure the real distance from the pavement and size up, or add a separate rider panel closer to the boundary where local rules allow it.
 
-### Recommended Size
+Large site hoardings and development boards are a different case. They are read from across the street and they have the panel space, so scale the code up in proportion. A hoarding code of 500 mm or more is reasonable when the viewing distance demands it. Use the [QR size calculator](/qr-size-calculator) with your measured distance rather than guessing, and remember the rule is a starting point. Contrast, light, and print quality all move the real limit.
 
-Print at 300 × 300 mm (about 12 inches) on the sign's main panel or as a separate rider beneath it. Face the code toward the sidewalk at pedestrian eye height — not toward the road at driver height. One code per sign: multiple codes (agent profile, listing, mortgage calculator) paralyze the viewer and none of them gets scanned.
+## Placement beats cleverness
 
-### Substrate and Printing
+Put the code on the sidewalk-facing side of the sign, at roughly pedestrian eye height, on its own uncluttered panel. One code per sign. A listing code, an agent profile code, and a mortgage calculator code side by side split attention and usually result in no scan at all. Decide what the sign is for. For most listings, that is the property page or virtual tour.
 
-Signs use aluminum composite, corrugated plastic (coroplast), or PVC board with UV flatbed or screen printing. UV-stable inks are mandatory — a sign that bakes in the sun for a months-long listing will fade an unprotected code into unscannability. Anything less than outdoor-rated materials is a false economy; the sign looks fine while the code silently dies.
+Keep the blank margin around the pattern completely clear. No border lines, no photo edge, no "SOLD" rider overlapping the corner, no balloons tied over it during an open house. That margin is part of how phone cameras find the code, and crowding it is a quiet way to make a correctly sized code fail. Keep the code square and undistorted too. Stretching it to fit a rectangular panel breaks the pattern geometry.
 
-### Placement and Practical Tips
+Add a few words next to the code saying what it opens, such as "Scan for photos and floor plan." People are rightly cautious about scanning codes in public, and a plain label plus a recognisable domain helps them decide. The same label helps anyone who cannot scan, because it tells them what to ask the agent for instead. Keep the phone number in large type on the road-facing side, where drivers and passengers can read it without a phone camera.
 
-- Sidewalk-facing, at pedestrian eye height. The road-facing side is for the phone number in big type; the sidewalk side is where scans happen.
-- Link to the live listing or a virtual tour, and keep it live until well after settlement. Dead links on "SOLD" signs are a brand embarrassment that outlives the listing.
-- Reflective sheeting is great for night visibility but can interfere with scanning — test at night with an actual phone, not just in daylight.
-- Keep the code's panel uncluttered: no "SOLD" rider overlapping it, no balloons tied over it, no fine print crowding the quiet zone.
-- Use a short redirect URL per listing so codes stay small-modulated and links can be updated or retired centrally.
+## What the code should open
 
-### Common Mistakes
+Link to the live listing, a virtual tour, or a page with photos, floor plan, and viewing times. Use a short link on a domain you control, redirecting to the listing, rather than encoding a long portal address full of parameters. The short link makes a less dense pattern, which scans better at distance, and it lets you update the destination when the listing moves, the price changes, or the property sells.
 
-- A business-card-sized code on a yard sign — the classic failure, invisible beyond a meter.
-- Letting the listing URL expire mid-campaign while the sign is still in the ground.
-- Placing the code where the "SOLD" or "UNDER CONTRACT" rider will cover it.
-- Encoding the full MLS URL with session parameters instead of a short redirect.
+That last point matters more than it sounds. Signs stay in the ground after contracts exchange, sometimes for weeks. A code that opens a dead page, or a listing that vanished from a portal, makes the agency look careless to exactly the neighbours who might sell next. Keep the link live until well after settlement, then point it at a sold page, similar listings, or the agent's profile. Never let it 404. If you run many listings, the [bulk QR code generator](/bulk-generator) can produce one code per property from a list of links, named by listing, so each sign gets its own trackable-by-destination code without hand-making them one at a time.
+
+Check the destination on a phone, on mobile data, standing where a pedestrian stands. Listing pages heavy with auto-playing video and pop-ups waste the moment. The scan should land on photos, price, key details, and a clear way to book a viewing, in that order of urgency.
+
+## Materials that survive a long listing
+
+Yard signs are usually aluminium composite, corrugated plastic, or PVC board, printed by UV flatbed or screen printing. Specify UV-stable inks and outdoor-rated stock. A sign that bakes in the sun for a months-long listing will fade an unprotected code long before the board itself looks tired. The cruel part is that the sign still looks fine to the agent driving past. Only the code has quietly died. Black on white gives the strongest contrast and the longest useful life. Brand colours can work while contrast stays high, but fading eats contrast first, so a coloured code starts closer to the edge.
+
+Reflective sheeting needs a specific test. It helps human eyes at night and can throw hotspots back at phone cameras, especially with the phone torch or headlights nearby. If the sign uses reflective material, test the finished sign at night with a couple of different phones before it goes in the ground, not after a neighbour reports it. Matte finishes generally scan more forgivingly than gloss in bright sun for the same reason. Glare is the outdoor version of the dining-room pendant light.
+
+Error correction is the other durability lever. A higher level lets the code survive more fading, scratches, and dirt, at the cost of a denser pattern. At 300 mm you have room for that density, so a mid-to-high level is a sensible trade for outdoor signs. The [error correction simulator](/error-correction-simulator) shows how the pattern changes, and the [printed QR tester](/printed-qr-tester) is a useful check once the sign exists. Whatever you choose, scan the actual finished sign, at curb distance, in daylight and after dark. A proof on your office wall proves very little about the pavement.
+
+## A short pre-installation check
+
+Measure the distance from the sidewalk to where the sign will stand, and confirm the code size against it. Scan the finished sign from that distance with a mid-range phone. Open the destination on mobile data and confirm it is the right property, with current price and viewing details. Check the margin is clear, the panel is uncluttered, and the label text says what the code opens. Confirm someone owns keeping the link live after the sale, by name, not by assumption. Then revisit once during the listing, scan it again, and wipe off the dirt. Five minutes, twice, is the whole maintenance programme.
+
+For related outdoor sizing, see our guides to [posters](/qr-size-guide/posters) and [window decals](/qr-size-guide/window-decals), and the [how to make a QR code for a real estate listing](/blog/how-to-make-a-qr-code-for-a-real-estate-listing) walkthrough for the listing page itself.
     `,
     faqs: [
       {
         question: 'How big should a QR code be on a real estate yard sign?',
         answer:
-          '300mm square is the reliable target for curbside scanning at 2–4 meters. Anything under 200mm on a yard sign is effectively decorative — pedestrians will not cross the lawn to scan it, and drivers cannot safely scan at all.',
+          "Print it 300 mm square, about 12 inches. That lets a pedestrian at the curb, 2 to 4 metres away, scan without entering the property. Under 200 mm is effectively decorative on a yard sign. Measure the real distance from the sidewalk and size up if the sign sits further back.",
       },
       {
         question: 'Should the QR code face the street or the sidewalk?',
         answer:
-          'The sidewalk. Drivers should never be scanning while moving, so the road-facing side is for big-type phone numbers. Put the code on the pedestrian side at eye height, where someone walking past can comfortably stop and scan.',
+          "The sidewalk, at pedestrian eye height. Drivers should never scan while moving, so the road-facing side is for the phone number in large type. The realistic scanner is a pedestrian, a neighbour, or someone who has parked and got out.",
       },
       {
-        question: 'How do I keep a real estate QR code working for a long listing?',
+        question: 'What should a real estate sign QR code link to?',
         answer:
-          'Three things: UV-stable inks and outdoor-rated substrate so the code does not fade; a short redirect URL so the destination can be updated without reprinting; and a commitment to keep the link live until well after the sale closes.',
+          "The live listing, virtual tour, or a page with photos, floor plan, price, and viewing times. Use a short link on a domain you control, redirecting to the listing, so the pattern stays open and the destination can be updated when the property sells.",
       },
       {
-        question: 'Do reflective real estate signs affect QR scanning?',
+        question: 'How do I keep the code working through a long listing?',
         answer:
-          'They can. Reflective sheeting improves night visibility for human eyes but creates hotspots for phone cameras. If the sign uses reflective material, test the code at night with several phones before the sign goes in the ground.',
+          "Specify UV-stable inks and outdoor-rated board, print black on white with the blank margin clear, and keep the link live until well after settlement. Scan the installed sign during the listing and wipe off dirt. Fading kills codes quietly while the sign still looks fine.",
+      },
+      {
+        question: 'Does reflective sheeting affect QR scanning on signs?',
+        answer:
+          "It can. Reflective material helps human eyes at night but can throw hotspots back at phone cameras. If the sign uses it, test the finished sign after dark with more than one phone before installation. Matte finishes usually scan more forgivingly in bright sun too.",
+      },
+      {
+        question: 'Can I put more than one QR code on a sign?',
+        answer:
+          "Avoid it. A listing code, agent profile code, and calculator code side by side split attention and often get no scans at all. One code, one job, with a short label saying what it opens, works better than a panel of choices.",
+      },
+      {
+        question: 'What happens to the code after the property sells?',
+        answer:
+          "Keep the link live and point it at a sold page, similar listings, or the agent profile. Signs stay in the ground after settlement, and a dead page makes the agency look careless to neighbours. Assign a named person to own the link after the sale.",
       },
     ],
     status: 'approved',
     publishedAt: '2026-10-19',
-    updatedAt: '2026-10-19',
+    updatedAt: '2026-12-28',
     author: 'Codexengr, QR Systems Engineer',
     batchNumber: 5,
   },
@@ -1920,66 +1944,112 @@ There is no print substrate — but the display chain is the substrate, and it b
       'Keep the file under ~20 KB to avoid tripping attachment and image filters',
       'Test rendering in Gmail, Outlook, and Apple Mail — signature handling differs wildly',
     ],
-    title: 'QR Code Size for Email Signatures: 120px Digital Guide',
-    metaDescription:
-      'Email signature QR codes: 120px with text-link fallback. Image-blocking workarounds, retina scaling, dark-mode tips, and client testing advice.',
+    title: "QR Code Size for Email Signatures: 120px Guide",
+    metaDescription: "Use a 120px QR code in an email signature, supplied at 240px for retina screens. Why white backgrounds, text links and Gmail and Outlook testing matter.",
     content: `
-### Email Signatures: The Optional Scan
+### What size should a QR code be in an email signature?
 
-QR codes in email signatures — typically linking to a vCard, booking page, or portfolio — are scanned from another screen or a printout at 30 to 50 cm. But email is a hostile medium for images: many clients block them by default, signatures get mangled by replies and forwards, and mobile clients resize unpredictably. An email-signature code is a convenience for the fraction of recipients who see images — never the primary call to action.
+Use 120 x 120 pixels on screen, and supply the image file at 240 x 240 pixels so it stays sharp on retina and other high-density displays. That displayed size is about 30 mm (1.18 in) on a standard screen, which a phone camera can read from another screen or a printout at roughly 30 to 50 cm. Set explicit width and height attributes in the HTML signature so email clients display it at 120 pixels instead of showing the full 240-pixel file.
 
-### The 10:1 Rule of Thumb
+That is the short answer. The rest of this guide is about why email signatures break QR codes in ways print never does, and how to stop that happening.
 
-At 40 cm the rule suggests 40 mm on screen — roughly 150 px at standard display scaling. In practice, 100–150 px square is the workable range; larger codes bloat the signature, get stripped by some clients, and look disproportionate next to your name. 120 px displayed (supplied at 240 px for retina sharpness) is the balanced choice most signature designers land on.
+### Why email is a hard place for a QR code
 
-### Recommended Size
+An email signature QR code usually links to a contact card, a booking page or a portfolio. The reader scans it with a phone while the email sits open on a computer, or they print the email and scan the paper. Either way, the code is a convenience. It is never the only way to reach you, because email clients block, shrink, restyle and strip images in ways you do not control.
 
-Render at 120 × 120 px (about 30 mm on a standard display). Supply the image at 2× resolution (240 px) so it stays sharp on retina displays without layout bloat. In HTML signatures, set explicit width and height attributes so clients that resize aggressively still render it correctly.
+Many corporate clients block remote images by default. The recipient sees empty boxes until they choose to load images, and some never do. Mobile clients resize signatures to fit narrow screens. Replies and forwards mangle the layout a little more each time. None of this is a reason to drop the code. It is a reason to pair it with a plain text link that does the same job, and to size the code for the readers who do see it.
 
-### Substrate and Printing (Digital)
+### How the 120px size is worked out
 
-The "substrate" is the recipient's screen and email client. PNG with a solid white background is the safe format — transparent backgrounds inherit whatever the client renders behind them, and dark mode can invert a transparent-background code into unscannability. Keep the file under ~20 KB so it doesn't trip attachment filters or get stripped as a suspicious payload.
+A common rule of thumb for QR codes is a 10:1 ratio between scanning distance and code size. At 40 cm, that suggests a code about 40 mm wide on screen, which is roughly 150 pixels at standard display scaling. In practice, 100 to 150 pixels square is the workable range in a signature.
 
-### Placement and Practical Tips
+- At 80 pixels or smaller, phone cameras struggle to resolve the modules when scanning from another screen, especially if the link inside is long and the pattern is dense.
+- At 120 pixels, the code reads comfortably at desk distance and still sits politely next to your name and job title.
+- At 180 pixels and above, the signature starts to look like an advert. Some clients clip oversized signature images, and recipients notice the bulk every time you reply.
 
-- Never make the code the only call to action — always pair it with a plain text link, because image blocking is the default in many corporate clients and the recipient may never see the code at all.
-- Link to something with lasting value (booking page, vCard download, portfolio), not a campaign that expires.
-- Test the signature by sending to Gmail, Outlook, and Apple Mail — rendering, image proxying, and dark-mode handling differ wildly between them.
-- Remember dark mode: clients that invert or restyle emails can destroy a code without a white background. White background is cheap insurance.
-- Changing roles? Use a redirect you control, because your code lives in thousands of sent emails you'll never update.
+120 pixels displayed, supplied at double size, is the balance most signature layouts land on. If your signature is text-heavy and the code sits in a narrow column, 100 pixels can work with a short link. If the code is the main feature under your name, 140 to 150 pixels gives older phone cameras an easier job.
 
-### Common Mistakes
+### What should the code link to?
 
-- A code with no text fallback in a client that blocks images — the recipient sees a broken-image icon where your call to action should be.
-- Encoding a 400-character vCard directly; link to a hosted contact page instead and keep the code simple.
-- Oversized signature images that get clipped by mobile clients or flagged by corporate filters.
-- Forgetting that every reply and forward carries the signature — keep the destination permanent.
+Link to something that will still be true in two years, because your signature lives in every email you have already sent. You cannot recall those. A booking page, a contact page or a portfolio on your own domain ages well. A campaign page, a seasonal offer or a link with tracking parameters that expire does not.
+
+Keep the link short, too. A short URL makes a simpler QR pattern with larger modules, and larger modules survive being shrunk by an email client. Encoding a full contact card directly into the code does the opposite: hundreds of characters, a dense grid, and a scan that fails at signature size. Link to a hosted contact page instead, and let the page offer the download. The same logic applies to the text link beside the code. Short, readable and permanent beats clever.
+
+If you change roles or companies, a redirect on a domain you control saves you. Point the code at the redirect, update where the redirect goes, and every old email in every inbox still leads somewhere sensible.
+
+### File format, background and weight
+
+Use a PNG with a solid white background. This is the detail that decides whether the code survives dark mode. A transparent background takes on whatever the email client renders behind it. In a dark theme, that can mean dark modules on a dark background, and the code simply stops scanning. A white background costs nothing and removes the problem entirely. Keep the quiet zone, the blank margin around the pattern, inside that white area. Do not crop tight to the modules.
+
+Keep the file small, under about 20 KB. A 240-pixel PNG of a simple code is usually well under that. Heavy signature images slow loading, trip some corporate filters, and give recipients another reason to block images from you. If your file is much bigger, it probably contains a logo or a gradient background. Both make scanning worse at small sizes. Plain black modules on white, no logo in the middle, is the version that scans.
+
+Host the image somewhere reliable, or embed it the way your email platform recommends for signatures. A code that shows as a broken-image icon because the hosting lapsed is worse than no code at all, which is another reason the text link beside it matters.
+
+### How to test an email signature QR code
+
+Send test emails to yourself and open them in Gmail, Outlook and Apple Mail, on a computer and on a phone. Those clients handle signature images, image proxying and dark mode differently, and your recipients use all of them.
+
+- With images blocked, does the signature still make sense? The text link should carry the message on its own.
+- In dark mode, is the code still black on white, with its quiet zone intact?
+- On a phone, has the client shrunk the code below a scannable size, or stretched it out of square? A code that is no longer square may not scan at all.
+- Scan the code from the screen with a second phone, at the distance a colleague would. Then print the email and scan the paper.
+- Reply to the email and forward it. Check what the signature looks like after a round trip, because that is the version many people will see.
+
+Fix what fails, then leave it alone. Signatures that change every month train recipients to ignore them.
+
+### Common mistakes in email signature QR codes
+
+- Making the code the only call to action, in a medium where images are blocked by default for many readers.
+- Using a transparent background, then watching dark mode swallow the code.
+- Encoding a long contact card or a long tracking URL, producing a dense pattern that fails at 120 pixels.
+- Supplying the image at exactly 120 pixels, so it looks soft on high-density screens, or supplying a huge file with no display size set, so it dominates the signature.
+- Linking to a page that expires, moves or needs a login. The code in last year's emails cannot be updated.
+- Never testing in Outlook. It is the client most likely to surprise you, and the one your corporate recipients are most likely to use.
+
+### The short version
+
+Display the code at 120 x 120 pixels, supply it at 240 x 240, use a PNG with a white background and a short permanent link, and always put the same destination in plain text next to it. Test in Gmail, Outlook and Apple Mail, in light and dark mode, with images on and off. Do that, and the code will scan for the readers who want it, while everyone else still has a link that works.
     `,
     faqs: [
       {
-        question: 'What size should a QR code be in an email signature?',
+        question: "What size should a QR code be in an email signature?",
         answer:
-          '120px square displayed (supplied at 240px for retina sharpness) is the balanced choice — about 30mm on a standard screen. Larger codes bloat the signature and risk being stripped; smaller codes strain phone cameras scanning from another screen.',
+          "Display it at 120 x 120 pixels and supply the image at 240 x 240 pixels for high-density screens. That is about 30 mm on a standard display. Smaller codes strain phone cameras scanning from another screen. Larger ones bloat the signature and risk being clipped by mobile clients.",
       },
       {
-        question: 'Why does my email signature QR code show as a broken image?',
+        question: "Why does my signature QR code show as a broken image?",
         answer:
-          'Most likely image blocking: many clients (especially corporate Outlook) block remote images by default. Host the image reliably, keep it small, and — most importantly — always pair the code with a plain text link so the call to action survives image blocking.',
+          "Usually image blocking. Many clients, especially corporate Outlook setups, block remote images until the reader allows them. Host the image reliably, keep the file small, and pair the code with a plain text link so the destination is reachable with images off.",
       },
       {
-        question: 'Does dark mode break email signature QR codes?',
+        question: "Does dark mode break email signature QR codes?",
         answer:
-          'It can, if the code has a transparent background — some clients restyle or invert the surroundings and contrast collapses. A solid white background behind the code prevents this entirely and costs nothing.',
+          "It can, if the image has a transparent background. Dark themes change what shows behind the code, and contrast can collapse. Use a PNG with a solid white background, including the quiet zone around the pattern, and the code scans in light and dark mode.",
       },
       {
-        question: 'Should a QR code be the main call to action in an email signature?',
+        question: "Should the QR code be the main call to action in my signature?",
         answer:
-          'No. Treat it as a convenience for recipients who see images and prefer scanning. The primary call to action should always be a plain text link — it works in every client, with images on or off, on every device.',
+          "No. Treat it as a convenience for readers who see images and prefer scanning. The main call to action should be a plain text link. It works in every client, with images blocked or loaded, on phones and computers alike.",
+      },
+      {
+        question: "What should an email signature QR code link to?",
+        answer:
+          "Something permanent: a booking page, contact page or portfolio on a domain you control. Your signature sits in emails you cannot recall or edit, so avoid campaign pages and expiring links. A redirect you control lets you retarget old signatures later.",
+      },
+      {
+        question: "PNG, JPG or SVG for an email signature QR code?",
+        answer:
+          "PNG with a white background is the safe choice. JPG compression can blur the module edges at small sizes. SVG support in email clients is patchy, and several major clients will not render it in signatures at all.",
+      },
+      {
+        question: "How do I test my email signature QR code?",
+        answer:
+          "Send test emails and open them in Gmail, Outlook and Apple Mail, on desktop and phone, in light and dark mode, with images blocked and loaded. Scan the code from the screen with a second phone, print the email and scan that too, and check a reply and a forward.",
       },
     ],
     status: 'approved',
     publishedAt: '2026-10-19',
-    updatedAt: '2026-10-19',
+    updatedAt: '2026-12-28',
     author: 'Codexengr, QR Systems Engineer',
     batchNumber: 5,
   },
