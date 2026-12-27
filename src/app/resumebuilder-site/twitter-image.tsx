@@ -1,1 +1,2 @@
-export { default, runtime, alt, contentType, size } from './opengraph-image';
+export const runtime = 'nodejs';
+export { default, alt, contentType, size } from './opengraph-image';
