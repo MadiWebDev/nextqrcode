@@ -4,10 +4,12 @@ import { AxeBuilder } from '@axe-core/playwright';
 /**
  * Resume Builder browser QA (Phase 9 gate).
  *
- * The app lives on its own subdomain; Chromium is told to resolve the
- * host to the local server so the real proxy routing is exercised.
+ * The app lives at freeqrcode.tools/resume-builder (Phase A: the
+ * legacy subdomain still serves, canonicals point at the apex);
+ * Chromium is told to resolve the apex host to the local server so
+ * the real proxy routing is exercised.
  * Run against a served production build:
- *   PLAYWRIGHT_BASE_URL=http://resumebuilder.freeqrcode.tools:3100 \
+ *   PLAYWRIGHT_BASE_URL=http://freeqrcode.tools:3100 \
  *     npx playwright test e2e/resumebuilder.spec.ts --project=chromium
  *
  * Privacy contract under test: resume content must never appear in any
@@ -19,12 +21,12 @@ test.use({
   channel: 'chromium',
   launchOptions: {
     args: [
-      '--host-resolver-rules=MAP resumebuilder.freeqrcode.tools 127.0.0.1',
+      '--host-resolver-rules=MAP freeqrcode.tools 127.0.0.1',
       '--no-proxy-server',
       // The test origin is plain HTTP on a real hostname, which Chromium
       // does not treat as a secure context; service workers (used in
       // production over HTTPS) need this test-only exception.
-      '--unsafely-treat-insecure-origin-as-secure=http://resumebuilder.freeqrcode.tools:3100',
+      '--unsafely-treat-insecure-origin-as-secure=http://freeqrcode.tools:3100',
     ],
   },
 });
@@ -42,7 +44,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function createAndOpenResume(page: import('@playwright/test').Page) {
-  await page.goto('/app');
+  await page.goto('/resume-builder/app');
   await page
     .getByRole('button', { name: /Create a resume/ })
     .first()
@@ -65,7 +67,7 @@ async function showPreview(page: import('@playwright/test').Page) {
 
 test.describe('Resume Builder', () => {
   test('landing renders with guides section linking the SEO pages', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/resume-builder');
     await expect(page).toHaveTitle(/Free Resume Builder/);
     await expect(page.locator('h1')).toContainText('Free resume builder');
     await expect(page.getByRole('link', { name: /Nurse resume template/ })).toBeVisible();
@@ -74,7 +76,7 @@ test.describe('Resume Builder', () => {
   });
 
   test('SEO role page carries Article + FAQ schema and a template card', async ({ page }) => {
-    await page.goto('/resume-templates/nurse');
+    await page.goto('/resume-builder/resume-templates/nurse');
     await expect(page.getByText('What employers look for')).toBeVisible();
     await expect(page.getByText('Recommended template:')).toBeVisible();
     const ldTypes = await page.evaluate(() => {
@@ -95,12 +97,12 @@ test.describe('Resume Builder', () => {
   });
 
   test('unknown SEO slug returns 404', async ({ page }) => {
-    const res = await page.goto('/resume-templates/definitely-not-a-role');
+    const res = await page.goto('/resume-builder/resume-templates/definitely-not-a-role');
     expect(res?.status()).toBe(404);
   });
 
   test('gallery lists 47 templates and starting one opens the editor', async ({ page }) => {
-    await page.goto('/templates');
+    await page.goto('/resume-builder/templates');
     await expect(page.getByText(/of 47 templates/)).toBeVisible({ timeout: 20_000 });
     await page
       .getByRole('button', { name: /Use this template/ })
@@ -123,7 +125,7 @@ test.describe('Resume Builder', () => {
     // Wait for the autosave to land before leaving the editor.
     await expect(page.getByText(/Saved locally at/)).toBeVisible({ timeout: 15_000 });
     // Back to the library: the resume is listed under the person's name.
-    await page.goto('/app');
+    await page.goto('/resume-builder/app');
     await expect(page.getByText(MARKER)).toBeVisible({ timeout: 15_000 });
     await page.reload();
     await expect(page.getByText(MARKER)).toBeVisible({ timeout: 15_000 });
@@ -200,7 +202,7 @@ test.describe('Resume Builder', () => {
   });
 
   test('job tracker adds an application card', async ({ page }) => {
-    await page.goto('/tracker');
+    await page.goto('/resume-builder/tracker');
     await page.getByLabel('Company').fill('E2E Example Ltd');
     await page.getByLabel('Role').fill('Support Specialist');
     await page.getByRole('button', { name: 'Add application' }).click();
@@ -210,7 +212,7 @@ test.describe('Resume Builder', () => {
   });
 
   test('works offline after first load (service worker)', async ({ page, context }) => {
-    await page.goto('/app');
+    await page.goto('/resume-builder/app');
     await expect(page.getByRole('button', { name: /Create a resume/ }).first()).toBeVisible({
       timeout: 20_000,
     });
@@ -228,11 +230,11 @@ test.describe('Resume Builder', () => {
   });
 
   for (const path of [
-    '/',
-    '/templates',
-    '/resume-templates/nurse',
-    '/guides/ats-resume-guide',
-    '/app',
+    '/resume-builder',
+    '/resume-builder/templates',
+    '/resume-builder/resume-templates/nurse',
+    '/resume-builder/guides/ats-resume-guide',
+    '/resume-builder/app',
   ]) {
     test(`axe: zero critical/serious violations on ${path}`, async ({ page }) => {
       const res = await page.goto(path);

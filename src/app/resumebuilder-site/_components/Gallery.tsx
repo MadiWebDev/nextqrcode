@@ -88,7 +88,7 @@ export function Gallery() {
       if (def?.fontPair) doc.theme.fontPair = def.fontPair;
       doc.theme.accent = def?.tokens.accent ?? doc.theme.accent;
       await store.putResume(doc);
-      router.push('/app');
+      router.push('/resume-builder/app');
     } finally {
       setBusyId(null);
     }

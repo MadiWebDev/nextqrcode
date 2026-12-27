@@ -1,10 +1,15 @@
 'use client';
 
 /**
- * Resume Builder PWA setup: registers /resume-sw.js on this host
- * only, and shows the update prompt ONLY for that worker (checked by
- * script URL — the 2026-11-18 social-calendar loop came from two
- * workers on one scope prompting for each other).
+ * Resume Builder PWA setup: registers /resume-sw.js scoped to
+ * /resume-builder/ on the apex (Phase A migration), and shows the
+ * update prompt ONLY for that worker (checked by script URL — the
+ * 2026-11-18 social-calendar loop came from two workers on one scope
+ * prompting for each other). On the legacy subdomain it registers
+ * nothing: the old scope-/ worker updates itself to the kill-switch
+ * build of resume-sw.js and unregisters. The apex /sw.js (scope /)
+ * and this worker (scope /resume-builder/) coexist — longest scope
+ * wins for resume pages.
  */
 import { useEffect, useState } from 'react';
 
@@ -14,14 +19,10 @@ export function ResumePwaSetup() {
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return;
     if (process.env.NODE_ENV !== 'production') return;
-    if (
-      window.location.hostname !== 'resumebuilder.freeqrcode.tools' &&
-      !window.location.hostname.startsWith('resumebuilder.')
-    )
-      return;
+    if (!window.location.pathname.startsWith('/resume-builder')) return;
     let cancelled = false;
     void navigator.serviceWorker
-      .register('/resume-sw.js')
+      .register('/resume-sw.js', { scope: '/resume-builder/' })
       .then((registration) => {
         if (cancelled) return;
         const check = (worker: ServiceWorker | null) => {

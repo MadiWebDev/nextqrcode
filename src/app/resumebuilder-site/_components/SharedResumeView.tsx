@@ -44,7 +44,7 @@ export function SharedResumeView() {
         <p className="mt-1 text-muted-foreground">
           It was decoded in your browser from the link itself — nothing was downloaded from a
           server, and nothing about this view is tracked.{' '}
-          <Link href="/" className="text-primary underline">
+          <Link href="/resume-builder" className="text-primary underline">
             Build your own resume free
           </Link>
           .

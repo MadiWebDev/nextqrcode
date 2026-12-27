@@ -51,7 +51,7 @@ export async function buildAllFormatsZip(
   zip.file(
     'README.txt',
     [
-      'This bundle was created by the free Resume Builder at resumebuilder.freeqrcode.tools.',
+      'This bundle was created by the free Resume Builder at freeqrcode.tools/resume-builder.',
       'Everything was generated on your own device; nothing was uploaded.',
       '',
       'About the PDF: use the PDF button in the editor (it opens your',

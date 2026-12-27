@@ -262,7 +262,7 @@ div:has(> main .socialcalendar-site-root) > footer {
 }
 
 /*
- * Resume Builder subdomain site (resumebuilder.freeqrcode.tools):
+ * Resume Builder site (freeqrcode.tools/resume-builder; legacy subdomain still serving in Phase A):
  * same treatment — hide the main site's AppHeader / AppFooter on
  * resumebuilder-site pages only (pages render .resumebuilder-site-root
  * inside <main>). The resume site ships its own header/footer.

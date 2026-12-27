@@ -17,6 +17,12 @@ export function ServiceWorkerRegister() {
     // worker (/resume-sw.js, via ResumePwaSetup) with its own update
     // prompt, so the platform worker must stay off this origin.
     if (window.location.hostname === 'resumebuilder.freeqrcode.tools') return;
+    // On the apex the Resume Builder pages register their own worker
+    // scoped to /resume-builder/ (ResumePwaSetup); keep the platform
+    // worker's registration off those pages so the two update flows
+    // never fight (an existing scope-/ registration still coexists —
+    // longest scope wins).
+    if (window.location.pathname.startsWith('/resume-builder')) return;
     navigator.serviceWorker.register('/sw.js').catch(() => {
       // Offline support is best-effort; the app works fully without it.
     });

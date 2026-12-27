@@ -57,11 +57,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: 'https://resumebuilder.freeqrcode.tools/' },
+  alternates: { canonical: 'https://freeqrcode.tools/resume-builder' },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
-    url: 'https://resumebuilder.freeqrcode.tools/',
+    url: 'https://freeqrcode.tools/resume-builder',
     type: 'website',
     siteName: 'Resume Builder',
   },

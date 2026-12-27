@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { SeoPage } from '../_lib/seo-pages';
 import { TEMPLATE_META } from '../_lib/templates/registry';
 
-const SITE = 'https://resumebuilder.freeqrcode.tools';
+const SITE = 'https://freeqrcode.tools/resume-builder';
 
 export function seoPageMetadata(page: SeoPage, path: string) {
   return {
@@ -62,7 +62,7 @@ export default function SeoPageView({ page, path }: { page: SeoPage; path: strin
         dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }}
       />
       <nav aria-label="Breadcrumb" className="text-sm" style={{ color: 'var(--rb-muted)' }}>
-        <Link href="/" className="underline">
+        <Link href="/resume-builder" className="underline">
           Resume Builder
         </Link>{' '}
         <span aria-hidden="true">/</span> <span>{page.h1}</span>
@@ -147,7 +147,7 @@ export default function SeoPageView({ page, path }: { page: SeoPage; path: strin
             fictional sample and start from it.
           </p>
           <Link
-            href="/templates"
+            href="/resume-builder/templates"
             className="mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold"
             style={{ background: 'var(--rb-accent)', color: 'var(--rb-accent-contrast)' }}
           >

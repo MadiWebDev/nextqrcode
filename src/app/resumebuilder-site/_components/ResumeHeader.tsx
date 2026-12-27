@@ -5,11 +5,11 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
-  { href: '/templates', label: 'Templates' },
-  { href: '/tracker', label: 'Job tracker' },
-  { href: '/#features', label: 'Features' },
-  { href: '/#privacy', label: 'Privacy' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/resume-builder/templates', label: 'Templates' },
+  { href: '/resume-builder/tracker', label: 'Job tracker' },
+  { href: '/resume-builder/#features', label: 'Features' },
+  { href: '/resume-builder/#privacy', label: 'Privacy' },
+  { href: '/resume-builder/#faq', label: 'FAQ' },
 ];
 
 export function ResumeHeader() {
@@ -18,7 +18,7 @@ export function ResumeHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center gap-4">
-          <Link href="/" className="flex shrink-0 items-center gap-3">
+          <Link href="/resume-builder" className="flex shrink-0 items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element -- SVG brand mark served from /public */}
             <img
               src="/resumebuilder-logo.svg"
@@ -50,7 +50,7 @@ export function ResumeHeader() {
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <Link
-              href="/app"
+              href="/resume-builder/app"
               className="hidden rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 sm:block"
             >
               Open the builder

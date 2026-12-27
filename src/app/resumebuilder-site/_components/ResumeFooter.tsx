@@ -8,10 +8,10 @@ const FAMILY_LINKS = [
 ];
 
 const SITE_LINKS = [
-  { href: '/#templates', label: 'Resume templates' },
-  { href: '/#features', label: 'Features' },
-  { href: '/#privacy', label: 'Privacy' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/resume-builder/#templates', label: 'Resume templates' },
+  { href: '/resume-builder/#features', label: 'Features' },
+  { href: '/resume-builder/#privacy', label: 'Privacy' },
+  { href: '/resume-builder/#faq', label: 'FAQ' },
 ];
 
 export function ResumeFooter() {

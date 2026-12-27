@@ -66,7 +66,7 @@ export async function encodeShareLink(
   const raw = new TextEncoder().encode(json);
   const deflated = await deflate(raw);
   const payload = deflated ? `v1.d.${toBase64Url(deflated)}` : `v1.r.${toBase64Url(raw)}`;
-  return `${origin}/view#${payload}`;
+  return `${origin}/resume-builder/view#${payload}`;
 }
 
 export async function decodeShareLink(fragment: string): Promise<ResumeDoc | null> {

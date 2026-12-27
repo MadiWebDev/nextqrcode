@@ -106,7 +106,7 @@ export default function ResumeBuilderHomePage() {
             name: 'Resume Builder — Free CV Maker',
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Web browser',
-            url: 'https://resumebuilder.freeqrcode.tools/',
+            url: 'https://freeqrcode.tools/resume-builder',
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
             description:
               'Free resume and CV builder with 47 profession-specific templates, real PDF and DOCX export, profile photo and QR code support. All data stays in the browser.',
@@ -136,7 +136,7 @@ export default function ResumeBuilderHomePage() {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
-              href="/app"
+              href="/resume-builder/app"
               className="rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
               Start building — free
@@ -218,7 +218,7 @@ export default function ResumeBuilderHomePage() {
             return (
               <li key={p.slug}>
                 <Link
-                  href={`/${segment}/${p.slug}`}
+                  href={`/resume-builder/${segment}/${p.slug}`}
                   className="block rounded-lg border border-border p-4 font-medium hover:bg-muted"
                 >
                   {p.h1}

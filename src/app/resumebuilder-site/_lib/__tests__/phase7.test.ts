@@ -162,8 +162,8 @@ describe('share links', () => {
     const template = await loadTemplate('teacher-classroom-classic');
     const doc = template.sample();
     doc.photo = { ...doc.photo, originalId: 'photo-1', croppedId: 'photo-2', show: true };
-    const link = await encodeShareLink(doc, false, 'https://resumebuilder.freeqrcode.tools');
-    expect(link.startsWith('https://resumebuilder.freeqrcode.tools/view#v1.')).toBe(true);
+    const link = await encodeShareLink(doc, false, 'https://freeqrcode.tools');
+    expect(link.startsWith('https://freeqrcode.tools/resume-builder/view#v1.')).toBe(true);
     const decoded = await decodeShareLink(new URL(link).hash);
     expect(decoded?.basics.name).toBe(doc.basics.name);
     expect(decoded?.photo.originalId).toBeUndefined();

@@ -1,20 +1,39 @@
 /* Resume Builder service worker (spec §9): offline app shell for
-   resumebuilder.freeqrcode.tools only. Cache-first for static assets,
-   network-first for pages with a cached fallback. Bump VERSION to
-   ship an update; the app's own prompt (bound to this script) offers
-   the reload. */
-const VERSION = 'resume-v1';
+   freeqrcode.tools/resume-builder (scope /resume-builder/). On the
+   legacy resumebuilder.freeqrcode.tools host this same script is the
+   Phase A kill-switch: it clears the resume-* caches and unregisters
+   so the old scope-/ worker cannot serve a stale shell after the
+   Phase B 301. Cache-first for static assets, network-first for
+   pages with a cached fallback. Bump VERSION to ship an update; the
+   app's own prompt (bound to this script) offers the reload. */
+const VERSION = 'resume-v2';
+const IS_LEGACY_HOST = self.location.hostname === 'resumebuilder.freeqrcode.tools';
 const STATIC_CACHE = `${VERSION}-static`;
 const PAGE_CACHE = `${VERSION}-pages`;
-const PRECACHE = ['/', '/app', '/templates', '/tracker', '/resumebuilder-manifest.webmanifest', '/resumebuilder-logo.svg'];
+const PRECACHE = ['/resume-builder', '/resume-builder/app', '/resume-builder/templates', '/resume-builder/tracker', '/resumebuilder-manifest.webmanifest', '/resumebuilder-logo.svg'];
 
 self.addEventListener('install', (event) => {
+  if (IS_LEGACY_HOST) {
+    event.waitUntil(self.skipWaiting());
+    return;
+  }
   event.waitUntil(
     caches.open(PAGE_CACHE).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()),
   );
 });
 
 self.addEventListener('activate', (event) => {
+  if (IS_LEGACY_HOST) {
+    event.waitUntil(
+      caches
+        .keys()
+        .then((keys) =>
+          Promise.all(keys.filter((k) => k.startsWith('resume-')).map((k) => caches.delete(k))),
+        )
+        .then(() => self.registration.unregister()),
+    );
+    return;
+  }
   event.waitUntil(
     caches
       .keys()
@@ -54,7 +73,7 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(async () => {
           const cache = await caches.open(PAGE_CACHE);
-          return (await cache.match(request)) || (await cache.match('/app')) || Response.error();
+          return (await cache.match(request)) || (await cache.match('/resume-builder/app')) || Response.error();
         }),
     );
   }

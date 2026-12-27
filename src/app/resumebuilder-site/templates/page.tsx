@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Resume Templates — 47 Profession Designs, ATS-Safe & Designed',
   description:
     'Browse 47 free resume templates by profession: ATS-safe single-column designs and designed layouts with photos and sidebars. Preview each with real sample content, then build yours free — no sign-up, no watermark.',
-  alternates: { canonical: 'https://resumebuilder.freeqrcode.tools/templates' },
+  alternates: { canonical: 'https://freeqrcode.tools/resume-builder/templates' },
 };
 
 export default function TemplatesPage() {
