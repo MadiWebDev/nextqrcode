@@ -222,7 +222,7 @@ body {
 }
 
 /*
- * Invoice subdomain site (invoicegenerator.freeqrcode.tools): hide the main
+ * Invoice workspace (freeqrcode.tools/invoice-generator/*): hide the main
  * site's AppHeader / AppFooter on invoice-site pages only.
  *
  * The root layout renders AppHeader (<header>) and AppFooter (<footer>) as

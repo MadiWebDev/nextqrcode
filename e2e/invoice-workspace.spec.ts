@@ -29,7 +29,7 @@ test.describe('invoice workspace (live browser)', () => {
       }
     });
 
-    await page.goto('/invoice-site');
+    await page.goto('/invoice-generator/app');
 
     // Hydration must have run: the workspace's currency control is live.
     const currencyTrigger = page
@@ -118,7 +118,7 @@ test.describe('invoice view-QR sharing', () => {
       }
     });
 
-    await page.goto('/invoice-site');
+    await page.goto('/invoice-generator/app');
     // The consent banner mounts after a short delay and, on mobile, overlays
     // the bottom of the screen where the share panel's buttons sit — dismiss
     // it deterministically (short wait) instead of racing its first paint.
@@ -307,7 +307,7 @@ async function seedWorkspace(page: import('@playwright/test').Page) {
     },
     [SEED_PROFILE, SEED_DRAFT]
   );
-  await page.goto('/invoice-site');
+  await page.goto('/invoice-generator/app');
   const rejectCookies = page.getByRole('button', { name: 'Reject Non-Essential' });
   if (await rejectCookies.isVisible().catch(() => false)) {
     await rejectCookies.click();

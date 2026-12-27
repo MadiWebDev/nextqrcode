@@ -36,6 +36,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/r/')) return;
+  // Migration bridges must always hit the network fresh (consent pages
+  // on legacy origins); never serve or store them from cache.
+  if (url.pathname === '/migrate-bridge' || url.pathname === '/preset-bridge') return;
 
   if (request.mode === 'navigate') {
     // Network-first for pages; offline → cached shell.

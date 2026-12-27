@@ -52,6 +52,7 @@ export function OnboardingTour() {
   // the invoice workspace behind a modal on first visit.
   const onInvoiceSite =
     pathname?.startsWith('/invoice-site') ||
+    pathname?.startsWith('/invoice-generator/') ||
     (typeof window !== 'undefined' && window.location.hostname === INVOICE_SITE_HOST);
 
   // Don't show if already onboarded (handled via useLocalStorage hydration)
