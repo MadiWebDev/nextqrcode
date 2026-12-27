@@ -17,7 +17,7 @@
     5  blog        — blog articles (real updatedAt dates)
     6  families    — industries, glossary, scan-guide, qr-size-guide, templates
     7  labels      — qr-labels, whatsapp-qr countries, payment-qr schemes
-    8  invoice     — invoicegenerator subdomain (absolute URLs)
+    8  invoice     — apex /invoice-generator/* path (absolute URLs)
 
   Update <lastmod> when child sitemap content meaningfully changes.
 -->

@@ -20,8 +20,8 @@ import type { DiscountType, Invoice, InvoiceStatus, Profile } from '../InvoiceAp
 import { DEFAULT_TEMPLATE_SETTINGS, TEMPLATE_IDS, type TemplateName } from './templates';
 import type { TaxMode } from './invoice-engine';
 
-/** The subdomain the invoice site is served on; share links use its root. */
-export const INVOICE_SITE_HOST = 'invoicegenerator.freeqrcode.tools';
+/** Public prefix of the invoice workspace on the apex. */
+export const INVOICE_BASE_PATH = '/invoice-generator';
 
 /** Above this URL length a QR code gets very dense — warn, but still render. */
 export const SHARE_URL_DENSE_LIMIT = 2000;
@@ -409,6 +409,6 @@ export function buildShareUrl(
   totalPaid: number,
   loc: { origin: string; hostname: string }
 ): string {
-  const base = loc.hostname === INVOICE_SITE_HOST ? '' : '/invoice-site';
-  return `${loc.origin}${base}/v#${encodeSharePayload(buildSharePayload(invoice, profile, totalPaid))}`;
+  void loc.hostname; // share links are always apex-prefixed now
+  return `${loc.origin}${INVOICE_BASE_PATH}/v#${encodeSharePayload(buildSharePayload(invoice, profile, totalPaid))}`;
 }

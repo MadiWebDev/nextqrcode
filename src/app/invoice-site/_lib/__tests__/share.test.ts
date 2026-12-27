@@ -188,19 +188,19 @@ describe('view-QR share payload', () => {
     expect(decodeSharePayload(good.slice(0, Math.floor(good.length / 2)))).toBeNull();
   });
 
-  it('builds URLs on the right base for the invoice host and other hosts', () => {
+  it('builds apex-prefixed URLs on every host', () => {
     const inv = sampleInvoice();
     const paid = computeTotals(inv).totalPaid;
     const sub = buildShareUrl(inv, profile, paid, {
       origin: 'https://invoicegenerator.freeqrcode.tools',
       hostname: 'invoicegenerator.freeqrcode.tools',
     });
-    expect(sub.startsWith('https://invoicegenerator.freeqrcode.tools/v#')).toBe(true);
+    expect(sub.startsWith('https://invoicegenerator.freeqrcode.tools/invoice-generator/v#')).toBe(true);
     const local = buildShareUrl(inv, profile, paid, {
       origin: 'http://localhost:3000',
       hostname: 'localhost',
     });
-    expect(local.startsWith('http://localhost:3000/invoice-site/v#')).toBe(true);
+    expect(local.startsWith('http://localhost:3000/invoice-generator/v#')).toBe(true);
     const fragment = sub.split('#')[1];
     expect(decodeSharePayload(fragment)).not.toBeNull();
   });

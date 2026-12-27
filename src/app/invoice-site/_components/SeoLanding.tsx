@@ -14,7 +14,7 @@ export interface SeoFaq {
 }
 
 export interface SeoLandingProps {
-  /** Route path on the invoice subdomain, e.g. "/invoice-for-freelancers". */
+  /** Route slug under /invoice-generator, e.g. "/invoice-for-freelancers". */
   slug: string;
   title: string;
   standfirst: string;
@@ -29,7 +29,7 @@ export interface SeoLandingProps {
  * the common structure, breadcrumb + FAQ schema, and the paths into the app.
  */
 export function SeoLanding({ slug, title, standfirst, sections, faqs, related }: SeoLandingProps) {
-  const url = `https://invoicegenerator.freeqrcode.tools${slug}`;
+  const url = `https://freeqrcode.tools/invoice-generator${slug}`;
   return (
     <div className="min-h-screen bg-background text-foreground">
       <JsonLd
@@ -43,7 +43,7 @@ export function SeoLanding({ slug, title, standfirst, sections, faqs, related }:
                   '@type': 'ListItem',
                   position: 1,
                   name: 'Home',
-                  item: 'https://invoicegenerator.freeqrcode.tools/',
+                  item: 'https://freeqrcode.tools/invoice-generator/app',
                 },
                 { '@type': 'ListItem', position: 2, name: title, item: url },
               ],
@@ -62,7 +62,7 @@ export function SeoLanding({ slug, title, standfirst, sections, faqs, related }:
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-primary">
+          <Link href="/invoice-generator/app" className="hover:text-primary">
             Home
           </Link>{' '}
           <span aria-hidden="true">/</span> <span className="text-foreground">{title}</span>
@@ -74,13 +74,13 @@ export function SeoLanding({ slug, title, standfirst, sections, faqs, related }:
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link
-            href="/#create"
+            href="/invoice-generator/app#create"
             className="inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
           >
             <PenLine className="w-4 h-4" /> Create an invoice — free
           </Link>
           <Link
-            href="/#templates"
+            href="/invoice-generator/app#templates"
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-6 py-3 text-sm font-semibold hover:bg-muted transition-colors"
           >
             See the templates
@@ -114,7 +114,7 @@ export function SeoLanding({ slug, title, standfirst, sections, faqs, related }:
             no per-invoice fees.
           </p>
           <Link
-            href="/#create"
+            href="/invoice-generator/app#create"
             className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
           >
             Open the free invoice generator <ArrowRight className="w-4 h-4" />
@@ -144,7 +144,7 @@ export function SeoLanding({ slug, title, standfirst, sections, faqs, related }:
               {related.map((link) => (
                 <li key={link.href}>
                   <Link
-                    href={link.href}
+                    href={link.href.startsWith('/invoice-generator/') ? link.href : `/invoice-generator${link.href}`}
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                   >
                     {link.label} <ArrowRight className="w-3.5 h-3.5" />

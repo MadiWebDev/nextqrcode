@@ -16,7 +16,7 @@
  *   5 → blog       (all /blog/* articles — real stored publishedAt/updatedAt dates)
  *   6 → families   (all /industries/*, /glossary/*, /scan-guide/*, /qr-size-guide/*, /templates/*)
  *   7 → labels     (all /qr-labels/*, /whatsapp-qr/*, /payment-qr/* scheme pages)
- *   8 → invoice    (invoicegenerator subdomain, absolute URLs)
+ *   8 → invoice    (apex /invoice-generator/* path, absolute URLs)
  *   9 → imageresizer (apex /image-resizer path, absolute URLs)
  *
  * Indexing policy (Step 5, 2026-11-17): every apex section (0–7) is
@@ -80,7 +80,7 @@ export async function generateSitemaps() {
     { id: 5 }, // blog
     { id: 6 }, // families
     { id: 7 }, // labels
-    { id: 8 }, // invoice-site (invoicegenerator subdomain, absolute URLs)
+    { id: 8 }, // invoice-site (apex /invoice-generator/* path)
     { id: 9 }, // imageresizer-site (apex /image-resizer path)
     { id: 10 }, // socialcalendar-site (socialcalendar subdomain, absolute URLs)
     { id: 11 }, // resumebuilder-site (resumebuilder subdomain, absolute URLs)
@@ -548,15 +548,15 @@ async function labelEntries(): Promise<MetadataRoute.Sitemap> {
   return out;
 }
 
-// ── SECTION 8: Invoice site (invoicegenerator.freeqrcode.tools) ─────────────
-// The invoice platform lives on its own subdomain but is served by this app
-// (the proxy rewrites the subdomain's paths to /invoice-site/*). Its URLs are
-// listed here with absolute subdomain URLs so search engines can discover
-// them; the site's canonical tags already point at the subdomain.
+// ── SECTION 8: Invoice site (freeqrcode.tools/invoice-generator/*) ─────────
+// The invoice platform moved from its subdomain to the apex prefix (the
+// proxy rewrites /invoice-generator/* to /invoice-site/* and 301s the
+// legacy subdomain 1:1; the exact /invoice-generator tool entry lives in
+// section 1, so it is not duplicated here). Canonical tags point here.
 function invoiceSiteEntries(): MetadataRoute.Sitemap {
-  const INV = 'https://invoicegenerator.freeqrcode.tools';
+  const INV = 'https://freeqrcode.tools/invoice-generator';
   const paths: Array<[string, number]> = [
-    ['/', 1.0],
+    ['/app', 1.0],
     ['/blog', 0.8],
     ['/blog/invoice-mistakes-that-delay-payment', 0.6],
     ['/blog/how-to-write-an-invoice', 0.6],

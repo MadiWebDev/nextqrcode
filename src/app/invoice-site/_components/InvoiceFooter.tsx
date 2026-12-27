@@ -5,10 +5,10 @@ const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
   {
     heading: 'Product',
     links: [
-      { href: '/#create', label: 'Create invoice' },
-      { href: '/#create', label: 'Dashboard' },
-      { href: '/#features', label: 'Features' },
-      { href: '/#templates', label: 'Templates' },
+      { href: '/invoice-generator/app#create', label: 'Create invoice' },
+      { href: '/invoice-generator/app#create', label: 'Dashboard' },
+      { href: '/invoice-generator/app#features', label: 'Features' },
+      { href: '/invoice-generator/app#templates', label: 'Templates' },
     ],
   },
   {
@@ -22,28 +22,28 @@ const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
   {
     heading: 'Solutions',
     links: [
-      { href: '/invoice-for-freelancers', label: 'Invoices for Freelancers' },
-      { href: '/invoice-for-small-business', label: 'Invoices for Small Business' },
-      { href: '/invoice-for-contractors', label: 'Invoices for Contractors' },
-      { href: '/vat-invoice-generator', label: 'VAT Invoice Generator' },
-      { href: '/gst-invoice-generator', label: 'GST Invoice Generator' },
-      { href: '/recurring-invoice-generator', label: 'Recurring Invoices' },
+      { href: '/invoice-generator/invoice-for-freelancers', label: 'Invoices for Freelancers' },
+      { href: '/invoice-generator/invoice-for-small-business', label: 'Invoices for Small Business' },
+      { href: '/invoice-generator/invoice-for-contractors', label: 'Invoices for Contractors' },
+      { href: '/invoice-generator/vat-invoice-generator', label: 'VAT Invoice Generator' },
+      { href: '/invoice-generator/gst-invoice-generator', label: 'GST Invoice Generator' },
+      { href: '/invoice-generator/recurring-invoice-generator', label: 'Recurring Invoices' },
     ],
   },
   {
     heading: 'Resources',
     links: [
-      { href: '/blog', label: 'Blog' },
-      { href: '/#faq', label: 'FAQ' },
+      { href: '/invoice-generator/blog', label: 'Blog' },
+      { href: '/invoice-generator/app#faq', label: 'FAQ' },
     ],
   },
   {
     heading: 'Company',
     links: [
-      { href: '/about', label: 'About' },
-      { href: '/contact', label: 'Contact' },
-      { href: '/privacy', label: 'Privacy' },
-      { href: '/terms', label: 'Terms' },
+      { href: '/invoice-generator/about', label: 'About' },
+      { href: '/invoice-generator/contact', label: 'Contact' },
+      { href: '/invoice-generator/privacy', label: 'Privacy' },
+      { href: '/invoice-generator/terms', label: 'Terms' },
     ],
   },
 ];

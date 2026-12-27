@@ -21,7 +21,6 @@ import {
 } from '../InvoiceApp';
 import { buildInvoicePdf } from '../_lib/pdf';
 import {
-  INVOICE_SITE_HOST,
   decodeSharePayload,
   sharePayloadToInvoice,
   sharePayloadToProfile,
@@ -85,10 +84,7 @@ export function ViewInvoice() {
   }
 
   if (state.kind === 'error' || !totals) {
-    const homeHref =
-      typeof window !== 'undefined' && window.location.hostname === INVOICE_SITE_HOST
-        ? '/'
-        : '/invoice-site';
+    const homeHref = '/invoice-generator/app';
     return (
       <div className="mx-auto w-full max-w-2xl px-4 py-16">
         <div className="rounded-xl border border-border bg-card p-8 text-center shadow-sm">

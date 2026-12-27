@@ -5,11 +5,11 @@ import Link from 'next/link';
 import { Menu, PenLine, X } from 'lucide-react';
 
 const NAV_LINKS = [
-  { href: '/#create', label: 'Create invoice' },
-  { href: '/#tools', label: 'Tools' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/about', label: 'About' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/invoice-generator/app#create', label: 'Create invoice' },
+  { href: '/invoice-generator/app#tools', label: 'Tools' },
+  { href: '/invoice-generator/blog', label: 'Blog' },
+  { href: '/invoice-generator/about', label: 'About' },
+  { href: '/invoice-generator/app#faq', label: 'FAQ' },
 ];
 
 export function InvoiceHeader() {
@@ -20,7 +20,7 @@ export function InvoiceHeader() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center gap-4">
           <Link
-            href="/"
+            href="/invoice-generator/app"
             className="flex items-center gap-3 shrink-0"
             aria-label="Invoice Generator — home"
           >
@@ -46,7 +46,7 @@ export function InvoiceHeader() {
 
           <div className="ml-auto flex items-center gap-2">
             <Link
-              href="/#create"
+              href="/invoice-generator/app#create"
               className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-4 py-2.5 text-sm font-semibold hover:opacity-90 transition-opacity"
             >
               <PenLine className="w-4 h-4" />
@@ -82,7 +82,7 @@ export function InvoiceHeader() {
               </Link>
             ))}
             <Link
-              href="/#create"
+              href="/invoice-generator/app#create"
               onClick={() => setMenuOpen(false)}
               className="mt-3 inline-flex items-center justify-center gap-2 rounded-lg bg-primary text-primary-foreground px-4 py-3 text-sm font-semibold"
             >

@@ -714,7 +714,7 @@ export async function buildInvoicePdf(
     doc.setFontSize(8);
     doc.setTextColor(140, 140, 140);
     doc.text(
-      'Created with the free Invoice Generator — invoicegenerator.freeqrcode.tools',
+      'Created with the free Invoice Generator — freeqrcode.tools/invoice-generator/app',
       pageW / 2,
       pageH - 8,
       { align: 'center' }
