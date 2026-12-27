@@ -35,9 +35,10 @@ describe('resumebuilder host routing', () => {
     expect(res.status).toBe(200);
   });
 
-  it('does not double-prefix paths already in the tree', () => {
+  it('301s paths already in the tree to the apex public path (Phase A)', () => {
     const res = proxy(req('resumebuilder.freeqrcode.tools', '/resumebuilder-site/app'));
-    expect(rewriteTarget(res)).toBeNull();
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/resume-builder/app');
   });
 });
 
@@ -48,16 +49,16 @@ describe('cross-host redirects for internal site trees', () => {
     expect(res.headers.get('location')).toBe('https://freeqrcode.tools/invoice-generator/dashboard');
   });
 
-  it('redirects the resume tree requested on the main host to the resume host', () => {
+  it('redirects the resume tree requested on the main host to the apex path', () => {
     const res = proxy(req('freeqrcode.tools', '/resumebuilder-site/app'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('location')).toBe('https://resumebuilder.freeqrcode.tools/app');
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/resume-builder/app');
   });
 
-  it('redirects the resume tree requested on the socialcalendar host', () => {
+  it('redirects the resume tree requested on the socialcalendar host to the apex path', () => {
     const res = proxy(req('socialcalendar.freeqrcode.tools', '/resumebuilder-site'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('location')).toBe('https://resumebuilder.freeqrcode.tools/');
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/resume-builder');
   });
 
   it('redirects the socialcalendar tree requested on the resume host to the apex path', () => {
@@ -344,6 +345,92 @@ describe('social media calendar subdomain → apex /social-media-calendar migrat
     ).toBe('https://freeqrcode.tools/image-resizer');
     expect(
       proxy(req('socialcalendar.freeqrcode.tools', '/resumebuilder-site')).headers.get('location')
-    ).toBe('https://resumebuilder.freeqrcode.tools/');
+    ).toBe('https://freeqrcode.tools/resume-builder');
   });
+});
+
+describe('resumebuilder subdomain → apex /resume-builder migration Phase A (301 flag off)', () => {
+  it('rewrites the apex /resume-builder home and subpaths into the internal tree', () => {
+    expect(rewriteTarget(proxy(req('freeqrcode.tools', '/resume-builder')))).toContain(
+      '/resumebuilder-site'
+    );
+    expect(rewriteTarget(proxy(req('freeqrcode.tools', '/resume-builder/templates')))).toContain(
+      '/resumebuilder-site/templates'
+    );
+    expect(rewriteTarget(proxy(req('freeqrcode.tools', '/resume-builder/app')))).toContain(
+      '/resumebuilder-site/app'
+    );
+  });
+
+  it('does not hijack lookalike apex paths', () => {
+    expect(rewriteTarget(proxy(req('freeqrcode.tools', '/resume-builderx')))).toBeNull();
+  });
+
+  it('subdomain still serves during Phase A (canonicals point at the apex)', () => {
+    expect(rewriteTarget(proxy(req('resumebuilder.freeqrcode.tools', '/')))).toContain(
+      '/resumebuilder-site'
+    );
+    expect(rewriteTarget(proxy(req('resumebuilder.freeqrcode.tools', '/templates')))).toContain(
+      '/resumebuilder-site/templates'
+    );
+  });
+
+  it('301s public-prefix paths on the subdomain straight to the apex, query kept', () => {
+    const res = proxy(req('resumebuilder.freeqrcode.tools', '/resume-builder/view?x=1'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/resume-builder/view?x=1');
+  });
+
+  it('301s the public path on sibling subdomains to the apex', () => {
+    for (const host of [
+      'invoicegenerator.freeqrcode.tools',
+      'imageresizer.freeqrcode.tools',
+      'socialcalendar.freeqrcode.tools',
+    ]) {
+      expect(proxy(req(host, '/resume-builder/app')).headers.get('location')).toBe(
+        'https://freeqrcode.tools/resume-builder/app'
+      );
+    }
+  });
+
+  it('keeps /migrate-bridge serving on the legacy host with noindex headers', () => {
+    const res = proxy(req('resumebuilder.freeqrcode.tools', '/migrate-bridge'));
+    expect(res.status).not.toBe(301);
+    expect(rewriteTarget(res)).toContain('/resumebuilder-site/migrate-bridge');
+    expect(res.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+  });
+
+  it('leaves legacy static assets (SW kill-switch, manifest, logo) serving', () => {
+    for (const path of ['/resume-sw.js', '/resumebuilder-manifest.webmanifest', '/resumebuilder-logo.svg']) {
+      const res = proxy(req('resumebuilder.freeqrcode.tools', path));
+      expect(rewriteTarget(res)).toBeNull();
+      expect(res.status).toBe(200);
+    }
+  });
+
+  it('does not swallow sibling apex paths on the resume host (ordering fix)', () => {
+    expect(
+      proxy(req('resumebuilder.freeqrcode.tools', '/image-resizer')).headers.get('location')
+    ).toBe('https://freeqrcode.tools/image-resizer');
+    expect(
+      proxy(req('resumebuilder.freeqrcode.tools', '/image-resizer/resize-image')).headers.get('location')
+    ).toBe('https://freeqrcode.tools/image-resizer/resize-image');
+    expect(
+      proxy(req('resumebuilder.freeqrcode.tools', '/social-media-calendar/guides')).headers.get('location')
+    ).toBe('https://freeqrcode.tools/social-media-calendar/guides');
+    expect(
+      proxy(req('resumebuilder.freeqrcode.tools', '/invoice-generator/app')).headers.get('location')
+    ).toBe('https://freeqrcode.tools/invoice-generator/app');
+    expect(
+      proxy(req('resumebuilder.freeqrcode.tools', '/invoice-generator')).headers.get('location')
+    ).toBe('https://freeqrcode.tools/invoice-generator');
+    expect(
+      proxy(req('resumebuilder.freeqrcode.tools', '/quote-generator')).headers.get('location')
+    ).toBe('https://freeqrcode.tools/quote-generator');
+  });
+  // Phase B (flip RESUME_SUBDOMAIN_REDIRECT_ENABLED, then add):
+  //  resumebuilder…/          → 301 https://freeqrcode.tools/resume-builder
+  //  resumebuilder…/templates → 301 …/resume-builder/templates
+  //  resumebuilder…/view      → 301 …/resume-builder/view (fragment kept by browser)
+  //  /migrate-bridge + /resume-sw.js stay 200 (exemptions above already cover).
 });

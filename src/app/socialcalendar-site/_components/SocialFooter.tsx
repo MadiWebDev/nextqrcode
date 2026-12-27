@@ -4,7 +4,7 @@ const FAMILY = [
   { href: 'https://freeqrcode.tools/', label: 'Free QR Code Generator' },
   { href: 'https://freeqrcode.tools/invoice-generator/app', label: 'Invoice Generator' },
   { href: 'https://freeqrcode.tools/image-resizer', label: 'Image Resizer' },
-  { href: 'https://resumebuilder.freeqrcode.tools/', label: 'Resume Builder' },
+  { href: 'https://freeqrcode.tools/resume-builder', label: 'Resume Builder' },
 ];
 
 export function SocialFooter() {

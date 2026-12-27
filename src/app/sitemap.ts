@@ -83,7 +83,7 @@ export async function generateSitemaps() {
     { id: 8 }, // invoice-site (apex /invoice-generator/* path)
     { id: 9 }, // imageresizer-site (apex /image-resizer path)
     { id: 10 }, // socialcalendar-site (apex /social-media-calendar path, absolute URLs)
-    { id: 11 }, // resumebuilder-site (resumebuilder subdomain, absolute URLs)
+    { id: 11 }, // resumebuilder-site (apex /resume-builder path, absolute URLs)
   ];
 }
 
@@ -596,7 +596,7 @@ function invoiceSiteEntries(): MetadataRoute.Sitemap {
 function imageresizerSiteEntries(): MetadataRoute.Sitemap {
   const IMG = 'https://freeqrcode.tools/image-resizer';
   const paths: Array<[string, number]> = [
-    ['/', 1.0],
+    ['', 1.0],
     ['/resize-image', 0.9],
     ['/bulk-image-resizer', 0.8],
     ['/compress-image', 0.9],
@@ -689,15 +689,17 @@ function socialcalendarSiteEntries(): MetadataRoute.Sitemap {
   }));
 }
 
-// ── SECTION 11: Resume Builder site (resumebuilder subdomain) ───────────────
-// Absolute URLs on the resumebuilder host. Only genuinely published,
+// ── SECTION 11: Resume Builder site (apex /resume-builder path) ────────────
+// Absolute URLs on the apex host under /resume-builder (Phase A: the
+// legacy subdomain still serves, but canonicals and this section point
+// at the apex; home has no trailing slash). Only genuinely published,
 // indexable pages are listed: the landing page in Phase 1; guides and
 // role/country pages are appended by the SEO phase as they pass the
 // content quality gate (docs/resumebuilder/DECISIONS.md D-RB-01). The
 // workspace (/app) and share viewer (/view) are noindex by design and
 // are never listed here.
 function resumebuilderSiteEntries(): MetadataRoute.Sitemap {
-  const RB = 'https://resumebuilder.freeqrcode.tools';
+  const RB = 'https://freeqrcode.tools/resume-builder';
   const paths: Array<[string, number]> = [
     ['/', 1.0],
     ['/templates', 0.9],

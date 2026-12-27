@@ -96,25 +96,24 @@ const SOCIALCALENDAR_TREE_PREFIX = '/socialcalendar-site';
 const SOCIALCALENDAR_BRIDGE_PATH = '/migrate-bridge';
 
 /**
- * Resume Builder site: resumebuilder.freeqrcode.tools serves the standalone
- * privacy-first resume/CV builder (route /resumebuilder-site) as its own
- * site, same pattern as the three above. See docs/resumebuilder/.
+ * Resume Builder migration Phase A (subdomain → apex path): the public
+ * home is now freeqrcode.tools/resume-builder (rewritten below into the
+ * internal /resumebuilder-site tree — no file moves) and canonicals /
+ * sitemap point there, BUT the legacy subdomain still serves its pages
+ * during the bridge window so saved IndexedDB resumes can be handed to
+ * the apex via /migrate-bridge (see
+ * src/app/resumebuilder-site/_lib/migration-bridge.ts). Phase B is the
+ * ONE flag flip below: after the bridge window, set it true and the
+ * subdomain 301s 1:1 to the apex path, except /migrate-bridge and
+ * static assets (resume-sw.js kill-switch, manifest, logo). Keep the
+ * subdomain DNS/Worker route for at least 12 months either way.
  */
 const RESUMEBUILDER_SITE_HOST = 'resumebuilder.freeqrcode.tools';
+const RESUMEBUILDER_BASE_PATH = '/resume-builder';
+const RESUMEBUILDER_TREE_PREFIX = '/resumebuilder-site';
+const RESUMEBUILDER_BRIDGE_PATH = '/migrate-bridge';
+const RESUME_SUBDOMAIN_REDIRECT_ENABLED = false;
 
-/**
- * Internal route trees of the subdomain sites. These prefixes are an
- * implementation detail (the proxy rewrites each host into its tree);
- * a request that arrives on the WRONG host carrying another site's
- * prefix is permanently redirected to the site that owns the prefix,
- * with the prefix stripped — one hop, no chains (spec §4 for the
- * resume host; applied symmetrically so no host serves another's tree).
- */
-const SITE_TREE_HOSTS: Array<{ prefix: string; host: string }> = [
-  // /invoice-site, /imageresizer-site and /socialcalendar-site are handled
-  // separately below: their public homes are apex paths, not subdomains.
-  { prefix: '/resumebuilder-site', host: RESUMEBUILDER_SITE_HOST },
-];
 
 /** The five production hosts; cross-host redirects apply only between them. */
 const SITE_HOSTS = new Set([
@@ -191,7 +190,7 @@ export function proxy(request: NextRequest) {
   // extensioned paths changes nothing for pages. robots.txt, sitemap.xml
   // and favicon.ico never reach this function at all (see the matcher).
   const isStaticAsset = /\.[a-z0-9]+$/i.test(request.nextUrl.pathname);
-  // Cross-host guard for internal site trees (see SITE_TREE_HOSTS):
+  // Cross-host guard for internal site trees:
   // e.g. resumebuilder.freeqrcode.tools/invoice-site/… → 301 to the
   // invoice host with the tree prefix stripped. Runs before the rewrite
   // rules so a foreign prefix can never be rewritten into a local tree.
@@ -249,16 +248,24 @@ export function proxy(request: NextRequest) {
       url.pathname = SOCIALCALENDAR_BASE_PATH + p0.slice(SOCIALCALENDAR_TREE_PREFIX.length);
       return NextResponse.redirect(url, 301);
     }
-    for (const tree of SITE_TREE_HOSTS) {
-      const p = request.nextUrl.pathname;
-      if ((p === tree.prefix || p.startsWith(tree.prefix + '/')) && host !== tree.host) {
-        const url = request.nextUrl.clone();
-        url.protocol = 'https:';
-        url.hostname = tree.host;
-        url.port = '';
-        url.pathname = p.slice(tree.prefix.length) || '/';
+    // Internal resume tree on any production host (apex, legacy
+    // subdomain or a sibling subdomain) → the public apex path, one
+    // 301 hop. The bridge's internal path is the one exception: it
+    // belongs on the legacy host, where the popup consent flow reads
+    // IndexedDB (mirrors the invoice bridge above).
+    if (p0 === RESUMEBUILDER_TREE_PREFIX || p0.startsWith(RESUMEBUILDER_TREE_PREFIX + '/')) {
+      const rest = p0.slice(RESUMEBUILDER_TREE_PREFIX.length);
+      const url = request.nextUrl.clone();
+      url.protocol = 'https:';
+      url.port = '';
+      if (rest === RESUMEBUILDER_BRIDGE_PATH && host !== RESUMEBUILDER_SITE_HOST) {
+        url.hostname = RESUMEBUILDER_SITE_HOST;
+        url.pathname = RESUMEBUILDER_BRIDGE_PATH;
         return NextResponse.redirect(url, 301);
       }
+      url.hostname = APEX_HOST;
+      url.pathname = RESUMEBUILDER_BASE_PATH + rest;
+      return NextResponse.redirect(url, 301);
     }
   }
   // Apex (and local/dev hosts, for e2e): /invoice-generator/<sub>
@@ -314,17 +321,106 @@ export function proxy(request: NextRequest) {
       rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
       return rewriteResponse;
     }
-  }  if (
-    host === RESUMEBUILDER_SITE_HOST &&
-    !isStaticAsset &&
-    !request.nextUrl.pathname.startsWith('/resumebuilder-site')
-  ) {
+  }  // Apex (and local/dev hosts, for e2e): /resume-builder/* rewrites
+  // into the internal tree. On any subdomain — including the legacy
+  // resume host itself, whose internal links are prefix-based after
+  // Phase A — the same path 301s to the apex so no host serves
+  // another site's pages and the prefix is never doubled.
+  {
+    const p = request.nextUrl.pathname;
+    if (
+      !isStaticAsset &&
+      (p === RESUMEBUILDER_BASE_PATH || p.startsWith(RESUMEBUILDER_BASE_PATH + '/'))
+    ) {
+      if (SITE_HOSTS.has(host) && host !== APEX_HOST) {
+        const url = request.nextUrl.clone();
+        url.protocol = 'https:';
+        url.hostname = APEX_HOST;
+        url.port = '';
+        return NextResponse.redirect(url, 301);
+      }
+      const url = request.nextUrl.clone();
+      const rest = p.slice(RESUMEBUILDER_BASE_PATH.length);
+      url.pathname = RESUMEBUILDER_TREE_PREFIX + (rest === '/' ? '' : rest);
+      const rewriteResponse = NextResponse.rewrite(url, {
+        request: { headers: requestHeaders },
+      });
+      rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
+      return rewriteResponse;
+    }
+  }
+  // Apex (and local/dev hosts, for e2e): /image-resizer/* rewrites into the
+  // internal tree. On a sibling subdomain the same path 301s to the apex
+  // so no host serves another site's pages. This block MUST run before
+  // the resume-host rewrite below, or /image-resizer on the resume host
+  // is swallowed into the resume tree (flagged in the social rebase).
+  {
+    const p = request.nextUrl.pathname;
+    if (
+      !isStaticAsset &&
+      (p === IMAGE_RESIZER_BASE_PATH || p.startsWith(IMAGE_RESIZER_BASE_PATH + '/'))
+    ) {
+      if (SITE_HOSTS.has(host) && host !== APEX_HOST) {
+        const url = request.nextUrl.clone();
+        url.protocol = 'https:';
+        url.hostname = APEX_HOST;
+        url.port = '';
+        return NextResponse.redirect(url, 301);
+      }
+      const url = request.nextUrl.clone();
+      url.pathname = '/imageresizer-site' + p.slice(IMAGE_RESIZER_BASE_PATH.length);
+      const rewriteResponse = NextResponse.rewrite(url, {
+        request: { headers: requestHeaders },
+      });
+      rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
+      return rewriteResponse;
+    }
+  }
+  // Legacy resume subdomain. Phase A (flag off): still serves its
+  // pages via rewrite — canonicals point at the apex path, so there is
+  // no duplicate-content split, and the bridge window stays open.
+  // Phase B (flag on): everything 301s 1:1 to the apex path (query
+  // preserved; the /view share fragment is re-attached by browsers
+  // when the Location has no fragment), EXCEPT /migrate-bridge, which
+  // must stay on this origin to read its IndexedDB. Static assets
+  // pass through in both phases so the resume-sw.js kill-switch
+  // update, manifest and logo keep answering. Sibling apex paths
+  // never reach here: the invoice/social/resume/image apex blocks
+  // above already claimed them. The duplicated invoice tool paths
+  // 301 to their apex selves instead of entering the resume tree.
+  if (host === RESUMEBUILDER_SITE_HOST && !isStaticAsset) {
+    const p = request.nextUrl.pathname;
+    if (INVOICE_TOOL_PATHS.has(p)) {
+      const url = request.nextUrl.clone();
+      url.protocol = 'https:';
+      url.hostname = APEX_HOST;
+      url.port = '';
+      url.pathname = p;
+      return NextResponse.redirect(url, 301);
+    }
+    if (RESUME_SUBDOMAIN_REDIRECT_ENABLED && p !== RESUMEBUILDER_BRIDGE_PATH) {
+      const url = request.nextUrl.clone();
+      url.protocol = 'https:';
+      url.hostname = APEX_HOST;
+      url.port = '';
+      url.pathname = RESUMEBUILDER_BASE_PATH + (p === '/' ? '' : p);
+      return NextResponse.redirect(url, 301);
+    }
     const url = request.nextUrl.clone();
-    url.pathname = '/resumebuilder-site' + (url.pathname === '/' ? '' : url.pathname);
+    url.pathname = RESUMEBUILDER_TREE_PREFIX + (p === '/' ? '' : p);
     const rewriteResponse = NextResponse.rewrite(url, {
       request: { headers: requestHeaders },
     });
-    rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
+    if (p === RESUMEBUILDER_BRIDGE_PATH) {
+      rewriteResponse.headers.set(
+        'Content-Security-Policy',
+        contentSecurityPolicy + "; frame-ancestors 'none'"
+      );
+      rewriteResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      rewriteResponse.headers.set('Cache-Control', 'no-store');
+    } else {
+      rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
+    }
     return rewriteResponse;
   }
   // Legacy image subdomain: everything 301s 1:1 to the apex path (query
@@ -358,31 +454,6 @@ export function proxy(request: NextRequest) {
             : p;
     url.pathname = IMAGE_RESIZER_BASE_PATH + rest;
     return NextResponse.redirect(url, 301);
-  }
-  // Apex (and local/dev hosts, for e2e): /image-resizer/* rewrites into the
-  // internal tree. On a sibling subdomain the same path 301s to the apex
-  // so no host serves another site's pages.
-  {
-    const p = request.nextUrl.pathname;
-    if (
-      !isStaticAsset &&
-      (p === IMAGE_RESIZER_BASE_PATH || p.startsWith(IMAGE_RESIZER_BASE_PATH + '/'))
-    ) {
-      if (SITE_HOSTS.has(host) && host !== APEX_HOST) {
-        const url = request.nextUrl.clone();
-        url.protocol = 'https:';
-        url.hostname = APEX_HOST;
-        url.port = '';
-        return NextResponse.redirect(url, 301);
-      }
-      const url = request.nextUrl.clone();
-      url.pathname = '/imageresizer-site' + p.slice(IMAGE_RESIZER_BASE_PATH.length);
-      const rewriteResponse = NextResponse.rewrite(url, {
-        request: { headers: requestHeaders },
-      });
-      rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
-      return rewriteResponse;
-    }
   }
   // Legacy social subdomain: everything 301s 1:1 to the apex path
   // (query preserved; the /view share fragment is re-attached by

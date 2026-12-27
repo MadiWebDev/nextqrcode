@@ -64,7 +64,16 @@ export function OnboardingTour() {
       window.location.hostname === 'socialcalendar.freeqrcode.tools');
 
   // Don't show if already onboarded (handled via useLocalStorage hydration)
-  if (onboarded || onInvoiceSite || onSocialSite) return null;
+  // Same for the Resume Builder (apex /resume-builder, internal
+  // /resumebuilder-site, legacy subdomain during Phase A).
+  const onResumeSite =
+    pathname?.startsWith('/resumebuilder-site') ||
+    pathname === '/resume-builder' ||
+    pathname?.startsWith('/resume-builder/') ||
+    (typeof window !== 'undefined' &&
+      window.location.hostname === 'resumebuilder.freeqrcode.tools');
+
+  if (onboarded || onInvoiceSite || onSocialSite || onResumeSite) return null;
 
   const handleClose = () => {
     if (dontShow) setOnboarded(true);
