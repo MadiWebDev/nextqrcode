@@ -97,24 +97,39 @@ export default function Page() {
 
   const faqs = [
     {
-      question: 'What happens when someone scans this QR code?',
+      question: "What happens when someone scans a luggage tag QR code?",
       answer:
-        'Scanning shows the tag details as plain text: owner, contact, flight, and destination. Any phone camera can read it, with no special app.',
+        "The phone shows the tag details as plain text: owner name, phone or email, and flight and destination if you added them. No app and no website are involved, so it works in a baggage hall with poor signal. The finder then calls or emails you.",
     },
     {
-      question: 'Should I put my home address on the tag?',
+      question: "Should I put my home address on the tag?",
       answer:
-        'No. A phone number or email is enough for a finder to reach you, and it keeps your home address out of circulation if the bag goes astray.',
+        "No. A phone number or email is enough for a finder to reach you. Your home address tells a stranger where you live and, while you are travelling, that the house may be empty. Leave it off the code and off the printed tag.",
     },
     {
-      question: 'Does this replace the airline bag tag?',
+      question: "Does a QR luggage tag replace the airline tag?",
       answer:
-        'No. The airline tag routes the bag through the airport system. This tag is a backup that helps a finder contact you if the airline tag comes off.',
+        "No. The airline tag routes the bag through the airport system. Your QR tag is a backup for when the airline tag tears off or becomes unreadable. Keep both, and put a second copy of your details inside the bag.",
     },
     {
-      question: 'Can I print this QR code on a luggage tag?',
+      question: "Can I update the details after printing?",
       answer:
-        'Yes. Print on card or laminate paper tags, keep the code at least 2 cm wide, and keep the quiet zone clear so the code still scans after handling.',
+        "No. The text is fixed in the printed pattern, because there is no website behind the code. If your number changes, generate and print a new tag. That is also why long-lived contact details belong on the tag, not trip-specific ones alone.",
+    },
+    {
+      question: "How big should the QR code be on a luggage tag?",
+      answer:
+        "At least 2 cm wide, larger if the tag has room. Keep the blank quiet zone around it clear, print dark on light, and avoid folds and curved edges. Scan the finished tag at arm's length before you travel.",
+    },
+    {
+      question: "What is the best material for a printed luggage tag?",
+      answer:
+        "Laminated card or a card inside a clear holder survives rain and handling better than bare paper. Rigid plastic lasts longer still. Whatever you choose, test the scan under bright light, because glossy and shiny surfaces can reflect into the camera.",
+    },
+    {
+      question: "Should the tag show my flight and destination?",
+      answer:
+        "It can help airline staff match a found bag to a route, and both fields are optional here. Update or replace the tag when the trip changes. An old destination on a tag can send a helpful finder in the wrong direction.",
     },
   ];
 
@@ -326,32 +341,79 @@ export default function Page() {
 
       <AdSlot id="luggage-tag-qr-generator-after-tool" format="horizontal-banner" />
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
-        <h2 className="text-2xl font-bold text-foreground">
-          How to use the Luggage Tag QR Generator
-        </h2>
-        <h3 className="text-xl font-semibold text-foreground">How this QR code works</h3>
-        <p className="text-base leading-relaxed">
-          This code stores the tag details as plain text: owner, contact, flight, and destination.
-          Anyone who finds the bag can scan it with an ordinary phone camera and see how to reach
-          you, without installing anything. Print the same details as readable text on the tag too,
-          so the tag still works if the code is scratched or the finder has no scanner.
-        </p>
+        <h2 className="text-2xl font-bold text-foreground">How to use the Luggage Tag QR Generator</h2>
+        <p className="text-base leading-relaxed">A luggage tag QR code stores your contact details as plain text inside the code itself. When someone finds your bag and scans the tag with a phone camera, they see your name and how to reach you. There is no website behind it and no account to sign into. This generator builds that text from the fields you enter: owner name, phone, email, flight and destination.</p>
+        <h3 className="text-xl font-semibold text-foreground">How do you make a luggage tag QR code?</h3>
+        <ol className="list-decimal pl-6 space-y-2 text-base leading-relaxed">
+          <li>Enter your name and at least one contact method, a phone number or an email address. The tool will not generate a code without one, because a tag nobody can act on is decoration.</li>
+          <li>Add your flight and destination if you want them on the tag. Both are optional, and both go into the encoded text.</li>
+          <li>Read the encoded payload box. It shows the exact lines a finder will see, in order. Fix typos there, not after printing.</li>
+          <li>Download the PNG for a home printer, or the SVG if a print shop is making the tag.</li>
+          <li>Print it, attach it to the bag, and scan it yourself. Then scan it again after the tag has been handled a bit.</li>
+        </ol>
+        <p className="text-base leading-relaxed">Use a phone number in international format, with the country code, if you travel abroad. A finder in another country cannot dial a local-format number, and they are unlikely to guess the missing digits while standing in a baggage hall.</p>
+        <h3 className="text-xl font-semibold text-foreground">What goes inside the code?</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr>
+                <th className="border border-border px-3 py-2 text-left">Field</th>
+                <th className="border border-border px-3 py-2 text-left">Required</th>
+                <th className="border border-border px-3 py-2 text-left">What a finder sees</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="border border-border px-3 py-2">Owner name</td>
+                <td className="border border-border px-3 py-2">Yes</td>
+                <td className="border border-border px-3 py-2">Owner: your name</td>
+              </tr>
+              <tr>
+                <td className="border border-border px-3 py-2">Contact phone</td>
+                <td className="border border-border px-3 py-2">Phone or email required</td>
+                <td className="border border-border px-3 py-2">Phone: the number as entered</td>
+              </tr>
+              <tr>
+                <td className="border border-border px-3 py-2">Contact email</td>
+                <td className="border border-border px-3 py-2">Phone or email required</td>
+                <td className="border border-border px-3 py-2">Email: the address as entered</td>
+              </tr>
+              <tr>
+                <td className="border border-border px-3 py-2">Flight</td>
+                <td className="border border-border px-3 py-2">No</td>
+                <td className="border border-border px-3 py-2">Flight: for example AB 1234</td>
+              </tr>
+              <tr>
+                <td className="border border-border px-3 py-2">Destination</td>
+                <td className="border border-border px-3 py-2">No</td>
+                <td className="border border-border px-3 py-2">Destination: the city you entered</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-base leading-relaxed">Because the details live in the code as text, the tag works with no mobile signal, no Wi-Fi and no login. That is the advantage over a code that links to a web page. The trade-off is that the text is fixed once printed. If you change your number, you print a new tag. For most people that is a fair swap, and it is why the details should be ones that stay true for years, not just for one trip.</p>
+        <h3 className="text-xl font-semibold text-foreground">What should you leave off the tag?</h3>
+        <p className="text-base leading-relaxed">Your home address. A finder needs a way to reach you, not a map to your empty house. The same goes for your full itinerary, hotel name and dates, and anything else that tells a stranger where you will be and when. Name, phone, email and destination city are enough for an honest person to help, and they give a dishonest one very little.</p>
+        <p className="text-base leading-relaxed">Think about the email address too. If you would rather not put your main inbox on a bag that passes through many hands, use a secondary address you actually check while travelling. A tag that reaches an inbox you open once a month helps nobody.</p>
+        <h3 className="text-xl font-semibold text-foreground">Does this replace the airline bag tag?</h3>
+        <p className="text-base leading-relaxed">No. The airline tag is what routes your bag through the airport system, and check-in staff will attach their own regardless of what you have on the handle. Your QR tag is the backup. Airline tags tear off, get wet and end up on the belt. When that happens, your tag is the thing that connects the bag to a person who can be called.</p>
+        <p className="text-base leading-relaxed">Put a tag on the outside and a second copy inside the bag, on top of your clothes. If the outside tag is ripped off, whoever opens the bag to identify it finds the inside one. Print your name and phone number as readable text next to the code as well. Some finders will not scan anything, and a code can get scratched past reading while plain text survives.</p>
+        <h3 className="text-xl font-semibold text-foreground">How big should the code be, and what should you print it on?</h3>
+        <p className="text-base leading-relaxed">At least 2 cm wide, and bigger if the tag allows it. A finder will scan at arm&rsquo;s length, possibly in poor light, possibly with a bag that will not sit still. Keep the quiet zone, the blank margin around the code, clear of stitching, borders and text. Dark modules on a light background scan best. Avoid printing the code across a fold or a curved edge, because bending the grid makes the camera work harder.</p>
+        <p className="text-base leading-relaxed">Paper tags die young. Laminate them, or print on card and slip it into a clear tag holder. Tags get rained on, dragged and crushed under other bags. If you travel often, a rigid plastic or metal tag with the code printed or engraved lasts longer, but test the scan before you pay for engraving. Shiny surfaces reflect, and a code that looks sharp to your eye can still refuse to scan under airport lighting. The <a href="/qr-size-calculator" className="underline">QR size calculator</a> helps if you are choosing between tag sizes.</p>
+        <h3 className="text-xl font-semibold text-foreground">What if the finder does not scan codes?</h3>
+        <p className="text-base leading-relaxed">Some people will not, and some phones are too old or too damaged. That is why the readable text on the tag matters as much as the code. Print your name and phone number in plain letters next to the QR code, large enough to read without glasses in bad light. The code is the fast route. The text is the route that always works.</p>
+        <p className="text-base leading-relaxed">The same thinking applies inside the bag. A card with your name, phone and email, sitting on top of your clothes, costs nothing and survives the outside tag being torn off entirely. Airlines open unidentified bags to look for exactly this kind of clue. Make it easy to find, and make the phone number on it the one you will actually answer while travelling, not a landline at home.</p>
+        <p className="text-base leading-relaxed">Children&rsquo;s bags, sports kit and instrument cases benefit from the same tag, with a parent&rsquo;s or owner&rsquo;s number on it. School bags get left on trains. Kit bags all look alike in a changing room. A name and a reachable number, in text and in a code, turn a lost bag into a phone call instead of a trip to a lost property office.</p>
+        <h3 className="text-xl font-semibold text-foreground">When should you update the tag?</h3>
+        <ul className="list-disc pl-6 space-y-2 text-base leading-relaxed">
+          <li>When your phone number or email changes. The old tag points at a stranger, or at nobody.</li>
+          <li>When the flight and destination on the tag are from a finished trip. Stale details confuse the finder and can send your bag to the wrong city.</li>
+          <li>When the printed code is scratched, faded or peeling. Scan it before each trip. It takes five seconds.</li>
+          <li>When you lend the bag to someone else. Their bag, their tag, or no tag at all.</li>
+        </ul>
+        <p className="text-base leading-relaxed">If you would rather the scan saved your details straight into a phone&rsquo;s contacts, a <a href="/vcard-qr-code-generator" className="underline">vCard QR code</a> does that, at the cost of a denser code. For a pet that travels, or a pet that simply wanders, the <a href="/pet-tag-qr" className="underline">pet tag QR</a> page covers the same idea at collar size. Before printing a batch of tags for the whole family, check the proof with the <a href="/printed-qr-tester" className="underline">printed QR tester</a>.</p>
         <AdSlot id="luggage-tag-qr-generator-in-content" format="in-article" />
-
-        <h3 className="text-xl font-semibold text-foreground">What to put on a luggage tag</h3>
-        <p className="text-base leading-relaxed">
-          A tag needs the owner’s name, one reliable contact, and the destination. Leave out
-          anything a stranger does not need, such as your home address — a phone number or email is
-          enough for a finder to reach you. If the bag is checked, the airline’s own bag tag does
-          the routing; this tag is your backup if that tag comes off.
-        </p>
-        <h3 className="text-xl font-semibold text-foreground">Testing before you print</h3>
-        <p className="text-base leading-relaxed">
-          Print the tag at the size it will actually be used, attach it to a bag, and scan it in the
-          light of a baggage hall. Laminate paper tags or print on card, because tags get wet,
-          rubbed, and folded. Check the scan again after the tag has been handled — a code that only
-          scans when pristine will not survive a journey.
-        </p>
       </article>
 
       <AdSlot id="luggage-tag-qr-generator-pre-related" format="horizontal-banner" />

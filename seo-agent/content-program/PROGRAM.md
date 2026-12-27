@@ -369,3 +369,42 @@ Programme state: 70 of 144 IMPROVE rewrites landed-or-staged (Batches
 1–6); 74 remain (batches 7–12). QUEUE.csv now 1,988 rows. Staged at
 `~/workspace/seo-push/batch6/`; not pushed (owner taps required), not
 live until owner deploys. Based on remote main 5b0f8381.
+
+## 11. Batch 7 (DONE, gated, staged 2026-12-28)
+
+Queue rows 61–72: 7 blog articles + 3 generator pages + 2 QR-size-guide
+entries rewritten (blog 2,431–2,990 content+FAQ words; generator pages
+1,521–1,669 visible words; size guides 1,623–1,660; FAQs 3–4 → 7 on every
+page; meta title <60 / description <155). Blog slug, category,
+primaryKeyword and publishedAt preserved; `updatedAt` 2026-12-28 for exactly
+these 12 (blog entries use the `{ ...art(...), updatedAt }` override; no
+blanket date bump). The size-guide content lives in `src/data/size-guides.ts`
+(not `src/content/families/size-guide.ts`, which only maps it); the
+email-signatures and real-estate-signs entries were merged into one file
+based on current main. Generator layout meta corrected honestly: PNG/SVG
+only (no PDF download claim), and the PDF generator states it does not
+upload/host PDFs. No invented stats/fees.
+
+| Slug / page                              | Before | After | FAQs |
+| ---------------------------------------- | -----: | ----: | ---- |
+| qr-code-vs-data-matrix-2                 |  1,448 | 2,871 | 3→7  |
+| qr-pet-tag-vs-engraved-tag               |  1,461 | 2,919 | 3→7  |
+| qr-workflows-for-churches-advanced       |  1,325 | 2,990 | 3→7  |
+| job-application-qr-generator (generator) |      — | 1,669 | 4→7  |
+| luggage-tag-qr-generator (generator)     |      — | 1,521 | 4→7  |
+| pdf-qr-code-generator (generator)        |      — | 1,584 | 4→7  |
+| qr-size-guide/email-signatures           |    670 | 1,660 | 4→7  |
+| qr-size-guide/real-estate-signs          |    665 | 1,623 | 4→7  |
+| bulk-qr-codes-for-inventory-labels-setup |  1,136 | 2,810 | 3→7  |
+| bulk-qr-codes-for-invoices-setup         |  1,127 | 2,827 | 3→7  |
+| bulk-qr-codes-for-menus-setup            |  1,127 | 2,536 | 3→7  |
+| bulk-qr-codes-for-shelf-labels-setup     |  1,133 | 2,431 | 3→7  |
+
+Programme state: 82 of 144 IMPROVE rewrites landed-or-staged (Batches
+1–7); 62 remain (batches 8–12). QUEUE.csv now 1,976 rows. Staged at
+`~/workspace/seo-push/batch7/`; not pushed (owner taps required), not live
+until owner deploys. Based on remote main f93a510; all touched files
+drift-checked against that head (only the 12 target pages/entries change).
+`src/data/size-guides.ts` (160,968 bytes merged) exceeds the push_files
+limit, so it is excluded from the push manifests and planned as a separate
+GitHub web-UI upload tap — see `TAPS.md` in the staging folder.

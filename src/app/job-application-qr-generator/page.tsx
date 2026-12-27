@@ -110,24 +110,39 @@ export default function Page() {
 
   const faqs = [
     {
-      question: 'What does the QR code actually contain?',
+      question: "What does a job application QR code contain?",
       answer:
-        'It contains the application form URL exactly as you entered it. The job title, company, and reference are shown in the preview and belong on the posting itself.',
+        "It contains the application form URL exactly as you entered it. The job title, company, location and reference are not encoded. They appear in the preview card so you can print them next to the code, where candidates can read them before deciding to scan.",
     },
     {
-      question: 'Should the application form work on a phone?',
+      question: "Can I change where the code points after printing?",
       answer:
-        'Yes. Most candidates scan on a phone, so the form must work on a small screen without an app install. Test it yourself on a phone before the posting goes up.',
+        "Not inside the code itself. The URL is fixed in the printed pattern. If the URL is a redirect on a domain you control, you can change where that redirect sends people. That is the practical way to reuse a poster for a new vacancy.",
     },
     {
-      question: 'What happens when the role is filled?',
+      question: "Does the candidate need an app to apply?",
       answer:
-        'The code still opens the form until you take the posting down. Remove printed postings when the role fills, and update the application page to say the role is closed.',
+        "No. Modern iPhone and Android cameras read QR codes and open the link in the browser. The application form still has to work well on a phone. If it demands an app install or an account before showing the job, expect people to give up.",
     },
     {
-      question: 'Will this QR code work on iPhone and Android?',
+      question: "What size should the code be on a shop window poster?",
       answer:
-        'Yes. Modern iPhone and Android cameras read QR codes natively and open the application form in the browser. Test on both platforms before a large print run if your audience is mixed.',
+        "Bigger than a counter card, because people scan from further away. Around 6 cm wide or more is a sensible starting point for a window, with the quiet zone kept clear. Test it from the pavement, through the glass, in daylight and after dark.",
+    },
+    {
+      question: "Should I print the job reference on the poster?",
+      answer:
+        "Yes, if you use references. Candidates can quote it in a message or on a paper form, and you can tell which poster an application came from if each location gets its own reference or its own form URL.",
+    },
+    {
+      question: "PNG or SVG for a job poster?",
+      answer:
+        "PNG is fine for A4 and A5 printing at normal sizes. Choose SVG for large posters and banners, because it scales without going soft. Either way, scan a printed proof before the full run, not just the file on screen.",
+    },
+    {
+      question: "What should I do when the vacancy closes?",
+      answer:
+        "Take the posters down and update the application page to say the role is closed. The code will keep opening the form until the paper is gone, so leaving posters up collects applications nobody will read and annoys the people who sent them.",
     },
   ];
 
@@ -325,37 +340,83 @@ export default function Page() {
 
       <AdSlot id="job-application-qr-generator-after-tool" format="horizontal-banner" />
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
-        <h2 className="text-2xl font-bold text-foreground">
-          How to use the Job Application QR Generator
-        </h2>
-        <h3 className="text-xl font-semibold text-foreground">Postings people can act on</h3>
-        <p className="text-base leading-relaxed">
-          A job posting on a noticeboard, a shop window, or a careers-fair table is only useful if
-          the reader can apply on the spot. The code opens the application form directly, so a
-          candidate who is interested while standing in front of the poster can start applying
-          before the moment passes. Pair the code with the job title, company, location, and
-          reference in plain text, so the posting works even for someone who does not scan.
-        </p>
+        <h2 className="text-2xl font-bold text-foreground">How to use the Job Application QR Generator</h2>
+        <p className="text-base leading-relaxed">A job application QR code is a printed code that opens your application form when a candidate scans it with a phone camera. This generator encodes the application form URL you enter, and nothing else. The job title, company, location and reference you type in appear in the on-screen job card preview, so you can copy that wording onto the poster next to the code.</p>
+        <h3 className="text-xl font-semibold text-foreground">How do you make a job application QR code?</h3>
+        <ol className="list-decimal pl-6 space-y-2 text-base leading-relaxed">
+          <li>Enter the job title and company name. Both are required before the code is generated, because a poster without them tells the reader nothing.</li>
+          <li>Add the location and a job reference if you use one. These are optional in the tool, and they show in the preview card.</li>
+          <li>Paste the full application form URL, starting with https://. Check the encoded payload box under the form. It shows exactly what the code contains.</li>
+          <li>Download the PNG for everyday printing, or the SVG if the poster will be printed large. SVG is a vector file, so it stays sharp at banner size.</li>
+          <li>Scan the downloaded code with your own phone before you print a run. Confirm the form that opens is for the right role.</li>
+        </ol>
+        <p className="text-base leading-relaxed">That last step catches most of the damage. A code that opens last month&rsquo;s vacancy, or a form that asks for a login before it shows the job, will quietly lose you the people who bothered to scan.</p>
+        <h3 className="text-xl font-semibold text-foreground">What does the code contain, and what stays on the poster?</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr>
+                <th className="border border-border px-3 py-2 text-left">Item</th>
+                <th className="border border-border px-3 py-2 text-left">Inside the QR code</th>
+                <th className="border border-border px-3 py-2 text-left">Printed next to the code</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="border border-border px-3 py-2">Application form URL</td>
+                <td className="border border-border px-3 py-2">Yes, exactly as entered</td>
+                <td className="border border-border px-3 py-2">A short readable link helps people who cannot scan</td>
+              </tr>
+              <tr>
+                <td className="border border-border px-3 py-2">Job title and company</td>
+                <td className="border border-border px-3 py-2">No</td>
+                <td className="border border-border px-3 py-2">Yes, in large type</td>
+              </tr>
+              <tr>
+                <td className="border border-border px-3 py-2">Location and job reference</td>
+                <td className="border border-border px-3 py-2">No</td>
+                <td className="border border-border px-3 py-2">Yes, so candidates can quote the reference</td>
+              </tr>
+              <tr>
+                <td className="border border-border px-3 py-2">Pay, hours and closing date</td>
+                <td className="border border-border px-3 py-2">No</td>
+                <td className="border border-border px-3 py-2">Yes, if you want the right people to apply</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-base leading-relaxed">Keeping the payload to one URL is deliberate. A short payload makes a simpler pattern of modules, and simpler patterns scan more reliably from a distance, at an angle, or through a shop window. If you cram the whole job description into the code, you get a dense grid that needs a steady hand and good light. The poster carries the words. The code carries the link.</p>
+        <h3 className="text-xl font-semibold text-foreground">Where does a hiring QR code actually work?</h3>
+        <p className="text-base leading-relaxed">It works where the reader is standing still with a phone in hand and no keyboard nearby. Shop windows, noticeboards, careers-fair tables, staff-room doors and the back of a delivery van all fit. It works less well in an email or on a web page, where the reader is already on a device and a plain link or button is faster than asking them to find another phone to scan their own screen.</p>
+        <p className="text-base leading-relaxed">Think about who you are trying to reach. For local, hourly and walk-in roles, the person passing your window may be your best applicant, and they will not type a long careers URL from memory. For office roles advertised online, the code adds little. Put it where paper is already doing the work.</p>
+        <h3 className="text-xl font-semibold text-foreground">What should the application form ask for?</h3>
+        <p className="text-base leading-relaxed">Less than you think. Someone scanning a poster is standing up, possibly in a queue, possibly with one hand free. If the first screen asks for a full work history, two references and a cover letter, most people will close it and mean to come back later. Later rarely happens.</p>
+        <ul className="list-disc pl-6 space-y-2 text-base leading-relaxed">
+          <li>Ask for name, phone or email, and availability first. You can collect the rest once you know the person is real and interested.</li>
+          <li>Make CV upload optional at this stage, or accept a photo of a CV. Many candidates do not keep a PDF on their phone.</li>
+          <li>Show the pay, hours and location near the top of the form, not after ten questions. People scan to check whether the job fits their life.</li>
+          <li>Test the form on a phone over mobile data, not just on office Wi-Fi. Slow pages and tiny tap targets kill more applications than bad wording does.</li>
+        </ul>
+        <p className="text-base leading-relaxed">If your applicant tracking system gives you a long, ugly URL, use it anyway, or put a short redirect on your own domain in front of it. What matters is that the address stays alive for as long as the poster is up. A redirect you control also lets you point the same printed code at a new vacancy later, without reprinting.</p>
+        <h3 className="text-xl font-semibold text-foreground">How big should the code be on the poster?</h3>
+        <p className="text-base leading-relaxed">Size follows scanning distance. A code on a counter card, read from arm&rsquo;s length, can be about 2 to 3 cm wide. A window poster read from the pavement needs to be bigger, often 6 cm or more, because the reader may be a metre or two away and unwilling to press their face to the glass. Keep the blank margin around the code, the quiet zone, clear of text and borders. Print dark modules on a light background. Our <a href="/qr-size-calculator" className="underline">QR size calculator</a> works through the distance maths if you want a number for a specific placement.</p>
+        <p className="text-base leading-relaxed">Glossy lamination looks tidy and reflects ceiling lights straight into the camera. If the poster sits behind glass or plastic, test the scan through that layer, in the actual light, before you commit to a print run.</p>
+        <h3 className="text-xl font-semibold text-foreground">What happens when the role is filled?</h3>
+        <p className="text-base leading-relaxed">The printed code keeps working until somebody takes the poster down. That is the part people forget. Update the application page to say the role is closed, and pull the posters the same day. Applying for a job that closed weeks ago is a bad first impression of your company, and it wastes the candidate&rsquo;s time for nothing.</p>
+        <p className="text-base leading-relaxed">If you hire for the same role often, keep one stable application address and reuse the poster. Change what the page says, not the code. If each vacancy gets its own form URL, print the closing date on the poster and treat removal as part of the hiring checklist, alongside telling the unsuccessful applicants.</p>
+        <h3 className="text-xl font-semibold text-foreground">One poster per role, or one code for every vacancy?</h3>
+        <p className="text-base leading-relaxed">One code per role is clearer for the candidate. They scan and land on the exact form, with the title they just read at the top of the page. It also tells you which poster produced which application, if each location or role uses its own form address. The cost is admin: more posters to print, date and remember to take down.</p>
+        <p className="text-base leading-relaxed">A single code to a general vacancies page is easier to maintain and never points at a closed role, but it makes the candidate do the searching you could have done for them. A middle path works well for small employers: one stable application address per location, with the current roles listed on that page and the poster naming the role in large type. Whichever you choose, the rule is the same. What the poster promises is what the scan must deliver, first screen, no hunting.</p>
+        <h3 className="text-xl font-semibold text-foreground">Common mistakes with job poster QR codes</h3>
+        <ul className="list-disc pl-6 space-y-2 text-base leading-relaxed">
+          <li>Linking to the company homepage instead of the application form. The candidate then has to hunt for the vacancy, and many will not.</li>
+          <li>Printing the code too small, or cropping the quiet zone when the poster is trimmed.</li>
+          <li>Forgetting the readable details. Someone without a smartphone, or with a cracked camera, should still be able to apply.</li>
+          <li>Leaving the poster up after the closing date, with a form that still accepts applications nobody will read.</li>
+          <li>Never scanning the final printed copy. The file on your screen is not what the public sees.</li>
+        </ul>
+        <p className="text-base leading-relaxed">If you also hand out business cards at hiring events, a <a href="/vcard-qr-code-generator" className="underline">vCard QR code</a> saves your contact details to a phone in one scan. For a general link with no job details attached, the <a href="/url-qr-code-generator" className="underline">URL QR code generator</a> does the same job with fewer fields. And before a big print run, run the poster past the <a href="/printed-qr-tester" className="underline">printed QR tester</a> checklist.</p>
         <AdSlot id="job-application-qr-generator-in-content" format="in-article" />
-
-        <h3 className="text-xl font-semibold text-foreground">Keep the form short</h3>
-        <p className="text-base leading-relaxed">
-          Most candidates scan on a phone, standing up, with little patience. If the application
-          form asks for a full work history and a cover letter before it even says what the job
-          pays, most scanners will close it. Put the essentials first: name, contact, availability,
-          and a CV upload. Everything else can wait for the interview. Test the form on a phone
-          yourself before the posting goes up.
-        </p>
-        <h3 className="text-xl font-semibold text-foreground">
-          Close the loop when the role fills
-        </h3>
-        <p className="text-base leading-relaxed">
-          Take the posting down the moment the role is filled, and update the application page to
-          say so. A printed code keeps working until it is removed, and nothing wastes a
-          candidate&apos;s time like applying for a job that closed last month. Scan a sample before
-          printing, confirm the form that opens is the right role with the right reference, and keep
-          the quiet zone around the code.
-        </p>
       </article>
 
       <AdSlot id="job-application-qr-generator-pre-related" format="horizontal-banner" />

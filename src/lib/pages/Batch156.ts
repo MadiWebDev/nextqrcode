@@ -393,74 +393,103 @@ The most common mistakes in bulk price tags are easy to avoid once they are name
       },
     ]
   ),
-  art(
-    'bulk-qr-codes-for-shelf-labels-setup',
-    'Bulk QR Codes for Shelf Labels: Setup Guide',
-    'bulk qr codes for shelf labels setup',
-    'Set up a bulk run of shelf labels from clean source data, with payload, layout, and filing steps that keep the batch repeatable.',
-    'Business & Regional',
-    '6 min read',
-    '2027-10-16',
+  { ...art(
+    "bulk-qr-codes-for-shelf-labels-setup",
+    "Bulk QR Codes for Shelf Labels: Setup Guide",
+    "bulk qr codes for shelf labels setup",
+    "Set up bulk shelf label QR codes that survive the shop floor: SKU-based payloads, source data, label size, printer checks, and rollout testing.",
+    "Business & Regional",
+    "13 min read",
+    "2027-10-16",
     `
+A shelf label has a hard life. It gets knocked by trolleys, wiped with cleaning spray, faded by window light, and read at awkward angles by people standing too close or too far away. Put a QR code on it and the code inherits all of that. When it works, a shopper or a staff member scans and lands on the right product page, stock record, or replenishment task. When it does not, they scan the neighbouring product's code instead, which is worse than no code at all.
 
-### Getting the batch ready
+Bulk QR codes for shelf labels are a data job wearing a print job's clothes. The generation takes minutes. Getting the payload, the product list, the label stock, and the placement right is the actual work. This guide covers the setup in the order that prevents the expensive mistakes: decide what the code means, build the list from your product data, generate the batch, print and place labels that survive the aisle, and test them where shoppers stand.
 
-A bulk run of shelf labels goes smoothly when the preparation happens before any code is generated. Start by listing every item that needs a code and deciding what each code should open, because a product record for one shelf position is the decision that shapes the rest of the work. Collect the source data in one place, agree who owns it, and freeze a copy once it is checked, so late edits do not create two versions of the truth. If the destination pages are not finished yet, finish them first or use clearly marked placeholder pages that you control, because codes printed against a moving destination cause reprints. Write down the label size, the material, and where each shelf label will be used, since those facts decide how large the code must be and how much contrast it needs. A short written brief, even a few lines, keeps everyone working from the same plan.
+## Decide what one code represents
 
-### Designing the payload and the layout
+The natural unit is one code per product, or one code per shelf position. They sound similar and behave very differently.
 
-Keep each payload short, stable, and specific to one item. One code should represent one shelf label, and the destination should be the page or record that a scanner actually needs, not a homepage that forces extra navigation. Put the human-readable details on the printed item itself, such as the name, the reference, and a short instruction, so people can check the code without scanning it. Leave a clear quiet zone around the symbol on every side, and keep logos, borders, and text out of that margin. If the layout includes a logo, keep it small and centred, and test the result on real phones before approving it. Choose colours with strong contrast, with dark modules on a light background, and avoid placing the code over a photograph, pattern, or gradient that breaks up its edges.
+One code per product follows the item. If the product moves to another bay, its label moves with it, and the code still opens the right record. This suits most retail and stockroom setups. One code per shelf position follows the location. The code opens whatever the system says lives in that slot, which suits planogram-driven stores and warehouses where positions are managed tightly, but it means the destination must be updated every time the assortment changes, and a stale record sends scanners to a product that left weeks ago.
 
-### Generating, checking, and filing the batch
+Pick one model and say it out loud to everyone involved. Mixed models, where some labels mean product and others mean position, confuse staff and corrupt any data you collect. Also decide who the code is for. A shopper-facing code opens product information, reviews, sizes, or allergen detail. A staff-facing code opens stock levels, replenishment, or expiry checks, usually behind a sign-in. One label can serve both only if the destination handles both audiences gracefully. Often the honest answer is a shopper code on the shelf edge and staff codes somewhere less public.
 
-Generate a small sample first, covering the longest names, the longest URLs, and any special characters in your data. Print that sample at the final size on the final material, scan every code on two different phones, and confirm that each one opens the right destination. Check the printed text beside each code as well, since a correct code next to a wrong name is still a failure. When the sample passes, generate the full batch, and name the files predictably so each file maps back to one row in the source data. Save the source file, the generated images, and the print file together in one dated folder, and record which version was approved. That folder becomes the reference for reprints, audits, and the next run, and it stops the team from rebuilding the batch from memory.
+## Encode the SKU, not the price
 
-### Putting this into practice
+The payload decision that saves the most money is simple: encode a stable identifier, not changing facts. Prices change. Promotions start and end. If the price is baked into the code or its destination document, every price change becomes a reprint of thousands of labels. Our [shelf label size guide](/qr-size-guide/shelf-labels) makes the same point from the print side.
 
-Start with a small, real test. Build the batch from a handful of rows, generate the codes, and print them at the exact size and on the exact material you plan to use. Scan each code with two different phones in the lighting where the shelf label will live, and confirm that the destination, the printed text, and the layout all match the brief. Fix anything that fails in the source file or the layout, then re-test, because a fix that is not re-tested is only a guess. Once the small test passes, run the full batch from the same checked inputs, and keep the source file, the proof, and the print file together so a reprint uses the same approved version.
+The reliable pattern is a short link built from the SKU or product ID, on a domain you control, redirecting to the current product page or record. The printed code never changes. The page behind it shows today's price, today's stock, today's promotion. When a product is discontinued, redirect its link to a successor or a clear message instead of leaving a dead page on the shelf. When your e-commerce platform changes, update the redirects once rather than relabelling the store.
 
-### Common mistakes to avoid
+Keep the link short for a physical reason too. Short payloads make open, coarse patterns that survive small label sizes, thermal printing, and scuffs. Long links with tracking parameters make dense patterns with fine squares, and fine squares are the first thing a worn label loses. If you want campaign tracking, keep it to the minimum that answers a real question.
 
-The most common mistakes in bulk shelf labels are easy to avoid once they are named. Generating codes from an uncleaned file produces duplicates, broken destinations, and wrong names. Crowding the quiet zone with text, borders, or cut marks makes codes fail even when the print is otherwise good. Printing the full run before testing a proof turns a small fix into a large reprint. Using a long payload on a small shelf label makes modules tiny and hard to read. Skipping a second phone test hides failures that only appear on some devices. Review each of these points on the proof copy, and treat any failure as a reason to adjust the file, the size, or the material.
+Think about what the landing page shows a person standing in the aisle. They already see the product and the shelf price. The page earns the scan by adding what the shelf cannot: sizes in stock, ingredients or compatibility, instructions, reviews, or a way to order the variant that is not on the shelf. A page that merely repeats the shelf edge teaches shoppers that scanning is pointless, and they stop.
 
-### Quick checklist
+## Build the list from product data, not from memory
 
-- Confirm every row has the right destination and a unique identifier where one is needed.
-- Keep payloads short and put readable details in the printed text around the code.
-- Leave a clear quiet zone on all four sides of every symbol.
-- Print a proof at the final size on the final material and scan it on two phones.
-- Check the first and last items on every sheet or batch for alignment and drift.
-- File the source data, the proof, and the print file together with a dated note.
+Start from the system that owns the truth: your product catalogue, inventory system, or e-commerce export. Pull SKU, product name, the link for that SKU, and the store or aisle if labels differ by location. Work on a copy and keep the export untouched for comparison.
 
-### Related tools and guides
+Clean it like it matters, because it does. Look for duplicate SKUs, missing links, discontinued lines still in the list, and products whose link opens a different item. That last one, the shifted row where every code opens the neighbouring product, is the signature bulk error. Every code scans, every page loads, and every shopper lands on the wrong product. Scan tests alone will not catch it. Checking rows against the source will.
 
-- Generate the batch with the [retail QR suite](/retail-qr-suite) and check the output before printing.
-- Validate every destination with the [QR batch validator](/qr-batch-validator) so broken or duplicate URLs are caught early.
-- Package the finished files with the [QR ZIP packager](/qr-zip-packager) so print gets one tidy handoff with a manifest.
-- Build the source list with the [bulk generator](/bulk-generator) when the batch starts from pasted rows.
-- Size the printed code with the [QR size calculator](/qr-size-calculator) for the real scan distance.
-- Test every proof with the [QR scanner](/qr-scanner) on more than one phone.
-- Check proofs on paper with the [printed QR tester](/printed-qr-tester) before the full run.
+Filenames should carry the SKU, exactly as your system spells it. When a label is damaged in six months and someone needs a replacement, the SKU filename is how they find the right file in seconds. Avoid product names as filenames. Names change, contain characters file systems dislike, and collide when two variants share a name.
 
+For column rules in detail, see [CSV formatting for bulk shelf label QR codes](/blog/csv-formatting-for-bulk-shelf-labels-qr-codes). Our [bulk QR code generator](/bulk-generator) takes one row per label in the form payload,filename, pasted from your spreadsheet. The split happens on the first comma, so payloads containing commas break the row. Short SKU-based links rarely contain commas, which is another reason to prefer them. One batch holds up to 500 codes. For a full store, split by department or aisle. That keeps each ZIP aligned with one print run and one rollout walk, and it limits the blast radius if one department's data turns out to be wrong.
+
+## Generate the batch and verify it
+
+Choose SVG if labels go through a designer, label software, or print shop, because it scales to the exact label size without blurring. Choose PNG for office documents and simple label templates, at a generous pixel size so the printer is not upscaling a small image. Error correction deserves a thought here. Shelf labels get scratched and partially obscured, so a higher level buys resilience, but it also densifies the pattern, and at small sizes on thermal printers that trade can backfire. Test both on your actual printer and stock. The [error correction simulator](/error-correction-simulator) shows the pattern difference before you spend labels on it.
+
+Your list is processed in your browser and the ZIP is assembled on your device, so product data is not uploaded to generate the codes. When the ZIP downloads, count files against rows, check the reported failure count, and scan a sample from the start, middle, and end, confirming the product on screen matches the SKU in the filename. A row with an over-long payload is skipped while the rest succeed, so a quiet shortfall is possible if you skip the count.
+
+## Label size, stock, and the printer you actually own
+
+Aim for about 35 mm square for the code itself where the label allows it, in line with our [shelf label size guide](/qr-size-guide/shelf-labels). Shoppers scan from roughly half a metre, often at an angle, sometimes with a basket in the other hand. Smaller codes can work on narrow shelf-edge strips, but only with short payloads and a proven printer, and you should prove it on the lowest, dimmest shelf rather than the brightest.
+
+Keep the code on the flat front face of the strip or label. Never wrap it over an edge, around a curve, or across the join between two labels. Foreshortening on low shelves already works against the camera. A code bent over an edge adds distortion the scanner did not need. Keep the blank margin around the pattern clear of price text, borders, and promotional flashes. Black on white remains the safest combination. Colour can work with strong contrast, but shelf labels live under mixed lighting, so test before committing.
+
+Printer resolution is where good data goes to die. Low-resolution thermal printing merges fine modules into grey mush. Qualify the actual printer model and stock you will use, print a test strip at final size, and scan every code on it with a mid-range phone. If codes fail, the fixes in order are: shorten the payload, enlarge the code, raise print quality settings, then change stock or printer. Our guide to [printing bulk shelf label QR codes](/blog/printing-bulk-shelf-labels-qr-codes) covers stock and finish choices, including wipe-clean and light-resistant options for labels that must last.
+
+Think about lifespan honestly. A promotional label for a two-week campaign can be cheap paper. A permanent shelf-edge label in a sunny window needs fade-resistant print, or the code quietly dies while the price text still looks fine. Match the material to the intended life, and note the install date somewhere so ageing labels get replaced on schedule rather than on complaint.
+
+## Roll out in one aisle first
+
+Do not label the whole store on day one. Pick one aisle or department, install the labels, and watch real scans happen. Staff will find the placement problems first: codes hidden behind shelf talkers, labels at ankle height nobody can angle a phone at, glare from a particular light fitting. Shoppers will find the content problems: pages that load slowly on in-store signal, prices that disagree with the shelf, variants that cannot be bought.
+
+Check mobile signal in the aisle itself. Basement stores, metal shelving, and thick walls all eat signal, and a code that opens a page nobody can load is decoration. If signal is poor, the destination page needs to be light, and store Wi-Fi signage near the entrance stops being a nicety.
+
+During the pilot, scan every label yourself and log failures by cause: would not scan, wrong product, dead page, price mismatch. Each cause has a different fix, and lumping them together as "QR problems" hides which one you have. The [QA checklist for bulk shelf label QR codes](/blog/qa-checklist-for-bulk-shelf-labels-qr-codes) gives a structured pass for this stage.
+
+## Keep labels true after rollout
+
+Shelf labels decay in two ways: physically, and factually. Physically, they fade, peel, and get damaged. Factually, products move, prices change, and links rot. Your setup should handle both without heroics.
+
+Because the code encodes the SKU and the page carries the facts, price and promotion changes need no reprint. Product moves need the label to move with the product, under the per-product model, so build that into the same routine that moves the stock. Discontinued products need their links redirected and their labels removed, in that order, so a leftover label never opens a dead page.
+
+Keep the source list, filename rule, label specification, and printer settings together as one document. Replacement labels then come from the same data and settings as the originals, instead of a well-meaning colleague generating a one-off code that opens a slightly different address. Reorder spare stock from the same specification. Scan a sample of labels monthly, the way you would check anything else on the shop floor, and replace failures before shoppers report them.
+
+Cost questions belong in the same conversation, since label stock, print method, and replacement rate drive the real spend. [Cost of bulk shelf label QR codes](/blog/cost-of-bulk-shelf-labels-qr-codes) works through those drivers without pretending there is one universal price.
+
+## Common mistakes
+
+Encoding the price, or a page that only repeats the shelf edge, wastes the scan. Encode the SKU, keep facts on the page, and give shoppers something the shelf cannot.
+
+Printing the full run before qualifying the printer wastes the labels. One test strip at final size, scanned on an ordinary phone, prevents most of it.
+
+Labelling the whole store before piloting one aisle wastes the rollout. Placement, signal, and content problems are cheap to fix in one aisle and expensive across forty.
+
+Letting labels outlive their products wastes trust. A code that opens a discontinued page, or the wrong product entirely, teaches shoppers to ignore every code in the store.
+
+Set up with a stable SKU link, a clean list, a qualified printer, and a pilot aisle, bulk shelf label codes become boring in the best way. They scan, they open the right product, and they keep working while prices and promotions change behind them. Build the list from your catalogue, prove one aisle, then generate the wider run with the [bulk generator](/bulk-generator).
 `,
     [
-      {
-        question: 'How many rows should I test before generating the full batch of shelf labels?',
-        answer:
-          'Start with a small sample of five to ten rows that covers every variation in your data, including the longest names, the longest URLs, and any special characters. Generate those codes, print them at the final size, and scan each one on two different phones. Only generate the full batch once every sample code opens the right destination and the layout looks clean.',
-      },
-      {
-        question: 'What should each QR code encode for shelf labels?',
-        answer:
-          'Each code should encode one clear destination or record, such as a product record for one shelf position for a single item. Keep the payload as short as practical, because shorter payloads produce simpler symbols that stay readable at small sizes. Avoid packing extra text into the code itself, since anything people need to read belongs in the printed label around it.',
-      },
-      {
-        question: 'How do I keep a bulk run of shelf labels organised?',
-        answer:
-          'Give every row a stable filename or reference before you generate anything, and keep the source file, the generated images, and the print file together in one dated folder. Record which file version was printed and who approved it, so a reprint uses the same inputs instead of a rebuilt guess. A short readme in the folder saves more time than it costs.',
-      },
+      { question: "Should each shelf label code represent the product or the shelf position?", answer: "Pick one model. Per-product codes move with the item and suit most stores. Per-position codes open whatever the system says lives in that slot and suit tightly managed planograms, but the destination must be updated whenever the assortment changes. Mixing the two models confuses staff and shoppers." },
+      { question: "What should a shelf label QR code contain?", answer: "A short link built from the SKU or product ID, on a domain you control, redirecting to the current product page. Do not encode the price, because prices change and reprinting thousands of labels is avoidable. The page carries today's price, stock, and promotion." },
+      { question: "How big should the code be on a shelf label?", answer: "About 35 mm square where the label allows, on the flat front face, never wrapped over an edge. Shoppers scan from roughly half a metre at an angle, and low shelves foreshorten the pattern. Smaller codes need short payloads and a printer you have actually tested." },
+      { question: "How do I format the list for bulk generation?", answer: "One row per label in the form payload,filename, pasted into the bulk generator. The split happens on the first comma, so payloads must not contain commas. Use the SKU as the filename, export from your catalogue rather than typing by hand, and check for duplicates and shifted rows." },
+      { question: "Why do printed shelf codes fail to scan?", answer: "Usually the printer, the size, or the placement. Low-resolution thermal printing merges fine modules, small dense codes suffer first, and codes bent over edges or hidden behind shelf talkers distort. Shorten the payload, enlarge the code, and qualify your actual printer and stock with a test strip." },
+      { question: "What happens when a product is discontinued or moves?", answer: "Redirect its link to a successor or a clear message, and remove or move the label with the product. Because the code encodes the SKU and facts live on the page, price and promotion changes need no reprint. Leftover labels opening dead pages teach shoppers to ignore all codes." },
+      { question: "Is my product data uploaded when generating labels here?", answer: "No. The bulk generator processes your pasted list in your browser and assembles the ZIP on your own device. Static codes do not expire on their own and carry no scan tracking. Keep the source list with the label specification so replacements match the originals." },
     ]
-  ),
+  ), updatedAt: '2026-12-28' },
   art(
     'csv-formatting-for-bulk-shelf-labels-qr-codes',
     'CSV Formatting for Bulk Shelf Labels QR Codes',
