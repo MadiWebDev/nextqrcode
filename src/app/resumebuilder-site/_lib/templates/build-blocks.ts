@@ -146,16 +146,9 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
     } satisfies HeaderPayload,
   });
 
-  const ordered = [...doc.sections]
-    .filter((s) => s.visible && sectionHasContent(s))
-    .sort((a, b) => {
-      const ia = template.sectionOrder.indexOf(a.kind);
-      const ib = template.sectionOrder.indexOf(b.kind);
-      if (ia !== -1 && ib !== -1) return ia - ib;
-      if (ia !== -1) return -1;
-      if (ib !== -1) return 1;
-      return 0;
-    });
+  // M1 rule: respect the user's own section order; template.sectionOrder
+  // is only a default for new documents, never a re-sort at render time.
+  const ordered = doc.sections.filter((s) => s.visible && sectionHasContent(s));
 
   const inReadingOrder = [
     ...ordered.filter((s) => columnFor(s) === 'main'),
@@ -338,11 +331,18 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
         (n, g) => n + g.name.length + g.skills.reduce((m, sk) => m + sk.name.length + 3, 0),
         0
       );
+      // Bars render one row per leveled skill — taller than joined text.
+      const barsHeight =
+        template.skillsStyle === 'bars'
+          ? groups.reduce((n, g) => n + lh + g.skills.reduce((m, sk) => m + (sk.level ? lh + 5 : lh), 0), 0)
+          : 0;
       blocks.push({
         id: `skills-${s.id}`,
         kind: 'skills',
         sectionId: s.id,
-        height: estimateTextHeight('x'.repeat(textLen), cpl, lh) + groups.length * 2 + entryGap,
+        height:
+          Math.max(estimateTextHeight('x'.repeat(textLen), cpl, lh) + groups.length * 2, barsHeight) +
+          entryGap,
         column,
         payload: { groups } satisfies SkillsPayload,
       });

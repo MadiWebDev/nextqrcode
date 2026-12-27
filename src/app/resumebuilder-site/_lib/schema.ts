@@ -342,6 +342,35 @@ export const CoverLetterSchema = z.object({
 });
 export type CoverLetter = z.infer<typeof CoverLetterSchema>;
 
+/**
+ * Reference sheet (Phase 11): a standalone, printable sheet of
+ * referees that matches the resume's design tokens. Referees are
+ * copied from the resume's own references section — never invented —
+ * and then edited on the sheet itself.
+ */
+export const ReferenceSheetSchema = z.object({
+  schemaVersion: z.literal(CURRENT_SCHEMA_VERSION),
+  id: z.string(),
+  resumeId: z.string().optional(),
+  title: z.string().default(''),
+  intro: z.string().default(''),
+  referees: z.array(ReferenceEntrySchema).default([]),
+  updatedAt: z.number(),
+});
+export type ReferenceSheet = z.infer<typeof ReferenceSheetSchema>;
+
+/** Post-interview thank-you letter (Phase 11): same shape as a cover letter. */
+export const ThankYouLetterSchema = z.object({
+  schemaVersion: z.literal(CURRENT_SCHEMA_VERSION),
+  id: z.string(),
+  resumeId: z.string().optional(),
+  recipient: z.string().default(''),
+  subject: z.string().default(''),
+  body: z.array(RichBlockSchema).default([]),
+  updatedAt: z.number(),
+});
+export type ThankYouLetter = z.infer<typeof ThankYouLetterSchema>;
+
 export const TRACKER_STATUSES = ['saved', 'applied', 'interview', 'offer', 'rejected'] as const;
 export type TrackerStatus = (typeof TRACKER_STATUSES)[number];
 

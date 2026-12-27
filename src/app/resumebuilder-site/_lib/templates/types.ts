@@ -60,6 +60,12 @@ export interface TemplateDef {
   layout: LayoutStructure;
   header: HeaderStyle;
   heading: HeadingStyle;
+  /**
+   * Skills rendering: 'text' (default) joins skills into lines with the
+   * level written out; 'bars' draws a bar per leveled skill — always
+   * alongside the same written-out level, never instead of it.
+   */
+  skillsStyle?: 'text' | 'bars';
   tokens: TemplateTokens;
   fontPair?: string;
   sectionOrder: SectionKind[];
