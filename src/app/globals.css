@@ -251,7 +251,7 @@ div:has(> main .imageresizer-site-root) > footer {
 }
 
 /*
- * Social Media Calendar subdomain site (socialcalendar.freeqrcode.tools):
+ * Social Media Calendar workspace (freeqrcode.tools/social-media-calendar):
  * same treatment as the two sites above — hide the main site's AppHeader /
  * AppFooter on socialcalendar-site pages only (pages render
  * .socialcalendar-site-root inside <main>).

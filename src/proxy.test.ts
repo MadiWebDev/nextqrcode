@@ -60,10 +60,10 @@ describe('cross-host redirects for internal site trees', () => {
     expect(res.headers.get('location')).toBe('https://resumebuilder.freeqrcode.tools/');
   });
 
-  it('redirects the socialcalendar tree requested on the resume host', () => {
+  it('redirects the socialcalendar tree requested on the resume host to the apex path', () => {
     const res = proxy(req('resumebuilder.freeqrcode.tools', '/socialcalendar-site/guides'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('location')).toBe('https://socialcalendar.freeqrcode.tools/guides');
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/social-media-calendar/guides');
   });
 
   it('redirects the invoice tree on its legacy host to the apex app', () => {
@@ -80,9 +80,10 @@ describe('cross-host redirects for internal site trees', () => {
 });
 
 describe('existing hosts keep their routing', () => {
-  it('socialcalendar host still rewrites into its tree', () => {
-    const res = proxy(req('socialcalendar.freeqrcode.tools', '/guides'));
-    expect(rewriteTarget(res)).toContain('/socialcalendar-site/guides');
+  it('socialcalendar host 301s to the apex path, query preserved', () => {
+    const res = proxy(req('socialcalendar.freeqrcode.tools', '/guides?x=1'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/social-media-calendar/guides?x=1');
   });
 
 
@@ -265,5 +266,84 @@ describe('invoice subdomain → apex /invoice-generator/* migration', () => {
     const res = proxy(req('socialcalendar.freeqrcode.tools', '/invoice-generator/app'));
     expect(res.status).toBe(301);
     expect(res.headers.get('location')).toBe('https://freeqrcode.tools/invoice-generator/app');
+  });
+});
+
+describe('social media calendar subdomain → apex /social-media-calendar migration', () => {
+  it('rewrites the apex public path into the internal tree', () => {
+    const res = proxy(req('freeqrcode.tools', '/social-media-calendar'));
+    expect(rewriteTarget(res)).toContain('/socialcalendar-site');
+    const app = proxy(req('freeqrcode.tools', '/social-media-calendar/app'));
+    expect(rewriteTarget(app)).toContain('/socialcalendar-site/app');
+    const guide = proxy(req('freeqrcode.tools', '/social-media-calendar/guides/content-pillars-strategy'));
+    expect(rewriteTarget(guide)).toContain('/socialcalendar-site/guides/content-pillars-strategy');
+  });
+
+  it('301s the legacy root and share viewer to the apex path', () => {
+    expect(proxy(req('socialcalendar.freeqrcode.tools', '/')).headers.get('location')).toBe(
+      'https://freeqrcode.tools/social-media-calendar'
+    );
+    expect(proxy(req('socialcalendar.freeqrcode.tools', '/view')).headers.get('location')).toBe(
+      'https://freeqrcode.tools/social-media-calendar/view'
+    );
+  });
+
+  it('does not double-prefix a public path requested on the legacy host', () => {
+    const res = proxy(req('socialcalendar.freeqrcode.tools', '/social-media-calendar/app'));
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/social-media-calendar/app');
+  });
+
+  it('keeps /migrate-bridge serving on the legacy host (data handover)', () => {
+    const res = proxy(req('socialcalendar.freeqrcode.tools', '/migrate-bridge'));
+    expect(res.status).not.toBe(301);
+    expect(rewriteTarget(res)).toContain('/socialcalendar-site/migrate-bridge');
+  });
+
+  it('301s the internal tree on the apex and legacy hosts to the public path', () => {
+    expect(proxy(req('freeqrcode.tools', '/socialcalendar-site/app')).headers.get('location')).toBe(
+      'https://freeqrcode.tools/social-media-calendar/app'
+    );
+    expect(
+      proxy(req('socialcalendar.freeqrcode.tools', '/socialcalendar-site')).headers.get('location')
+    ).toBe('https://freeqrcode.tools/social-media-calendar');
+  });
+
+  it('301s the public path on another subdomain host to the apex', () => {
+    const res = proxy(req('imageresizer.freeqrcode.tools', '/social-media-calendar/guides'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/social-media-calendar/guides');
+    expect(
+      proxy(req('resumebuilder.freeqrcode.tools', '/social-media-calendar/guides')).headers.get('location')
+    ).toBe('https://freeqrcode.tools/social-media-calendar/guides');
+    expect(
+      proxy(req('invoicegenerator.freeqrcode.tools', '/social-media-calendar/guides')).headers.get('location')
+    ).toBe('https://freeqrcode.tools/social-media-calendar/guides');
+  });
+
+  it('leaves legacy static assets (SW, manifest, icons) serving', () => {
+    for (const path of ['/social-sw.js', '/socialcalendar-manifest.webmanifest', '/socialcalendar-logo.svg']) {
+      const res = proxy(req('socialcalendar.freeqrcode.tools', path));
+      expect(res.status).not.toBe(301);
+    }
+  });
+
+  it('does not hijack lookalike apex paths', () => {
+    const res = proxy(req('freeqrcode.tools', '/social-media-calendar-guide'));
+    expect(rewriteTarget(res)).toBeNull();
+  });
+
+  it('does not swallow sibling apex paths or trees on the legacy host', () => {
+    expect(
+      proxy(req('socialcalendar.freeqrcode.tools', '/invoice-generator/app')).headers.get('location')
+    ).toBe('https://freeqrcode.tools/invoice-generator/app');
+    expect(
+      proxy(req('socialcalendar.freeqrcode.tools', '/invoice-generator')).headers.get('location')
+    ).toBe('https://freeqrcode.tools/invoice-generator');
+    expect(
+      proxy(req('socialcalendar.freeqrcode.tools', '/image-resizer')).headers.get('location')
+    ).toBe('https://freeqrcode.tools/image-resizer');
+    expect(
+      proxy(req('socialcalendar.freeqrcode.tools', '/resumebuilder-site')).headers.get('location')
+    ).toBe('https://resumebuilder.freeqrcode.tools/');
   });
 });

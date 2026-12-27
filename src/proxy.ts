@@ -80,11 +80,20 @@ const IMAGE_RESIZER_BASE_PATH = '/image-resizer';
 const IMAGE_RESIZER_BRIDGE_PATH = '/preset-bridge';
 
 /**
- * Social Media Calendar site: socialcalendar.freeqrcode.tools serves the
- * standalone local-first social media planning app (route
- * /socialcalendar-site) as its own site, same pattern as the two above.
+ * Social Media Calendar migration (subdomain → apex path): the app's
+ * public home is now freeqrcode.tools/social-media-calendar (rewritten
+ * below into the internal /socialcalendar-site tree — no file moves).
+ * The legacy subdomain stays routed to this worker ONLY to answer 301s
+ * to the apex path and to serve /migrate-bridge, the consent page that
+ * hands a returning visitor's origin-scoped local data (IndexedDB +
+ * localStorage) to the apex app inside an iframe (see
+ * src/app/socialcalendar-site/_lib/migration.ts). Keep the subdomain
+ * DNS/Worker route for at least 12 months.
  */
 const SOCIALCALENDAR_SITE_HOST = 'socialcalendar.freeqrcode.tools';
+const SOCIALCALENDAR_BASE_PATH = '/social-media-calendar';
+const SOCIALCALENDAR_TREE_PREFIX = '/socialcalendar-site';
+const SOCIALCALENDAR_BRIDGE_PATH = '/migrate-bridge';
 
 /**
  * Resume Builder site: resumebuilder.freeqrcode.tools serves the standalone
@@ -102,9 +111,8 @@ const RESUMEBUILDER_SITE_HOST = 'resumebuilder.freeqrcode.tools';
  * resume host; applied symmetrically so no host serves another's tree).
  */
 const SITE_TREE_HOSTS: Array<{ prefix: string; host: string }> = [
-  // /invoice-site and /imageresizer-site are handled separately below:
-  // their public homes are apex paths, not subdomains.
-  { prefix: '/socialcalendar-site', host: SOCIALCALENDAR_SITE_HOST },
+  // /invoice-site, /imageresizer-site and /socialcalendar-site are handled
+  // separately below: their public homes are apex paths, not subdomains.
   { prefix: '/resumebuilder-site', host: RESUMEBUILDER_SITE_HOST },
 ];
 
@@ -145,7 +153,7 @@ export function proxy(request: NextRequest) {
     "media-src 'self' blob:",
     "font-src 'self' https://fonts.gstatic.com",
     "connect-src 'self' https://pagead2.googlesyndication.com https://www.google-analytics.com",
-    'frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://bauval.org',
+    'frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://bauval.org https://socialcalendar.freeqrcode.tools',
     "object-src 'none'",
     "base-uri 'self'",
   ].join('; ');
@@ -230,6 +238,17 @@ export function proxy(request: NextRequest) {
       url.pathname = INVOICE_PREFIX + (rest === '' ? '/app' : rest);
       return NextResponse.redirect(url, 301);
     }
+    // Internal social tree on any production host → the public apex
+    // path, one 301 hop (home: /socialcalendar-site →
+    // /social-media-calendar).
+    if (p0 === SOCIALCALENDAR_TREE_PREFIX || p0.startsWith(SOCIALCALENDAR_TREE_PREFIX + '/')) {
+      const url = request.nextUrl.clone();
+      url.protocol = 'https:';
+      url.hostname = APEX_HOST;
+      url.port = '';
+      url.pathname = SOCIALCALENDAR_BASE_PATH + p0.slice(SOCIALCALENDAR_TREE_PREFIX.length);
+      return NextResponse.redirect(url, 301);
+    }
     for (const tree of SITE_TREE_HOSTS) {
       const p = request.nextUrl.pathname;
       if ((p === tree.prefix || p.startsWith(tree.prefix + '/')) && host !== tree.host) {
@@ -270,7 +289,32 @@ export function proxy(request: NextRequest) {
       }
     }
   }
-  if (
+  // Apex (and local/dev hosts, for e2e): /social-media-calendar/*
+  // rewrites into the internal tree. On a sibling subdomain the same
+  // path 301s to the apex so no host serves another site's pages.
+  {
+    const p = request.nextUrl.pathname;
+    if (
+      !isStaticAsset &&
+      (p === SOCIALCALENDAR_BASE_PATH || p.startsWith(SOCIALCALENDAR_BASE_PATH + '/'))
+    ) {
+      if (SITE_HOSTS.has(host) && host !== APEX_HOST) {
+        const url = request.nextUrl.clone();
+        url.protocol = 'https:';
+        url.hostname = APEX_HOST;
+        url.port = '';
+        return NextResponse.redirect(url, 301);
+      }
+      const url = request.nextUrl.clone();
+      const rest = p.slice(SOCIALCALENDAR_BASE_PATH.length);
+      url.pathname = SOCIALCALENDAR_TREE_PREFIX + (rest === '/' ? '' : rest);
+      const rewriteResponse = NextResponse.rewrite(url, {
+        request: { headers: requestHeaders },
+      });
+      rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
+      return rewriteResponse;
+    }
+  }  if (
     host === RESUMEBUILDER_SITE_HOST &&
     !isStaticAsset &&
     !request.nextUrl.pathname.startsWith('/resumebuilder-site')
@@ -340,19 +384,40 @@ export function proxy(request: NextRequest) {
       return rewriteResponse;
     }
   }
-  if (
-    host === SOCIALCALENDAR_SITE_HOST &&
-    !isStaticAsset &&
-    !request.nextUrl.pathname.startsWith('/socialcalendar-site')
-  ) {
+  // Legacy social subdomain: everything 301s 1:1 to the apex path
+  // (query preserved; the /view share fragment is re-attached by
+  // browsers when the Location has no fragment), EXCEPT the
+  // migrate-bridge consent page, which must stay on this origin to
+  // read its IndexedDB/localStorage. Static assets pass through so
+  // old logo/OG/SW/manifest URLs keep answering. Other sites' trees
+  // and apex paths never reach here: the cross-host guard above and
+  // the invoice/image apex blocks already 301'd them to their owners.
+  // The duplicated apex tool paths 301 to their apex selves.
+  if (host === SOCIALCALENDAR_SITE_HOST && !isStaticAsset) {
+    const p = request.nextUrl.pathname;
+    if (p === SOCIALCALENDAR_BRIDGE_PATH) {
+      const url = request.nextUrl.clone();
+      url.pathname = SOCIALCALENDAR_TREE_PREFIX + SOCIALCALENDAR_BRIDGE_PATH;
+      const rewriteResponse = NextResponse.rewrite(url, {
+        request: { headers: requestHeaders },
+      });
+      rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
+      return rewriteResponse;
+    }
     const url = request.nextUrl.clone();
-    url.pathname = '/socialcalendar-site' + (url.pathname === '/' ? '' : url.pathname);
-    const rewriteResponse = NextResponse.rewrite(url, {
-      request: { headers: requestHeaders },
-    });
-    rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
-    return rewriteResponse;
+    url.protocol = 'https:';
+    url.hostname = APEX_HOST;
+    url.port = '';
+    url.pathname = INVOICE_TOOL_PATHS.has(p)
+      ? p
+      : p === '/'
+        ? SOCIALCALENDAR_BASE_PATH
+        : p === SOCIALCALENDAR_BASE_PATH || p.startsWith(SOCIALCALENDAR_BASE_PATH + '/')
+          ? p // already prefixed — never double the prefix
+          : SOCIALCALENDAR_BASE_PATH + p;
+    return NextResponse.redirect(url, 301);
   }
+
   // Legacy invoice subdomain: everything 301s 1:1 to the apex prefix
   // (query preserved; the /v share fragment is re-attached by browsers
   // when the Location has no fragment — verify live), EXCEPT the

@@ -5,16 +5,18 @@ import { gzipSync } from 'node:zlib';
 /**
  * Social Media Calendar browser QA (Phase 10 gate).
  *
- * The app lives on its own subdomain; Chromium is told to resolve the
- * host to the local server so the real proxy routing is exercised.
+ * The app lives at freeqrcode.tools/social-media-calendar (migrated
+ * from socialcalendar.freeqrcode.tools, which now 301s here except
+ * /migrate-bridge); Chromium is told to resolve the apex host to the
+ * local server so the real proxy routing is exercised.
  * Run against a served production build:
- *   PLAYWRIGHT_BASE_URL=http://socialcalendar.freeqrcode.tools:3100 \
+ *   PLAYWRIGHT_BASE_URL=http://freeqrcode.tools:3100 \
  *     npx playwright test e2e/socialcalendar.spec.ts --project=chromium
  */
 test.use({
   launchOptions: {
     args: [
-      '--host-resolver-rules=MAP socialcalendar.freeqrcode.tools 127.0.0.1',
+      '--host-resolver-rules=MAP freeqrcode.tools 127.0.0.1',
       // The sandbox egress proxy must not see this fake host.
       '--no-proxy-server',
     ],
@@ -23,21 +25,21 @@ test.use({
 
 test.describe('Social Media Calendar', () => {
   test('landing page renders with hero, FAQ schema content and guides link', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/social-media-calendar');
     await expect(page).toHaveTitle(/Social Media Calendar/);
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Guides' }).first()).toBeVisible();
   });
 
   test('a guide page renders its article and FAQs', async ({ page }) => {
-    await page.goto('/guides/content-pillars-strategy');
+    await page.goto('/social-media-calendar/guides/content-pillars-strategy');
     await expect(page.locator('h1')).toContainText('Content Pillars');
     await expect(page.getByText('Frequently asked questions')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Open the workspace' })).toBeVisible();
   });
 
   test('workspace boots, onboarding shows and can be dismissed', async ({ page }) => {
-    await page.goto('/app');
+    await page.goto('/social-media-calendar/app');
     await expect(page.getByText('Getting started')).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: 'Dismiss' }).click();
     await expect(page.getByText('Getting started')).toHaveCount(0);
@@ -45,7 +47,7 @@ test.describe('Social Media Calendar', () => {
   });
 
   test('create a post in the editor and see it in the unscheduled tray', async ({ page }) => {
-    await page.goto('/app');
+    await page.goto('/social-media-calendar/app');
     await expect(page.getByRole('tab', { name: 'Calendar' })).toBeVisible({ timeout: 15_000 });
     // Dismiss onboarding if present so it cannot overlap the editor.
     const dismiss = page.getByRole('button', { name: 'Dismiss' });
@@ -60,7 +62,7 @@ test.describe('Social Media Calendar', () => {
   });
 
   test('command palette opens with Ctrl+K and navigates tabs', async ({ page }) => {
-    await page.goto('/app');
+    await page.goto('/social-media-calendar/app');
     await expect(page.getByRole('tab', { name: 'Calendar' })).toBeVisible({ timeout: 15_000 });
     const dismiss = page.getByRole('button', { name: 'Dismiss' });
     if (await dismiss.isVisible().catch(() => false)) await dismiss.click();
@@ -106,7 +108,7 @@ test.describe('Social Media Calendar', () => {
       .replace(/\+/g, '-')
       .replace(/\//g, '_')
       .replace(/=+$/, '');
-    await page.goto(`/view#${encoded}`);
+    await page.goto(`/social-media-calendar/view#${encoded}`);
     await expect(page.getByText('Read-only shared calendar')).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText('Shared launch post')).toBeVisible();
     await expect(page.getByText('E2E Shared Co')).toBeVisible();
@@ -114,8 +116,8 @@ test.describe('Social Media Calendar', () => {
 
   test('PWA manifest and service worker routes respond', async ({ page }) => {
     // Fetched in page context: the Node request fixture cannot resolve
-    // the fake subdomain (Chromium's host-resolver rule does not apply).
-    await page.goto('/');
+    // the fake apex host (Chromium's host-resolver rule does not apply).
+    await page.goto('/social-media-calendar');
     const manifest = await page.evaluate(async () => {
       const res = await fetch('/socialcalendar-manifest.webmanifest');
       return { ok: res.ok, json: await res.json() };
@@ -127,11 +129,11 @@ test.describe('Social Media Calendar', () => {
       return { ok: res.ok, text: await res.text() };
     });
     expect(sw.ok).toBeTruthy();
-    expect(sw.text).toContain('socialcalendar-v1');
+    expect(sw.text).toContain('socialcalendar-v2');
   });
 
   test('axe: no critical or serious violations on key routes', async ({ page }) => {
-    for (const path of ['/', '/guides', '/guides/content-pillars-strategy']) {
+    for (const path of ['/social-media-calendar', '/social-media-calendar/guides', '/social-media-calendar/guides/content-pillars-strategy']) {
       await page.goto(path);
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])

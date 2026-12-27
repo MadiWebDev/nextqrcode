@@ -74,16 +74,15 @@ export interface NavGroup {
 
 /**
  * Suite tools — single source of truth for navbar, footer and /tools links.
- * Image Resizer and Invoice Generator migrated to apex paths (live).
- * Social Calendar and Resume Builder still live on their subdomains;
- * when each migration lands, swap its href here only:
- *   socialcalendar…   → /social-media-calendar
+ * Image Resizer, Invoice Generator and Social Calendar migrated to
+ * apex paths (live). Resume Builder still lives on its subdomain;
+ * when its migration lands, swap its href here only:
  *   resumebuilder…    → /resume-builder
  */
 export const suiteTools: NavLink[] = [
   { label: 'Invoice Generator', href: '/invoice-generator/app' },
   { label: 'Image Resizer', href: '/image-resizer' },
-  { label: 'Social Media Calendar', href: 'https://socialcalendar.freeqrcode.tools' },
+  { label: 'Social Media Calendar', href: '/social-media-calendar' },
   { label: 'Resume Builder', href: 'https://resumebuilder.freeqrcode.tools' },
 ];
 

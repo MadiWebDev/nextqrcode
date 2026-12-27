@@ -82,7 +82,7 @@ export async function generateSitemaps() {
     { id: 7 }, // labels
     { id: 8 }, // invoice-site (apex /invoice-generator/* path)
     { id: 9 }, // imageresizer-site (apex /image-resizer path)
-    { id: 10 }, // socialcalendar-site (socialcalendar subdomain, absolute URLs)
+    { id: 10 }, // socialcalendar-site (apex /social-media-calendar path, absolute URLs)
     { id: 11 }, // resumebuilder-site (resumebuilder subdomain, absolute URLs)
   ];
 }
@@ -666,14 +666,14 @@ function imageresizerSiteEntries(): MetadataRoute.Sitemap {
   }));
 }
 
-// ── SECTION 10: Social Media Calendar site (socialcalendar subdomain) ───────
+// ── SECTION 10: Social Media Calendar site (apex /social-media-calendar) ────
 // Only genuinely indexable pages: the landing page, the guides hub and
 // the starter guide set. The workspace (/app) and share viewer (/view)
 // are noindex by design and are never listed here.
 function socialcalendarSiteEntries(): MetadataRoute.Sitemap {
-  const SC = 'https://socialcalendar.freeqrcode.tools';
+  const SC = 'https://freeqrcode.tools/social-media-calendar';
   const paths: Array<[string, number]> = [
-    ['/', 1.0],
+    ['', 1.0],
     ['/guides', 0.7],
     ['/guides/how-to-plan-a-social-media-content-calendar', 0.7],
     ['/guides/content-pillars-strategy', 0.7],

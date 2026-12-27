@@ -28,7 +28,7 @@ import { usePathname } from 'next/navigation';
 import { JsonLd } from '@/lib/seo/jsonld';
 import { siteConfig } from '@/config/site';
 
-const SUB_SITE_PATH_PREFIXES = ['/socialcalendar-site'];
+const SUB_SITE_PATH_PREFIXES = ['/socialcalendar-site', '/social-media-calendar'];
 const SUB_SITE_HOSTS = new Set([
   'socialcalendar.freeqrcode.tools',
 ]);

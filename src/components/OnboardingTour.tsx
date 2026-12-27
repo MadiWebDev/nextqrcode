@@ -54,9 +54,17 @@ export function OnboardingTour() {
     pathname?.startsWith('/invoice-site') ||
     pathname?.startsWith('/invoice-generator/') ||
     (typeof window !== 'undefined' && window.location.hostname === INVOICE_SITE_HOST);
+  // Same for the Social Media Calendar (apex /social-media-calendar,
+  // internal /socialcalendar-site, legacy subdomain bridge page).
+  const onSocialSite =
+    pathname?.startsWith('/socialcalendar-site') ||
+    pathname === '/social-media-calendar' ||
+    pathname?.startsWith('/social-media-calendar/') ||
+    (typeof window !== 'undefined' &&
+      window.location.hostname === 'socialcalendar.freeqrcode.tools');
 
   // Don't show if already onboarded (handled via useLocalStorage hydration)
-  if (onboarded || onInvoiceSite) return null;
+  if (onboarded || onInvoiceSite || onSocialSite) return null;
 
   const handleClose = () => {
     if (dontShow) setOnboarded(true);

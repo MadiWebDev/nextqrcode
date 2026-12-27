@@ -77,6 +77,25 @@ const nextConfig: NextConfig = {
         source: '/:path*',
         headers: securityHeaders,
       },
+      // Social Media Calendar migration bridge: the one page that must
+      // be framable cross-origin, by the apex app only, so it can hand
+      // over legacy-origin local data after the user consents inside
+      // the frame (see socialcalendar-site/_lib/migration.ts). CSP
+      // frame-ancestors takes precedence over X-Frame-Options in
+      // modern browsers; the SAMEORIGIN override (last header wins)
+      // keeps older browsers from framing it anywhere else. Both the
+      // public legacy path and the internal tree path are listed
+      // because header matching vs proxy rewrites is order-sensitive.
+      ...['/migrate-bridge', '/socialcalendar-site/migrate-bridge'].map((source) => ({
+        source,
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          {
+            key: 'Content-Security-Policy',
+            value: "frame-ancestors https://freeqrcode.tools",
+          },
+        ],
+      })),
       ...contentCacheRoutes.map((source) => ({
         source,
         headers: [{ key: 'Cache-Control', value: CONTENT_CACHE }],
