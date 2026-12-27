@@ -36,6 +36,10 @@ export interface ResumeStore {
   putResume(doc: ResumeDoc): Promise<void>;
   deleteResume(id: string): Promise<void>;
   listSnapshots(resumeId: string): Promise<Snapshot[]>;
+  /** Every snapshot (migration bridge payload; file backup excludes them). */
+  listAllSnapshots(): Promise<Snapshot[]>;
+  /** Every settings row (migration bridge payload). */
+  listSettings(): Promise<Array<{ key: string; value: unknown }>>;
   putSnapshot(snap: Snapshot): Promise<void>;
   deleteSnapshot(id: string): Promise<void>;
   putPhoto(rec: PhotoRecord): Promise<void>;
@@ -122,6 +126,12 @@ class DexieStore implements ResumeStore {
   async listSnapshots(resumeId: string): Promise<Snapshot[]> {
     const rows = await this.db.snapshots.where('resumeId').equals(resumeId).toArray();
     return rows.sort((a, b) => b.createdAt - a.createdAt);
+  }
+  async listAllSnapshots(): Promise<Snapshot[]> {
+    return this.db.snapshots.toArray();
+  }
+  async listSettings(): Promise<Array<{ key: string; value: unknown }>> {
+    return this.db.settings.toArray();
   }
   async putSnapshot(snap: Snapshot): Promise<void> {
     await this.db.snapshots.put(snap);
@@ -218,6 +228,12 @@ export class MemoryStore implements ResumeStore {
     return [...this.snapshots.values()]
       .filter((s) => s.resumeId === resumeId)
       .sort((a, b) => b.createdAt - a.createdAt);
+  }
+  async listAllSnapshots() {
+    return [...this.snapshots.values()];
+  }
+  async listSettings() {
+    return [...this.settings.entries()].map(([key, value]) => ({ key, value }));
   }
   async putSnapshot(snap: Snapshot) {
     this.snapshots.set(snap.id, snap);

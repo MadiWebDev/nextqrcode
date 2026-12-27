@@ -26,6 +26,7 @@ import {
   parseBackup,
 } from '../_lib/backup';
 import { Editor } from './editor/Editor';
+import { MigrationImport } from './MigrationImport';
 
 function download(filename: string, content: Blob | string) {
   const blob =
@@ -337,6 +338,14 @@ export function Workspace() {
       )}
 
       {resumes.length === 0 ? (
+        <>
+        <div className="mt-8">
+          <MigrationImport
+            onImported={() => {
+              if (store) void refresh(store);
+            }}
+          />
+        </div>
         <div className="mt-8 rounded-lg border border-dashed border-border p-8 text-center">
           <p className="font-medium">No resumes yet</p>
           <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
@@ -351,6 +360,7 @@ export function Workspace() {
             <FilePlus2 className="h-4 w-4" aria-hidden /> Create a resume
           </button>
         </div>
+        </>
       ) : (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {resumes.map((r) => (
