@@ -4852,7 +4852,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
   {
     slug: 'qr-workflows-for-churches-advanced',
     publishedAt: '2027-05-10',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-28',
   },
   {
     slug: 'qr-mistakes-churches-avoid',
@@ -5457,7 +5457,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
   {
     slug: 'qr-code-vs-data-matrix-2',
     publishedAt: '2027-06-20',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-28',
   },
   {
     slug: 'when-to-choose-qr-code-over-data-matrix',
@@ -5797,7 +5797,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
   {
     slug: 'qr-pet-tag-vs-engraved-tag',
     publishedAt: '2027-07-12',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-28',
   },
   {
     slug: 'when-to-choose-qr-pet-tag-over-engraved-tag',
@@ -7007,7 +7007,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
   {
     slug: 'bulk-qr-codes-for-inventory-labels-setup',
     publishedAt: '2027-10-01',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-28',
   },
   {
     slug: 'csv-formatting-for-bulk-inventory-labels-qr-codes',
@@ -7182,7 +7182,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
   {
     slug: 'bulk-qr-codes-for-menus-setup',
     publishedAt: '2027-10-13',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-28',
   },
   {
     slug: 'csv-formatting-for-bulk-menus-qr-codes',
@@ -7232,7 +7232,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
   {
     slug: 'bulk-qr-codes-for-shelf-labels-setup',
     publishedAt: '2027-10-16',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-28',
   },
   {
     slug: 'csv-formatting-for-bulk-shelf-labels-qr-codes',
@@ -7332,7 +7332,7 @@ export const ARTICLE_SITEMAP_META: { slug: string; publishedAt: string; updatedA
   {
     slug: 'bulk-qr-codes-for-invoices-setup',
     publishedAt: '2027-10-23',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-28',
   },
   {
     slug: 'csv-formatting-for-bulk-invoices-qr-codes',
