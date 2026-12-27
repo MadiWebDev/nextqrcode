@@ -342,74 +342,103 @@ The most common mistakes in bulk donation slips are easy to avoid once they are 
       },
     ]
   ),
-  art(
-    'bulk-qr-codes-for-menus-setup',
-    'Bulk QR Codes for Menus: Setup Guide',
-    'bulk qr codes for menus setup',
-    'Set up a bulk run of menus from clean source data, with payload, layout, and filing steps that keep the batch repeatable.',
-    'Business & Regional',
-    '5 min read',
-    '2027-10-13',
+  { ...art(
+    "bulk-qr-codes-for-menus-setup",
+    "Bulk QR Codes for Menus: Setup Guide",
+    "bulk qr codes for menus setup",
+    "Set up bulk menu QR codes for every table and location: one code per menu, clean source data, print size, glare-proof placement, and testing.",
+    "Business & Regional",
+    "13 min read",
+    "2027-10-13",
     `
+It is Friday night, the dining room is full, and a guest is holding their phone over the table tent, tilting it left, then right, trying to catch the menu code through the glare of the pendant light. The code is small, the laminate is glossy, and the link underneath it leads to a PDF of last season's menu. Three separate problems, one frustrated table.
 
-### Getting the batch ready
+Bulk QR codes for menus solve a real operational headache. A restaurant group, a cafe with several sections, or a venue running different menus by room, daypart, or event can generate every code in one run, each pointing at the right menu, named so staff can tell them apart. The generation is the easy part. The setup around it, what each code opens, how the list is built, how the codes are printed and placed, decides whether guests actually reach the menu.
 
-A bulk run of menus goes smoothly when the preparation happens before any code is generated. Start by listing every item that needs a code and deciding what each code should open, because a digital menu for one venue or section is the decision that shapes the rest of the work. Collect the source data in one place, agree who owns it, and freeze a copy once it is checked, so late edits do not create two versions of the truth. If the destination pages are not finished yet, finish them first or use clearly marked placeholder pages that you control, because codes printed against a moving destination cause reprints. Write down the label size, the material, and where each menu will be used, since those facts decide how large the code must be and how much contrast it needs. A short written brief, even a few lines, keeps everyone working from the same plan.
+## Decide what one code represents
 
-### Designing the payload and the layout
+Start by defining the unit. One code per what?
 
-Keep each payload short, stable, and specific to one item. One code should represent one menu, and the destination should be the page or record that a scanner actually needs, not a homepage that forces extra navigation. Put the human-readable details on the printed item itself, such as the name, the reference, and a short instruction, so people can check the code without scanning it. Leave a clear quiet zone around the symbol on every side, and keep logos, borders, and text out of that margin. If the layout includes a logo, keep it small and centred, and test the result on real phones before approving it. Choose colours with strong contrast, with dark modules on a light background, and avoid placing the code over a photograph, pattern, or gradient that breaks up its edges.
+For many venues the honest answer is one code per location. Every table in the room opens the same menu, and bulk generation matters because you have several rooms, branches, or sister venues, each needing its own code and its own printed run. For others the unit is the section or the service: bar menu, terrace menu, lunch menu, kids' menu, private dining. For events and hotels it might be one code per room, floor, or function space.
 
-### Generating, checking, and filing the batch
+Write the list down before touching a generator. Each row is one printed code in the real world, with a name a human would recognise. If two rows would open the same menu and sit in the same room, they probably do not need separate codes. Separate codes earn their keep when the destination differs, or when you genuinely need to know which placement gets scanned. A static code carries no scan tracking by itself, so if placement-level insight matters, that has to come from distinct links per placement, and you should decide that now rather than after printing.
 
-Generate a small sample first, covering the longest names, the longest URLs, and any special characters in your data. Print that sample at the final size on the final material, scan every code on two different phones, and confirm that each one opens the right destination. Check the printed text beside each code as well, since a correct code next to a wrong name is still a failure. When the sample passes, generate the full batch, and name the files predictably so each file maps back to one row in the source data. Save the source file, the generated images, and the print file together in one dated folder, and record which version was approved. That folder becomes the reference for reprints, audits, and the next run, and it stops the team from rebuilding the batch from memory.
+Resist the opposite temptation too. One code per table sounds precise and usually creates a maintenance pile: dozens of near-identical links, and a reprint problem every time tables move. Keep the unit as coarse as your menus allow.
 
-### Putting this into practice
+## What the code should open
 
-Start with a small, real test. Build the batch from a handful of rows, generate the codes, and print them at the exact size and on the exact material you plan to use. Scan each code with two different phones in the lighting where the menu will live, and confirm that the destination, the printed text, and the layout all match the brief. Fix anything that fails in the source file or the layout, then re-test, because a fix that is not re-tested is only a guess. Once the small test passes, run the full batch from the same checked inputs, and keep the source file, the proof, and the print file together so a reprint uses the same approved version.
+Guests scan expecting the menu, readable on a phone, right now. The destination should be a web page that loads fast on mobile data, shows current dishes and prices, and can be read without pinching and zooming. A PDF of the printed menu is the common shortcut and the common disappointment: fixed layout, tiny type, slow to load, and painful to update. If a PDF is genuinely all you have, it still beats a dead link, but treat it as a stopgap.
 
-### Common mistakes to avoid
+The page also needs to handle the details guests actually check. Allergen and dietary information should be findable, not buried. Prices should match what the till charges. If the kitchen stops serving at a set time, or a menu only applies on certain days, say so on the page rather than letting guests order from a menu that ended an hour ago. Accessibility is part of this, not an extra. Readable type, decent contrast, and a page that works with a screen reader decide whether every guest can use the menu you printed codes for. Our guide to [QR codes for digital menu accessibility](/blog/qr-code-for-digital-menus-accessibility) goes deeper on that side.
 
-The most common mistakes in bulk menus are easy to avoid once they are named. Generating codes from an uncleaned file produces duplicates, broken destinations, and wrong names. Crowding the quiet zone with text, borders, or cut marks makes codes fail even when the print is otherwise good. Printing the full run before testing a proof turns a small fix into a large reprint. Using a long payload on a small menu makes modules tiny and hard to read. Skipping a second phone test hides failures that only appear on some devices. Review each of these points on the proof copy, and treat any failure as a reason to adjust the file, the size, or the material.
+Keep each link short and stable. A short address on a domain you control, redirecting to the current menu page, means the printed code survives website redesigns and menu platform changes. That matters because table tents and laminated cards stay in service for months. The day you change menu providers should not be the day every table in the building points at a dead page. Short links also make a less dense code, which scans better at table size in dim light.
 
-### Quick checklist
+One decision to make explicitly: does the code open the menu only, or ordering and payment too? Ordering at the table suits some venues and annoys guests in others. If ordering is included, the table number question appears immediately, and that pushes you toward per-table codes with all their upkeep. Decide based on how your service actually runs, not on what the software demo showed.
 
-- Confirm every row has the right destination and a unique identifier where one is needed.
-- Keep payloads short and put readable details in the printed text around the code.
-- Leave a clear quiet zone on all four sides of every symbol.
-- Print a proof at the final size on the final material and scan it on two phones.
-- Check the first and last items on every sheet or batch for alignment and drift.
-- File the source data, the proof, and the print file together with a dated note.
+## Build the source list
 
-### Related tools and guides
+Your source list is a simple table with one row per code: a recognisable name, the link it opens, and where it will be placed. Build it from your real estate, literally. Walk the rooms, count the placements, note which menu each one needs. Menus change by season, so date the list and keep it with the print order.
 
-- Generate the batch with the [menu QR code generator](/menu-qr-code-generator) and check the output before printing.
-- Validate every destination with the [QR batch validator](/qr-batch-validator) so broken or duplicate URLs are caught early.
-- Package the finished files with the [QR ZIP packager](/qr-zip-packager) so print gets one tidy handoff with a manifest.
-- Build the source list with the [bulk generator](/bulk-generator) when the batch starts from pasted rows.
-- Size the printed code with the [QR size calculator](/qr-size-calculator) for the real scan distance.
-- Test every proof with the [QR scanner](/qr-scanner) on more than one phone.
-- Check proofs on paper with the [printed QR tester](/printed-qr-tester) before the full run.
+Check the links by opening every one of them, on a phone, signed out. Menu links have a habit of pointing at a draft page, a staging address, or last month's specials. A bulk run faithfully reproduces whatever is in the list, including the mistake in row nine. Also confirm each link opens the menu for that row's location or section. In a multi-site run, the shifted row, where every code opens the neighbouring branch's menu, is the error that survives every scan test because every code works.
 
+Filenames should mirror placement names, so the file for the terrace is obviously the terrace file when it reaches the printer or the designer. Keep names short, consistent, and free of characters that upset file systems. For column-level detail, see [CSV formatting for bulk menu QR codes](/blog/csv-formatting-for-bulk-menus-qr-codes).
+
+Our [bulk QR code generator](/bulk-generator) takes one row per code in the form payload,filename, pasted straight from your spreadsheet. The split happens on the first comma, so links containing commas will break a row. Shorten those links first. You can generate up to 500 codes in one batch, which covers most venue groups comfortably. Split bigger estates by region or brand, which keeps each ZIP tied to one print order.
+
+## Generate, then check the batch against the list
+
+Choose SVG when codes go to a designer or print shop for table tents, cards, or wall signage, since it scales cleanly to any size. Choose PNG for documents and in-house printing, at a generous pixel size. A mid-range error-correction level suits menu printing well. Higher levels tolerate more scuffs and spills but make the pattern denser, and in dim dining rooms density is the enemy. The [error correction simulator](/error-correction-simulator) lets you see the difference before you print a hundred tents.
+
+Generation happens in your browser, so your menu links are not uploaded to make the codes. When the ZIP arrives, count the files against your list, check whether any rows failed, and scan a sample from the beginning, middle, and end, confirming each opens the menu its filename promises. Then scan every code if the run is small. A venue with twelve placements can afford twelve scans, and that certainty is worth the two minutes.
+
+## Size, material, and placement in a real dining room
+
+Print menu codes at 40 mm square as a minimum, and 50 mm where the card allows it. That is the practical guidance in our [menu size guide](/qr-size-guide/menus), and it exists because dining rooms are dim. Guests scan at arm's length, often one-handed, sometimes with the other hand holding a drink or a child. A bigger, plainer code is a kindness.
+
+Material causes more failures than size. Gloss lamination under pendant lights is the classic menu-code killer, throwing reflections exactly where the phone camera looks. Specify matte lamination or a matte synthetic stock. Keep the code off folds, spines, and curved surfaces, where the pattern distorts. Keep its blank margin clear of borders, logos, and decorative frames. Black on white scans best. Brand colours can work if contrast stays high, but test the actual printed piece in the actual room before committing to a run. A code that scans in your bright office at noon tells you little about the corner table at nine in the evening.
+
+Placement is a service decision. Table tents get moved, stacked, and used as coasters. Wall codes near the entrance help guests browsing before they sit. Codes on the printed menu itself help guests who want allergen detail or a second language. Wherever they sit, add a short line of text saying what scanning does, such as "Scan for today's menu." Guests who have met fake menu codes elsewhere are right to hesitate, and plain words plus your real domain help them trust yours. Our piece on [how to spot a fake menu QR code](/blog/how-to-spot-fake-menu-qr) explains the scam pattern your team may get asked about.
+
+Keep a paper route open. Some guests have no phone, a flat battery, or a simple preference for paper, and some need large print. A QR menu that is the only menu excludes people and creates friction at the table. Train staff to offer the paper menu without making it a negotiation.
+
+## Test the way guests will use it
+
+Take the printed proof to the dimmest table, at service lighting, and scan it with a mid-range phone on mobile data. Time how long the menu takes to appear and whether you can read it without zooming. Check the prices against the till. Check the allergen information is reachable. Ask a colleague who did not build the list to scan each placement and say which menu they landed on. Fresh eyes catch the terrace code opening the bar menu.
+
+Then test the update path, because menus change. Change a price or a dish on the destination page and confirm the printed code now shows the new version. That is the whole advantage of linking to a page you control instead of printing prices into the code's destination document. If updating the menu means reprinting the tents, the setup is wrong and worth fixing before the next season.
+
+Work through the [QA checklist for bulk menu QR codes](/blog/qa-checklist-for-bulk-menus-qr-codes) before the run goes to print, and see [printing bulk menu QR codes](/blog/printing-bulk-menus-qr-codes) for stock and finish choices. If you are weighing the format itself, [QR menu versus paper menu](/blog/qr-menu-vs-paper-menu) lays out the honest trade-offs, and [how to make a QR code for a restaurant menu](/blog/how-to-make-a-qr-code-for-a-restaurant-menu) covers the single-code case.
+
+## Common mistakes
+
+The glossy tent that nobody can scan is the most common failure, followed by the code that opens a PDF nobody can read. Both are fixed at the specification stage, matte finish and a proper mobile page, not by asking guests to try harder.
+
+Stale destinations come next. The menu moved, the platform changed, the link died, and the tents stayed. A redirect on your own domain, plus a monthly habit of scanning one code per room, prevents the slow drift into dead links.
+
+Too many codes is its own mistake. Per-table codes for a menu that is identical everywhere create upkeep without benefit. Too few is also possible: one code for a venue where the bar, terrace, and dining room genuinely serve different menus sends guests to the wrong list.
+
+Finally, codes printed once and forgotten. Spills, scratches, and sunlight fade table cards. Inspect them when you inspect anything else in the room, and replace worn pieces before guests report them. Keep spare printed stock from the same run so replacements match.
+
+## Seasonal and multi-language menus
+
+Two situations catch venues out after a tidy first run. The first is the seasonal changeover, where the printed pieces stay but the menu behind them swaps overnight. Agree who flips the destination page, and at what hour, so the lunch service does not open yesterday's menu while the kitchen cooks from today's. The second is language. If guests regularly need the menu in another language, put the language choice at the top of the landing page rather than printing separate codes per language on every table. One code, one page, clear choices at the top. Separate codes multiply print pieces, invite the wrong tent on the wrong table, and still leave you maintaining every version. Whatever languages you offer, keep prices and allergen information consistent across them, because a translation that lags a price change creates an argument at the till.
+
+## Make it a routine, not a project
+
+Save the source list, the filename rule, the print specification, and the test notes together. When a new site opens or a seasonal menu lands, you regenerate from the list instead of starting from memory. Note who owns menu updates and who owns the printed pieces, because the gap between those two people is where stale menus live.
+
+Set up this way, bulk menu codes are unglamorous and reliable. Every table opens the right menu, updates happen on the page rather than on the printer, and guests spend their attention on the food instead of the technology. Build the list carefully, print matte and large, test in the dim corner, and generate the run with the [bulk generator](/bulk-generator) when the list is proven.
 `,
     [
-      {
-        question: 'How many rows should I test before generating the full batch of menus?',
-        answer:
-          'Start with a small sample of five to ten rows that covers every variation in your data, including the longest names, the longest URLs, and any special characters. Generate those codes, print them at the final size, and scan each one on two different phones. Only generate the full batch once every sample code opens the right destination and the layout looks clean.',
-      },
-      {
-        question: 'What should each QR code encode for menus?',
-        answer:
-          'Each code should encode one clear destination or record, such as a digital menu for one venue or section for a single item. Keep the payload as short as practical, because shorter payloads produce simpler symbols that stay readable at small sizes. Avoid packing extra text into the code itself, since anything people need to read belongs in the printed label around it.',
-      },
-      {
-        question: 'How do I keep a bulk run of menus organised?',
-        answer:
-          'Give every row a stable filename or reference before you generate anything, and keep the source file, the generated images, and the print file together in one dated folder. Record which file version was printed and who approved it, so a reprint uses the same inputs instead of a rebuilt guess. A short readme in the folder saves more time than it costs.',
-      },
+      { question: "Do I need a different QR code for every table?", answer: "Usually not. If every table opens the same menu, one code per location or section is enough, and it is far easier to maintain. Per-table codes only earn their upkeep when ordering or payment needs the table number, or when you truly need placement-level scan data from distinct links." },
+      { question: "What should a menu QR code open?", answer: "A fast mobile web page with current dishes, prices, and allergen information, readable without zooming. A PDF of the printed menu works as a stopgap but loads slowly and is hard to read and update. Use a short link on a domain you control so the printed code survives platform changes." },
+      { question: "How big should a menu QR code be?", answer: "At least 40 mm square, and 50 mm where the card allows, because dining rooms are dim and guests scan one-handed at arm's length. Keep it black on white with its blank margin clear, off folds and curves, and test the printed piece at the dimmest table." },
+      { question: "Why do guests struggle to scan our table codes?", answer: "Gloss lamination under pendant lights is the usual culprit, followed by codes that are too small or too dense. Specify a matte finish, print larger, shorten the link to open up the pattern, and test in real service lighting rather than a bright office." },
+      { question: "How do I format the list for bulk menu codes?", answer: "One row per code in the form payload,filename, pasted into the bulk generator. The split happens on the first comma, so links must not contain commas. Name files after placements, open every link on a phone before generating, and scan a sample from the finished batch." },
+      { question: "How do menu updates work after printing?", answer: "If the code links to a page you control, through a redirect on your own domain, you update the page and every printed code shows the new menu. Test that update path before the print run. If changing a price means reprinting tents, the setup needs fixing." },
+      { question: "Should we still offer paper menus?", answer: "Yes. Some guests have no phone, a flat battery, or need large print, and a QR-only menu excludes them. Keep paper available and train staff to offer it without fuss. The code is a convenience, not a gate." },
     ]
-  ),
+  ), updatedAt: '2026-12-28' },
   art(
     'csv-formatting-for-bulk-menus-qr-codes',
     'CSV Formatting for Bulk Menus QR Codes',

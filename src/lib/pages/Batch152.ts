@@ -2,75 +2,142 @@ import type { Article } from '../articles';
 import { art } from './helper';
 
 export const batch152: Article[] = [
-  art(
-    'bulk-qr-codes-for-inventory-labels-setup',
-    'Bulk QR Codes for Inventory Labels: Setup Guide',
-    'bulk qr codes for inventory labels setup',
-    'Set up a bulk run of inventory labels from clean source data, with payload, layout, and filing steps that keep the batch repeatable.',
-    'Business & Regional',
-    '6 min read',
-    '2027-10-01',
+    { ...art(
+    "bulk-qr-codes-for-inventory-labels-setup",
+    "Bulk QR Codes for Inventory Labels: Setup Guide",
+    "bulk qr codes for inventory labels setup",
+    "Set up bulk QR inventory labels from clean SKU data: payload design, label layout, batch generation, print testing and filing so reprints match.",
+    "Business & Regional",
+    "13 min read",
+    "2027-10-01",
     `
+A bulk run of inventory labels succeeds or fails before any code is generated. Clean the SKU list first, decide what each code contains, print one test sheet on the real labels, and keep the source file with the finished batch. Do those four things and generating hundreds of codes is the easy part.
 
-### Getting the batch ready
+Most label projects go wrong in predictable places. Duplicate SKUs mean two different items scan as the same thing. Locations baked into codes go stale the first time stock moves. Labels printed at screen size turn out too small to scan from a ladder. And six months later nobody can find the file that produced the labels, so a reprint starts from guesswork. This guide sets up the batch so none of that happens, using the bulk inventory generator on this site for the generation step.
 
-A bulk run of inventory labels goes smoothly when the preparation happens before any code is generated. Start by listing every item that needs a code and deciding what each code should open, because a stock record for one item or bin is the decision that shapes the rest of the work. Collect the source data in one place, agree who owns it, and freeze a copy once it is checked, so late edits do not create two versions of the truth. If the destination pages are not finished yet, finish them first or use clearly marked placeholder pages that you control, because codes printed against a moving destination cause reprints. Write down the label size, the material, and where each inventory label will be used, since those facts decide how large the code must be and how much contrast it needs. A short written brief, even a few lines, keeps everyone working from the same plan.
+## What should each inventory QR code contain?
 
-### Designing the payload and the layout
+Start with the identifier your operation already uses: the SKU. Scanning a shelf label should hand your stock system, spreadsheet or scanner app the exact SKU it expects, character for character. If the code contains anything else, such as a decorated name or a web address your system does not recognise, someone has to translate on every scan.
 
-Keep each payload short, stable, and specific to one item. One code should represent one inventory label, and the destination should be the page or record that a scanner actually needs, not a homepage that forces extra navigation. Put the human-readable details on the printed item itself, such as the name, the reference, and a short instruction, so people can check the code without scanning it. Leave a clear quiet zone around the symbol on every side, and keep logos, borders, and text out of that margin. If the layout includes a logo, keep it small and centred, and test the result on real phones before approving it. Choose colours with strong contrast, with dark modules on a light background, and avoid placing the code over a photograph, pattern, or gradient that breaks up its edges.
+You have three sensible payload choices. The first is the SKU alone, plain text. It is the shortest payload, so the code stays simple and scans at small sizes, and any scanner delivers it as typed input. The second is SKU plus item name, which helps a person with a phone and no stock app confirm they have the right bin. The third is a web address that opens the item record, which suits teams who work in a browser-based system and want the scan to land on a page with stock levels and history.
 
-### Generating, checking, and filing the batch
+Location deserves special thought. If bins move, and in most stockrooms they do, keep location as printed text on the label rather than data inside the code. A move then means reprinting a label, not changing what the code means. Only encode location when locations are genuinely fixed, such as numbered racking that never changes. The same logic applies to prices, quantities and anything else that changes. Codes are permanent. Put changing facts in the system the code points to, not in the code.
 
-Generate a small sample first, covering the longest names, the longest URLs, and any special characters in your data. Print that sample at the final size on the final material, scan every code on two different phones, and confirm that each one opens the right destination. Check the printed text beside each code as well, since a correct code next to a wrong name is still a failure. When the sample passes, generate the full batch, and name the files predictably so each file maps back to one row in the source data. Save the source file, the generated images, and the print file together in one dated folder, and record which version was approved. That folder becomes the reference for reprints, audits, and the next run, and it stops the team from rebuilding the batch from memory.
+Whatever you choose, write the payload rule down in one sentence, for example "code contains SKU only, label shows SKU, name and location". Every later decision, and every reprint, hangs off that sentence.
 
-### Putting this into practice
+## How do you clean the source data first?
 
-Start with a small, real test. Build the batch from a handful of rows, generate the codes, and print them at the exact size and on the exact material you plan to use. Scan each code with two different phones in the lighting where the inventory label will live, and confirm that the destination, the printed text, and the layout all match the brief. Fix anything that fails in the source file or the layout, then re-test, because a fix that is not re-tested is only a guess. Once the small test passes, run the full batch from the same checked inputs, and keep the source file, the proof, and the print file together so a reprint uses the same approved version.
+Export or list every item that needs a label, one row per item, and clean the list before generating anything. This is dull work that saves the whole project.
 
-### Common mistakes to avoid
+Look for duplicate SKUs first. Two items sharing a SKU cannot be told apart by scanning, which defeats the purpose of labelling. Give each distinct item its own SKU in the catalogue, not just on the label. Then hunt for near-duplicates: SKUs that differ only by a space, a trailing zero or capitalisation. Scanners and spreadsheets treat those as different values even when humans read them as the same, and they are a classic source of stock errors.
 
-The most common mistakes in bulk inventory labels are easy to avoid once they are named. Generating codes from an uncleaned file produces duplicates, broken destinations, and wrong names. Crowding the quiet zone with text, borders, or cut marks makes codes fail even when the print is otherwise good. Printing the full run before testing a proof turns a small fix into a large reprint. Using a long payload on a small inventory label makes modules tiny and hard to read. Skipping a second phone test hides failures that only appear on some devices. Review each of these points on the proof copy, and treat any failure as a reason to adjust the file, the size, or the material.
+Standardise the format. Decide whether SKUs have prefixes, hyphens and fixed lengths, and make every row follow the pattern. Trim stray spaces from the ends of cells, since a copied spreadsheet often carries them invisibly. Check names for characters that break files or labels, and shorten names that will not fit the label width. Confirm locations against the shelves as they are now, not as the plan says they should be. A label printed from an out-of-date location list sends people to the wrong aisle with great confidence.
 
-### Quick checklist
+Freeze a copy of the cleaned list with a date in the filename. From that moment, changes go into a new version, not quiet edits to the file the labels came from. When someone asks why a label says what it says, the frozen file is the answer.
 
-- Confirm every row has the right destination and a unique identifier where one is needed.
-- Keep payloads short and put readable details in the printed text around the code.
-- Leave a clear quiet zone on all four sides of every symbol.
-- Print a proof at the final size on the final material and scan it on two phones.
-- Check the first and last items on every sheet or batch for alignment and drift.
-- File the source data, the proof, and the print file together with a dated note.
+## How do you generate the batch?
 
-### Related tools and guides
+The [bulk inventory QR generator](/bulk-inventory-qr-generator) is built for exactly this job. It takes pasted rows and produces a label-sheet preview plus a ZIP download of every code.
 
-- Generate the batch with the [bulk inventory QR generator](/bulk-inventory-qr-generator) and check the output before printing.
-- Validate every destination with the [QR batch validator](/qr-batch-validator) so broken or duplicate URLs are caught early.
-- Package the finished files with the [QR ZIP packager](/qr-zip-packager) so print gets one tidy handoff with a manifest.
-- Build the source list with the [bulk generator](/bulk-generator) when the batch starts from pasted rows.
-- Size the printed code with the [QR size calculator](/qr-size-calculator) for the real scan distance.
-- Test every proof with the [QR scanner](/qr-scanner) on more than one phone.
-- Check proofs on paper with the [printed QR tester](/printed-qr-tester) before the full run.
+1. Prepare your rows as comma-separated lines in the order SKU, item name, location. Location is optional. A sample row looks like this: SKU-1001, Bluetooth Speaker, Shelf A3. One item per line.
+2. Paste the rows into the generator. Use the sample data button first if you want to see the expected format with three example items.
+3. Set the QR code size with the slider. The default is 512 pixels, and the top of the range, 1024 pixels, is the setting to use for print so edges stay sharp on the label.
+4. Generate the batch and read the label-sheet preview carefully. Each label shows the code with the SKU, name and location beneath it. Scan a few codes on screen with your phone and check the payload matches your rule exactly.
+5. Download the ZIP of all PNGs for printing, and download the manifest CSV as well. The manifest maps each file name to its label and payload, which is what makes a single-label reprint possible later.
+6. File the ZIP, the manifest and your frozen source list together, with the date, before you print anything.
 
+The generator encodes the SKU, name and location you paste, at error correction level M, which is a reasonable balance for shelf labels that get handled. If your payload rule is SKU only, or a web address per item, use the general [bulk QR code generator](/bulk-generator) instead. It accepts a CSV file with payload and filename columns, or one payload per line, and returns a ZIP with its own manifest. That route suits URL payloads, where each row is the address of an item record and the filename is the SKU.
+
+Whichever tool you use, generate a small pilot batch first, ten or twenty labels covering your longest SKU and longest item name. The pilot is where layout problems show up cheaply.
+
+## How big should inventory labels be?
+
+Big enough to scan from where the person actually stands. A shelf label scanned at arm's length needs a code around 3 centimetres wide as a starting point, with a clear white margin, the quiet zone, around it. Labels on high racking scanned from the floor need to be much larger, or scanned from a ladder or with a long-range imager. There is no universal size, because scan distance, lighting and camera quality all feed in. The [QR size calculator](/qr-size-calculator) relates size to distance, and the [QR label count calculator](/qr-label-count-calculator) helps work out how many labels a sheet or roll gives you.
+
+Print the human-readable text at a size people can read without leaning in: SKU large, name smaller, location clear. The text is not decoration. It is the fallback when a scanner battery dies, and it lets staff spot a wrong label without scanning anything. If the label stock is small, drop the name before you shrink the code. A scannable code with a SKU beats a pretty label that will not scan.
+
+Match the label material to the environment. Paper labels in a dry stockroom are fine. Warehouses with condensation, cold stores, outdoor yards and bins that get washed need moisture-resistant stock and stronger adhesive. Labels on curved containers need to be small enough to sit flat, or the bent grid will scan badly. Test on the actual bin or shelf edge, not on a desk.
+
+For sheet layouts, the [QR label templates](/qr-labels) cover common Avery and Herma label sheets, which saves measuring margins by trial and error. Print a plain-paper proof first and hold it over a blank label sheet against the light to check alignment before committing real labels.
+
+## How do you test before printing the full run?
+
+Print the pilot batch on the real label stock, with the real printer, at final size. Then test like a sceptic.
+
+Scan every pilot label with the device staff will actually use, whether that is a phone, a handheld scanner or a fixed imager, from the distance they will stand. Check the decoded value against the source list, character for character, including hyphens and leading zeros. Leading zeros deserve a specific check, because spreadsheets love to strip them, turning SKU 00123 into 123 somewhere between export and print.
+
+Stick labels on real shelves and bins and scan them in the real lighting. Warehouses have dark aisles, glare from skylights and dust. A label that scans on your desk may fail under a flickering tube at the back of the building. Scuff one label, get one slightly dirty, and scan again. Error correction should carry it, and if it does not, increase the code size or the correction level before the full run.
+
+Hand a labelled item to someone who did not set the system up and watch them scan it into whatever system you use. If they hesitate, misread the label or need instructions you have not written down, fix that now while it is cheap. Then write the short version of the process where staff will find it.
+
+## Bulk inventory labels at a glance
+
+| Decision | Sensible default | Change it when |
+|---|---|---|
+| Payload | SKU, or SKU plus name | Your system opens item pages by web address |
+| Location | Printed text only | Locations are fixed racking that never moves |
+| Code size | About 3 cm at arm's length | Scanning from floor to high racking |
+| Error correction | Level M | Labels get heavy wear, then Q or H |
+| Source data | Frozen, dated copy | Never edit the printed version quietly |
+| Files kept | ZIP, manifest CSV, source list | Always; reprints depend on them |
+| Pilot batch | 10 to 20 labels first | Always, including longest SKU and name |
+
+## How do you print and apply the full batch?
+
+Print in the order staff will apply the labels, usually aisle by aisle, and keep the printed sheets with a copy of the list so progress can be ticked off. Applying labels is where batches quietly go wrong: a label for the next bin stuck on this bin creates an error that scanning will faithfully repeat. Work in pairs for the first aisle if you can, one person placing, one checking against the list, and scan each label after applying it to confirm it decodes and matches the shelf.
+
+Clean the surface before sticking. Dust, oil and old label residue are the main reasons labels peel within a month. Press edges down firmly, and avoid wrapping labels around corners or over seams where they lift and distort the code. Place labels at a consistent height and position on every shelf or bin, so staff develop a scanning rhythm and missing labels stand out.
+
+Keep a small overprint of blank labels and a way to reprint a single label on the spot. The manifest from the generator tells you which file belongs to which item, so a damaged label can be replaced identically instead of handwritten. Handwritten labels are where consistency goes to die.
+
+## How do you maintain the system afterwards?
+
+New items get labels from the same process: add the row to the source list, generate, print, file the update. Resist the shortcut of a one-off label made a different way, because six months later the stockroom has three label styles and nobody knows which payload rule each follows.
+
+Audit occasionally. Pick an aisle, scan every label, and compare against the system. You are checking for peeled labels, moved stock with old location text, and items that were never labelled. How often depends on how fast stock turns over, but an aisle a month keeps the habit alive without a big annual project.
+
+When locations change in bulk, such as a warehouse re-layout, reprint location text from the updated source list rather than crossing out old labels with a marker. Crossed-out labels get misread and look like nobody cares, and staff take their cue from that.
+
+## Common mistakes to avoid
+
+Generating codes from an uncleaned list is the most expensive mistake, because every error gets printed, stuck on a shelf and trusted. Duplicates and near-duplicate SKUs must be fixed in the catalogue first.
+
+Encoding location, price or quantity inside the code is the second. Anything that changes will make the code wrong, and wrong codes that scan successfully are worse than damaged ones, because nobody questions them.
+
+Printing at screen size without a pilot is the third. Density, label stock, printer quality and lighting only reveal themselves on a physical test sheet.
+
+Skipping the manifest and source file is the fourth. Without them, a reprint is a rebuild, and a rebuild introduces new differences.
+
+The fifth is labelling without a scanning workflow behind it. Decide what happens when a label is scanned, which app or system receives the SKU, and what staff do with the result, before the labels go up. A stockroom full of codes nobody scans is wallpaper.
+
+## Quick checklist
+
+- Payload rule written in one sentence: what the code contains, what the label shows.
+- Source list cleaned: no duplicate SKUs, no near-duplicates, no stray spaces, locations verified.
+- Frozen, dated copy of the source list saved.
+- Pilot batch of 10 to 20 labels printed on real stock and scanned with real devices in real lighting.
+- Code size matched to scan distance, quiet zone intact, human-readable SKU on every label.
+- ZIP, manifest CSV and source list filed together before the full print.
+- Labels applied in order, scanned after applying, single-label reprint route ready.
+
+## Related tools and guides
+
+- Generate the batch from pasted SKU rows with the [bulk inventory QR generator](/bulk-inventory-qr-generator), including the manifest CSV.
+- Use the [bulk QR code generator](/bulk-generator) when each payload is a web address, with payload and filename columns in a CSV.
+- Lay out label sheets with the [QR label templates](/qr-labels) for common Avery and Herma stock.
+- Check size against scan distance with the [QR size calculator](/qr-size-calculator) and sheet counts with the [QR label count calculator](/qr-label-count-calculator).
+- Verify printed labels with the [QR scanner](/qr-scanner) and the [printed QR tester](/printed-qr-tester) before applying the full run.
 `,
     [
-      {
-        question:
-          'How many rows should I test before generating the full batch of inventory labels?',
-        answer:
-          'Start with a small sample of five to ten rows that covers every variation in your data, including the longest names, the longest URLs, and any special characters. Generate those codes, print them at the final size, and scan each one on two different phones. Only generate the full batch once every sample code opens the right destination and the layout looks clean.',
-      },
-      {
-        question: 'What should each QR code encode for inventory labels?',
-        answer:
-          'Each code should encode one clear destination or record, such as a stock record for one item or bin for a single item. Keep the payload as short as practical, because shorter payloads produce simpler symbols that stay readable at small sizes. Avoid packing extra text into the code itself, since anything people need to read belongs in the printed label around it.',
-      },
-      {
-        question: 'How do I keep a bulk run of inventory labels organised?',
-        answer:
-          'Give every row a stable filename or reference before you generate anything, and keep the source file, the generated images, and the print file together in one dated folder. Record which file version was printed and who approved it, so a reprint uses the same inputs instead of a rebuilt guess. A short readme in the folder saves more time than it costs.',
-      },
+      { question: "What should an inventory QR code contain?", answer: "The identifier your system already uses, usually the SKU, either alone or with the item name so a phone scan is self-explanatory. A web address to the item record suits browser-based systems. Keep changing facts such as location, price and quantity out of the code, because printed codes cannot be edited when those facts change." },
+      { question: "Should location be inside the QR code or printed on the label?", answer: "Printed text, in most stockrooms. If bins move, a location inside the code goes stale and scanning gives wrong information with confidence. Location as label text means a move only needs a reprinted label. Encode location only when racking is fixed and locations genuinely never change." },
+      { question: "How large should inventory QR labels be?", answer: "Large enough to scan from where staff stand. Around 3 centimetres of code width is a starting point for shelf labels scanned at arm length, plus a clear white quiet zone. High racking scanned from the floor needs much larger codes or long-range scanners. Always test printed labels in the real aisle and lighting." },
+      { question: "How do I generate hundreds of inventory labels at once?", answer: "Clean the SKU list first, then paste rows in SKU, item name, location order into the bulk inventory QR generator. Set the size to 1024 pixels for print, check the label-sheet preview, and download the ZIP of PNGs plus the manifest CSV. For web-address payloads, use the bulk generator with a payload and filename CSV." },
+      { question: "What if two items share a SKU?", answer: "Fix the catalogue before printing. Duplicate SKUs mean a scan cannot tell two items apart, which defeats the purpose of labelling. Also check near-duplicates that differ only by a space, capitalisation or leading zero, since scanners and spreadsheets treat those as different values." },
+      { question: "Can staff scan inventory labels with a phone?", answer: "Yes. The payload starts with the SKU, so most scanner apps deliver it as typed input, and a plain phone camera will show the text. Test one label with your actual stock system before printing the full run, and check that leading zeros in SKUs survive the journey from spreadsheet to label." },
+      { question: "How do I reprint a single damaged label?", answer: "Use the manifest CSV downloaded with the batch. It maps each file name to its label and payload, so you can reprint the identical code from the ZIP. Keep the ZIP, manifest and frozen source list filed together with the date, and resist handwritten replacements, which break consistency." },
     ]
-  ),
+  ), updatedAt: '2026-12-28' },
   art(
     'csv-formatting-for-bulk-inventory-labels-qr-codes',
     'CSV Formatting for Bulk Inventory Labels QR Codes',

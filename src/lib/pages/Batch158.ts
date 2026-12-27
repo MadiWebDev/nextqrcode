@@ -342,74 +342,113 @@ The most common mistakes in bulk certificates are easy to avoid once they are na
       },
     ]
   ),
-  art(
-    'bulk-qr-codes-for-invoices-setup',
-    'Bulk QR Codes for Invoices: Setup Guide',
-    'bulk qr codes for invoices setup',
-    'Set up a bulk run of invoices from clean source data, with payload, layout, and filing steps that keep the batch repeatable.',
-    'Business & Regional',
-    '5 min read',
-    '2027-10-23',
+  { ...art(
+    "bulk-qr-codes-for-invoices-setup",
+    "Bulk QR Codes for Invoices: Setup Guide",
+    "bulk qr codes for invoices setup",
+    "Set up bulk invoice QR codes that pay the right invoice: payload choices, CSV layout, privacy, print size, and checks before you send.",
+    "Business & Regional",
+    "15 min read",
+    "2027-10-23",
     `
+A customer opens your invoice, sees a QR code, scans it, and pays. That is the whole promise. It breaks in dull ways: the code opens a generic payment page with no invoice reference, so the money arrives and nobody knows which bill it settles. Or every invoice in the run carries the same code because someone copied row one down the spreadsheet. Or the link works, but it shows the full invoice to anyone holding the paper, including details that were never meant to travel.
 
-### Getting the batch ready
+Bulk QR codes for invoices are worth doing when each code is tied to one invoice and one payment reference. This guide walks through the setup in order: decide what the code should do, build the source list, generate the batch, place the codes, and test the result the way a customer will use it. Nothing here needs specialist software. It does need care with references and privacy, because an invoice is a financial document, not a flyer.
 
-A bulk run of invoices goes smoothly when the preparation happens before any code is generated. Start by listing every item that needs a code and deciding what each code should open, because an invoice or payment page for one customer is the decision that shapes the rest of the work. Collect the source data in one place, agree who owns it, and freeze a copy once it is checked, so late edits do not create two versions of the truth. If the destination pages are not finished yet, finish them first or use clearly marked placeholder pages that you control, because codes printed against a moving destination cause reprints. Write down the label size, the material, and where each invoice will be used, since those facts decide how large the code must be and how much contrast it needs. A short written brief, even a few lines, keeps everyone working from the same plan.
+## First decision: one code per invoice, or one code for everyone?
 
-### Designing the payload and the layout
+There are two very different setups hiding under the same name.
 
-Keep each payload short, stable, and specific to one item. One code should represent one invoice, and the destination should be the page or record that a scanner actually needs, not a homepage that forces extra navigation. Put the human-readable details on the printed item itself, such as the name, the reference, and a short instruction, so people can check the code without scanning it. Leave a clear quiet zone around the symbol on every side, and keep logos, borders, and text out of that margin. If the layout includes a logo, keep it small and centred, and test the result on real phones before approving it. Choose colours with strong contrast, with dark modules on a light background, and avoid placing the code over a photograph, pattern, or gradient that breaks up its edges.
+A single shared code points every customer to the same payment page or bank details. It is simple, it never changes, and you can print it on your invoice template once. The weakness is reconciliation. Unless the customer types the invoice number into a reference field, and types it correctly, you are matching payments to invoices by amount and guesswork.
 
-### Generating, checking, and filing the batch
+A unique code per invoice carries that invoice's own payment link or reference. The customer scans, sees the amount and reference already filled in, and pays. Your accounting system, or even a spreadsheet, can then match the payment without detective work. This is the setup that justifies generating codes in bulk, and it is the one this guide assumes.
 
-Generate a small sample first, covering the longest names, the longest URLs, and any special characters in your data. Print that sample at the final size on the final material, scan every code on two different phones, and confirm that each one opens the right destination. Check the printed text beside each code as well, since a correct code next to a wrong name is still a failure. When the sample passes, generate the full batch, and name the files predictably so each file maps back to one row in the source data. Save the source file, the generated images, and the print file together in one dated folder, and record which version was approved. That folder becomes the reference for reprints, audits, and the next run, and it stops the team from rebuilding the batch from memory.
+There is a middle path worth knowing about. If your invoicing or payment provider already puts a payment link on each invoice, you may not need to generate anything yourself. You need the link per invoice, exported cleanly. Bulk generation starts where that export ends: turning a list of links into scannable codes, named so each one lands on the right document.
 
-### Putting this into practice
+## What should the code actually contain?
 
-Start with a small, real test. Build the batch from a handful of rows, generate the codes, and print them at the exact size and on the exact material you plan to use. Scan each code with two different phones in the lighting where the invoice will live, and confirm that the destination, the printed text, and the layout all match the brief. Fix anything that fails in the source file or the layout, then re-test, because a fix that is not re-tested is only a guess. Once the small test passes, run the full batch from the same checked inputs, and keep the source file, the proof, and the print file together so a reprint uses the same approved version.
+Most invoice codes contain a web link. Where that link goes matters more than the code itself.
 
-### Common mistakes to avoid
+The strongest option is a payment page run by your payment provider or accounting software, opened with the invoice reference and amount already attached. The customer confirms rather than types, which removes the two classic errors: wrong amount and missing reference. The page should also behave sensibly after payment. If someone scans a paid invoice next month, it should say the invoice is settled, not invite them to pay again.
 
-The most common mistakes in bulk invoices are easy to avoid once they are named. Generating codes from an uncleaned file produces duplicates, broken destinations, and wrong names. Crowding the quiet zone with text, borders, or cut marks makes codes fail even when the print is otherwise good. Printing the full run before testing a proof turns a small fix into a large reprint. Using a long payload on a small invoice makes modules tiny and hard to read. Skipping a second phone test hides failures that only appear on some devices. Review each of these points on the proof copy, and treat any failure as a reason to adjust the file, the size, or the material.
+A second option is a link to view the invoice itself, with payment options on that page. That suits customers who want to check line items before paying, and it gives you one place to show credit notes or part-payments. The catch is access control, covered below.
 
-### Quick checklist
+The weakest option is encoding raw bank details as plain text. It works offline and needs no provider, but the customer still has to copy details into their banking app by hand, which is exactly where mistakes happen. It also puts account details into a format anyone can scan and reuse. If you use bank transfer details, print them as readable text for humans and let the code carry a link instead. Some countries and banking systems have their own payment QR standards with strict formats. If yours does, use the format your bank or provider specifies rather than inventing a text layout, because a code your customer's banking app cannot parse is worse than no code.
 
-- Confirm every row has the right destination and a unique identifier where one is needed.
-- Keep payloads short and put readable details in the printed text around the code.
-- Leave a clear quiet zone on all four sides of every symbol.
-- Print a proof at the final size on the final material and scan it on two phones.
-- Check the first and last items on every sheet or batch for alignment and drift.
-- File the source data, the proof, and the print file together with a dated note.
+Whatever you choose, keep the payload short. A long link with tracking parameters makes a denser code with smaller squares, which scans worse at small print sizes. A short link on a domain you control, redirecting to the real destination, keeps the pattern open and lets you fix the destination later without reissuing invoices. If you add campaign tracking, keep it minimal. The [UTM builder](/utm-builder) can help you build clean tagged links, but an invoice is a payment document first and a marketing channel a distant second.
 
-### Related tools and guides
+## Privacy: anyone holding the paper can scan it
 
-- Generate the batch with the [bulk PDF QR generator](/bulk-pdf-qr-generator) and check the output before printing.
-- Validate every destination with the [QR batch validator](/qr-batch-validator) so broken or duplicate URLs are caught early.
-- Package the finished files with the [QR ZIP packager](/qr-zip-packager) so print gets one tidy handoff with a manifest.
-- Build the source list with the [bulk generator](/bulk-generator) when the batch starts from pasted rows.
-- Size the printed code with the [QR size calculator](/qr-size-calculator) for the real scan distance.
-- Test every proof with the [QR scanner](/qr-scanner) on more than one phone.
-- Check proofs on paper with the [printed QR tester](/printed-qr-tester) before the full run.
+Treat everything behind an invoice QR code as visible to whoever holds the document. Invoices get forwarded to accounts departments, left on desks, photographed, and filed in shared drives. A code that opens the full invoice with no sign-in is convenient, and it also means a forwarded PDF carries access with it.
 
+That may be acceptable. Many businesses already email invoices as plain PDFs, so the code adds little new exposure. But decide on purpose. Avoid links that expose other invoices, customer lists, internal notes, or anything beyond the one document. If the link contains a token, treat the whole link as a secret of the same sensitivity as the invoice itself, and check whether it expires. An expiring link on an invoice a customer pays late is a support call waiting to happen. A link that never expires on a document with sensitive pricing is a different risk. There is no universal right answer, only a choice you should make knowingly.
+
+One more thing to check before a big run: scan your own code while signed out of everything, on a phone that has never logged into your systems. What you see is what a customer's accounts clerk sees. If that view shows more than the invoice, fix it before the batch goes out, not after.
+
+## Build the source list before you generate anything
+
+Bulk generation is only as good as the list behind it. Start from the system that owns the truth, usually your accounting or invoicing software, and export the fields you need: invoice number, customer, amount, currency, due date, and the payment link or reference for that invoice. Work on a copy, and keep the export untouched so you can always compare.
+
+Then clean it with fresh eyes. Look for duplicate invoice numbers, blank links, links that point at a test or staging address, and amounts that do not match the document. Check that every link really belongs to the invoice on its row. A shifted column, where every link sits one row away from its invoice, produces a batch that scans perfectly and pays the wrong bills. That is the single most damaging error in this whole process, and no scanner test will catch it, because every code works. Only a row-by-row check against the source catches it.
+
+Decide your filenames now, not after generation. The filename is how a code finds its invoice later, so name each file with the invoice number, exactly as it appears in your system. Avoid customer names in filenames if the files will be shared or stored widely. Invoice numbers are unique, sortable, and boring, which is what you want.
+
+For the detailed column rules, see [CSV formatting for bulk invoice QR codes](/blog/csv-formatting-for-bulk-invoices-qr-codes). The short version for our [bulk QR code generator](/bulk-generator) is simple: paste one row per invoice in the form payload,filename. The split happens on the first comma, so a payload containing a comma will break the row. Most payment links have no commas. If yours do, shorten the link first rather than fighting the format. Empty lines are skipped, and you can run up to 500 codes in one batch. For a larger billing run, split it by month, branch, or customer group, which also keeps the downloaded ZIP files manageable.
+
+## Generate the batch, then prove it matches the list
+
+Generation itself takes a minute. Choose SVG if the codes are going into a designed invoice template or a print workflow, because it scales without blurring. Choose PNG if they are going into documents, emails, or software that wants an image file, and pick a generous pixel size. Pick an error-correction level in the middle of the range for ordinary office printing. Higher levels survive more damage but make the pattern denser, so at small sizes there is a real trade-off. The [error correction simulator](/error-correction-simulator) shows what that trade-off looks like before you commit.
+
+Your list is processed in your browser and the ZIP is assembled on your own device, so invoice links are not uploaded to generate the codes. That matters here more than in most bulk jobs, because the payloads themselves are financial links.
+
+When the ZIP downloads, do three checks before placing a single code. Count the files and compare with the number of rows you pasted. Read the failure count if the tool reports one, because a row with an over-long payload is skipped while the rest succeed, and a missing code is easy to miss. Then open a sample from the start, middle, and end of the batch and scan each one, confirming the invoice number on the payment page matches the filename. Sampling the ends catches the shifted-column problem and the truncated-export problem, which a single test of row one never will.
+
+## Place the code where payment decisions happen
+
+On the invoice itself, put the code near the total and the payment instructions, not in a footer among the small print. The person paying scans while looking at the amount due, so keep those two things close. Add a short line of text beside it saying what scanning does, such as "Scan to pay this invoice." That one line does a lot of work. It tells the customer the code is for payment, not marketing, and it reassures them the amount will be filled in.
+
+Print it at about 25 mm square or larger, with its blank margin intact. That size matches our [receipt size guide](/qr-size-guide/receipts) for documents read at arm's length, and invoices are read the same way. Do not shrink the code to fit a crowded template, and do not place it over a background tint, a logo, or a table border. Black on white, square, with clear space around it. If your template has a coloured band, put the code on a white panel inside it.
+
+Keep the human-readable route as well. Bank details, the invoice number, and a contact for payment questions should stay on the document in plain text. Some customers pay through procurement systems that never scan anything. Some will scan and hit a problem. The code is a shortcut, not a replacement for the details underneath it. Our guide to [QR codes on receipts and invoices](/blog/qr-code-on-receipts-and-invoices) covers the layout side in more depth.
+
+If invoices go out as PDFs, place the code as a real image at full resolution rather than a screenshot of one. Then test the PDF itself, not the design file. Open it on a phone, scan from the screen, and also print one copy and scan the paper. PDF compression and office printers both have ways of softening small patterns that look fine on your monitor.
+
+## Test like a customer, including the awkward cases
+
+A proper test run is short but specific. Scan a code and pay a real invoice if you can, ideally a small internal one, and watch where the payment lands and what reference arrives with it. That end-to-end check proves the reference survives the journey, which is the entire point of the exercise.
+
+Then test the edges. Scan an invoice that has already been paid and confirm the page says so. Scan with a phone on mobile data rather than office Wi-Fi, because customers pay from wherever they are. Check what happens with a part-payment or a credit note if your system issues them, so the amount shown is the amount still owed. If you bill in more than one currency, test one invoice in each, and confirm the currency on the payment page matches the document. None of this takes long, and all of it is cheaper than unpicking a month of misapplied payments.
+
+For the full pre-send routine, work through the [QA checklist for bulk invoice QR codes](/blog/qa-checklist-for-bulk-invoices-qr-codes), and see [printing bulk invoice QR codes](/blog/printing-bulk-invoices-qr-codes) if paper copies are part of your run.
+
+## Common mistakes and how to fix them
+
+The same code on every invoice usually comes from a template that was never wired to the per-invoice link. Fix the data feed, not the design, and re-check a sample from the middle of the run.
+
+Payments arriving without references mean the link is not carrying the invoice number, or the payment page lets customers overwrite it. Check what your provider actually records, using a real test payment, rather than trusting the settings screen.
+
+Codes that scan on screen but fail on paper are almost always too small, too dense, or printed through a driver that scales the page. Print at 100 percent, increase the size, and shorten the link if the pattern looks crowded.
+
+Links that die a few months later usually point at a provider page that changed, or a short link nobody renewed. Use a domain you control, keep a list of where each batch points, and scan an old invoice now and then to confirm the route still works.
+
+Finally, watch for lookalike risk. Customers are right to be cautious about payment codes, and fake invoice QR codes are a real fraud pattern. A consistent sender address, your real domain in the link, and payment details that match the printed document all help customers trust the genuine code. Our guide on [how to spot a fake invoice QR code](/blog/how-to-spot-fake-invoice-qr) is worth sharing with your own team so they can answer customer questions confidently.
+
+## Keep the batch repeatable
+
+The first run is a project. Every run after that should be a routine. Save the export format, the column order, the filename rule, and the checks you ran, in one short document the next person can follow. Keep each batch's source list with the date it was generated, so any invoice can be traced back to the exact link it carried. When something changes, a new payment provider, a new template, a new domain, treat it as a new setup and run the full test again rather than assuming the old checks still cover you.
+
+Done well, bulk invoice QR codes remove typing from the payment process, which removes the errors typing causes. The customer scans, confirms, and pays the right invoice. You reconcile by reference instead of by detective work. Start with a small batch, prove it end to end, then scale up with the [bulk generator](/bulk-generator) once the routine holds.
 `,
     [
-      {
-        question: 'How many rows should I test before generating the full batch of invoices?',
-        answer:
-          'Start with a small sample of five to ten rows that covers every variation in your data, including the longest names, the longest URLs, and any special characters. Generate those codes, print them at the final size, and scan each one on two different phones. Only generate the full batch once every sample code opens the right destination and the layout looks clean.',
-      },
-      {
-        question: 'What should each QR code encode for invoices?',
-        answer:
-          'Each code should encode one clear destination or record, such as an invoice or payment page for one customer for a single item. Keep the payload as short as practical, because shorter payloads produce simpler symbols that stay readable at small sizes. Avoid packing extra text into the code itself, since anything people need to read belongs in the printed label around it.',
-      },
-      {
-        question: 'How do I keep a bulk run of invoices organised?',
-        answer:
-          'Give every row a stable filename or reference before you generate anything, and keep the source file, the generated images, and the print file together in one dated folder. Record which file version was printed and who approved it, so a reprint uses the same inputs instead of a rebuilt guess. A short readme in the folder saves more time than it costs.',
-      },
+      { question: "Should each invoice have its own QR code?", answer: "If you want payments matched automatically, yes. A unique code per invoice carries that invoice's payment link and reference, so the customer confirms instead of typing. One shared code for all invoices is simpler to print, but then reconciliation depends on customers entering the right reference by hand." },
+      { question: "What should an invoice QR code link to?", answer: "A payment page from your provider or accounting software, opened with the invoice reference and amount already filled in, is the strongest option. A link to view the invoice with payment options also works. Encoding raw bank details as text is weakest, because customers still copy details by hand and mistakes follow." },
+      { question: "How do I format the list for bulk generation?", answer: "One row per invoice, in the form payload,filename, pasted into the bulk generator. The split happens on the first comma, so payloads must not contain commas. Use the invoice number as the filename, keep the source export untouched, and check for duplicate numbers and blank links before generating." },
+      { question: "How big should the QR code be on an invoice?", answer: "About 25 mm square or larger, black on white, with its blank margin kept clear. Place it near the total and payment instructions with a short line such as 'Scan to pay this invoice.' Test the final PDF and a printed copy, not just the design file." },
+      { question: "Is it safe to put a payment link in a QR code?", answer: "Treat the link as visible to anyone holding the invoice, because invoices get forwarded and filed. The link should show only that one invoice, never other customers or internal notes. Check what a signed-out phone sees, and decide knowingly whether links expire or stay live." },
+      { question: "What happens if a customer scans an invoice that is already paid?", answer: "The payment page should say the invoice is settled rather than inviting a second payment. Test this case yourself before a big run, along with part-payments and credit notes, so the amount shown is always the amount still owed." },
+      { question: "Are my invoice links uploaded when I generate codes here?", answer: "No. The bulk generator processes your pasted list in your browser and assembles the ZIP on your own device, so the payment links are not uploaded to create the codes. Static codes do not expire on their own and carry no scan tracking; the destination page remains yours to maintain." },
     ]
-  ),
+  ), updatedAt: '2026-12-28' },
   art(
     'csv-formatting-for-bulk-invoices-qr-codes',
     'CSV Formatting for Bulk Invoices QR Codes',
