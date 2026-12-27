@@ -1,3 +1,17 @@
+/**
+ * Writing review, job-description matching and the ATS health check
+ * (spec §9). All analysis is local, deterministic and explainable:
+ * every finding names the rule that produced it. The ATS check is a
+ * checklist-based estimate — it is labelled as such everywhere it
+ * appears, because no tool can reproduce a specific employer's
+ * proprietary screening system.
+ *
+ * M4: term matching is whole-term, never substring ("excel" must not
+ * match "excellent", "java" must not match "javascript"), and every
+ * score below is a published formula over named checks — same input,
+ * same score, with the arithmetic shown to the user.
+ */
+
 import type { ResumeDoc } from './schema';
 import { rt } from './schema';
 import type { TemplateDef } from './templates/types';
@@ -5,6 +19,12 @@ import { buildBlocks } from './templates/build-blocks';
 import { paginate, usableHeight } from './templates/types';
 import { isAtsFriendly } from './templates/registry';
 import { DEFAULT_SECTION_TITLES } from './defaults';
+
+/** Shown wherever a checker score appears. */
+export const CHECKER_DISCLAIMER =
+  "Indicative only: these are deterministic local checks with published rules, not a real employer's ATS or hiring decision. No score here guarantees an interview.";
+
+// ── Writing analysis ─────────────────────────────────────────────────────────
 
 export const ACTION_VERBS = [
   'achieved',
@@ -55,7 +75,7 @@ const WEAK_OPENERS: Array<{ pattern: RegExp; advice: string }> = [
     advice: '"Worked on" hides your part. Name your exact contribution and its outcome.',
   },
   {
-    pattern: /^helped (with|to)?/i,
+    pattern: /^helped(\s+(with|to))?\b/i,
     advice: '"Helped" undersells you. Say what you personally did.',
   },
   {
@@ -117,6 +137,7 @@ export interface BulletIssue {
   message: string;
 }
 
+/** Individual text units: each paragraph and each bullet item. */
 export function richUnits(blocks: import('./schema').RichText): string[] {
   const out: string[] = [];
   for (const b of blocks) {
@@ -140,6 +161,24 @@ function jaccard(a: Set<string>, b: Set<string>): number {
   const inter = [...a].filter((x) => b.has(x)).length;
   const union = new Set([...a, ...b]).size;
   return union === 0 ? 0 : inter / union;
+}
+
+/**
+ * Does this text contain a measurable number? A bare year ("delivered
+ * in 2023") is a date, not a metric, so year tokens after a time
+ * preposition or a range dash are ignored; "served 2023 customers"
+ * still counts, because there the number is a quantity.
+ */
+export function hasMetric(text: string): boolean {
+  const withoutYears = text.replace(
+    /(^|\b(?:in|during|from|to|since|by|of)\s+|[-\u2013]\s*)(?:19|20)\d{2}\b/gi,
+    '$1'
+  );
+  return /\d/.test(withoutYears);
+}
+
+function numericTokens(text: string): string[] {
+  return (text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => n.replace(/,/g, '')).sort();
 }
 
 export function analyseWriting(doc: ResumeDoc): BulletIssue[] {
@@ -173,7 +212,7 @@ export function analyseWriting(doc: ResumeDoc): BulletIssue[] {
             });
           }
         }
-        if (!/\d/.test(text) && text.length > 40) {
+        if (!hasMetric(text) && text.length > 40) {
           issues.push({
             sectionTitle: section.title,
             entryTitle: entry.title,
@@ -220,7 +259,12 @@ export function analyseWriting(doc: ResumeDoc): BulletIssue[] {
         }
         const set = wordSet(text);
         for (const prev of seen) {
-          if (jaccard(set, prev.set) > 0.8) {
+          // Same words, different numbers = different achievements
+          // ("led a team of 5" vs "led a team of 50"), not a duplicate.
+          if (
+            jaccard(set, prev.set) > 0.8 &&
+            numericTokens(text).join(',') === numericTokens(prev.text).join(',')
+          ) {
             issues.push({
               sectionTitle: section.title,
               entryTitle: entry.title,
@@ -238,6 +282,46 @@ export function analyseWriting(doc: ResumeDoc): BulletIssue[] {
   return issues;
 }
 
+export interface WritingSummary {
+  bulletsChecked: number;
+  issueCount: number;
+  byKind: Record<BulletIssue['kind'], number>;
+  explanation: string;
+}
+
+/** Counts, not a score: writing quality has no honest single number. */
+export function writingSummary(doc: ResumeDoc, issues: BulletIssue[]): WritingSummary {
+  const bulletsChecked = doc.sections.reduce(
+    (n, s) =>
+      n +
+      (s.experience ?? []).reduce(
+        (m, e) => m + richUnits(e.bullets).filter((t) => t.trim()).length,
+        0
+      ) +
+      (s.entries ?? []).reduce(
+        (m, e) => m + richUnits(e.bullets).filter((t) => t.trim()).length,
+        0
+      ),
+    0
+  );
+  const byKind: WritingSummary['byKind'] = {
+    'weak-opener': 0,
+    'no-metric': 0,
+    'too-long': 0,
+    duplicate: 0,
+    tense: 0,
+  };
+  for (const i of issues) byKind[i.kind] += 1;
+  return {
+    bulletsChecked,
+    issueCount: issues.length,
+    byKind,
+    explanation: `${issues.length} issue${issues.length === 1 ? '' : 's'} across ${bulletsChecked} bullet${bulletsChecked === 1 ? '' : 's'} checked, by the five named rules above. No hidden weighting.`,
+  };
+}
+
+/** Original starter bullets per profession — patterns to rewrite in
+ *  the user's own words, each with a metric prompt. */
 export const BULLET_LIBRARY: Record<string, string[]> = {
   generic: [
     'Delivered [project/result] for [team or customers], improving [metric] by [number]%',
@@ -277,6 +361,8 @@ export const BULLET_LIBRARY: Record<string, string[]> = {
     'Kept a zero-incident safety record across [number] months on site',
   ],
 };
+
+// ── Job-description matching ─────────────────────────────────────────────────
 
 const SKILL_LEXICON = new Set<string>([
   'excel',
@@ -354,10 +440,44 @@ export interface JdMatchResult {
   matched: Array<{ term: string; jdCount: number }>;
   missing: Array<{ term: string; jdCount: number }>;
   note: string;
+  /** The exact arithmetic behind `coverage`, shown to the user. */
+  explanation: string;
+}
+
+/**
+ * Whole-term pattern. The term must not be glued to a letter or digit
+ * on either side, so "excel" does not match "excellent" and "java"
+ * does not match "javascript"; symbol terms still work ("c++", "c#",
+ * ".net" — but not the ".net" inside "asp.net"). Spaces and hyphens
+ * inside a term are interchangeable ("power bi" = "power-bi").
+ * The leading boundary is consumed (lookbehind is not available in
+ * older Safari); the trailing boundary is a lookahead.
+ */
+export function termPattern(term: string): RegExp {
+  const body = term
+    .trim()
+    .toLowerCase()
+    .split(/[\s-]+/)
+    .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('[\\s-]+');
+  return new RegExp(`(?:^|[^\\p{L}\\p{N}])${body}(?=$|[^\\p{L}\\p{N}])`, 'giu');
+}
+
+export function countTermOccurrences(text: string, term: string): number {
+  if (!term.trim()) return 0;
+  return (text.match(termPattern(term)) ?? []).length;
+}
+
+export function containsTerm(text: string, term: string): boolean {
+  return countTermOccurrences(text, term) > 0;
+}
+
+/** Canonical candidate key so "Power-BI" and "power bi" are one term. */
+function normaliseTerm(term: string): string {
+  return term.toLowerCase().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').replace(/\.+$/, '').trim();
 }
 
 export function matchJobDescription(doc: ResumeDoc, jd: string): JdMatchResult {
-  const jdLower = jd.toLowerCase();
   const resumeText = [
     doc.basics.headline ?? '',
     ...doc.sections.flatMap((s) => [
@@ -367,19 +487,17 @@ export function matchJobDescription(doc: ResumeDoc, jd: string): JdMatchResult {
       ...(s.experience ?? []).flatMap((e) => [e.role, e.organization, rt.plain(e.bullets)]),
       ...(s.text ? [rt.plain(s.text)] : []),
     ]),
-  ]
-    .join('\n')
-    .toLowerCase();
+  ].join('\n');
 
+  // Candidate terms: lexicon hits + the resume's own skill names found in the JD.
   const candidates = new Map<string, number>();
-  const count = (term: string) => {
-    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return (jdLower.match(new RegExp(`\\b${escaped}\\b`, 'g')) ?? []).length;
-  };
+  const count = (term: string) => countTermOccurrences(jd, term);
   for (const term of SKILL_LEXICON) {
     const c = count(term);
     if (c > 0) candidates.set(term, c);
   }
+  // Capitalised technical-looking terms the lexicon does not know
+  // (product and language names: Rust, COBOL, Kubernetes variants…).
   const STOP = new Set([
     'the',
     'we',
@@ -428,8 +546,10 @@ export function matchJobDescription(doc: ResumeDoc, jd: string): JdMatchResult {
     'excellent',
   ]);
   for (const raw of jd.split(/[^A-Za-z0-9+#.]+/)) {
-    if (raw.length < 3 || !/^[A-Z]/.test(raw)) continue;
-    const term = raw.toLowerCase().replace(/\.+$/, '');
+    // "C#" / "C++" are real skills at two/three characters; plain
+    // two-letter words ("Go", "We") are too ambiguous to candidate.
+    if ((raw.length < 3 && !/[+#]/.test(raw)) || !/^[A-Z]/.test(raw)) continue;
+    const term = normaliseTerm(raw);
     if (STOP.has(term) || candidates.has(term)) continue;
     const c = count(term);
     if (c > 0) candidates.set(term, c);
@@ -437,7 +557,7 @@ export function matchJobDescription(doc: ResumeDoc, jd: string): JdMatchResult {
   for (const s of doc.sections) {
     for (const g of s.skillGroups ?? []) {
       for (const sk of g.skills) {
-        const term = sk.name.toLowerCase();
+        const term = normaliseTerm(sk.name);
         if (term.length > 2 && !candidates.has(term)) {
           const c = count(term);
           if (c > 0) candidates.set(term, c);
@@ -447,38 +567,96 @@ export function matchJobDescription(doc: ResumeDoc, jd: string): JdMatchResult {
   }
   const matched: JdMatchResult['matched'] = [];
   const missing: JdMatchResult['missing'] = [];
-  for (const [term, jdCount] of [...candidates.entries()].sort((a, b) => b[1] - a[1])) {
-    (resumeText.includes(term) ? matched : missing).push({ term, jdCount });
+  // Deterministic order: most-mentioned first, alphabetical on ties.
+  for (const [term, jdCount] of [...candidates.entries()].sort(
+    (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
+  )) {
+    (containsTerm(resumeText, term) ? matched : missing).push({ term, jdCount });
   }
   const total = matched.length + missing.length;
+  const coverage = total === 0 ? 0 : Math.round((matched.length / total) * 100);
   return {
-    coverage: total === 0 ? 0 : Math.round((matched.length / total) * 100),
+    coverage,
     matched,
     missing,
     note:
       total === 0
         ? 'No recognisable skill terms were found in that job description. Paste the full posting, including its requirements section.'
-        : 'Matching is literal: a term counts only when the same words appear in your resume. Add a missing term only where it is honestly true of you.',
+        : 'Matching is whole-term and literal: "excel" does not count from "excellent", and "sql" does not count from "mysql". Add a missing term only where it is honestly true of you.',
+    explanation:
+      total === 0
+        ? 'No score: 0 recognisable terms, so there is nothing to divide by.'
+        : `Score = ${matched.length} matched \u00f7 ${total} recognisable terms = ${coverage}%. Each term counts once however often the posting repeats it, so repeating a keyword cannot inflate the score.`,
   };
 }
+
+// ── ATS health check ─────────────────────────────────────────────────────────
 
 export interface AtsCheckItem {
   id: string;
   status: 'pass' | 'warn' | 'fail';
   title: string;
   detail: string;
+  /** Published weight of this check; weights sum to 100. */
+  weight: number;
+  /** weight for pass, half for warn, 0 for fail. */
+  points: number;
+}
+
+/**
+ * Published ATS-check weights (sum 100). "Sensitive details" is
+ * informational (weight 0): including them is sometimes required
+ * (Gulf/government roles), so it must not lower the score.
+ */
+export const ATS_WEIGHTS: Record<string, number> = {
+  contact: 20,
+  phone: 10,
+  headings: 10,
+  template: 15,
+  length: 10,
+  metrics: 15,
+  summary: 5,
+  skills: 10,
+  sensitive: 0,
+  links: 5,
+};
+
+export interface AtsScoreSummary {
+  score: number;
+  maxScore: number;
+  explanation: string;
+  disclaimer: string;
+}
+
+export function atsScoreSummary(items: AtsCheckItem[]): AtsScoreSummary {
+  const score = items.reduce((n, i) => n + i.points, 0);
+  const maxScore = items.reduce((n, i) => n + i.weight, 0);
+  return {
+    score,
+    maxScore,
+    explanation: `Score = sum of check points (${items
+      .map((i) => `${i.id} ${i.points}/${i.weight}`)
+      .join(', ')}). Pass earns the full weight, warn half, fail none.`,
+    disclaimer: CHECKER_DISCLAIMER,
+  };
 }
 
 export function atsHealthCheck(doc: ResumeDoc, template: TemplateDef): AtsCheckItem[] {
   const items: AtsCheckItem[] = [];
-  const push = (id: string, status: AtsCheckItem['status'], title: string, detail: string) =>
-    items.push({ id, status, title, detail });
+  const push = (id: string, status: AtsCheckItem['status'], title: string, detail: string) => {
+    const weight = ATS_WEIGHTS[id] ?? 0;
+    const points = status === 'pass' ? weight : status === 'warn' ? weight / 2 : 0;
+    items.push({ id, status, title, detail, weight, points });
+  };
 
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(doc.basics.email.trim());
   push(
     'contact',
-    doc.basics.name.trim() && doc.basics.email.trim() ? 'pass' : 'fail',
+    doc.basics.name.trim() && emailOk ? 'pass' : 'fail',
     'Name and email present',
-    'Screening software looks for a name and an email address first. Both must be real text (they are, in every template here).'
+    emailOk
+      ? 'Screening software looks for a name and an email address first. Both must be real text (they are, in every template here).'
+      : 'Add your name and a valid email address (name@example.com) — screening software looks for these first, and a mistyped email means replies never reach you.'
   );
   push(
     'phone',
@@ -487,7 +665,10 @@ export function atsHealthCheck(doc: ResumeDoc, template: TemplateDef): AtsCheckI
     'Most application forms ask for a phone number; a resume without one can stall at the first human review.'
   );
   const nonStandard = doc.sections.filter(
-    (s) => s.visible && DEFAULT_SECTION_TITLES[s.kind] && s.title !== DEFAULT_SECTION_TITLES[s.kind]
+    (s) =>
+      s.visible &&
+      DEFAULT_SECTION_TITLES[s.kind] &&
+      s.title.trim().toLowerCase() !== DEFAULT_SECTION_TITLES[s.kind].toLowerCase()
   );
   push(
     'headings',
@@ -520,7 +701,7 @@ export function atsHealthCheck(doc: ResumeDoc, template: TemplateDef): AtsCheckI
   const allBullets = doc.sections.flatMap((s) =>
     (s.experience ?? []).flatMap((e) => richUnits(e.bullets))
   );
-  const withNumbers = allBullets.filter((b) => /\d/.test(b)).length;
+  const withNumbers = allBullets.filter((b) => hasMetric(b)).length;
   const ratio = allBullets.length === 0 ? 0 : withNumbers / allBullets.length;
   push(
     'metrics',

@@ -1,5 +1,13 @@
 'use client';
 
+/**
+ * Review panel (spec §9): writing analysis, job-description matcher
+ * and the ATS health check in one place. Every result explains the
+ * rule behind it. Writing/job-match/ATS run locally and the job
+ * description is forgotten on reload. The AI tab is the one exception
+ * and says so: it sends only the bullet the user picks, only after
+ * explicit consent, and only when the owner has configured a key.
+ */
 import { useMemo, useState } from 'react';
 import type { ResumeDoc } from '../../_lib/schema';
 import { rt } from '../../_lib/schema';
@@ -9,13 +17,17 @@ import { AlertTriangle, CheckCircle2, XCircle } from 'lucide-react';
 import {
   ACTION_VERBS,
   BULLET_LIBRARY,
+  CHECKER_DISCLAIMER,
   analyseWriting,
   atsHealthCheck,
+  atsScoreSummary,
   matchJobDescription,
+  writingSummary,
   type JdMatchResult,
 } from '../../_lib/review';
+import { AiRewritePanel } from './AiRewritePanel';
 
-type Tab = 'writing' | 'match' | 'ats';
+type Tab = 'writing' | 'match' | 'ats' | 'ai';
 
 export function ReviewPanel({
   doc,
@@ -32,7 +44,9 @@ export function ReviewPanel({
   const [libraryKey, setLibraryKey] = useState('generic');
 
   const issues = useMemo(() => analyseWriting(doc), [doc]);
+  const writing = useMemo(() => writingSummary(doc, issues), [doc, issues]);
   const checks = useMemo(() => (template ? atsHealthCheck(doc, template) : []), [doc, template]);
+  const atsScore = useMemo(() => atsScoreSummary(checks), [checks]);
 
   const addSkill = (term: string) => {
     patch((d) => ({
@@ -76,6 +90,7 @@ export function ReviewPanel({
             ['writing', `Writing${issues.length ? ` (${issues.length})` : ''}`],
             ['match', 'Job match'],
             ['ats', 'ATS health'],
+            ['ai', 'AI rewrite'],
           ] as Array<[Tab, string]>
         ).map(([id, label]) => (
           <button
@@ -92,6 +107,9 @@ export function ReviewPanel({
 
       {tab === 'writing' ? (
         <div className="space-y-3">
+          <p className="text-xs text-muted-foreground">
+            {writing.explanation} {CHECKER_DISCLAIMER}
+          </p>
           {issues.length === 0 ? (
             <p className="text-sm text-muted-foreground">
               No writing issues found by the current checks — strong verbs, consistent tense, no
@@ -187,7 +205,9 @@ export function ReviewPanel({
                 Keyword coverage: <strong>{match.coverage}%</strong> of the recognisable terms in
                 this posting appear in your resume.
               </p>
+              <p className="text-xs text-muted-foreground">{match.explanation}</p>
               <p className="text-xs text-muted-foreground">{match.note}</p>
+              <p className="text-xs text-muted-foreground">{CHECKER_DISCLAIMER}</p>
               {match.matched.length ? (
                 <p className="text-sm">
                   <span className="font-medium">Already in your resume:</span>{' '}
@@ -234,6 +254,14 @@ export function ReviewPanel({
             documented parsing basics, checked against your actual resume, with the reason for each
             result.
           </p>
+          <p className="text-sm">
+            Indicative score:{' '}
+            <strong>
+              {atsScore.score}/{atsScore.maxScore}
+            </strong>
+          </p>
+          <p className="text-xs text-muted-foreground">{atsScore.explanation}</p>
+          <p className="text-xs text-muted-foreground">{atsScore.disclaimer}</p>
           <ul className="space-y-2">
             {checks.map((c) => (
               <li key={c.id} className="rounded-md bg-muted/60 p-2 text-sm">
@@ -246,6 +274,9 @@ export function ReviewPanel({
                     <XCircle className="h-4 w-4 text-destructive" aria-hidden />
                   )}
                   {c.title}
+                  <span className="font-normal text-muted-foreground">
+                    {c.points}/{c.weight} pts
+                  </span>
                   <span className="sr-only">({c.status})</span>
                 </p>
                 <p className="text-muted-foreground">{c.detail}</p>
@@ -254,6 +285,8 @@ export function ReviewPanel({
           </ul>
         </div>
       ) : null}
+
+      {tab === 'ai' ? <AiRewritePanel doc={doc} patch={patch} /> : null}
     </div>
   );
 }
