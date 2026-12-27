@@ -2,8 +2,8 @@ import { NextResponse } from 'next/server';
 
 /**
  * PWA manifest for the Social Media Calendar app
- * (socialcalendar.freeqrcode.tools). Served from the app root because
- * the subdomain proxy exempts extensioned paths from rewriting.
+ * (freeqrcode.tools/social-media-calendar). Served from the app root
+ * because the proxy exempts extensioned paths from rewriting.
  */
 export function GET() {
   return NextResponse.json(
@@ -12,9 +12,9 @@ export function GET() {
       short_name: 'SocialCal',
       description:
         'Plan social media content with a free, privacy-first calendar. Everything is stored locally in your browser.',
-      id: 'https://socialcalendar.freeqrcode.tools/app',
-      start_url: 'https://socialcalendar.freeqrcode.tools/app',
-      scope: 'https://socialcalendar.freeqrcode.tools/',
+      id: 'https://freeqrcode.tools/social-media-calendar/app',
+      start_url: 'https://freeqrcode.tools/social-media-calendar/app',
+      scope: 'https://freeqrcode.tools/social-media-calendar/',
       display: 'standalone',
       background_color: '#ffffff',
       theme_color: '#0284c7',

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { useStore } from '../_lib/store';
-import { buildBackup, parseBackup } from '../_lib/backup';
+import { buildBackup, encodeBackupForJson, parseBackup } from '../_lib/backup';
 import { decryptJson, encryptJson, isEncryptedEnvelope } from '../_lib/crypto';
 import {
   buildSharePayload,
@@ -65,7 +65,7 @@ export default function SharePanel() {
   const exportEncryptedBackup = async () => {
     if (!store.repo) return;
     try {
-      const backup = await buildBackup(store.repo);
+      const backup = await encodeBackupForJson(await buildBackup(store.repo));
       const envelope = await encryptJson(JSON.stringify(backup), backupPassword);
       downloadText(
         `socialcalendar-backup-encrypted-${new Date().toISOString().slice(0, 10)}.json`,

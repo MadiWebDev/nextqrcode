@@ -3,10 +3,12 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Registers the app-scoped service worker (/social-sw.js) — only on the
- * real socialcalendar host, so previews and other subdomains are never
- * affected — and surfaces an honest "update ready" notice instead of
- * silently swapping versions.
+ * Registers the app-scoped service worker (/social-sw.js) with scope
+ * /social-media-calendar/ on the apex — only under the public path,
+ * so the rest of freeqrcode.tools and the legacy bridge page are
+ * never affected — and surfaces an honest "update ready" notice
+ * instead of silently swapping versions. The narrower scope wins
+ * over the apex root worker (/sw.js) for these pages.
  */
 export default function PwaSetup() {
   const [updateReady, setUpdateReady] = useState(false);
@@ -15,10 +17,10 @@ export default function PwaSetup() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (!('serviceWorker' in navigator)) return;
-    if (window.location.hostname !== 'socialcalendar.freeqrcode.tools') return;
+    if (!window.location.pathname.startsWith('/social-media-calendar')) return;
     let registration: ServiceWorkerRegistration | undefined;
     navigator.serviceWorker
-      .register('/social-sw.js')
+      .register('/social-sw.js', { scope: '/social-media-calendar/' })
       .then((reg) => {
         registration = reg;
         // Only ever prompt for OUR worker — a foreign script on the

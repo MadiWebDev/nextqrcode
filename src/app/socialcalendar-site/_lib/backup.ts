@@ -49,7 +49,7 @@ export function parseBackup(text: string): ParsedBackup {
   }
   const problems = validateBackup(value);
   if (problems.length) return { ok: false, problems };
-  return { ok: true, problems: [], backup: value as BackupFile };
+  return { ok: true, problems: [], backup: decodeBackupBlobs(value as BackupFile) };
 }
 
 /** Workspace ids contained in a backup. */
@@ -72,6 +72,7 @@ export function findDuplicateWorkspaces(
 }
 
 function remapValue(value: unknown, idMap: Map<string, string>): unknown {
+  if (typeof Blob !== 'undefined' && value instanceof Blob) return value;
   if (typeof value === 'string') return idMap.get(value) ?? value;
   if (Array.isArray(value)) return value.map((v) => remapValue(v, idMap));
   if (typeof value === 'object' && value !== null) {
@@ -110,4 +111,82 @@ export function remapBackupIds(backup: BackupFile): BackupFile {
       : undefined,
     data,
   };
+}
+
+/**
+ * Media rows hold real Blobs in IndexedDB. JSON.stringify(Blob) is
+ * "{}", so a plain JSON backup silently loses every media file —
+ * which would make the export/import migration fallback lossy.
+ * encodeBackupForJson turns blobs into { __blobBase64, type }
+ * markers; parseBackup (via decodeBackupBlobs) turns them back into
+ * Blobs. Old backups without markers still parse (their media was
+ * already lost at export time; nothing can recover it).
+ */
+interface EncodedBlob {
+  __blobBase64: string;
+  type: string;
+}
+
+function isEncodedBlob(value: unknown): value is EncodedBlob {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    typeof (value as EncodedBlob).__blobBase64 === 'string' &&
+    typeof (value as EncodedBlob).type === 'string'
+  );
+}
+
+async function blobToBase64(blob: Blob): Promise<string> {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let binary = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+function base64ToBlob(base64: string, type: string): Blob {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], { type });
+}
+
+async function encodeValue(value: unknown): Promise<unknown> {
+  if (typeof Blob !== 'undefined' && value instanceof Blob) {
+    return { __blobBase64: await blobToBase64(value), type: value.type } satisfies EncodedBlob;
+  }
+  if (Array.isArray(value)) return Promise.all(value.map(encodeValue));
+  if (typeof value === 'object' && value !== null) {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      out[k] = await encodeValue(v);
+    }
+    return out;
+  }
+  return value;
+}
+
+function decodeValue(value: unknown): unknown {
+  if (isEncodedBlob(value)) return base64ToBlob(value.__blobBase64, value.type);
+  if (Array.isArray(value)) return value.map(decodeValue);
+  if (typeof value === 'object' && value !== null) {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      out[k] = decodeValue(v);
+    }
+    return out;
+  }
+  return value;
+}
+
+/** JSON-safe copy of a backup (media blobs base64-encoded). */
+export async function encodeBackupForJson(backup: BackupFile): Promise<BackupFile> {
+  return { ...backup, data: (await encodeValue(backup.data)) as Record<string, unknown[]> };
+}
+
+/** Restore real Blobs in a parsed backup. Safe on old backups. */
+export function decodeBackupBlobs(backup: BackupFile): BackupFile {
+  return { ...backup, data: decodeValue(backup.data) as Record<string, unknown[]> };
 }

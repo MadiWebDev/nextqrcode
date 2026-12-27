@@ -118,7 +118,7 @@ export async function decodeSharePayload(encoded: string): Promise<SharePayload>
 }
 
 export function shareUrl(encoded: string, baseUrl: string): string {
-  return `${baseUrl.replace(/\/$/, '')}/view#${encoded}`;
+  return `${baseUrl.replace(/\/$/, '')}/social-media-calendar/view#${encoded}`;
 }
 
 /* -------- Encrypted share links: fragment = "e." + base64url(envelope JSON) -------- */

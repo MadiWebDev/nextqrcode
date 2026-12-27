@@ -52,7 +52,14 @@ const PostEditor = dynamic(() => import('./calendar/PostEditor').then((m) => m.P
 import { LOCALES, type Locale } from '../_lib/i18n';
 import { useStore } from '../_lib/store';
 import { PLATFORMS } from '../_lib/platforms';
-import { buildBackup, findDuplicateWorkspaces, parseBackup, remapBackupIds } from '../_lib/backup';
+import {
+  buildBackup,
+  encodeBackupForJson,
+  findDuplicateWorkspaces,
+  parseBackup,
+  remapBackupIds,
+} from '../_lib/backup';
+import MigrationImport from './MigrationImport';
 import type { BackupFile, Workspace } from '../_lib/types';
 
 type Tab =
@@ -359,7 +366,9 @@ function DataPanel() {
 
   const exportBackup = async (workspaceOnly: boolean) => {
     if (!store.repo) return;
-    const backup = await buildBackup(store.repo, workspaceOnly ? ws?.id : undefined);
+    const backup = await encodeBackupForJson(
+      await buildBackup(store.repo, workspaceOnly ? ws?.id : undefined)
+    );
     download(
       `socialcalendar-backup-${new Date().toISOString().slice(0, 10)}.json`,
       JSON.stringify(backup, null, 2)
@@ -604,6 +613,7 @@ function WorkspaceShell() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
       <ReminderEngine />
+      <MigrationImport />
       {!store.persistent && (
         <div
           className="mb-4 rounded-lg border border-amber-400 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100"
