@@ -103,7 +103,11 @@ export function paginate(blocks: Block[], pageHeight: number): Page[] {
     if (block.keepWithNext && i + 1 < blocks.length) {
       needed += blocks[i + 1].height;
     }
-    if (height > 0 && height + needed > pageHeight) {
+    // Manual page break: this block starts a new page. A breakBefore
+    // on the very first block is a no-op (no leading empty page).
+    if (block.breakBefore && current.length > 0) {
+      flush();
+    } else if (height > 0 && height + needed > pageHeight) {
       flush();
     }
     current.push(block);

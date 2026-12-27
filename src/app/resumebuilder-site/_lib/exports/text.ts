@@ -64,7 +64,9 @@ export function flattenBlocks(doc: ResumeDoc, template: TemplateDef): FlatLine[]
       case 'skills': {
         const p = block.payload as SkillsPayload;
         for (const g of p.groups) {
-          const names = g.skills.map((s) => s.name).join(' · ');
+          const names = g.skills
+            .map((s) => (s.level ? `${s.name} (${s.level}/5)` : s.name))
+            .join(' · ');
           out.push({ kind: 'entry', text: g.name ? `${g.name}: ${names}` : names });
         }
         break;
@@ -78,8 +80,12 @@ export function flattenBlocks(doc: ResumeDoc, template: TemplateDef): FlatLine[]
         break;
       }
       case 'line': {
-        const p = block.payload as { text: string };
+        const p = block.payload as { text: string; sub?: string };
         out.push({ kind: 'entry', text: p.text });
+        // sub carries entered fields (award summary, referee contact,
+        // credential dates/links…): TXT/MD/HTML must not drop them
+        // when the preview and DOCX show them.
+        if (p.sub && !p.text.includes(p.sub)) out.push({ kind: 'text', text: p.sub });
         break;
       }
     }

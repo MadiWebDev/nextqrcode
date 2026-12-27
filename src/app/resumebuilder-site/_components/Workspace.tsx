@@ -178,6 +178,11 @@ export function Workspace() {
   };
 
   const doImportFile = async (file: File) => {
+    // Size first: never read an unbounded file into memory to check it.
+    if (file.size > 50 * 1024 * 1024) {
+      setMessage('That backup file is larger than the 50 MB restore limit.');
+      return;
+    }
     const text = await file.text();
     if (isEncryptedBackup(text)) {
       setPendingImport(text);
@@ -186,9 +191,13 @@ export function Workspace() {
       );
       return;
     }
-    const result = await importBackup(store, parseBackup(text));
-    await refresh(store);
-    setMessage(`Backup imported — ${result.resumes} resume(s) restored.`);
+    try {
+      const result = await importBackup(store, parseBackup(text));
+      await refresh(store);
+      setMessage(`Backup imported — ${result.resumes} resume(s) restored.`);
+    } catch (err) {
+      setMessage(err instanceof Error ? err.message : 'Import failed.');
+    }
   };
 
   const doImportEncrypted = async () => {
@@ -243,9 +252,11 @@ export function Workspace() {
               setImportError(null);
               void importFile(file)
                 .then((result) => setImportReview(result))
-                .catch(() =>
+                .catch((err: unknown) =>
                   setImportError(
-                    'That file could not be read as a resume. Supported files: PDF, DOCX, JSON (JSON Resume) and LinkedIn export ZIPs.'
+                    err instanceof Error && err.message
+                      ? err.message
+                      : 'That file could not be read as a resume. Supported files: PDF, DOCX, JSON (JSON Resume) and LinkedIn export ZIPs.'
                   )
                 );
             }}

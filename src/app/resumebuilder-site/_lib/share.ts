@@ -42,7 +42,7 @@ export function shareableDoc(doc: ResumeDoc, includeSensitive: boolean): ResumeD
     sensitive: includeSensitive
       ? doc.sensitive
       : Object.fromEntries(
-          Object.entries(doc.sensitive).map(([k, v]) => [k, v ? { ...v, include: false } : v])
+          Object.entries(doc.sensitive).map(([k, v]) => [k, v ? { value: '', include: false } : v])
         ),
   };
 }
