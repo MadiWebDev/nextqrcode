@@ -50,6 +50,7 @@ import { getAllCountries } from '@/data/countries';
 import { getAllPaymentSchemes } from '@/data/payments';
 import { getAllLabelSheets } from '@/data/labels';
 import { JsonLd } from '@/lib/seo/jsonld';
+import { suiteTools } from '@/config/site';
 
 interface ToolMeta {
   href: string;
@@ -693,7 +694,8 @@ export async function HomePageContent() {
           <div>
             <h2 className="text-xl font-extrabold tracking-tight text-foreground">More QR Tools</h2>
             <p className="text-muted-foreground text-xs mt-1">
-              Specialised tools for print, safety, design, analytics, and advanced engineering.
+              Our free tools suite, popular QR generators, and specialised tools for print,
+              safety, design, analytics, and advanced engineering.
             </p>
           </div>
           <Link
@@ -705,6 +707,11 @@ export async function HomePageContent() {
         </div>
         <div className="grid gap-2 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
           {[
+            ...suiteTools,
+            { href: '/url-qr-code-generator', label: 'URL QR Code Generator' },
+            { href: '/wifi-qr-code-generator', label: 'WiFi QR Code Generator' },
+            { href: '/vcard-qr-code-generator', label: 'vCard QR Code Generator' },
+            { href: '/whatsapp-qr-code-generator', label: 'WhatsApp QR Code Generator' },
             { href: '/qr-contrast-checker', label: 'QR Contrast Checker' },
             { href: '/qr-print-cost-calculator', label: 'QR Print Cost Calculator' },
             { href: '/qr-billboard-size-calculator', label: 'Billboard Size Calculator' },

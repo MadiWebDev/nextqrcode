@@ -5,6 +5,7 @@ import { getCategoryHubs } from '@/lib/related-articles';
 import { isRemoved } from '@/lib/seo/indexing-policy';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
+import { suiteTools } from '@/config/site';
 import { BookOpen, Calendar, Clock, ArrowRight, UserCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -253,6 +254,10 @@ export default async function BlogIndexPage({
         <div className="grid gap-2 grid-cols-2 sm:grid-cols-3 lg:grid-cols-3">
           {[
             { href: '/url-qr-code-generator', label: 'URL QR Code Generator' },
+            { href: '/wifi-qr-code-generator', label: 'WiFi QR Code Generator' },
+            { href: '/vcard-qr-code-generator', label: 'vCard QR Code Generator' },
+            { href: '/whatsapp-qr-code-generator', label: 'WhatsApp QR Code Generator' },
+            ...suiteTools,
             { href: '/qr-safety-checker', label: 'QR Safety Checker' },
             { href: '/qr-contrast-checker', label: 'QR Contrast Checker' },
             { href: '/qr-print-cost-calculator', label: 'QR Print Cost Calculator' },

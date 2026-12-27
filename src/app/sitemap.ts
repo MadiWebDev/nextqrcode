@@ -5,7 +5,7 @@
  * /sitemap.xml  → sitemap index, served as the static file public/sitemap.xml
  *                 (Next.js 16.3.8 does not auto-generate the index for
  *                 generateSitemaps; keep that file in sync with the ids below)
- * /sitemap/N.xml → child sitemaps 0 … 9, generated from this file
+ * /sitemap/N.xml → child sitemaps 0 … 11, generated from this file
  *
  * Id assignment (integer, NOT string, per Next.js generateSitemaps spec):
  *   0 → core       (home, /blog, /sitemap-page, /tools, /industries, /qr-labels, trust)
@@ -18,13 +18,15 @@
  *   7 → labels     (all /qr-labels/*, /whatsapp-qr/*, /payment-qr/* scheme pages)
  *   8 → invoice    (apex /invoice-generator/* path, absolute URLs)
  *   9 → imageresizer (apex /image-resizer path, absolute URLs)
+ *   10 → social    (apex /social-media-calendar path, absolute URLs)
+ *   11 → resume    (apex /resume-builder path, absolute URLs)
  *
  * Indexing policy (Step 5, 2026-11-17): every apex section (0–7) is
  * filtered through isIndexable() from src/lib/seo/indexing-policy.ts —
  * the single source of truth generated from the owner-approved Step 4
  * classification. A path classified REMOVE can never be emitted here.
- * Sections 8–9 list the two subdomain sites' own corpora and are not
- * filtered by the apex policy. Section ids are unchanged from the
+ * Sections 8–11 list the four suite tools' apex-path corpora and are
+ * not filtered by the apex policy. Section ids are unchanged from the
  * pre-Step-5 scheme, so public/sitemap.xml and the robots.txt sitemap
  * reference stay valid untouched.
  *
@@ -69,7 +71,7 @@ function onlyIndexable(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
   return entries.filter((e) => isIndexable(e.url));
 }
 
-/** Declare the child sitemaps as numeric ids (0–10). */
+/** Declare the child sitemaps as numeric ids (0–11). */
 export async function generateSitemaps() {
   return [
     { id: 0 }, // core
