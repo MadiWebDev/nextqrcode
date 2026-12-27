@@ -10,11 +10,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: 'Contact — Invoice Generator',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://invoicegenerator.freeqrcode.tools/contact' },
+  alternates: { canonical: 'https://freeqrcode.tools/invoice-generator/contact' },
   openGraph: {
     title: 'Contact — Invoice Generator',
     description: DESCRIPTION,
-    url: 'https://invoicegenerator.freeqrcode.tools/contact',
+    url: 'https://freeqrcode.tools/invoice-generator/contact',
     type: 'website',
     siteName: 'Invoice Generator by QR Studio',
   },
@@ -37,7 +37,7 @@ export default function ContactPage() {
           We are a small team, and we read everything ourselves. Whether it is a question about an
           invoice format, a feature you wish existed, a bug that cost you time, or a privacy concern
           — write to us and a person who works on this product will answer. Before you write, the{' '}
-          <Link href="/#faq" className="text-primary underline underline-offset-2">
+          <Link href="/invoice-generator/app#faq" className="text-primary underline underline-offset-2">
             FAQ on the home page
           </Link>{' '}
           answers the most common questions instantly, including where your data lives (your browser
@@ -81,7 +81,7 @@ export default function ContactPage() {
           your own browser, we cannot see them, reset them or restore them. If something looks
           wrong, the answer is almost always in your browser\u2019s stored data — and exporting a
           backup from Settings is the best insurance. The guides on our{' '}
-          <Link href="/blog" className="text-primary underline underline-offset-2">
+          <Link href="/invoice-generator/blog" className="text-primary underline underline-offset-2">
             blog
           </Link>{' '}
           cover the rest.

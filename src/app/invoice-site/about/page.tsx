@@ -17,11 +17,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: 'About — Invoice Generator',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://invoicegenerator.freeqrcode.tools/about' },
+  alternates: { canonical: 'https://freeqrcode.tools/invoice-generator/about' },
   openGraph: {
     title: 'About — Invoice Generator by QR Studio',
     description: DESCRIPTION,
-    url: 'https://invoicegenerator.freeqrcode.tools/about',
+    url: 'https://freeqrcode.tools/invoice-generator/about',
     type: 'website',
     siteName: 'Invoice Generator by QR Studio',
   },
@@ -141,7 +141,7 @@ export default function AboutPage() {
             receipt generator
           </Link>{' '}
           for proof of payment afterwards — plus a{' '}
-          <Link href="/blog" className="text-primary underline underline-offset-2">
+          <Link href="/invoice-generator/blog" className="text-primary underline underline-offset-2">
             blog
           </Link>{' '}
           of invoicing guides written from practice.
@@ -163,7 +163,7 @@ export default function AboutPage() {
             nothing to install, nothing uploaded.
           </p>
           <Link
-            href="/#create"
+            href="/invoice-generator/app#create"
             className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
           >
             <PenLine className="w-4 h-4" /> Create a free invoice

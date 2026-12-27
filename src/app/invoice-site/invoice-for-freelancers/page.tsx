@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   title: 'Invoice Generator for Freelancers — Free, No Sign-Up',
   description:
     'Free invoice generator for freelancers: saved clients, per-project lines, deposits and partial payments, recurring retainers and late-payment tracking — no sign-up.',
-  alternates: { canonical: 'https://invoicegenerator.freeqrcode.tools/invoice-for-freelancers' },
+  alternates: { canonical: 'https://freeqrcode.tools/invoice-generator/invoice-for-freelancers' },
   openGraph: {
     title: 'Invoice Generator for Freelancers — Free, No Sign-Up',
     description:
       'Invoices freelancers actually need: deposits, milestones, partial payments, retainers and polite chasing — free in your browser.',
-    url: 'https://invoicegenerator.freeqrcode.tools/invoice-for-freelancers',
+    url: 'https://freeqrcode.tools/invoice-generator/invoice-for-freelancers',
     type: 'website',
   },
   robots: { index: true, follow: true },
@@ -74,10 +74,10 @@ export default function FreelancersPage() {
         },
       ]}
       related={[
-        { href: '/invoice-for-small-business', label: 'Invoices for small businesses' },
-        { href: '/recurring-invoice-generator', label: 'Recurring invoice generator' },
-        { href: '/blog/how-to-chase-late-payments', label: 'Guide: how to chase late payments' },
-        { href: '/blog/invoice-payment-terms-explained', label: 'Guide: payment terms explained' },
+        { href: '/invoice-generator/invoice-for-small-business', label: 'Invoices for small businesses' },
+        { href: '/invoice-generator/recurring-invoice-generator', label: 'Recurring invoice generator' },
+        { href: '/invoice-generator/blog/how-to-chase-late-payments', label: 'Guide: how to chase late payments' },
+        { href: '/invoice-generator/blog/invoice-payment-terms-explained', label: 'Guide: payment terms explained' },
       ]}
     />
   );

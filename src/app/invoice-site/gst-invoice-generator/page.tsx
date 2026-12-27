@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   title: 'GST Invoice Generator — Free Tax Invoices (GSTIN, HSN/SAC)',
   description:
     'Create GST invoices free: GSTIN for seller and buyer, HSN/SAC detail lines, GST rate per line and tax after discount — plus a plain-language GST invoice guide.',
-  alternates: { canonical: 'https://invoicegenerator.freeqrcode.tools/gst-invoice-generator' },
+  alternates: { canonical: 'https://freeqrcode.tools/invoice-generator/gst-invoice-generator' },
   openGraph: {
     title: 'GST Invoice Generator — Free Tax Invoices (GSTIN, HSN/SAC)',
     description:
       'GSTINs, HSN/SAC lines and per-line GST rates on a clean tax invoice — free, in your browser.',
-    url: 'https://invoicegenerator.freeqrcode.tools/gst-invoice-generator',
+    url: 'https://freeqrcode.tools/invoice-generator/gst-invoice-generator',
     type: 'website',
   },
   robots: { index: true, follow: true },
@@ -68,10 +68,10 @@ export default function GstPage() {
         },
       ]}
       related={[
-        { href: '/vat-invoice-generator', label: 'VAT invoice generator' },
-        { href: '/sales-tax-invoice-generator', label: 'Sales tax invoice generator' },
-        { href: '/international-invoice-generator', label: 'International invoices' },
-        { href: '/blog/proforma-invoice-vs-tax-invoice', label: 'Guide: proforma vs tax invoice' },
+        { href: '/invoice-generator/vat-invoice-generator', label: 'VAT invoice generator' },
+        { href: '/invoice-generator/sales-tax-invoice-generator', label: 'Sales tax invoice generator' },
+        { href: '/invoice-generator/international-invoice-generator', label: 'International invoices' },
+        { href: '/invoice-generator/blog/proforma-invoice-vs-tax-invoice', label: 'Guide: proforma vs tax invoice' },
       ]}
     />
   );

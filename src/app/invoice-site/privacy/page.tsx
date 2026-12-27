@@ -7,11 +7,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: 'Privacy Policy — Invoice Generator',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://invoicegenerator.freeqrcode.tools/privacy' },
+  alternates: { canonical: 'https://freeqrcode.tools/invoice-generator/privacy' },
   openGraph: {
     title: 'Privacy Policy — Invoice Generator',
     description: DESCRIPTION,
-    url: 'https://invoicegenerator.freeqrcode.tools/privacy',
+    url: 'https://freeqrcode.tools/invoice-generator/privacy',
     type: 'website',
     siteName: 'Invoice Generator by QR Studio',
   },
@@ -82,7 +82,7 @@ export default function PrivacyPage() {
         <h1 className="text-4xl font-extrabold tracking-tight">Privacy policy</h1>
         <p className="mt-3 text-sm text-muted-foreground">
           Last updated: November 2026 · Applies to the Invoice Generator at
-          invoicegenerator.freeqrcode.tools, provided by QR Studio.
+          freeqrcode.tools/invoice-generator/app, provided by QR Studio.
         </p>
         {SECTIONS.map((section) => (
           <div key={section.heading}>
@@ -103,11 +103,11 @@ export default function PrivacyPage() {
         ))}
         <p className="mt-10 text-sm text-muted-foreground">
           See also our{' '}
-          <Link href="/terms" className="text-primary underline underline-offset-2">
+          <Link href="/invoice-generator/terms" className="text-primary underline underline-offset-2">
             terms of use
           </Link>{' '}
           and{' '}
-          <Link href="/contact" className="text-primary underline underline-offset-2">
+          <Link href="/invoice-generator/contact" className="text-primary underline underline-offset-2">
             contact page
           </Link>
           .

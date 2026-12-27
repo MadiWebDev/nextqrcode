@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description:
     'Invoice overseas clients properly: full ISO currency support, bank and SWIFT details, IBAN payment text, per-currency reporting and commercial invoices.',
   alternates: {
-    canonical: 'https://invoicegenerator.freeqrcode.tools/international-invoice-generator',
+    canonical: 'https://freeqrcode.tools/invoice-generator/international-invoice-generator',
   },
   openGraph: {
     title: 'International Invoice Generator — Multi-Currency, Export-Ready',
     description:
       'Bill in your client\u2019s currency, show SWIFT/IBAN details, and keep every currency\u2019s totals separate — free.',
-    url: 'https://invoicegenerator.freeqrcode.tools/international-invoice-generator',
+    url: 'https://freeqrcode.tools/invoice-generator/international-invoice-generator',
     type: 'website',
   },
   robots: { index: true, follow: true },
@@ -70,10 +70,10 @@ export default function InternationalPage() {
         },
       ]}
       related={[
-        { href: '/vat-invoice-generator', label: 'VAT invoice generator' },
-        { href: '/gst-invoice-generator', label: 'GST invoice generator' },
-        { href: '/invoice-for-freelancers', label: 'Invoices for freelancers' },
-        { href: '/blog/how-to-write-an-invoice', label: 'Guide: how to write an invoice' },
+        { href: '/invoice-generator/vat-invoice-generator', label: 'VAT invoice generator' },
+        { href: '/invoice-generator/gst-invoice-generator', label: 'GST invoice generator' },
+        { href: '/invoice-generator/invoice-for-freelancers', label: 'Invoices for freelancers' },
+        { href: '/invoice-generator/blog/how-to-write-an-invoice', label: 'Guide: how to write an invoice' },
       ]}
     />
   );

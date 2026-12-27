@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   title: 'VAT Invoice Generator — Free Tax Invoices with VAT Breakdown',
   description:
     'Create VAT invoices free: seller and buyer VAT numbers, per-line taxable flags, net/VAT/gross breakdown, tax before or after discount — plus a plain-language guide.',
-  alternates: { canonical: 'https://invoicegenerator.freeqrcode.tools/vat-invoice-generator' },
+  alternates: { canonical: 'https://freeqrcode.tools/invoice-generator/vat-invoice-generator' },
   openGraph: {
     title: 'VAT Invoice Generator — Free Tax Invoices with VAT Breakdown',
     description:
       'VAT numbers, line-level tax treatment and a clean net/VAT/gross breakdown — VAT invoices done properly, free.',
-    url: 'https://invoicegenerator.freeqrcode.tools/vat-invoice-generator',
+    url: 'https://freeqrcode.tools/invoice-generator/vat-invoice-generator',
     type: 'website',
   },
   robots: { index: true, follow: true },
@@ -68,10 +68,10 @@ export default function VatPage() {
         },
       ]}
       related={[
-        { href: '/gst-invoice-generator', label: 'GST invoice generator' },
-        { href: '/sales-tax-invoice-generator', label: 'Sales tax invoice generator' },
-        { href: '/international-invoice-generator', label: 'International invoices' },
-        { href: '/blog/proforma-invoice-vs-tax-invoice', label: 'Guide: proforma vs tax invoice' },
+        { href: '/invoice-generator/gst-invoice-generator', label: 'GST invoice generator' },
+        { href: '/invoice-generator/sales-tax-invoice-generator', label: 'Sales tax invoice generator' },
+        { href: '/invoice-generator/international-invoice-generator', label: 'International invoices' },
+        { href: '/invoice-generator/blog/proforma-invoice-vs-tax-invoice', label: 'Guide: proforma vs tax invoice' },
       ]}
     />
   );

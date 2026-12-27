@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description:
     'Set an invoice to repeat weekly, monthly, quarterly, yearly or every N periods and get a fresh numbered draft each cycle. You review and send every invoice.',
   alternates: {
-    canonical: 'https://invoicegenerator.freeqrcode.tools/recurring-invoice-generator',
+    canonical: 'https://freeqrcode.tools/invoice-generator/recurring-invoice-generator',
   },
   openGraph: {
     title: 'Recurring Invoice Generator — Retainers, Rent & Subscriptions',
     description:
       'Repeat billing without the subscription software: drafts prepared on schedule, numbered and dated, ready for your review.',
-    url: 'https://invoicegenerator.freeqrcode.tools/recurring-invoice-generator',
+    url: 'https://freeqrcode.tools/invoice-generator/recurring-invoice-generator',
     type: 'website',
   },
   robots: { index: true, follow: true },
@@ -69,10 +69,10 @@ export default function RecurringPage() {
         },
       ]}
       related={[
-        { href: '/invoice-for-freelancers', label: 'Invoices for freelancers' },
-        { href: '/invoice-for-small-business', label: 'Invoices for small businesses' },
-        { href: '/blog/recurring-invoices-guide', label: 'Guide: recurring invoices in depth' },
-        { href: '/blog/invoice-payment-terms-explained', label: 'Guide: payment terms explained' },
+        { href: '/invoice-generator/invoice-for-freelancers', label: 'Invoices for freelancers' },
+        { href: '/invoice-generator/invoice-for-small-business', label: 'Invoices for small businesses' },
+        { href: '/invoice-generator/blog/recurring-invoices-guide', label: 'Guide: recurring invoices in depth' },
+        { href: '/invoice-generator/blog/invoice-payment-terms-explained', label: 'Guide: payment terms explained' },
       ]}
     />
   );

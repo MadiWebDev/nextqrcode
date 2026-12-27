@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description:
     'Create sales-tax invoices free: per-line taxable flags for mixed baskets, tax after discount, exemption notes and multi-state clients — with a plain guide.',
   alternates: {
-    canonical: 'https://invoicegenerator.freeqrcode.tools/sales-tax-invoice-generator',
+    canonical: 'https://freeqrcode.tools/invoice-generator/sales-tax-invoice-generator',
   },
   openGraph: {
     title: 'Sales Tax Invoice Generator — Free, Nexus-Aware by Design',
     description:
       'Per-line taxable flags, clean tax lines and exemption notes — sales tax invoices without the spreadsheet pain.',
-    url: 'https://invoicegenerator.freeqrcode.tools/sales-tax-invoice-generator',
+    url: 'https://freeqrcode.tools/invoice-generator/sales-tax-invoice-generator',
     type: 'website',
   },
   robots: { index: true, follow: true },
@@ -69,11 +69,11 @@ export default function SalesTaxPage() {
         },
       ]}
       related={[
-        { href: '/vat-invoice-generator', label: 'VAT invoice generator' },
-        { href: '/gst-invoice-generator', label: 'GST invoice generator' },
-        { href: '/invoice-for-small-business', label: 'Invoices for small businesses' },
+        { href: '/invoice-generator/vat-invoice-generator', label: 'VAT invoice generator' },
+        { href: '/invoice-generator/gst-invoice-generator', label: 'GST invoice generator' },
+        { href: '/invoice-generator/invoice-for-small-business', label: 'Invoices for small businesses' },
         {
-          href: '/blog/what-to-include-on-an-invoice',
+          href: '/invoice-generator/blog/what-to-include-on-an-invoice',
           label: 'Guide: what an invoice must include',
         },
       ]}

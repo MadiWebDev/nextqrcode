@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   title: 'Invoice Templates — 10 Free Professional Designs',
   description:
     'Ten genuinely different invoice templates — Classic, Modern, Minimal, Corporate, Creative, Freelancer, Elegant, Executive, Retail, International — preview + PDF.',
-  alternates: { canonical: 'https://invoicegenerator.freeqrcode.tools/invoice-template' },
+  alternates: { canonical: 'https://freeqrcode.tools/invoice-generator/invoice-template' },
   openGraph: {
     title: 'Invoice Templates — 10 Free Professional Designs',
     description:
       'Browse ten distinct invoice designs and what each is for — then use any of them free, with your logo and colours.',
-    url: 'https://invoicegenerator.freeqrcode.tools/invoice-template',
+    url: 'https://freeqrcode.tools/invoice-generator/invoice-template',
     type: 'website',
   },
   robots: { index: true, follow: true },
@@ -73,11 +73,11 @@ export default function TemplatesPage() {
         },
       ]}
       related={[
-        { href: '/printable-invoice-template', label: 'Printable invoice templates' },
-        { href: '/invoice-for-freelancers', label: 'Invoices for freelancers' },
-        { href: '/invoice-for-small-business', label: 'Invoices for small businesses' },
+        { href: '/invoice-generator/printable-invoice-template', label: 'Printable invoice templates' },
+        { href: '/invoice-generator/invoice-for-freelancers', label: 'Invoices for freelancers' },
+        { href: '/invoice-generator/invoice-for-small-business', label: 'Invoices for small businesses' },
         {
-          href: '/blog/what-to-include-on-an-invoice',
+          href: '/invoice-generator/blog/what-to-include-on-an-invoice',
           label: 'Guide: what an invoice must include',
         },
       ]}

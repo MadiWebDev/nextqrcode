@@ -11,11 +11,11 @@ const BLOG_DESCRIPTION =
 export const metadata: Metadata = {
   title: 'Invoice Blog — Invoicing Guides & Tips',
   description: BLOG_DESCRIPTION,
-  alternates: { canonical: 'https://invoicegenerator.freeqrcode.tools/blog' },
+  alternates: { canonical: 'https://freeqrcode.tools/invoice-generator/blog' },
   openGraph: {
     title: 'Invoice Blog — Invoicing Guides & Tips',
     description: BLOG_DESCRIPTION,
-    url: 'https://invoicegenerator.freeqrcode.tools/blog',
+    url: 'https://freeqrcode.tools/invoice-generator/blog',
     type: 'website',
     siteName: 'Invoice Generator by QR Studio',
   },
@@ -72,13 +72,13 @@ export default function BlogIndexPage() {
           '@type': 'Blog',
           name: 'Invoice Generator Blog',
           description: BLOG_DESCRIPTION,
-          url: 'https://invoicegenerator.freeqrcode.tools/blog',
+          url: 'https://freeqrcode.tools/invoice-generator/blog',
           blogPost: {
             '@type': 'ItemList',
             itemListElement: articles.map((a, i) => ({
               '@type': 'ListItem',
               position: i + 1,
-              url: `https://invoicegenerator.freeqrcode.tools/blog/${a.slug}`,
+              url: `https://freeqrcode.tools/invoice-generator/blog/${a.slug}`,
               name: a.title,
             })),
           },
@@ -101,7 +101,7 @@ export default function BlogIndexPage() {
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <Link
-          href={`/blog/${featured.slug}`}
+          href={`/invoice-generator/blog/${featured.slug}`}
           className="block rounded-3xl bg-primary text-primary-foreground p-7 sm:p-10 hover:opacity-[0.97] transition-opacity"
         >
           <ArticleMeta article={featured} light />
@@ -120,7 +120,7 @@ export default function BlogIndexPage() {
           {rest.map((article) => (
             <Link
               key={article.slug}
-              href={`/blog/${article.slug}`}
+              href={`/invoice-generator/blog/${article.slug}`}
               className="rounded-2xl border border-border bg-card p-6 flex flex-col hover:border-primary/50 transition-colors"
             >
               <ArticleMeta article={article} />
@@ -147,7 +147,7 @@ export default function BlogIndexPage() {
             tracked invoice list.
           </p>
           <Link
-            href="/#create"
+            href="/invoice-generator/app#create"
             className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
           >
             <PenLine className="w-4 h-4" /> Create a free invoice

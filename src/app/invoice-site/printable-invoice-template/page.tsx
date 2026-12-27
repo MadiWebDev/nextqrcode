@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   title: 'Printable Invoice Template — Print-Ready PDFs in A4 & Letter',
   description:
     'Fill in a printable invoice template and download a print-perfect PDF: A4 or Letter, portrait or landscape, repeated headers and page numbers — no Word wrestling.',
-  alternates: { canonical: 'https://invoicegenerator.freeqrcode.tools/printable-invoice-template' },
+  alternates: { canonical: 'https://freeqrcode.tools/invoice-generator/printable-invoice-template' },
   openGraph: {
     title: 'Printable Invoice Template — Print-Ready PDFs in A4 & Letter',
     description:
       'A template that behaves like a document, not a spreadsheet: correct paper sizes, clean multi-page tables and a PDF that prints exactly as previewed.',
-    url: 'https://invoicegenerator.freeqrcode.tools/printable-invoice-template',
+    url: 'https://freeqrcode.tools/invoice-generator/printable-invoice-template',
     type: 'website',
   },
   robots: { index: true, follow: true },
@@ -67,11 +67,11 @@ export default function PrintablePage() {
         },
       ]}
       related={[
-        { href: '/invoice-template', label: 'Invoice templates — the ten designs' },
-        { href: '/invoice-for-contractors', label: 'Invoices for contractors' },
-        { href: '/blog/how-to-write-an-invoice', label: 'Guide: how to write an invoice' },
+        { href: '/invoice-generator/invoice-template', label: 'Invoice templates — the ten designs' },
+        { href: '/invoice-generator/invoice-for-contractors', label: 'Invoices for contractors' },
+        { href: '/invoice-generator/blog/how-to-write-an-invoice', label: 'Guide: how to write an invoice' },
         {
-          href: '/blog/invoice-mistakes-that-delay-payment',
+          href: '/invoice-generator/blog/invoice-mistakes-that-delay-payment',
           label: 'Guide: mistakes that delay payment',
         },
       ]}

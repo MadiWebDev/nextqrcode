@@ -36,7 +36,7 @@ export default function OpengraphImage() {
         watermark.
       </div>
       <div style={{ fontSize: '22px', marginTop: '44px', opacity: 0.75 }}>
-        invoicegenerator.freeqrcode.tools
+        freeqrcode.tools/invoice-generator
       </div>
     </div>,
     size

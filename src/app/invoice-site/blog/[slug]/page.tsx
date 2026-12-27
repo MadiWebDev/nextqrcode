@@ -22,7 +22,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return {};
-  const url = `https://invoicegenerator.freeqrcode.tools/blog/${article.slug}`;
+  const url = `https://freeqrcode.tools/invoice-generator/blog/${article.slug}`;
   return {
     title: article.title,
     description: article.description,
@@ -58,7 +58,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
   if (!article) notFound();
 
   const moreGuides = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
-  const url = `https://invoicegenerator.freeqrcode.tools/blog/${article.slug}`;
+  const url = `https://freeqrcode.tools/invoice-generator/blog/${article.slug}`;
 
   return (
     <div className="bg-background text-foreground">
@@ -71,13 +71,13 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
               '@type': 'ListItem',
               position: 1,
               name: 'Home',
-              item: 'https://invoicegenerator.freeqrcode.tools/',
+              item: 'https://freeqrcode.tools/invoice-generator/app',
             },
             {
               '@type': 'ListItem',
               position: 2,
               name: 'Blog',
-              item: 'https://invoicegenerator.freeqrcode.tools/blog',
+              item: 'https://freeqrcode.tools/invoice-generator/blog',
             },
             { '@type': 'ListItem', position: 3, name: article.title, item: url },
           ],
@@ -98,7 +98,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
 
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
         <Link
-          href="/blog"
+          href="/invoice-generator/blog"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> All guides
@@ -159,7 +159,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                     </p>
                   </div>
                   <Link
-                    href="/#create"
+                    href="/invoice-generator/app#create"
                     className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary-foreground text-primary px-5 py-3 text-sm font-semibold shrink-0 hover:opacity-90 transition-opacity"
                   >
                     <PenLine className="w-4 h-4" /> Create an invoice
@@ -180,7 +180,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           {moreGuides.map((a) => (
             <Link
               key={a.slug}
-              href={`/blog/${a.slug}`}
+              href={`/invoice-generator/blog/${a.slug}`}
               className="rounded-2xl border border-border bg-card p-6 block hover:border-primary/50 transition-colors"
             >
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">

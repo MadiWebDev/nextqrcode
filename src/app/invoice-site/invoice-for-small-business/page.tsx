@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   title: 'Invoice Generator for Small Businesses — Free & Professional',
   description:
     'Free invoicing for small businesses: multiple business profiles, client address book, tax-ready invoices, statements, aging reports and a cash-flow dashboard.',
-  alternates: { canonical: 'https://invoicegenerator.freeqrcode.tools/invoice-for-small-business' },
+  alternates: { canonical: 'https://freeqrcode.tools/invoice-generator/invoice-for-small-business' },
   openGraph: {
     title: 'Invoice Generator for Small Businesses — Free & Professional',
     description:
       'Profiles, clients, tax, statements and an aging dashboard — the invoicing a small business needs, without the subscription.',
-    url: 'https://invoicegenerator.freeqrcode.tools/invoice-for-small-business',
+    url: 'https://freeqrcode.tools/invoice-generator/invoice-for-small-business',
     type: 'website',
   },
   robots: { index: true, follow: true },
@@ -73,11 +73,11 @@ export default function SmallBusinessPage() {
         },
       ]}
       related={[
-        { href: '/invoice-for-freelancers', label: 'Invoices for freelancers' },
-        { href: '/invoice-for-contractors', label: 'Invoices for contractors' },
-        { href: '/vat-invoice-generator', label: 'VAT invoice generator' },
+        { href: '/invoice-generator/invoice-for-freelancers', label: 'Invoices for freelancers' },
+        { href: '/invoice-generator/invoice-for-contractors', label: 'Invoices for contractors' },
+        { href: '/invoice-generator/vat-invoice-generator', label: 'VAT invoice generator' },
         {
-          href: '/blog/what-to-include-on-an-invoice',
+          href: '/invoice-generator/blog/what-to-include-on-an-invoice',
           label: 'Guide: what an invoice must include',
         },
       ]}

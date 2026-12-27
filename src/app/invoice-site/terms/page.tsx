@@ -7,11 +7,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: 'Terms of Use — Invoice Generator',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://invoicegenerator.freeqrcode.tools/terms' },
+  alternates: { canonical: 'https://freeqrcode.tools/invoice-generator/terms' },
   openGraph: {
     title: 'Terms of Use — Invoice Generator',
     description: DESCRIPTION,
-    url: 'https://invoicegenerator.freeqrcode.tools/terms',
+    url: 'https://freeqrcode.tools/invoice-generator/terms',
     type: 'website',
     siteName: 'Invoice Generator by QR Studio',
   },
@@ -82,7 +82,7 @@ export default function TermsPage() {
         <h1 className="text-4xl font-extrabold tracking-tight">Terms of use</h1>
         <p className="mt-3 text-sm text-muted-foreground">
           Last updated: November 2026 · Invoice Generator by QR Studio
-          (invoicegenerator.freeqrcode.tools)
+          (freeqrcode.tools/invoice-generator/app)
         </p>
         {SECTIONS.map((section) => (
           <div key={section.heading}>
@@ -96,11 +96,11 @@ export default function TermsPage() {
         ))}
         <p className="mt-10 text-sm text-muted-foreground">
           Questions about these terms? See the{' '}
-          <Link href="/contact" className="text-primary underline underline-offset-2">
+          <Link href="/invoice-generator/contact" className="text-primary underline underline-offset-2">
             contact page
           </Link>{' '}
           and the{' '}
-          <Link href="/privacy" className="text-primary underline underline-offset-2">
+          <Link href="/invoice-generator/privacy" className="text-primary underline underline-offset-2">
             privacy policy
           </Link>
           .
