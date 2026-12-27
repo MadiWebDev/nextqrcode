@@ -43,7 +43,7 @@ const FAQS = [
 const FEATURES = [
   {
     icon: LayoutTemplate,
-    title: '47 profession templates',
+    title: '47 templates',
     body: 'Structurally different designs for teachers, engineers, medical staff, trades, business and more — not recolours of one layout. Each states plainly whether it is ATS-safe or designed.',
   },
   {
@@ -103,13 +103,31 @@ export default function ResumeBuilderHomePage() {
           {
             '@context': 'https://schema.org',
             '@type': 'SoftwareApplication',
-            name: 'Resume Builder — Free CV Maker',
+            name: 'Free Resume Builder – ATS-Friendly Resumes & CV Maker',
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Web browser',
             url: 'https://freeqrcode.tools/resume-builder',
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-            description:
-              'Free resume and CV builder with 47 profession-specific templates, real PDF and DOCX export, profile photo and QR code support. All data stays in the browser.',
+            description: 'Free ATS-friendly resume and CV builder: 47 templates, real PDF and editable DOCX downloads, no sign-up, no watermark. Your data stays in your browser.',
+            featureList: FEATURES.map((f) => f.title),
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: 'https://freeqrcode.tools/',
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Resume Builder',
+                item: 'https://freeqrcode.tools/resume-builder',
+              },
+            ],
           },
           {
             '@context': 'https://schema.org',
@@ -123,7 +141,21 @@ export default function ResumeBuilderHomePage() {
         ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 lg:px-8">
+        <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+          <li>
+            <Link href="/" className="rounded-sm hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+              Home
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="font-medium text-foreground">
+            Resume Builder
+          </li>
+        </ol>
+      </nav>
+
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-10 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
             Free resume builder &amp; CV maker — no sign-up, no watermark
@@ -137,19 +169,19 @@ export default function ResumeBuilderHomePage() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               href="/resume-builder/app"
-              className="rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
+              className="rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               Start building — free
             </Link>
             <Link
               href="#templates"
-              className="rounded-md border border-input px-5 py-2.5 text-sm font-medium hover:bg-muted"
+              className="rounded-md border border-input px-5 py-2.5 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               Browse templates
             </Link>
             <Link
               href="#privacy"
-              className="rounded-md border border-input px-5 py-2.5 text-sm font-medium hover:bg-muted"
+              className="rounded-md border border-input px-5 py-2.5 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               How your privacy works
             </Link>
@@ -162,8 +194,8 @@ export default function ResumeBuilderHomePage() {
         </div>
       </section>
 
-      <section id="features" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-bold tracking-tight">What the builder does</h2>
+      <section id="features" aria-labelledby="features-heading" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        <h2 id="features-heading" className="text-2xl font-bold tracking-tight">What the builder does</h2>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
             <article key={f.title} className="rounded-lg border border-border bg-card p-5">
@@ -179,8 +211,8 @@ export default function ResumeBuilderHomePage() {
         <AdSlot id="resumebuilder-landing-mid" format="horizontal-banner" />
       </div>
 
-      <section id="templates" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
+      <section id="templates" aria-labelledby="templates-heading" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        <h2 id="templates-heading" className="flex items-center gap-2 text-2xl font-bold tracking-tight">
           <FileText className="h-6 w-6 text-primary" aria-hidden /> Templates by profession
         </h2>
         <p className="mt-3 max-w-3xl text-muted-foreground">
@@ -200,8 +232,8 @@ export default function ResumeBuilderHomePage() {
         </div>
       </section>
 
-      <section id="guides" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-bold tracking-tight">Resume guides by job and country</h2>
+      <section id="guides" aria-labelledby="guides-heading" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        <h2 id="guides-heading" className="text-2xl font-bold tracking-tight">Resume guides by job and country</h2>
         <p className="mt-3 max-w-3xl text-muted-foreground">
           Practical, specific guidance — what employers in each profession actually scan for, the
           skills vocabulary they search, the mistakes that sink applications, and the country
@@ -219,7 +251,7 @@ export default function ResumeBuilderHomePage() {
               <li key={p.slug}>
                 <Link
                   href={`/resume-builder/${segment}/${p.slug}`}
-                  className="block rounded-lg border border-border p-4 font-medium hover:bg-muted"
+                  className="block rounded-lg border border-border p-4 font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   {p.h1}
                   <span className="mt-1 block text-sm font-normal text-muted-foreground">
@@ -232,8 +264,57 @@ export default function ResumeBuilderHomePage() {
         </ul>
       </section>
 
-      <section id="privacy" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-bold tracking-tight">Your data stays on your device</h2>
+
+      <section id="how-it-works" aria-labelledby="how-heading" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        <h2 id="how-heading" className="text-2xl font-bold tracking-tight">
+          How to make your resume
+        </h2>
+        <ol className="mt-6 grid gap-5 sm:grid-cols-3">
+          <li className="rounded-lg border border-border p-5">
+            <h3 className="font-semibold">1. Pick a template for your profession</h3>
+            <p className="mt-1.5 text-sm text-muted-foreground">
+              Start from one of the 47 templates above, or import an existing PDF, Word file or
+              LinkedIn export and review what was read before anything is saved.
+            </p>
+          </li>
+          <li className="rounded-lg border border-border p-5">
+            <h3 className="font-semibold">2. Fill it in and run the ATS check</h3>
+            <p className="mt-1.5 text-sm text-muted-foreground">
+              Add your experience, skills and an optional photo or QR code. The checklist shows
+              every deduction with the evidence in your resume, so you fix real problems instead
+              of chasing a made-up score.
+            </p>
+          </li>
+          <li className="rounded-lg border border-border p-5">
+            <h3 className="font-semibold">3. Download a real PDF or Word file</h3>
+            <p className="mt-1.5 text-sm text-muted-foreground">
+              The PDF carries selectable text that applicant tracking systems can read, and the
+              DOCX stays fully editable. Both are generated on your device — no sign-up and no
+              watermark on either file.
+            </p>
+          </li>
+        </ol>
+        <div className="mt-8 max-w-3xl space-y-3 text-muted-foreground">
+          <h3 className="text-lg font-semibold text-foreground">Writing a resume an ATS can read</h3>
+          <p>
+            Applicant tracking systems extract text and look for standard section headings, job
+            titles and skills — they do not reward decorative layouts. That is why templates here
+            are labelled plainly: ATS-safe designs use a single reading order and real text
+            throughout, while designed templates trade some parsing safety for a stronger human
+            first impression. When you apply through a portal, send the ATS-safe PDF; when you
+            hand a resume to a person, the designed version earns its keep.
+          </p>
+          <p>
+            Use the exact skill words from the job advert where they honestly describe your
+            experience, keep dates in one consistent format, and quantify results where you can.
+            The guides above go deeper by profession and country, including when a photo or
+            personal details are expected and when they work against you.
+          </p>
+        </div>
+      </section>
+
+      <section id="privacy" aria-labelledby="privacy-heading" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        <h2 id="privacy-heading" className="text-2xl font-bold tracking-tight">Your data stays on your device</h2>
         <div className="mt-4 max-w-3xl space-y-3 text-muted-foreground">
           <p>
             The builder has no account system and no server copy of your resume. Your details, photo
@@ -250,12 +331,12 @@ export default function ResumeBuilderHomePage() {
         </div>
       </section>
 
-      <section id="faq" className="mx-auto max-w-6xl px-4 py-10 pb-16 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-bold tracking-tight">Frequently asked questions</h2>
+      <section id="faq" aria-labelledby="faq-heading" className="mx-auto max-w-6xl px-4 py-10 pb-16 sm:px-6 lg:px-8">
+        <h2 id="faq-heading" className="text-2xl font-bold tracking-tight">Frequently asked questions</h2>
         <div className="mt-6 max-w-3xl space-y-3">
           {FAQS.map((f) => (
             <details key={f.q} className="rounded-lg border border-border p-4">
-              <summary className="cursor-pointer font-medium">{f.q}</summary>
+              <summary className="min-h-11 cursor-pointer rounded-sm py-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">{f.q}</summary>
               <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>
             </details>
           ))}

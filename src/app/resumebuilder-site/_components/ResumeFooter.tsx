@@ -31,7 +31,7 @@ export function ResumeFooter() {
             <ul className="mt-2 space-y-1.5 text-sm">
               {SITE_LINKS.map((link) => (
                 <li key={link.href + link.label}>
-                  <Link href={link.href} className="text-muted-foreground hover:text-foreground">
+                  <Link href={link.href} className="rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                     {link.label}
                   </Link>
                 </li>
@@ -43,7 +43,7 @@ export function ResumeFooter() {
             <ul className="mt-2 space-y-1.5 text-sm">
               {FAMILY_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="text-muted-foreground hover:text-foreground">
+                  <a href={link.href} className="rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                     {link.label}
                   </a>
                 </li>

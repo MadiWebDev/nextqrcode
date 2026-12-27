@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 
@@ -14,6 +14,14 @@ const NAV_LINKS = [
 
 export function ResumeHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -42,7 +50,7 @@ export function ResumeHeader() {
               <Link
                 key={link.href + link.label}
                 href={link.href}
-                className="text-muted-foreground transition-colors hover:text-foreground"
+                className="rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 {link.label}
               </Link>
@@ -51,14 +59,15 @@ export function ResumeHeader() {
           <div className="ml-auto flex items-center gap-2">
             <Link
               href="/resume-builder/app"
-              className="hidden rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 sm:block"
+              className="hidden rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 sm:block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               Open the builder
             </Link>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               aria-expanded={menuOpen}
+              aria-controls="resume-mobile-nav"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               onClick={() => setMenuOpen((v) => !v)}
             >
@@ -72,6 +81,7 @@ export function ResumeHeader() {
         </div>
         {menuOpen && (
           <nav
+            id="resume-mobile-nav"
             aria-label="Resume Builder site mobile"
             className="border-t border-border py-3 lg:hidden"
           >
@@ -80,7 +90,7 @@ export function ResumeHeader() {
                 <li key={link.href + link.label}>
                   <Link
                     href={link.href}
-                    className="block rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+                    className="block rounded-md px-2 py-2.5 text-sm text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     onClick={() => setMenuOpen(false)}
                   >
                     {link.label}
