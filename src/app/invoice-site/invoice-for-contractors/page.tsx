@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   title: 'Invoice Generator for Contractors — Deposits, Progress & Retentions',
   description:
     'Free invoicing for contractors and trades: quote conversion, progress billing, deposits, materials and labour lines, delivery notes and payment tracking.',
-  alternates: { canonical: 'https://invoicegenerator.freeqrcode.tools/invoice-for-contractors' },
+  alternates: { canonical: 'https://freeqrcode.tools/invoice-generator/invoice-for-contractors' },
   openGraph: {
     title: 'Invoice Generator for Contractors — Deposits, Progress & Retentions',
     description:
       'Quotes that convert, progress invoices, deposits and balances — invoicing built for how contractors actually get paid.',
-    url: 'https://invoicegenerator.freeqrcode.tools/invoice-for-contractors',
+    url: 'https://freeqrcode.tools/invoice-generator/invoice-for-contractors',
     type: 'website',
   },
   robots: { index: true, follow: true },
@@ -73,10 +73,10 @@ export default function ContractorsPage() {
         },
       ]}
       related={[
-        { href: '/invoice-for-small-business', label: 'Invoices for small businesses' },
-        { href: '/printable-invoice-template', label: 'Printable invoice templates' },
-        { href: '/blog/how-to-write-an-invoice', label: 'Guide: how to write an invoice' },
-        { href: '/blog/how-to-chase-late-payments', label: 'Guide: chasing late payments' },
+        { href: '/invoice-generator/invoice-for-small-business', label: 'Invoices for small businesses' },
+        { href: '/invoice-generator/printable-invoice-template', label: 'Printable invoice templates' },
+        { href: '/invoice-generator/blog/how-to-write-an-invoice', label: 'Guide: how to write an invoice' },
+        { href: '/invoice-generator/blog/how-to-chase-late-payments', label: 'Guide: chasing late payments' },
       ]}
     />
   );

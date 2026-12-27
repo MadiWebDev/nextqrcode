@@ -889,7 +889,7 @@ export default function QuoteGeneratorPage() {
                 Generator.{' '}
                 <a
                   className="font-semibold underline"
-                  href="https://invoicegenerator.freeqrcode.tools/"
+                  href="/invoice-generator/app"
                 >
                   Open the Invoice Generator
                 </a>{' '}

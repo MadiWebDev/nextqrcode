@@ -52,7 +52,7 @@ const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
     heading: 'Family',
     links: [
       { href: 'https://freeqrcode.tools/', label: 'Free QR Code Tools' },
-      { href: 'https://invoicegenerator.freeqrcode.tools/', label: 'Invoice Generator' },
+      { href: 'https://freeqrcode.tools/invoice-generator/app', label: 'Invoice Generator' },
     ],
   },
 ];

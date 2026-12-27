@@ -290,6 +290,22 @@ export default function InvoiceGeneratorPage() {
         </p>
       </header>
 
+      <div className="rounded-2xl border border-primary/30 bg-primary/5 p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="flex-1">
+          <h2 className="font-semibold">Billing more than once?</h2>
+          <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
+            The full invoice workspace saves your business profile and clients, tracks paid and
+            outstanding invoices, and handles recurring billing — free, in your browser.
+          </p>
+        </div>
+        <a
+          href="/invoice-generator/app"
+          className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-5 py-3 text-sm font-semibold hover:opacity-90 transition-opacity shrink-0"
+        >
+          Open the full workspace
+        </a>
+      </div>
+
       <Card className="p-5 sm:p-6">
         <div className="space-y-8">
           <section className="space-y-4">
