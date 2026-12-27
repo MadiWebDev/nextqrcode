@@ -14,6 +14,22 @@ export const BACKUP_FORMAT = 'resumebuilder-backup';
 export const ENCRYPTED_FORMAT = 'resumebuilder-backup-encrypted';
 export const PBKDF2_ITERATIONS = 600_000;
 
+/**
+ * Restore limits (M2): a backup is user-supplied input like any other
+ * import. Cap the file and every collection before writing anything,
+ * and refuse KDF parameters far beyond what this app writes — a
+ * crafted header must not make the tab burn minutes deriving a key.
+ */
+export const BACKUP_LIMITS = {
+  textChars: 50 * 1024 * 1024,
+  resumes: 200,
+  coverLetters: 1_000,
+  trackerItems: 1_000,
+  photos: 400,
+  photoBase64Chars: 12 * 1024 * 1024,
+  maxKdfIterations: 2_000_000,
+} as const;
+
 export interface BackupFile {
   format: typeof BACKUP_FORMAT;
   version: 1;
@@ -98,6 +114,9 @@ export async function buildBackup(store: ResumeStore): Promise<BackupFile> {
 }
 
 export function parseBackup(text: string): BackupFile {
+  if (text.length > BACKUP_LIMITS.textChars) {
+    throw new Error('That backup file is larger than the 50 MB restore limit.');
+  }
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
@@ -107,6 +126,24 @@ export function parseBackup(text: string): BackupFile {
   const file = parsed as Partial<BackupFile>;
   if (file.format !== BACKUP_FORMAT || !Array.isArray(file.resumes)) {
     throw new Error('This file is not a Resume Builder backup.');
+  }
+  const over = (n: number | undefined, max: number, label: string) => {
+    if ((n ?? 0) > max) {
+      throw new Error(`That backup contains more than ${max} ${label} and cannot be restored.`);
+    }
+  };
+  over(file.resumes.length, BACKUP_LIMITS.resumes, 'resumes');
+  over(file.coverLetters?.length, BACKUP_LIMITS.coverLetters, 'cover letters');
+  over(file.trackerItems?.length, BACKUP_LIMITS.trackerItems, 'tracker items');
+  over(file.photos?.length, BACKUP_LIMITS.photos, 'photos');
+  for (const photo of file.photos ?? []) {
+    if (
+      typeof photo.base64 !== 'string' ||
+      photo.base64.length > BACKUP_LIMITS.photoBase64Chars ||
+      !/^image\/(jpeg|png|webp|gif)$/.test(photo.mime ?? '')
+    ) {
+      throw new Error('That backup contains a photo that is too large or not an image.');
+    }
   }
   return file as BackupFile;
 }
@@ -198,6 +235,16 @@ export async function decryptBackup(file: EncryptedBackupFile, password: string)
   if (file.format !== ENCRYPTED_FORMAT) {
     throw new Error('This file is not an encrypted Resume Builder backup.');
   }
+  const iterations = file.kdf?.iterations;
+  if (
+    !Number.isInteger(iterations) ||
+    iterations < 1 ||
+    iterations > BACKUP_LIMITS.maxKdfIterations ||
+    typeof file.data !== 'string' ||
+    file.data.length > BACKUP_LIMITS.textChars
+  ) {
+    throw new Error('This encrypted backup has parameters this app cannot safely open.');
+  }
   const key = await deriveKey(password, base64ToBytes(file.kdf.salt), file.kdf.iterations);
   try {
     const plainBuf = await crypto.subtle.decrypt(
@@ -216,6 +263,7 @@ export async function decryptBackup(file: EncryptedBackupFile, password: string)
 }
 
 export function isEncryptedBackup(text: string): boolean {
+  if (text.length > BACKUP_LIMITS.textChars) return false;
   try {
     return (JSON.parse(text) as { format?: string }).format === ENCRYPTED_FORMAT;
   } catch {

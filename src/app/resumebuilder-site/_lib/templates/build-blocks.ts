@@ -1,4 +1,4 @@
-import type { ResumeDoc, RichText, Section } from '../schema';
+import type { ResumeDoc, RichText, Section, SensitiveKey } from '../schema';
 import { rt } from '../schema';
 import { formatDateRange } from '../dates';
 import type { Block, TemplateDef } from './types';
@@ -34,6 +34,33 @@ export interface EntryPayload {
 export interface SkillsPayload {
   groups: Array<{ name: string; skills: Array<{ name: string; level?: number }> }>;
 }
+
+/** "registrationNumber" -> "Registration number" for pack extra fields. */
+function extraLabel(key: string): string {
+  const words = key
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/[_-]+/g, ' ')
+    .toLowerCase()
+    .replace(/\burl\b/g, 'URL')
+    .replace(/\bid\b/g, 'ID');
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** Entered extra fields, labelled — never silently dropped from output. */
+function extrasMeta(extras: Record<string, string> | undefined): string[] {
+  return Object.entries(extras ?? {})
+    .filter(([, v]) => v.trim())
+    .map(([k, v]) => `${extraLabel(k)}: ${v}`);
+}
+
+const SENSITIVE_LABELS: Record<SensitiveKey, string> = {
+  dateOfBirth: 'Date of birth',
+  nationality: 'Nationality',
+  maritalStatus: 'Marital status',
+  visaStatus: 'Visa status',
+  drivingLicence: 'Driving licence',
+  parentName: 'Parent name',
+};
 
 function estimateTextHeight(text: string, cpl: number, lineHeightPx: number): number {
   if (!text.trim()) return 0;
@@ -96,9 +123,15 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
 
   const blocks: Block[] = [];
 
-  const sensitiveLine = Object.values(doc.sensitive)
-    .filter((f) => f?.include && f.value.trim())
-    .map((f) => f!.value)
+  // Labelled: a bare value ("1990-04-02 · Pakistani") is ambiguous in
+  // every output, and the label is part of what the user entered.
+  const sensitiveLine = (
+    Object.entries(doc.sensitive) as Array<
+      [SensitiveKey, { value: string; include: boolean } | undefined]
+    >
+  )
+    .filter(([, f]) => f?.include && f.value.trim())
+    .map(([k, f]) => `${SENSITIVE_LABELS[k]}: ${f!.value}`)
     .join('  ·  ');
   blocks.push({
     id: 'header',
@@ -176,7 +209,7 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
           dateLine: formatDateRange(e.start, e.end, e.current, doc.theme.dateFormat),
           location: e.location,
           body: e.bullets,
-          meta: Object.values(e.extras ?? {}).filter(Boolean),
+          meta: extrasMeta(e.extras),
         },
         e.bullets
       );
@@ -189,7 +222,7 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
           dateLine: formatDateRange(e.start, e.end, e.current, doc.theme.dateFormat),
           location: e.location,
           body: e.bullets,
-          meta: e.score ? [`Result: ${e.score}`] : undefined,
+          meta: [...(e.score ? [`Result: ${e.score}`] : []), ...extrasMeta(e.extras)],
         },
         e.bullets
       );
@@ -199,22 +232,25 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
         {
           title: p.name,
           subtitle: p.url,
+          dateLine: formatDateRange(p.start, p.end, undefined, doc.theme.dateFormat),
           body: p.description,
-          meta: p.stack.length ? [p.stack.join(' · ')] : undefined,
+          meta: [...(p.stack.length ? [p.stack.join(' · ')] : []), ...extrasMeta(p.extras)],
         },
         p.description
       );
     }
     for (const e of s.entries ?? []) {
+      const body: RichText = [...(e.summary?.trim() ? [rt.p(e.summary)] : []), ...e.bullets];
       pushEntry(
         {
           title: e.title,
           subtitle: e.organization,
           dateLine: formatDateRange(e.start, e.end, e.current, doc.theme.dateFormat),
           location: e.location,
-          body: e.bullets,
+          body,
+          meta: extrasMeta(e.extras),
         },
-        e.bullets
+        body
       );
     }
     for (const c of s.certifications ?? []) {
@@ -227,6 +263,19 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
         payload: {
           text: [c.name, c.issuer, c.credentialId].filter(Boolean).join(' — '),
           strong: c.name,
+          sub:
+            [
+              c.date
+                ? `Issued ${formatDateRange(c.date, undefined, undefined, doc.theme.dateFormat)}`
+                : '',
+              c.expiry
+                ? `Expires ${formatDateRange(c.expiry, undefined, undefined, doc.theme.dateFormat)}`
+                : '',
+              c.url ?? '',
+              ...extrasMeta(c.extras),
+            ]
+              .filter(Boolean)
+              .join(' · ') || undefined,
         },
       });
     }
@@ -240,7 +289,14 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
         payload: {
           text: [a.title, a.awarder].filter(Boolean).join(' — '),
           strong: a.title,
-          sub: a.summary,
+          sub:
+            [
+              a.date ? formatDateRange(a.date, undefined, undefined, doc.theme.dateFormat) : '',
+              a.summary ?? '',
+              ...extrasMeta(a.extras),
+            ]
+              .filter(Boolean)
+              .join(' · ') || undefined,
         },
       });
     }
@@ -251,7 +307,12 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
         sectionId: s.id,
         height: lh + entryGap / 2,
         column,
-        payload: { text: [l.language, l.fluency].filter(Boolean).join(' — '), strong: l.language },
+        payload: {
+          text: [l.language, l.fluency, l.level ? `${l.level}/5` : '', ...extrasMeta(l.extras)]
+            .filter(Boolean)
+            .join(' — '),
+          strong: l.language,
+        },
       });
     }
     for (const p of s.publications ?? []) {
@@ -261,7 +322,19 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
         sectionId: s.id,
         height: lh + entryGap / 2,
         column,
-        payload: { text: [p.title, p.publisher].filter(Boolean).join(' — '), strong: p.title },
+        payload: {
+          text: [p.title, p.publisher].filter(Boolean).join(' — '),
+          strong: p.title,
+          sub:
+            [
+              p.date ? formatDateRange(p.date, undefined, undefined, doc.theme.dateFormat) : '',
+              p.url ?? '',
+              p.summary ?? '',
+              ...extrasMeta(p.extras),
+            ]
+              .filter(Boolean)
+              .join(' · ') || undefined,
+        },
       });
     }
     if (s.skillGroups?.some((g) => g.skills.length > 0)) {
@@ -320,7 +393,10 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
           payload: {
             text: [r.name, r.role].filter(Boolean).join(' — '),
             strong: r.name,
-            sub: r.contact,
+            sub:
+              [r.contact ?? '', r.note ?? '', ...extrasMeta(r.extras)]
+                .filter(Boolean)
+                .join(' · ') || undefined,
           },
         });
       }

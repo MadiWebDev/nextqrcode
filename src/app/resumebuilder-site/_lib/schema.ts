@@ -412,16 +412,30 @@ export type TrackerItem = z.infer<typeof TrackerItemSchema>;
 
 /** Map the core of a ResumeDoc onto the JSON Resume schema (jsonresume.org). */
 export function toJsonResume(doc: ResumeDoc): Record<string, unknown> {
-  const find = (kind: SectionKind) => doc.sections.find((s) => s.kind === kind && s.visible);
-  const exp = find('experience');
-  const edu = find('education');
-  const skills = find('skills');
-  const projects = find('projects');
-  const certs = find('certifications');
-  const awards = find('awards');
-  const langs = find('languages');
-  const pubs = find('publications');
+  // Merge every visible section of a kind — a resume may legitimately
+  // carry two Experience sections, and taking only the first silently
+  // dropped the rest from this export.
+  const all = (kind: SectionKind) => doc.sections.filter((s) => s.kind === kind && s.visible);
   const fmt = (d?: ResumeDate) => (d ? `${d.y}-${String(d.m ?? 1).padStart(2, '0')}` : undefined);
+  const summary = all('summary')
+    .flatMap((s) => (s.text ? [rt.plain(s.text)] : []))
+    .filter(Boolean)
+    .join('\n');
+  const generic = (kind: SectionKind) =>
+    all(kind).flatMap((s) =>
+      (s.entries ?? []).map((e) => ({
+        name: e.organization ?? e.title,
+        position: e.organization ? e.title : undefined,
+        location: e.location,
+        startDate: fmt(e.start),
+        endDate: e.current ? undefined : fmt(e.end),
+        summary: e.summary,
+        highlights: rt
+          .plain(e.bullets ?? [])
+          .split('\n')
+          .filter(Boolean),
+      }))
+    );
   return {
     $schema: 'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json',
     basics: {
@@ -430,60 +444,95 @@ export function toJsonResume(doc: ResumeDoc): Record<string, unknown> {
       email: doc.basics.email,
       phone: doc.basics.phone,
       url: doc.basics.website || undefined,
+      summary: summary || undefined,
       location: { address: doc.basics.location },
       profiles: doc.basics.links.map((l) => ({ network: l.label, url: l.url })),
     },
-    work: (exp?.experience ?? []).map((e) => ({
-      name: e.organization,
-      position: e.role,
-      location: e.location,
-      startDate: fmt(e.start),
-      endDate: e.current ? undefined : fmt(e.end),
-      highlights: (e.bullets ?? [])
-        .filter((b) => b.type === 'bullets')
-        .flatMap((b) =>
-          b.type === 'bullets' ? b.items.map((i) => i.map((s) => s.text).join('')) : []
-        ),
-    })),
-    education: (edu?.education ?? []).map((e) => ({
-      institution: e.institution,
-      area: e.area,
-      studyType: e.studyType,
-      startDate: fmt(e.start),
-      endDate: e.current ? undefined : fmt(e.end),
-      score: e.score,
-    })),
-    skills: (skills?.skillGroups ?? []).flatMap((g) =>
-      g.skills.map((s) => ({ name: s.name, keywords: [g.name].filter(Boolean) }))
+    work: all('experience').flatMap((s) =>
+      (s.experience ?? []).map((e) => ({
+        name: e.organization,
+        position: e.role,
+        location: e.location,
+        startDate: fmt(e.start),
+        endDate: e.current ? undefined : fmt(e.end),
+        // Paragraph blocks count too, not only bullet blocks.
+        highlights: rt
+          .plain(e.bullets ?? [])
+          .split('\n')
+          .filter(Boolean),
+      }))
     ),
-    projects: (projects?.projects ?? []).map((p) => ({
-      name: p.name,
-      url: p.url,
-      keywords: p.stack,
-      description: rt.plain(p.description ?? []),
-    })),
-    certificates: (certs?.certifications ?? []).map((c) => ({
-      name: c.name,
-      issuer: c.issuer,
-      date: fmt(c.date),
-      url: c.url,
-    })),
-    awards: (awards?.awards ?? []).map((a) => ({
-      title: a.title,
-      awarder: a.awarder,
-      date: fmt(a.date),
-      summary: a.summary,
-    })),
-    languages: (langs?.languages ?? []).map((l) => ({
-      language: l.language,
-      fluency: l.fluency,
-    })),
-    publications: (pubs?.publications ?? []).map((p) => ({
-      name: p.title,
-      publisher: p.publisher,
-      releaseDate: fmt(p.date),
-      url: p.url,
-      summary: p.summary,
-    })),
+    volunteer: generic('volunteering'),
+    education: all('education').flatMap((s) =>
+      (s.education ?? []).map((e) => ({
+        institution: e.institution,
+        area: e.area,
+        studyType: e.studyType,
+        startDate: fmt(e.start),
+        endDate: e.current ? undefined : fmt(e.end),
+        score: e.score,
+        courses: rt
+          .plain(e.bullets ?? [])
+          .split('\n')
+          .filter(Boolean),
+      }))
+    ),
+    skills: all('skills').flatMap((s) =>
+      (s.skillGroups ?? []).flatMap((g) =>
+        g.skills.map((sk) => ({
+          name: sk.name,
+          level: sk.level ? `${sk.level}/5` : undefined,
+          keywords: [g.name].filter(Boolean),
+        }))
+      )
+    ),
+    projects: all('projects').flatMap((s) =>
+      (s.projects ?? []).map((p) => ({
+        name: p.name,
+        url: p.url,
+        keywords: p.stack,
+        startDate: fmt(p.start),
+        endDate: fmt(p.end),
+        description: rt.plain(p.description ?? []),
+      }))
+    ),
+    certificates: all('certifications').flatMap((s) =>
+      (s.certifications ?? []).map((c) => ({
+        name: c.name,
+        issuer: c.issuer,
+        date: fmt(c.date),
+        url: c.url,
+      }))
+    ),
+    awards: all('awards').flatMap((s) =>
+      (s.awards ?? []).map((a) => ({
+        title: a.title,
+        awarder: a.awarder,
+        date: fmt(a.date),
+        summary: a.summary,
+      }))
+    ),
+    languages: all('languages').flatMap((s) =>
+      (s.languages ?? []).map((l) => ({
+        language: l.language,
+        fluency: l.fluency ?? (l.level ? `${l.level}/5` : undefined),
+      }))
+    ),
+    publications: all('publications').flatMap((s) =>
+      (s.publications ?? []).map((p) => ({
+        name: p.title,
+        publisher: p.publisher,
+        releaseDate: fmt(p.date),
+        url: p.url,
+        summary: p.summary,
+      }))
+    ),
+    interests: all('interests').flatMap((s) => (s.tags ?? []).map((name) => ({ name }))),
+    references: all('references').flatMap((s) =>
+      (s.references ?? []).map((r) => ({
+        name: r.name,
+        reference: [r.role, r.contact, r.note].filter(Boolean).join(' · ') || undefined,
+      }))
+    ),
   };
 }

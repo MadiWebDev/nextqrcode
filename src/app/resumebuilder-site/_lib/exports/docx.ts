@@ -197,7 +197,9 @@ export async function buildDocx(
       case 'skills': {
         const p = block.payload as SkillsPayload;
         for (const g of p.groups) {
-          const names = g.skills.map((s) => s.name).join(' · ');
+          const names = g.skills
+            .map((s) => (s.level ? `${s.name} (${s.level}/5)` : s.name))
+            .join(' · ');
           children.push(
             new Paragraph({
               bidirectional: rtl,
