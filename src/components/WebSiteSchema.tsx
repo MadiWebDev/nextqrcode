@@ -1,8 +1,8 @@
 'use client';
 
 /**
- * The apex WebSite JSON-LD, suppressed on the two subdomain trees that
- * carry their own WebSite entity (invoice-site, socialcalendar-site).
+ * The apex WebSite JSON-LD, suppressed on the subdomain tree that
+ * carries its own WebSite entity (socialcalendar-site).
  *
  * Why a client component: the root layout is shared by all five route
  * trees and Server Components have no static-safe way to know which
@@ -19,7 +19,7 @@
  * client render identical to the prerendered HTML (no hydration
  * mismatch) and the rendered DOM duplicate-free.
  *
- * The invoice and social-calendar layouts emit their own WebSite
+ * The social-calendar layout emits its own WebSite
  * entity (server-rendered); this component must therefore render
  * nothing on those trees, or the pages would carry two WebSite
  * entities again (audit: CLAUDE-SEO-AUDIT.md, Batch 2).
@@ -28,9 +28,8 @@ import { usePathname } from 'next/navigation';
 import { JsonLd } from '@/lib/seo/jsonld';
 import { siteConfig } from '@/config/site';
 
-const SUB_SITE_PATH_PREFIXES = ['/invoice-site', '/socialcalendar-site'];
+const SUB_SITE_PATH_PREFIXES = ['/socialcalendar-site'];
 const SUB_SITE_HOSTS = new Set([
-  'invoicegenerator.freeqrcode.tools',
   'socialcalendar.freeqrcode.tools',
 ]);
 

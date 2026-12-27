@@ -39,11 +39,30 @@ const GONE_BODY = `<!doctype html>
  * Exports `proxy` (Next.js 16 convention) and `middleware` (for backwards compatibility).
  */
 /**
- * Subdomain site: invoicegenerator.freeqrcode.tools serves the standalone
- * invoice generator app (route /invoice-site) as its own site. The host is
- * centralised here so renaming the subdomain is a one-line change.
+ * Invoice migration (subdomain → apex path): the workspace's public home
+ * is now freeqrcode.tools/invoice-generator/app and every other invoice
+ * page keeps its slug under /invoice-generator/* (rewritten below into
+ * the internal /invoice-site tree — no file moves). The exact path
+ * /invoice-generator stays the existing apex simple tool. The legacy
+ * subdomain stays routed to this worker ONLY to answer 301s to the apex
+ * prefix and to serve /migrate-bridge, the consent page that hands a
+ * returning visitor's origin-scoped localStorage saves to the apex (see
+ * src/app/invoice-site/_lib/migration-bridge.ts). Keep the subdomain
+ * DNS/Worker route for at least 12 months.
  */
 const INVOICE_SITE_HOST = 'invoicegenerator.freeqrcode.tools';
+const INVOICE_PREFIX = '/invoice-generator';
+const INVOICE_BRIDGE_PATH = '/migrate-bridge';
+/** Allowlist, not wildcard, so future apex sub-routes are not swallowed. */
+const INVOICE_SUBPATHS = new Set([
+  'app', 'about', 'contact', 'privacy', 'terms', 'blog', 'v',
+  'gst-invoice-generator', 'vat-invoice-generator',
+  'sales-tax-invoice-generator', 'international-invoice-generator',
+  'recurring-invoice-generator', 'invoice-template',
+  'printable-invoice-template', 'invoice-for-freelancers',
+  'invoice-for-small-business', 'invoice-for-contractors',
+  'opengraph-image',
+]);
 
 /**
  * Image Resizer migration (subdomain → apex path): the toolkit's public
@@ -83,9 +102,8 @@ const RESUMEBUILDER_SITE_HOST = 'resumebuilder.freeqrcode.tools';
  * resume host; applied symmetrically so no host serves another's tree).
  */
 const SITE_TREE_HOSTS: Array<{ prefix: string; host: string }> = [
-  { prefix: '/invoice-site', host: INVOICE_SITE_HOST },
-  // /imageresizer-site is handled separately below: its public home is the
-  // apex /image-resizer path, not a subdomain.
+  // /invoice-site and /imageresizer-site are handled separately below:
+  // their public homes are apex paths, not subdomains.
   { prefix: '/socialcalendar-site', host: SOCIALCALENDAR_SITE_HOST },
   { prefix: '/resumebuilder-site', host: RESUMEBUILDER_SITE_HOST },
 ];
@@ -100,10 +118,10 @@ const SITE_HOSTS = new Set([
 ]);
 
 /**
- * Invoice-family tool pages that also live on the subdomain under their own
- * paths (e.g. invoicegenerator.freeqrcode.tools/quote-generator). On the
- * invoice host these are served as-is instead of being prefixed with
- * /invoice-site, so the whole invoice tool family shows on the subdomain.
+ * Invoice-family apex tool pages that were duplicated on the subdomain
+ * under their own paths (e.g. invoicegenerator.freeqrcode.tools/
+ * quote-generator). On the legacy invoice host these 301 to their apex
+ * selves instead of gaining the /invoice-generator prefix.
  */
 const INVOICE_TOOL_PATHS = new Set([
   '/invoice-generator',
@@ -181,6 +199,37 @@ export function proxy(request: NextRequest) {
       url.pathname = IMAGE_RESIZER_BASE_PATH + p0.slice('/imageresizer-site'.length);
       return NextResponse.redirect(url, 301);
     }
+    // Internal invoice tree on any production host → the public apex
+    // prefix, one 301 hop (home: /invoice-site → /invoice-generator/app).
+    // The bridge's internal path is the one exception: it belongs on the
+    // legacy host, where the popup consent flow reads localStorage.
+    if (p0 === '/invoice-site' || p0.startsWith('/invoice-site/')) {
+      const rest = p0.slice('/invoice-site'.length);
+      const url = request.nextUrl.clone();
+      url.protocol = 'https:';
+      url.port = '';
+      if (rest === INVOICE_BRIDGE_PATH) {
+        if (host === INVOICE_SITE_HOST) {
+          url.pathname = p0;
+          const rewriteResponse = NextResponse.rewrite(url, {
+            request: { headers: requestHeaders },
+          });
+          rewriteResponse.headers.set(
+            'Content-Security-Policy',
+            contentSecurityPolicy + "; frame-ancestors 'none'"
+          );
+          rewriteResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
+          rewriteResponse.headers.set('Cache-Control', 'no-store');
+          return rewriteResponse;
+        }
+        url.hostname = INVOICE_SITE_HOST;
+        url.pathname = INVOICE_BRIDGE_PATH;
+        return NextResponse.redirect(url, 301);
+      }
+      url.hostname = APEX_HOST;
+      url.pathname = INVOICE_PREFIX + (rest === '' ? '/app' : rest);
+      return NextResponse.redirect(url, 301);
+    }
     for (const tree of SITE_TREE_HOSTS) {
       const p = request.nextUrl.pathname;
       if ((p === tree.prefix || p.startsWith(tree.prefix + '/')) && host !== tree.host) {
@@ -190,6 +239,34 @@ export function proxy(request: NextRequest) {
         url.port = '';
         url.pathname = p.slice(tree.prefix.length) || '/';
         return NextResponse.redirect(url, 301);
+      }
+    }
+  }
+  // Apex (and local/dev hosts, for e2e): /invoice-generator/<sub>
+  // rewrites into the internal tree for allowlisted subpaths only.
+  // Exact /invoice-generator is NOT matched: it stays the apex tool.
+  // On a sibling subdomain the same path 301s to the apex.
+  {
+    const p = request.nextUrl.pathname;
+    if (!isStaticAsset && p.startsWith(INVOICE_PREFIX + '/')) {
+      const rest = p.slice(INVOICE_PREFIX.length + 1);
+      const head = rest.split('/')[0];
+      if (INVOICE_SUBPATHS.has(head)) {
+        if (SITE_HOSTS.has(host) && host !== APEX_HOST) {
+          const url = request.nextUrl.clone();
+          url.protocol = 'https:';
+          url.hostname = APEX_HOST;
+          url.port = '';
+          return NextResponse.redirect(url, 301);
+        }
+        const url = request.nextUrl.clone();
+        url.pathname = '/invoice-site' + (rest === 'app' ? '' : '/' + rest);
+        const rewriteResponse = NextResponse.rewrite(url, {
+          request: { headers: requestHeaders },
+        });
+        rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
+        if (head === 'v') rewriteResponse.headers.set('X-Robots-Tag', 'noindex');
+        return rewriteResponse;
       }
     }
   }
@@ -276,19 +353,38 @@ export function proxy(request: NextRequest) {
     rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
     return rewriteResponse;
   }
-  if (
-    host === INVOICE_SITE_HOST &&
-    !isStaticAsset &&
-    !request.nextUrl.pathname.startsWith('/invoice-site') &&
-    !INVOICE_TOOL_PATHS.has(request.nextUrl.pathname)
-  ) {
+  // Legacy invoice subdomain: everything 301s 1:1 to the apex prefix
+  // (query preserved; the /v share fragment is re-attached by browsers
+  // when the Location has no fragment — verify live), EXCEPT the
+  // migrate-bridge consent page, which must stay on this origin to read
+  // its localStorage. Static assets pass through so old logo/OG URLs
+  // keep answering. The duplicated apex tool paths 301 to themselves.
+  if (host === INVOICE_SITE_HOST && !isStaticAsset) {
+    const p = request.nextUrl.pathname;
+    if (p === INVOICE_BRIDGE_PATH) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/invoice-site' + INVOICE_BRIDGE_PATH;
+      const rewriteResponse = NextResponse.rewrite(url, {
+        request: { headers: requestHeaders },
+      });
+      rewriteResponse.headers.set(
+        'Content-Security-Policy',
+        contentSecurityPolicy + "; frame-ancestors 'none'"
+      );
+      rewriteResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      rewriteResponse.headers.set('Cache-Control', 'no-store');
+      return rewriteResponse;
+    }
     const url = request.nextUrl.clone();
-    url.pathname = '/invoice-site' + (url.pathname === '/' ? '' : url.pathname);
-    const rewriteResponse = NextResponse.rewrite(url, {
-      request: { headers: requestHeaders },
-    });
-    rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
-    return rewriteResponse;
+    url.protocol = 'https:';
+    url.hostname = APEX_HOST;
+    url.port = '';
+    url.pathname = INVOICE_TOOL_PATHS.has(p)
+      ? p
+      : p.startsWith(INVOICE_PREFIX + '/')
+        ? p // already prefixed — never double the prefix
+        : INVOICE_PREFIX + (p === '/' ? '/app' : p);
+    return NextResponse.redirect(url, 301);
   }
 
   // Step 5, removal activation — DO NOT MERGE before the fresh-export

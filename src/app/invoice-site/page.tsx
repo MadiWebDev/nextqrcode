@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { JsonLd } from '@/lib/seo/jsonld';
 import { InvoiceApp } from './InvoiceApp';
+import { MigrationImportBanner } from './_components/MigrationImportBanner';
 import { AdSlot } from '@/components/ads/AdSlot';
 
 const faqs = [
@@ -133,7 +134,7 @@ export default function InvoiceSitePage() {
             {
               '@type': 'SoftwareApplication',
               name: 'Free Invoice Generator',
-              url: 'https://invoicegenerator.freeqrcode.tools/',
+              url: 'https://freeqrcode.tools/invoice-generator/app',
               applicationCategory: 'BusinessApplication',
               operatingSystem: 'Web browser',
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -192,6 +193,7 @@ export default function InvoiceSitePage() {
 
         {/* ── The app ───────────────────────────────────────────────── */}
         <section id="create" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 scroll-mt-6">
+          <MigrationImportBanner />
           <InvoiceApp />
         </section>
 

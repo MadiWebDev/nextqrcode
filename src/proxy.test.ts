@@ -45,7 +45,7 @@ describe('cross-host redirects for internal site trees', () => {
   it('redirects another site tree requested on the resume host (301, prefix stripped)', () => {
     const res = proxy(req('resumebuilder.freeqrcode.tools', '/invoice-site/dashboard'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('location')).toBe('https://invoicegenerator.freeqrcode.tools/dashboard');
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/invoice-generator/dashboard');
   });
 
   it('redirects the resume tree requested on the main host to the resume host', () => {
@@ -66,9 +66,10 @@ describe('cross-host redirects for internal site trees', () => {
     expect(res.headers.get('location')).toBe('https://socialcalendar.freeqrcode.tools/guides');
   });
 
-  it('never redirects a tree on its own host', () => {
+  it('redirects the invoice tree on its legacy host to the apex app', () => {
     const res = proxy(req('invoicegenerator.freeqrcode.tools', '/invoice-site'));
-    expect(res.status).not.toBe(301);
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/invoice-generator/app');
   });
 
   it('does not redirect on unknown/dev hosts (localhost e2e keeps working)', () => {
@@ -85,14 +86,16 @@ describe('existing hosts keep their routing', () => {
   });
 
 
-  it('invoice host still rewrites into its tree', () => {
+  it('invoice host 301s into the apex prefix', () => {
     const res = proxy(req('invoicegenerator.freeqrcode.tools', '/dashboard'));
-    expect(rewriteTarget(res)).toContain('/invoice-site/dashboard');
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/invoice-generator/dashboard');
   });
 
-  it('invoice tool paths on the invoice host are served as-is', () => {
+  it('invoice tool paths on the invoice host 301 to their apex selves', () => {
     const res = proxy(req('invoicegenerator.freeqrcode.tools', '/invoice-generator'));
-    expect(rewriteTarget(res)).toBeNull();
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/invoice-generator');
   });
 
   it('www still 308-redirects to the apex', () => {
@@ -178,5 +181,89 @@ describe('imageresizer subdomain → apex /image-resizer migration', () => {
     expect(res.headers.get('location')).toBe(
       'https://freeqrcode.tools/image-resizer/resize-image'
     );
+  });
+});
+
+describe('invoice subdomain → apex /invoice-generator/* migration', () => {
+  it('301s the legacy home to the apex app', () => {
+    const res = proxy(req('invoicegenerator.freeqrcode.tools', '/'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/invoice-generator/app');
+  });
+
+  it('301s legacy pages 1:1, preserving the query string', () => {
+    const res = proxy(req('invoicegenerator.freeqrcode.tools', '/blog/how-to-write-an-invoice?x=1'));
+    expect(res.headers.get('location')).toBe(
+      'https://freeqrcode.tools/invoice-generator/blog/how-to-write-an-invoice?x=1'
+    );
+  });
+
+  it('301s the share viewer (fragment re-attached by the browser)', () => {
+    const res = proxy(req('invoicegenerator.freeqrcode.tools', '/v'));
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/invoice-generator/v');
+  });
+
+  it('301s duplicated tool paths to their apex selves, no prefix', () => {
+    for (const p of ['/invoice-generator', '/quote-generator', '/receipt-generator']) {
+      const res = proxy(req('invoicegenerator.freeqrcode.tools', p));
+      expect(res.headers.get('location')).toBe(`https://freeqrcode.tools${p}`);
+    }
+  });
+
+  it('does not double-prefix an already-prefixed legacy path', () => {
+    const res = proxy(req('invoicegenerator.freeqrcode.tools', '/invoice-generator/app'));
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/invoice-generator/app');
+  });
+
+  it('serves only the migrate-bridge on the legacy origin (noindex, no-store)', () => {
+    const res = proxy(req('invoicegenerator.freeqrcode.tools', '/migrate-bridge#nonce=abc'));
+    expect(res.status).toBe(200);
+    expect(rewriteTarget(res)).toContain('/invoice-site/migrate-bridge');
+    expect(res.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+    expect(res.headers.get('cache-control')).toBe('no-store');
+  });
+
+  it('still serves static assets on the legacy host', () => {
+    const res = proxy(req('invoicegenerator.freeqrcode.tools', '/invoice-logo.svg'));
+    expect(res.status).toBe(200);
+    expect(rewriteTarget(res)).toBeNull();
+  });
+
+  it('leaves exact /invoice-generator on the apex untouched (the tool)', () => {
+    const res = proxy(req('freeqrcode.tools', '/invoice-generator'));
+    expect(rewriteTarget(res)).toBeNull();
+    expect(res.status).toBe(200);
+  });
+
+  it('rewrites the apex app and subpages into the internal tree', () => {
+    expect(rewriteTarget(proxy(req('freeqrcode.tools', '/invoice-generator/app')))).toContain(
+      '/invoice-site'
+    );
+    expect(
+      rewriteTarget(proxy(req('freeqrcode.tools', '/invoice-generator/blog/how-to-write-an-invoice')))
+    ).toContain('/invoice-site/blog/how-to-write-an-invoice');
+  });
+
+  it('does not swallow unknown subpaths under the prefix', () => {
+    const res = proxy(req('freeqrcode.tools', '/invoice-generator/not-a-page'));
+    expect(rewriteTarget(res)).toBeNull();
+  });
+
+  it('noindexes the share viewer on the apex', () => {
+    const res = proxy(req('freeqrcode.tools', '/invoice-generator/v'));
+    expect(res.headers.get('x-robots-tag')).toBe('noindex');
+  });
+
+  it('301s the internal tree on the apex to the public prefix', () => {
+    const res = proxy(req('freeqrcode.tools', '/invoice-site/gst-invoice-generator'));
+    expect(res.headers.get('location')).toBe(
+      'https://freeqrcode.tools/invoice-generator/gst-invoice-generator'
+    );
+  });
+
+  it('301s the prefix on a sibling subdomain to the apex', () => {
+    const res = proxy(req('socialcalendar.freeqrcode.tools', '/invoice-generator/app'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/invoice-generator/app');
   });
 });
