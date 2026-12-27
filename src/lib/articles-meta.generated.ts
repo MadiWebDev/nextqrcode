@@ -11849,14 +11849,14 @@ export const ARTICLE_META: ArticleMeta[] = [
   },
   {
     slug: 'qr-workflows-for-churches-advanced',
-    title: 'Churches QR Workflows: Advanced Setup',
+    title: 'QR Code Workflows for Churches: Advanced Setup',
     primaryKeyword: 'qr workflows for churches advanced',
     description:
-      'An advanced workflow guide for churches: connected codes, per-location destinations, and staff routines that keep every code accurate.',
+      'Connect church QR codes into one maintained system: naming, owners, per-location codes, giving and prayer flows, weekly checks and accessible fallbacks.',
     author: 'Codexengr, QR Systems Engineer',
     publishedAt: '2027-05-10',
-    updatedAt: '2026-10-05',
-    readTime: '7 min read',
+    updatedAt: '2026-12-28',
+    readTime: '13 min read',
     category: 'Business & Regional',
   },
   {
@@ -13322,14 +13322,14 @@ export const ARTICLE_META: ArticleMeta[] = [
   },
   {
     slug: 'qr-code-vs-data-matrix-2',
-    title: 'QR code vs Data Matrix',
+    title: 'QR Code vs Data Matrix: Which Should You Use?',
     primaryKeyword: 'qr code vs data matrix 2',
     description:
-      'Compare QR Code and Data Matrix on cost, speed, durability, compatibility, and effort, with a side-by-side table and a checklist for picking the right option.',
+      'QR codes suit scanning by the public with phones. Data Matrix suits tiny industrial labels. Compare readers, size, damage tolerance and print rules.',
     author: 'Codexengr, QR Systems Engineer',
     publishedAt: '2027-06-20',
-    updatedAt: '2026-10-05',
-    readTime: '5 min read',
+    updatedAt: '2026-12-28',
+    readTime: '13 min read',
     category: 'Fundamentals',
   },
   {
@@ -14138,14 +14138,14 @@ export const ARTICLE_META: ArticleMeta[] = [
   },
   {
     slug: 'qr-pet-tag-vs-engraved-tag',
-    title: 'QR pet tag vs engraved tag',
+    title: 'QR Pet Tag vs Engraved Tag: Which Gets Pets Home?',
     primaryKeyword: 'qr pet tag vs engraved tag',
     description:
-      'Compare QR Pet Tag and Engraved Tag on cost, speed, durability, compatibility, and effort, with a side-by-side table and a checklist for picking the right option.',
+      'An engraved tag works with no phone or signal. A QR pet tag carries far more detail. Compare readability, updating, privacy and wear, then combine both.',
     author: 'Codexengr, QR Systems Engineer',
     publishedAt: '2027-07-12',
-    updatedAt: '2026-10-05',
-    readTime: '7 min read',
+    updatedAt: '2026-12-28',
+    readTime: '13 min read',
     category: 'Fundamentals',
   },
   {
@@ -17048,11 +17048,11 @@ export const ARTICLE_META: ArticleMeta[] = [
     title: 'Bulk QR Codes for Inventory Labels: Setup Guide',
     primaryKeyword: 'bulk qr codes for inventory labels setup',
     description:
-      'Set up a bulk run of inventory labels from clean source data, with payload, layout, and filing steps that keep the batch repeatable.',
+      'Set up bulk QR inventory labels from clean SKU data: payload design, label layout, batch generation, print testing and filing so reprints match.',
     author: 'Codexengr, QR Systems Engineer',
     publishedAt: '2027-10-01',
-    updatedAt: '2026-10-05',
-    readTime: '6 min read',
+    updatedAt: '2026-12-28',
+    readTime: '13 min read',
     category: 'Business & Regional',
   },
   {
@@ -17468,11 +17468,11 @@ export const ARTICLE_META: ArticleMeta[] = [
     title: 'Bulk QR Codes for Menus: Setup Guide',
     primaryKeyword: 'bulk qr codes for menus setup',
     description:
-      'Set up a bulk run of menus from clean source data, with payload, layout, and filing steps that keep the batch repeatable.',
+      'Set up bulk menu QR codes for every table and location: one code per menu, clean source data, print size, glare-proof placement, and testing.',
     author: 'Codexengr, QR Systems Engineer',
     publishedAt: '2027-10-13',
-    updatedAt: '2026-10-05',
-    readTime: '5 min read',
+    updatedAt: '2026-12-28',
+    readTime: '13 min read',
     category: 'Business & Regional',
   },
   {
@@ -17588,11 +17588,11 @@ export const ARTICLE_META: ArticleMeta[] = [
     title: 'Bulk QR Codes for Shelf Labels: Setup Guide',
     primaryKeyword: 'bulk qr codes for shelf labels setup',
     description:
-      'Set up a bulk run of shelf labels from clean source data, with payload, layout, and filing steps that keep the batch repeatable.',
+      'Set up bulk shelf label QR codes that survive the shop floor: SKU-based payloads, source data, label size, printer checks, and rollout testing.',
     author: 'Codexengr, QR Systems Engineer',
     publishedAt: '2027-10-16',
-    updatedAt: '2026-10-05',
-    readTime: '6 min read',
+    updatedAt: '2026-12-28',
+    readTime: '13 min read',
     category: 'Business & Regional',
   },
   {
@@ -17828,11 +17828,11 @@ export const ARTICLE_META: ArticleMeta[] = [
     title: 'Bulk QR Codes for Invoices: Setup Guide',
     primaryKeyword: 'bulk qr codes for invoices setup',
     description:
-      'Set up a bulk run of invoices from clean source data, with payload, layout, and filing steps that keep the batch repeatable.',
+      'Set up bulk invoice QR codes that pay the right invoice: payload choices, CSV layout, privacy, print size, and checks before you send.',
     author: 'Codexengr, QR Systems Engineer',
     publishedAt: '2027-10-23',
-    updatedAt: '2026-10-05',
-    readTime: '5 min read',
+    updatedAt: '2026-12-28',
+    readTime: '15 min read',
     category: 'Business & Regional',
   },
   {
