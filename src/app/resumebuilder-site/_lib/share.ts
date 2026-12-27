@@ -43,7 +43,10 @@ async function inflate(data: Uint8Array): Promise<Uint8Array> {
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
-/** Strip what must not travel and return the shareable document. */
+/** Strip what must not travel and return the shareable document.
+ * Sensitive values are blanked outright when not included: merely
+ * setting include:false would still ship the raw value in the link
+ * fragment, readable by anyone holding the link. */
 export function shareableDoc(doc: ResumeDoc, includeSensitive: boolean): ResumeDoc {
   return {
     ...doc,
@@ -51,7 +54,7 @@ export function shareableDoc(doc: ResumeDoc, includeSensitive: boolean): ResumeD
     sensitive: includeSensitive
       ? doc.sensitive
       : Object.fromEntries(
-          Object.entries(doc.sensitive).map(([k, v]) => [k, v ? { ...v, include: false } : v])
+          Object.entries(doc.sensitive).map(([k, v]) => [k, v ? { value: '', include: false } : v])
         ),
   };
 }

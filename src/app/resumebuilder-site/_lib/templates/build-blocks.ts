@@ -114,21 +114,18 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
       linksLine: doc.basics.links.map((l) => `${l.label}: ${l.url}`).join('  ·  '),
       sensitiveLine,
       showPhoto: doc.photo.show && template.supportsPhoto,
-      qrEnabled: doc.qr.enabled,
+      // Footer placement is rendered once, in the footer (TemplateView);
+      // enabling it here too would print the QR twice. Sidebar has no
+      // dedicated slot yet and falls back to the header.
+      qrEnabled: doc.qr.enabled && doc.qr.placement !== 'footer',
     } satisfies HeaderPayload,
   });
 
-  const ordered = [...doc.sections]
-    .filter((s) => s.visible && sectionHasContent(s))
-    .sort((a, b) => {
-      const ia = template.sectionOrder.indexOf(a.kind);
-      const ib = template.sectionOrder.indexOf(b.kind);
-      // Template order wins for kinds it lists; unlisted kinds keep doc order after.
-      if (ia !== -1 && ib !== -1) return ia - ib;
-      if (ia !== -1) return -1;
-      if (ib !== -1) return 1;
-      return 0;
-    });
+  // The user's section order (doc.sections, as arranged in the editor)
+  // is authoritative. template.sectionOrder is only the profession
+  // default a new document starts from; re-sorting here would silently
+  // undo every manual reorder.
+  const ordered = doc.sections.filter((s) => s.visible && sectionHasContent(s));
 
   // Logical reading order: main column sections first, then side column
   // (this is the order PDF text extraction is asserted against).

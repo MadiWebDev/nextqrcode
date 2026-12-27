@@ -65,6 +65,27 @@ export function createDebouncedSaver<T>(
   };
 }
 
+/** Flush a pending debounced save when the page is being hidden or
+ * unloaded, so an edit made inside the debounce window is not lost
+ * when the tab closes. Returns a cleanup that removes the listeners.
+ * The flush is best-effort (the browser may still tear the page down
+ * before an async store write lands), but starting it immediately
+ * instead of after the debounce is what gives it a chance. */
+export function flushOnPageHide(
+  saver: { flush: () => Promise<void> },
+  target: Pick<EventTarget, 'addEventListener' | 'removeEventListener'> = window
+): () => void {
+  const onHide = () => {
+    void saver.flush();
+  };
+  target.addEventListener('pagehide', onHide);
+  target.addEventListener('beforeunload', onHide);
+  return () => {
+    target.removeEventListener('pagehide', onHide);
+    target.removeEventListener('beforeunload', onHide);
+  };
+}
+
 export interface TabMessage {
   type: 'resume-saved';
   resumeId: string;
@@ -94,7 +115,12 @@ export function openTabChannel(tabId: string): {
   return {
     post(resumeId, updatedAt) {
       const msg: TabMessage = { type: 'resume-saved', resumeId, updatedAt, tabId };
-      channel.postMessage(msg);
+      try {
+        channel.postMessage(msg);
+      } catch {
+        // Channel already closed (teardown race): the save itself
+        // succeeded, so never let the broadcast fail it.
+      }
     },
     onMessage(cb) {
       const handler = (ev: MessageEvent<TabMessage>) => {

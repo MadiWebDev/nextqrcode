@@ -41,6 +41,7 @@ import { isValidEmail } from '../../_lib/validation';
 import type { ResumeStore } from '../../_lib/db';
 import {
   createDebouncedSaver,
+  flushOnPageHide,
   openTabChannel,
   isConflict,
   type SaveStatus,
@@ -285,20 +286,29 @@ export function Editor(props: {
   }, [doc]);
 
   // ── persistence: debounced saver + tab channel + auto-snapshot ──
+  // One channel for both directions: the saver posts after every write
+  // so other tabs can raise a conflict, and this tab listens for theirs.
+  // Not closed on unmount: a closed BroadcastChannel cannot be
+  // reopened, and StrictMode remounts would leave a dead channel.
+  // One channel per editor mount is reclaimed with the tab.
+  const [channel] = useState(() => openTabChannel(tabId));
   const saver = useMemo(
     () =>
       createDebouncedSaver<ResumeDoc>(async (d) => {
         await store.putResume(d);
+        channel.post(d.id, d.meta.updatedAt);
         props.onDocSaved(d);
       }, 700),
-    [store, props]
+    [store, props, channel]
   );
   useEffect(() => {
     saver.onStatus(setSaveStatus);
   }, [saver]);
+  // Flush a pending save inside the 700ms debounce when the tab hides
+  // or closes, instead of losing the last edit.
+  useEffect(() => flushOnPageHide(saver), [saver]);
 
   useEffect(() => {
-    const channel = openTabChannel(tabId);
     const off = channel.onMessage(async (msg) => {
       if (
         isConflict({ id: docRef.current.id, updatedAt: docRef.current.meta.updatedAt }, msg, tabId)
@@ -307,11 +317,8 @@ export function Editor(props: {
         if (fresh) setConflict(fresh);
       }
     });
-    return () => {
-      off();
-      channel.close();
-    };
-  }, [store, tabId]);
+    return off;
+  }, [store, tabId, channel]);
 
   // Restore persisted undo history (survives reloads).
   useEffect(() => {
