@@ -1,8 +1,3 @@
-/**
- * Dashboard shell: auth-gated sidebar + page container.
- * The whole /dashboard tree is noindex (metadata here + on each page).
- */
-
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';

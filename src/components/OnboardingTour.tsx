@@ -34,7 +34,6 @@ const slideVariants = {
   exit: (direction: number) => ({ x: direction * -60, opacity: 0 }),
 };
 
-/** Host of the standalone invoice site — must match INVOICE_SITE_HOST in src/proxy.ts. */
 const INVOICE_SITE_HOST = 'invoicegenerator.freeqrcode.tools';
 
 export function OnboardingTour() {
@@ -45,17 +44,10 @@ export function OnboardingTour() {
   const [direction, setDirection] = useState(1);
   const pathname = usePathname();
 
-  // This tour introduces the QR Code Tools product. The invoice site is a
-  // separate product with its own branding (served from its own subdomain,
-  // rewritten to /invoice-site by src/proxy.ts) — never show the QR tour
-  // there; it greeted invoice visitors with the wrong product and blocked
-  // the invoice workspace behind a modal on first visit.
   const onInvoiceSite =
     pathname?.startsWith('/invoice-site') ||
     pathname?.startsWith('/invoice-generator/') ||
     (typeof window !== 'undefined' && window.location.hostname === INVOICE_SITE_HOST);
-  // Same for the Social Media Calendar (apex /social-media-calendar,
-  // internal /socialcalendar-site, legacy subdomain bridge page).
   const onSocialSite =
     pathname?.startsWith('/socialcalendar-site') ||
     pathname === '/social-media-calendar' ||
@@ -63,9 +55,6 @@ export function OnboardingTour() {
     (typeof window !== 'undefined' &&
       window.location.hostname === 'socialcalendar.freeqrcode.tools');
 
-  // Don't show if already onboarded (handled via useLocalStorage hydration)
-  // Same for the Resume Builder (apex /resume-builder, internal
-  // /resumebuilder-site, legacy subdomain during Phase A).
   const onResumeSite =
     pathname?.startsWith('/resumebuilder-site') ||
     pathname === '/resume-builder' ||

@@ -1,10 +1,5 @@
 'use client';
 
-/**
- * QR panel (spec §9): configure the resume's QR code, preview it,
- * run the in-browser scan self-test, and download the vCard file or
- * a digital business card image.
- */
 import { useEffect, useRef, useState } from 'react';
 import type { ResumeDoc } from '../../_lib/schema';
 import { generateQr, selfTestQr, type QrResult } from '../../_lib/qr';
@@ -237,7 +232,6 @@ export function QrPanel({
               {qr?.warnings[0] ?? 'Preparing your QR code…'}
             </p>
           )}
-          {/* Digital business card, rendered for the PNG download. */}
           {qr?.dataUrl ? (
             <div
               ref={cardRef}

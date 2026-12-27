@@ -118,13 +118,9 @@ export function PostEditor({ seed, onClose }: { seed: EditorSeed; onClose: () =>
   const set = <K extends keyof Post>(key: K, value: Post[K]) =>
     setDraft((d) => ({ ...d, [key]: value }));
 
-  /* Crash recovery (Phase 7): the in-progress draft is mirrored to
-     localStorage (debounced). If the tab crashes or closes mid-edit,
-     reopening the same post offers the recovered draft. Cleared on save. */
   const draftKey = `sc-editor-draft:${ws.id}:${draft.id}`;
   const [recovered, setRecovered] = useState<Post | null>(null);
   useEffect(() => {
-    // Deferred so state updates happen outside the effect body itself.
     const timer = setTimeout(() => {
       try {
         const raw = window.localStorage.getItem(draftKey);
@@ -138,30 +134,23 @@ export function PostEditor({ seed, onClose }: { seed: EditorSeed; onClose: () =>
         ) {
           setRecovered(stored);
         }
-      } catch {
-        // Corrupt recovery data is ignored.
-      }
+      } catch {}
     }, 0);
     return () => clearTimeout(timer);
-    // Only on mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     const timer = setTimeout(() => {
       try {
         window.localStorage.setItem(draftKey, JSON.stringify(draft));
-      } catch {
-        // Storage full/blocked — recovery is best-effort.
-      }
+      } catch {}
     }, 800);
     return () => clearTimeout(timer);
   }, [draft, draftKey]);
   const clearRecovery = () => {
     try {
       window.localStorage.removeItem(draftKey);
-    } catch {
-      // ignore
-    }
+    } catch {}
   };
 
   const save = async () => {
@@ -321,8 +310,6 @@ export function PostEditor({ seed, onClose }: { seed: EditorSeed; onClose: () =>
               (() => {
                 const registrySpec = getPlatform(activeCaptionPlatform);
                 if (!registrySpec) return null;
-                // Per-workspace custom limit (Platform specs panel) wins
-                // over the registry guidance when the user set one.
                 const customLimit = store.data.platformConfigs.find(
                   (c) => c.workspaceId === ws.id && c.platformId === activeCaptionPlatform
                 )?.customCharLimit;

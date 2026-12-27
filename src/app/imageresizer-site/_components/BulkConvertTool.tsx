@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Bulk image converter: every dropped image converted to one target format
- * through the shared queue. Animated GIFs keep their animation when the
- * target is GIF; converting an animation to a still format uses the first
- * frame (each file's row says so via the "-first-frame" filename suffix).
- */
 import { useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { decodeImage } from '../_lib/engine/decode';

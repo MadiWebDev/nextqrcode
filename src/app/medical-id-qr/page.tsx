@@ -36,7 +36,6 @@ export default function MedicalIDQRPage() {
   const cardCanvasRef = useRef<HTMLCanvasElement>(null);
   const wallpaperCanvasRef = useRef<HTMLCanvasElement>(null);
 
-  // Compile formatted medical string
   const medicalPayload = `EMERGENCY MEDICAL ID
 NAME: ${fullName}
 DOB: ${dob}
@@ -58,27 +57,22 @@ NOTICE: 100% offline self-contained data. No cloud storage.`;
     });
   }, [medicalPayload]);
 
-  // Generate printable card canvas
   useEffect(() => {
     if (!qrDataUrl || !cardCanvasRef.current) return;
     const canvas = cardCanvasRef.current;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Standard credit card 1012 x 638 px (300 DPI for 3.375" x 2.125")
     canvas.width = 1012;
     canvas.height = 638;
 
-    // Background
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Border
     ctx.strokeStyle = '#e2e8f0';
     ctx.lineWidth = 12;
     ctx.strokeRect(6, 6, canvas.width - 12, canvas.height - 12);
 
-    // Red Header Bar
     ctx.fillStyle = '#dc2626';
     ctx.fillRect(0, 0, canvas.width, 110);
 
@@ -86,14 +80,12 @@ NOTICE: 100% offline self-contained data. No cloud storage.`;
     ctx.font = 'bold 36px sans-serif';
     ctx.fillText('EMERGENCY MEDICAL PROFILE', 40, 70);
 
-    // Medical Red Cross icon box
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(920, 25, 60, 60);
     ctx.fillStyle = '#dc2626';
     ctx.fillRect(944, 35, 12, 40);
     ctx.fillRect(930, 49, 40, 12);
 
-    // Information Text on Left
     ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 32px sans-serif';
     ctx.fillText(fullName, 40, 180);
@@ -124,7 +116,6 @@ NOTICE: 100% offline self-contained data. No cloud storage.`;
     ctx.fillStyle = '#64748b';
     ctx.fillText('First responders: Scan QR code for complete medication history.', 40, 580);
 
-    // Draw QR code on Right
     const qrImg = new Image();
     qrImg.onload = () => {
       ctx.drawImage(qrImg, 620, 150, 340, 340);
@@ -184,7 +175,6 @@ NOTICE: 100% offline self-contained data. No cloud storage.`;
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Inputs (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           <Card className="p-6 border-border/80 shadow-xs space-y-4">
             <h2 className="text-base font-bold flex items-center gap-2">
@@ -311,7 +301,6 @@ NOTICE: 100% offline self-contained data. No cloud storage.`;
           </Card>
         </div>
 
-        {/* Right Sticky Preview (5 cols) */}
         <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
           <Card className="p-6 border-border/80 shadow-md space-y-4">
             <div className="border-b border-border/60 pb-3 flex justify-between items-center">
@@ -324,7 +313,6 @@ NOTICE: 100% offline self-contained data. No cloud storage.`;
               </span>
             </div>
 
-            {/* Wallet Card Canvas Preview */}
             <div className="rounded-xl overflow-hidden shadow-sm border border-border bg-slate-100 dark:bg-slate-900">
               <canvas
                 ref={cardCanvasRef}
@@ -352,7 +340,6 @@ NOTICE: 100% offline self-contained data. No cloud storage.`;
 
       <AdSlot id="medical-qr-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Medical Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
         <h2 className="text-2xl font-bold text-foreground">
           Emergency Medical QR Codes: First Responder Access and Privacy Architecture
@@ -393,9 +380,7 @@ NOTICE: 100% offline self-contained data. No cloud storage.`;
         </p>
       </article>
 
-      {/* Structured FAQ Section */}
       <AdSlot id="medical-id-qr-pre-related" format="horizontal-banner" />
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {faqs.length > 0 && (
         <JsonLd
           data={{

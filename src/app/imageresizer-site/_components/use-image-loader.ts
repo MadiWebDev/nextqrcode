@@ -12,11 +12,6 @@ export interface LoadedImage {
   previewUrl: string;
 }
 
-/**
- * Shared single-image loading state for tools: file → decode → preview,
- * with object-URL cleanup and honest error surfacing. Every tool uses the
- * same loader so behaviour (and privacy notes) stay consistent.
- */
 export function useImageLoader() {
   const [loaded, setLoaded] = useState<LoadedImage | null>(null);
   const [loading, setLoading] = useState(false);
@@ -73,7 +68,6 @@ export interface ResultImage {
   note?: string;
 }
 
-/** Result state with object-URL lifecycle handled. */
 export function useResultImage() {
   const [result, setResultState] = useState<ResultImage | null>(null);
   const urlRef = useRef<string | null>(null);

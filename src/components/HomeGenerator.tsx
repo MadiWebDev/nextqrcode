@@ -31,10 +31,6 @@ import { DEFAULT_CUSTOMIZATION } from '@/lib/defaults';
 import { generateQRData, getTypeConfig } from '@/lib/qr-helpers';
 import { templates } from '@/lib/templates';
 
-/* -------------------------------------------------------------------------- */
-/*  Constants                                                                 */
-/* -------------------------------------------------------------------------- */
-
 interface StepMeta {
   id: number;
   label: string;
@@ -78,10 +74,6 @@ const LAST_STEP = MOBILE_STEPS.length - 1;
 const DEBOUNCE_MS = 300;
 
 type GeneratorState = QRState & { customization: CustomizationOptions };
-
-/* -------------------------------------------------------------------------- */
-/*  Small presentational pieces                                               */
-/* -------------------------------------------------------------------------- */
 
 interface StatsBarProps {
   typeLabel: string;
@@ -159,13 +151,7 @@ function ResetButton({ onClick, compact = false }: { onClick: () => void; compac
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/*  HomeGenerator                                                             */
-/* -------------------------------------------------------------------------- */
-
 export function HomeGenerator() {
-  // One canvas ref, shared by QRPreview and ExportPanel. It is only attached
-  // by QRPreview (no hidden duplicate canvas).
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const prevStepRef = useRef(0);
@@ -182,8 +168,6 @@ export function HomeGenerator() {
   const [qrType, setQrTypeState] = useState<QRType>(storedType);
   const [qrData, setQrData] = useState<QRData>({});
   const [template, setTemplateState] = useState<TemplateName>(storedTemplate);
-  // Seed customization with the stored template's colors up front (lazy
-  // initializer) instead of applying them from a mount effect.
   const [customization, setCustomization] = useState<CustomizationOptions>(() => ({
     ...DEFAULT_CUSTOMIZATION,
     fgColor: templates[storedTemplate].qrColor,
@@ -203,7 +187,6 @@ export function HomeGenerator() {
     [setStoredType]
   );
 
-  // Apply template colors to the customization options.
   const applyTemplateColors = useCallback((t: TemplateName) => {
     const tpl = templates[t];
     setCustomization((prev) => ({
@@ -260,36 +243,24 @@ export function HomeGenerator() {
     />
   );
 
-  /* ---- Mobile: step navigation helpers ---- */
-
   const goToStep = useCallback(
     (id: number) => {
-      // The download step needs a valid code.
       if (id === LAST_STEP && !hasQR) return;
       setMobileStep(id);
     },
     [hasQR]
   );
 
-  // If the code becomes invalid while on the download step, step back.
-  // Adjusted during render (the React-recommended pattern) instead of
-  // cascading setState from an effect.
   if (mobileStep === LAST_STEP && !hasQR) {
     setMobileStep(1);
   }
 
-  // Move focus and scroll to the top when the step changes (keyboard and
-  // screen-reader users land on the new step's heading).
   useEffect(() => {
     if (prevStepRef.current === mobileStep) return;
     prevStepRef.current = mobileStep;
     headingRef.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   }, [mobileStep, prefersReducedMotion]);
-
-  /* ------------------------------------------------------------------------ */
-  /*  Mobile layout: step-by-step flow                                        */
-  /* ------------------------------------------------------------------------ */
 
   if (isMobile) {
     const step = MOBILE_STEPS[mobileStep];
@@ -298,7 +269,6 @@ export function HomeGenerator() {
 
     return (
       <>
-        {/* Compact status bar, visible once a code exists */}
         {hasQR && mobileStep !== LAST_STEP && (
           <div className="sticky top-14 z-40 flex items-center gap-3 border-b border-border/60 bg-background/90 px-4 py-2 backdrop-blur-md">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -323,7 +293,6 @@ export function HomeGenerator() {
         )}
 
         <div className="mx-auto max-w-2xl px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-4">
-          {/* Progress */}
           <div className="mb-4 space-y-2">
             <div
               className="h-1 overflow-hidden rounded-full bg-muted"
@@ -405,7 +374,6 @@ export function HomeGenerator() {
             </div>
           )}
 
-          {/* Back / Next */}
           <div className="mt-6 space-y-2">
             {needsContent && mobileStep < LAST_STEP && (
               <p className="text-xs text-muted-foreground" role="status">
@@ -439,7 +407,6 @@ export function HomeGenerator() {
           </div>
         </div>
 
-        {/* Bottom step navigation */}
         <nav
           aria-label="Steps"
           className="fixed inset-x-0 bottom-0 z-50 border-t border-border/60 bg-background/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
@@ -473,10 +440,6 @@ export function HomeGenerator() {
       </>
     );
   }
-
-  /* ------------------------------------------------------------------------ */
-  /*  Desktop / tablet layout: controls left, sticky preview right            */
-  /* ------------------------------------------------------------------------ */
 
   const fade = (delay = 0) => ({
     initial: prefersReducedMotion ? false : { opacity: 0, y: 8 },

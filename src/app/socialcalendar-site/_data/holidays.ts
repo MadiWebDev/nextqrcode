@@ -1,40 +1,14 @@
-/**
- * Holidays & seasonal planning dataset (spec §15) — 2026–2028.
- *
- * Self-contained curated data for the local-first Social Media Calendar:
- * the main public holidays for 17 countries plus worldwide (INTL)
- * awareness, cultural and retail days, each with an explicit calendar
- * date for 2026, 2027 and 2028 and a short content-planning suggestion.
- *
- * Movable feasts use year-specific dates:
- *  - Easter-based dates derive from Easter Sunday 2026-04-05,
- *    2027-03-28 and 2028-04-16 (Good Friday = −2 days, Easter Monday
- *    = +1, Ash Wednesday = −46, Ascension = +39, Whit Monday = +50).
- *  - Islamic dates are EXPECTED dates subject to moon sighting — see
- *    MOON_SIGHTING_DISCLAIMER — and are flagged `lunar: true`.
- *  - Diwali, Holi, Chinese New Year, Nyepi and Thaipusam use the
- *    standard published lunisolar dates but are flagged `lunar: false`
- *    (the flag is reserved for moon-sighting-dependent dates).
- *  - UK substitute-day rules are intentionally ignored: the calendar
- *    date is used.
- */
-
 export type HolidayCategory =
   'public' | 'religious' | 'awareness' | 'retail' | 'business' | 'cultural';
 
 export interface Holiday {
   id: string;
-  /** Country code from COUNTRIES, or 'INTL' for worldwide days. */
   country: string;
   name: string;
-  /** Calendar date, yyyy-mm-dd. */
   date: string;
   category: HolidayCategory;
-  /** True for moon-sighting-dependent (Islamic) dates. */
   lunar: boolean;
-  /** True where promotional content would be insensitive. */
   solemn: boolean;
-  /** One short, practical content-planning suggestion. */
   suggestion: string;
 }
 
@@ -63,7 +37,6 @@ export const COUNTRIES: CountryInfo[] = [
   { code: 'EG', name: 'Egypt' },
 ];
 
-/** Pseudo country code used for worldwide awareness / retail days. */
 export const INTL_CODE = 'INTL';
 
 export const MOON_SIGHTING_DISCLAIMER =
@@ -73,21 +46,12 @@ export const MOON_SIGHTING_DISCLAIMER =
   'always check the official announcement in your country before ' +
   'scheduling campaigns around Ramadan, Eid and other Hijri observances.';
 
-/* ------------------------------------------------------------------ */
-/* Internal definition table                                           */
-/*                                                                     */
-/* Each definition carries one explicit date per year (2026, 2027,     */
-/* 2028). `F` builds the triple for a fixed month-day holiday; `M`     */
-/* takes the three explicit year-specific dates of a movable feast.    */
-/* ------------------------------------------------------------------ */
-
 type DateTriple = readonly [string, string, string];
 
 const F = (mmdd: string): DateTriple => [`2026-${mmdd}`, `2027-${mmdd}`, `2028-${mmdd}`];
 
 const M = (y2026: string, y2027: string, y2028: string): DateTriple => [y2026, y2027, y2028];
 
-/* Shared movable-feast triples (expected dates for Islamic entries). */
 const RAMADAN_START: DateTriple = M('2026-02-18', '2027-02-08', '2028-01-28');
 const EID_AL_FITR: DateTriple = M('2026-03-20', '2027-03-10', '2028-02-28');
 const EID_AL_ADHA: DateTriple = M('2026-05-27', '2027-05-17', '2028-05-06');
@@ -134,7 +98,6 @@ const d = (
 ): HolidayDef => ({ country, slug, name, category, lunar, solemn, suggestion, dates });
 
 const DEFS: HolidayDef[] = [
-  /* ---------------- Pakistan (PK) ---------------- */
   d(
     'PK',
     'kashmir-day',
@@ -239,7 +202,6 @@ const DEFS: HolidayDef[] = [
     true
   ),
 
-  /* ---------------- India (IN) ---------------- */
   d(
     'IN',
     'new-year',
@@ -344,7 +306,6 @@ const DEFS: HolidayDef[] = [
     'Schedule festive greetings and a year-end thank-you post.'
   ),
 
-  /* ---------------- UAE (AE) ---------------- */
   d(
     'AE',
     'new-year',
@@ -426,7 +387,6 @@ const DEFS: HolidayDef[] = [
     'Use flag-colour creative; plan for the Dec 2–3 holiday peak.'
   ),
 
-  /* ---------------- Saudi Arabia (SA) ---------------- */
   d(
     'SA',
     'new-year',
@@ -496,7 +456,6 @@ const DEFS: HolidayDef[] = [
     'The regional Black Friday: launch offers early, in Arabic first.'
   ),
 
-  /* ---------------- United Kingdom (GB) ---------------- */
   d(
     'GB',
     'new-year',
@@ -600,7 +559,6 @@ const DEFS: HolidayDef[] = [
     'Boxing Day sales start early online; schedule offers for 7am.'
   ),
 
-  /* ---------------- United States (US) ---------------- */
   d(
     'US',
     'new-year',
@@ -702,7 +660,6 @@ const DEFS: HolidayDef[] = [
     'Pre-schedule a warm greeting; hold launches until Dec 27.'
   ),
 
-  /* ---------------- Canada (CA) ---------------- */
   d(
     'CA',
     'new-year',
@@ -806,7 +763,6 @@ const DEFS: HolidayDef[] = [
     'A top Canadian shopping day; schedule deals for early morning.'
   ),
 
-  /* ---------------- Australia (AU) ---------------- */
   d(
     'AU',
     'new-year',
@@ -910,7 +866,6 @@ const DEFS: HolidayDef[] = [
     'Boxing Day sales and Test cricket dominate; schedule offers early.'
   ),
 
-  /* ---------------- Bangladesh (BD) ---------------- */
   d(
     'BD',
     'mother-language-day',
@@ -1008,7 +963,6 @@ const DEFS: HolidayDef[] = [
     'Post greetings for Christian followers and expat audiences.'
   ),
 
-  /* ---------------- Indonesia (ID) ---------------- */
   d(
     'ID',
     'new-year',
@@ -1123,7 +1077,6 @@ const DEFS: HolidayDef[] = [
     'Post festive greetings; year-end travel content peaks this week.'
   ),
 
-  /* ---------------- Malaysia (MY) ---------------- */
   d(
     'MY',
     'new-year',
@@ -1234,7 +1187,6 @@ const DEFS: HolidayDef[] = [
     'Schedule festive greetings; malls run major year-end sales.'
   ),
 
-  /* ---------------- Nigeria (NG) ---------------- */
   d(
     'NG',
     'new-year',
@@ -1337,7 +1289,6 @@ const DEFS: HolidayDef[] = [
     'Keep the festive run going with family and owambe content.'
   ),
 
-  /* ---------------- South Africa (ZA) ---------------- */
   d(
     'ZA',
     'new-year',
@@ -1439,7 +1390,6 @@ const DEFS: HolidayDef[] = [
     'Leftover-and-beach day: light festive content only.'
   ),
 
-  /* ---------------- Germany (DE) ---------------- */
   d(
     'DE',
     'new-year',
@@ -1533,7 +1483,6 @@ const DEFS: HolidayDef[] = [
     'A family day at home; keep scheduled content minimal.'
   ),
 
-  /* ---------------- France (FR) ---------------- */
   d(
     'FR',
     'new-year',
@@ -1627,7 +1576,6 @@ const DEFS: HolidayDef[] = [
     'Réveillon content lands on Dec 24; greetings on the day itself.'
   ),
 
-  /* ---------------- Turkey (TR) ---------------- */
   d(
     'TR',
     'new-year',
@@ -1724,7 +1672,6 @@ const DEFS: HolidayDef[] = [
     true
   ),
 
-  /* ---------------- Egypt (EG) ---------------- */
   d(
     'EG',
     'coptic-christmas',
@@ -1827,7 +1774,6 @@ const DEFS: HolidayDef[] = [
     'Commemorates the 1973 crossing; patriotic content is customary.'
   ),
 
-  /* ---------------- Worldwide (INTL) ---------------- */
   d(
     'INTL',
     'world-cancer-day',
@@ -2072,7 +2018,6 @@ const DEFS: HolidayDef[] = [
 
 const YEARS: readonly number[] = [2026, 2027, 2028];
 
-/** All holidays, sorted by date, then country, then name. */
 export const HOLIDAYS: Holiday[] = DEFS.flatMap((def) =>
   def.dates.map((date, index) => ({
     id: `${def.country.toLowerCase()}-${def.slug}-${YEARS[index]}`,
@@ -2096,7 +2041,6 @@ const HOLIDAY_BY_ID: ReadonlyMap<string, Holiday> = new Map(
   HOLIDAYS.map((holiday) => [holiday.id, holiday])
 );
 
-/** Holidays for one country code ('INTL' included), optionally one year. */
 export function holidaysForCountry(code: string, year?: number): Holiday[] {
   const normalized = code.toUpperCase();
   return HOLIDAYS.filter(
@@ -2105,10 +2049,6 @@ export function holidaysForCountry(code: string, year?: number): Holiday[] {
   );
 }
 
-/**
- * Holidays between two yyyy-mm-dd dates, inclusive on both ends,
- * sorted ascending by date. Optionally restricted to country codes.
- */
 export function holidaysInRange(
   fromIso: string,
   toIso: string,
@@ -2132,7 +2072,6 @@ export function holidaysInRange(
   );
 }
 
-/** Look up a single holiday by its id, or undefined when unknown. */
 export function getHoliday(id: string): Holiday | undefined {
   return HOLIDAY_BY_ID.get(id);
 }

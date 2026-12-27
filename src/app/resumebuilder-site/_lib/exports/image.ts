@@ -1,14 +1,3 @@
-/**
- * PNG/JPEG export of a rendered resume page.
- *
- * The page element is serialized into a self-contained SVG
- * (foreignObject) with computed styles inlined and images converted
- * to data URLs (SVG-as-image cannot load blob: or external URLs),
- * drawn to a canvas at print resolution, and encoded. Webfonts cannot
- * be embedded into this path, so text falls back to the closest
- * system font — the UI states this difference plainly.
- */
-
 const INLINE_PROPS = [
   'font-family',
   'font-size',
@@ -72,12 +61,11 @@ async function inlineStyles(source: HTMLElement, clone: HTMLElement): Promise<vo
   }
 }
 
-/** Render one .resume-page element to a PNG or JPEG Blob at ~300dpi. */
 export async function exportPageImage(pageEl: HTMLElement, format: 'png' | 'jpeg'): Promise<Blob> {
   const rect = pageEl.getBoundingClientRect();
   const width = Math.max(1, Math.round(rect.width));
   const height = Math.max(1, Math.round(rect.height));
-  const scale = 300 / 96; // CSS px are 1/96in; 300dpi target
+  const scale = 300 / 96;
   const clone = pageEl.cloneNode(true) as HTMLElement;
   await inlineStyles(pageEl, clone);
   clone.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');

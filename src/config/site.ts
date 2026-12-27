@@ -1,27 +1,14 @@
-/**
- * NextQRCode — central site configuration.
- *
- * Single source of truth for brand, canonical URL, feature flags, navigation
- * and ad slots. Every hardcoded site name / domain in the codebase should
- * resolve through here (see docs/DECISIONS.md D0.5).
- */
-
 const envSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '');
 
 export const siteConfig = {
-  /** Product brand (established repo identity: "QR Studio by codexengr"). */
   name: 'QR Studio',
-  /** Short name for PWA / headers. */
   shortName: 'QR Studio',
   tagline: 'Free QR Code Generator & Tools',
   description:
     'Create beautiful, custom QR codes for free. 40+ types, custom colors, logo upload. Download PNG, SVG, PDF instantly. No sign-up needed.',
-  /** Canonical base URL. Override with NEXT_PUBLIC_SITE_URL in production. */
   url: envSiteUrl || 'https://freeqrcode.tools',
   locale: 'en',
-  /** Supported next-intl locales (Phase 8). Source of truth: `src/i18n/routing.ts`. */
   locales: ['en', 'es', 'fr', 'de', 'pt', 'ar', 'ur', 'hi', 'id', 'tr', 'ru', 'ja', 'ko', 'zh'],
-  /** Locales rendered right-to-left. */
   rtlLocales: ['ar', 'ur'],
   author: 'codexengr',
   contactEmail: process.env.CONTACT_EMAIL || 'hello@freeqrcode.tools',
@@ -31,21 +18,14 @@ export const siteConfig = {
     github: 'https://github.com/MadiWebDev/nextqrcode',
   },
 
-  /** Feature flags — flip without code changes. */
   flags: {
-    /** Render AdSense slots (also requires NEXT_PUBLIC_ADSENSE_CLIENT + consent). */
     ads: true,
-    /** User accounts (Auth.js). Shipped in Phase 3. */
     accounts: true,
-    /** Dynamic QR codes + /r/ short links. Shipped in Phase 3. */
     dynamicQr: true,
-    /** Scan analytics. Shipped in Phase 3. */
     analytics: true,
-    /** Locale-prefixed routes + hreflang. Shipped in Phase 8. */
     i18n: true,
   },
 
-  /** AdSense slot IDs (env-driven; empty = slot not rendered). */
   adsense: {
     client:
       process.env.NEXT_PUBLIC_ADSENSE_CLIENT || process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '',
@@ -59,7 +39,6 @@ export const siteConfig = {
 
 export type SiteConfig = typeof siteConfig;
 
-/** Navigation used by the header mega-menu and footer link directory. */
 export interface NavLink {
   href: string;
   label: string;
@@ -72,12 +51,6 @@ export interface NavGroup {
   links: NavLink[];
 }
 
-/**
- * Suite tools — single source of truth for navbar, footer and /tools links.
- * All four suite tools live on apex paths (Resume Builder Phase A:
- * /resume-builder is canonical while its subdomain still serves
- * during the data-bridge window).
- */
 export const suiteTools: NavLink[] = [
   { label: 'Invoice Generator', href: '/invoice-generator/app' },
   { label: 'Image Resizer', href: '/image-resizer' },
@@ -113,7 +86,6 @@ export const primaryNav: NavGroup[] = [
       { href: '/bulk-vcard-qr', label: 'Bulk vCard QR' },
       { href: '/qr-scanner', label: 'QR Scanner' },
       { href: '/bulk-generator', label: 'Bulk QR Generator' },
-      // Link to the tools hub so users and Googlebot can discover all tools
       { href: '/tools', label: 'All Tools Directory' },
     ],
   },
@@ -192,7 +164,6 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     ],
   },
   {
-    // 5th column — bulk & suite quick-links give footer link equity to underlinked pages
     title: 'Bulk Tools',
     links: [
       { href: '/bulk-business-card-qr-generator', label: 'Bulk Business Card QR' },

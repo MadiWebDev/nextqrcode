@@ -252,7 +252,6 @@ export default function QRErrorBudgetCalculatorPage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-error-budget-calculator-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -270,7 +269,6 @@ export default function QRErrorBudgetCalculatorPage() {
           reality.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-error-budget-calculator-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">
@@ -322,7 +320,6 @@ export default function QRErrorBudgetCalculatorPage() {
           of it on purpose, keep half in reserve, and the code will survive the surprises.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-error-budget-calculator-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -343,7 +340,6 @@ export default function QRErrorBudgetCalculatorPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-error-budget-calculator-bottom" format="horizontal-banner" />
     </div>
   );

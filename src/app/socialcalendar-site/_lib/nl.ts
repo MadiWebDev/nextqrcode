@@ -3,25 +3,12 @@ import { PLATFORMS } from './platforms';
 import { zonedTimeToUtc } from './tz';
 import type { RecurrenceRule } from './types';
 
-/**
- * Natural-language scheduling (spec §10), powered by chrono-node.
- *
- * chrono extracts date/time *components* from the text; those wall-clock
- * components are then interpreted in the workspace's IANA zone (never
- * the device zone), so "next Tuesday at 6 PM" means 6 PM where the
- * workspace says it does. The caller always shows a confirmation
- * preview before saving.
- */
 export interface ParsedSchedule {
-  /** UTC instant ISO. */
   instant: string;
-  /** yyyy-mm-dd in the target zone. */
   date: string;
-  /** HH:MM in the target zone. */
   time: string;
   platformIds: string[];
   recurrence?: RecurrenceRule;
-  /** Human-readable confirmation line. */
   preview: string;
 }
 
@@ -81,7 +68,6 @@ export function parseScheduleText(
   const date = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
   const time = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
 
-  // Recurrence phrasing: "every Monday", "every day", "every week".
   let recurrence: RecurrenceRule | undefined;
   const every = text
     .toLowerCase()

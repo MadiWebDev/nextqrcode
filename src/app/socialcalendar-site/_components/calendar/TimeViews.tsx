@@ -18,7 +18,7 @@ import { PostChip } from './PostChip';
 
 export interface ViewProps {
   placed: PlacedPost[];
-  cursor: string; // yyyy-mm-dd in display zone
+  cursor: string;
   workspace: Workspace;
   density: 'comfortable' | 'compact';
   onOpen: (placed: PlacedPost) => void;

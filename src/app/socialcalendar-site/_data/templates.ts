@@ -1,11 +1,3 @@
-/**
- * Built-in caption templates for the Social Media Calendar.
- *
- * Captions are complete, ready-to-adapt copy — not lorem ipsum. Fill the
- * {{placeholders}} with real details (see extractPlaceholders /
- * applyTemplate below) and adjust the voice to the brand before posting.
- */
-
 import type { ContentType } from '../_lib/types';
 
 export interface BuiltinTemplate {
@@ -220,11 +212,6 @@ export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
   },
 ];
 
-/**
- * Placeholder keys used in a caption, e.g. "{{product}}" -> "product".
- * Unique, in order of first appearance. Whitespace inside the braces
- * is ignored, so "{{ product }}" yields "product".
- */
 export function extractPlaceholders(caption: string): string[] {
   const seen = new Set<string>();
   const keys: string[] = [];
@@ -240,11 +227,6 @@ export function extractPlaceholders(caption: string): string[] {
   return keys;
 }
 
-/**
- * Replace every {{key}} in `caption` with values[key]. Placeholders
- * with no matching value are left untouched, so a partially filled
- * template stays visibly unfinished rather than silently blank.
- */
 export function applyTemplate(caption: string, values: Record<string, string>): string {
   return caption.replace(/\{\{\s*([^{}]+?)\s*\}\}/g, (whole: string, rawKey: string): string => {
     const key = rawKey.trim();

@@ -5,7 +5,6 @@ export const alt =
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-/** OG card for the Image Resizer site. */
 export default function OpengraphImage() {
   return new ImageResponse(
     <div

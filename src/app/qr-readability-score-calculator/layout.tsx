@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-// Unique metadata for this tool page.
-// Client-component pages cannot export metadata themselves, so it lives here.
 export const metadata: Metadata = {
   title: 'QR Readability Score Calculator \u2014 Free QR Code Generator | QR Studio',
   description:

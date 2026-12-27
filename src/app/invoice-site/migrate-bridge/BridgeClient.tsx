@@ -1,31 +1,28 @@
 'use client';
 
-/**
- * Bridge consent page — served ONLY on invoicegenerator.freeqrcode.tools
- * at /migrate-bridge (the proxy exempts this path from the 301 to apex
- * and sends X-Robots-Tag: noindex, Cache-Control: no-store and
- * frame-ancestors 'none'). Opened as a top-level popup from
- * freeqrcode.tools/invoice-generator/app so it reads the REAL first-party
- * localStorage (an embedded iframe would get partitioned storage and see
- * nothing). Read-only: it sends invoicegenerator:* entries to the exact
- * apex origin after the user clicks, and deletes nothing.
- */
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { NEW_ORIGIN, MSG_PAYLOAD, collectEntries, isValidRequest } from '../_lib/migration-bridge';
 
+const emptySubscribe = () => () => {};
+
 export function BridgeClient() {
-  const [nonce, setNonce] = useState<string | null>(null);
-  const [count, setCount] = useState<number | null>(null);
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const [overrideNonce, setOverrideNonce] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+
+  const nonce =
+    overrideNonce ??
+    (isClient ? (new URLSearchParams(window.location.hash.slice(1)).get('nonce') ?? '') : null);
+  const count = isClient ? Object.keys(collectEntries(window.localStorage)).length : null;
 
   useEffect(() => {
     const fromHash = new URLSearchParams(window.location.hash.slice(1)).get('nonce') ?? '';
-    setNonce(fromHash);
-    setCount(Object.keys(collectEntries(window.localStorage)).length);
-    // Also accept the nonce via postMessage request from the opener,
-    // validated against the exact apex origin.
     const onMessage = (event: MessageEvent) => {
-      if (isValidRequest(event, fromHash)) setNonce(event.data.nonce);
+      if (isValidRequest(event, fromHash)) setOverrideNonce(event.data.nonce);
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
@@ -34,7 +31,6 @@ export function BridgeClient() {
   function send() {
     if (!nonce || !window.opener) return;
     const entries = collectEntries(window.localStorage);
-    // Exact targetOrigin — never '*'. Payload contains invoice data.
     window.opener.postMessage({ type: MSG_PAYLOAD, nonce, version: 1, entries }, NEW_ORIGIN);
     setSent(true);
   }

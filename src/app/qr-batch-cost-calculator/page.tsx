@@ -235,7 +235,6 @@ export default function QRBatchCostCalculatorPage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-batch-cost-calculator-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -249,7 +248,6 @@ export default function QRBatchCostCalculatorPage() {
           total, the cost per code, and the cost per scan are all visible before you commit.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-batch-cost-calculator-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">The line items people forget</h3>
@@ -305,7 +303,6 @@ export default function QRBatchCostCalculatorPage() {
           assumptions are explicit, and the decision to run it is made with eyes open.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-batch-cost-calculator-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -326,7 +323,6 @@ export default function QRBatchCostCalculatorPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-batch-cost-calculator-bottom" format="horizontal-banner" />
     </div>
   );

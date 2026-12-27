@@ -6,15 +6,14 @@ import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 function subscribe(cb: () => void) {
-  // No external store to subscribe to; mounting is a one-time event.
   return () => {};
 }
 
 export function ThemeToggle() {
   const mounted = useSyncExternalStore(
     subscribe,
-    () => true, // client snapshot: always mounted
-    () => false // server snapshot: never mounted
+    () => true,
+    () => false
   );
   const { theme, setTheme } = useTheme();
 
@@ -25,7 +24,6 @@ export function ThemeToggle() {
     else setTheme('light');
   };
 
-  // Prevent hydration mismatch by not rendering until mounted
   if (!mounted) {
     return (
       <Button variant="ghost" size="icon" aria-label="Toggle theme" disabled>

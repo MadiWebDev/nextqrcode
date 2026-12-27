@@ -35,17 +35,12 @@ import type {
   BulkRow,
 } from '@/workers/bulkQr.worker';
 
-/* -------------------------------------------------------------------------- */
-/* Constants                                                                  */
-/* -------------------------------------------------------------------------- */
-
 const MAX_ROWS = 500;
-const MAX_FILE_BYTES = 2 * 1024 * 1024; // 2 MB import limit
+const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_THUMBNAILS = 24;
 const PREVIEW_ROWS = 8;
 const SETTINGS_KEY = 'bulk-qr:settings:v1';
 
-/** Max payload size in bytes (byte mode, version 40) per error-correction level. */
 const CAPACITY_BYTES: Record<BulkErrorCorrectionLevel, number> = {
   L: 2953,
   M: 2331,
@@ -71,18 +66,15 @@ type InputMode = 'csv' | 'lines';
 type RunStatus = 'idle' | 'running' | 'zipping' | 'done' | 'cancelled';
 
 interface GeneratedResult {
-  /** Index into the list of rows actually sent to the worker. */
   index: number;
   dataUrl: string;
 }
 
 interface ParsedRow {
-  /** 0-based position among non-empty input rows. */
   position: number;
   payload: string;
   filename: string;
   bytes: number;
-  /** Set when the row cannot be generated. */
   problem: string | null;
 }
 
@@ -102,11 +94,6 @@ const DEFAULT_SETTINGS: Settings = {
   manifest: true,
 };
 
-/* -------------------------------------------------------------------------- */
-/* Helpers                                                                    */
-/* -------------------------------------------------------------------------- */
-
-/** Keep only a–z, 0–9 and dashes; collapse repeats; fall back to `qr-<n>`. */
 function sanitizeFilename(raw: string, position: number): string {
   const cleaned = raw
     .replace(/[^a-z0-9-]/gi, '-')
@@ -116,10 +103,6 @@ function sanitizeFilename(raw: string, position: number): string {
   return cleaned || `qr-${position + 1}`;
 }
 
-/**
- * Minimal RFC 4180 parser: handles quoted fields, escaped quotes ("") and
- * commas / newlines inside quotes. Returns an array of records.
- */
 function parseCsv(text: string): string[][] {
   const records: string[][] = [];
   let field = '';
@@ -161,11 +144,6 @@ function parseCsv(text: string): string[][] {
   return records;
 }
 
-/**
- * Turns raw input into rows. `csv` mode reads `payload,filename` (quotes
- * supported, optional header row). `lines` mode treats every line as one
- * payload, so commas are never special.
- */
 function parseInput(raw: string, mode: InputMode, ec: BulkErrorCorrectionLevel): ParsedRow[] {
   const encoder = new TextEncoder();
   const capacity = CAPACITY_BYTES[ec];
@@ -208,7 +186,6 @@ function parseInput(raw: string, mode: InputMode, ec: BulkErrorCorrectionLevel):
   });
 }
 
-/** Resolves duplicate filenames deterministically: name, name-2, name-3 … */
 function uniqueNames(rows: { filename: string }[]): string[] {
   const used = new Set<string>();
   return rows.map((r) => {
@@ -220,7 +197,6 @@ function uniqueNames(rows: { filename: string }[]): string[] {
   });
 }
 
-/** Worker returns PNG as a data URL; SVG may be raw markup or a data URL. */
 function svgText(dataUrl: string): string {
   if (!dataUrl.startsWith('data:')) return dataUrl;
   const comma = dataUrl.indexOf(',');
@@ -262,10 +238,6 @@ function loadSettings(): Settings {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/* Component                                                                  */
-/* -------------------------------------------------------------------------- */
-
 export function BulkClient() {
   const [inputText, setInputText] = useState('');
   const [mode, setMode] = useState<InputMode>(DEFAULT_SETTINGS.mode);
@@ -296,7 +268,6 @@ export function BulkClient() {
 
   const running = status === 'running' || status === 'zipping';
 
-  /* ---- settings persistence ---- */
   useEffect(() => {
     const s = loadSettings();
     queueMicrotask(() => {
@@ -316,12 +287,9 @@ export function BulkClient() {
         SETTINGS_KEY,
         JSON.stringify({ format, size, ecLevel, mode, manifest } satisfies Settings)
       );
-    } catch {
-      /* storage unavailable — ignore */
-    }
+    } catch {}
   }, [format, size, ecLevel, mode, manifest]);
 
-  /* ---- cleanup ---- */
   useEffect(() => {
     return () => {
       workerRef.current?.terminate();
@@ -329,14 +297,12 @@ export function BulkClient() {
     };
   }, []);
 
-  /* ---- elapsed timer ---- */
   useEffect(() => {
     if (status !== 'running') return;
     const id = window.setInterval(() => setElapsed(Date.now() - startedAtRef.current), 250);
     return () => window.clearInterval(id);
   }, [status]);
 
-  /* ---- derived data ---- */
   const rows = useMemo(() => parseInput(inputText, mode, ecLevel), [inputText, mode, ecLevel]);
   const validRows = useMemo(() => rows.filter((r) => !r.problem), [rows]);
   const invalidCount = rows.length - validRows.length;
@@ -352,7 +318,6 @@ export function BulkClient() {
     setZip(value);
   };
 
-  /* ---- file import ---- */
   const importFile = useCallback(async (file: File) => {
     setError(null);
     if (file.size > MAX_FILE_BYTES) {
@@ -376,7 +341,6 @@ export function BulkClient() {
     if (file) void importFile(file);
   }
 
-  /* ---- run ---- */
   function stopWorker() {
     workerRef.current?.terminate();
     workerRef.current = null;
@@ -403,7 +367,6 @@ export function BulkClient() {
     stopWorker();
     const runId = ++runIdRef.current;
 
-    // Snapshot everything the run needs so edits mid-run can't desync results.
     const snapshotRows = validRows;
     const names = uniqueNames(rows);
     const snapshot = { rows: rows.slice(), names, format, manifest };
@@ -423,7 +386,7 @@ export function BulkClient() {
     workerRef.current = worker;
 
     worker.onmessage = (event: MessageEvent<BulkQrMessage>) => {
-      if (runId !== runIdRef.current) return; // stale run
+      if (runId !== runIdRef.current) return;
       const message = event.data;
       if (message.type === 'progress') {
         resultsRef.current.push({ index: message.index, dataUrl: message.dataUrl });
@@ -509,7 +472,7 @@ export function BulkClient() {
         type: 'blob',
         compression: snap.format === 'svg' ? 'DEFLATE' : 'STORE',
       });
-      if (runId !== runIdRef.current) return; // reset or restarted meanwhile
+      if (runId !== runIdRef.current) return;
 
       const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
       setZipSafe({
@@ -536,7 +499,7 @@ export function BulkClient() {
   }
 
   function handleCancel() {
-    runIdRef.current++; // invalidate in-flight messages
+    runIdRef.current++;
     stopWorker();
     setStatus('cancelled');
   }
@@ -568,8 +531,6 @@ export function BulkClient() {
   const rate = elapsed > 0 ? progress / (elapsed / 1000) : 0;
   const eta = rate > 0 && status === 'running' ? ((total - progress) / rate) * 1000 : 0;
 
-  /* ------------------------------------------------------------------------ */
-
   return (
     <div className="space-y-6">
       <Alert>
@@ -582,7 +543,6 @@ export function BulkClient() {
       </Alert>
 
       <Card className="p-6 space-y-5">
-        {/* ---------------- Input ---------------- */}
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Label htmlFor="bulk-input">Payloads</Label>
@@ -685,7 +645,6 @@ export function BulkClient() {
           )}
         </div>
 
-        {/* ---------------- Preview ---------------- */}
         {rows.length > 0 && !running && status !== 'done' && (
           <div className="rounded-md border overflow-x-auto">
             <table className="w-full text-sm">
@@ -735,7 +694,6 @@ export function BulkClient() {
           </div>
         )}
 
-        {/* ---------------- Options ---------------- */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-2">
             <Label htmlFor="bulk-mode">Input format</Label>
@@ -827,7 +785,6 @@ export function BulkClient() {
           </Alert>
         )}
 
-        {/* ---------------- Actions ---------------- */}
         <div className="flex flex-wrap gap-3">
           <Button type="button" onClick={handleGenerate} disabled={running || rows.length === 0}>
             {running ? (
@@ -857,7 +814,6 @@ export function BulkClient() {
           )}
         </div>
 
-        {/* ---------------- Progress ---------------- */}
         {status !== 'idle' && (
           <div className="space-y-2">
             <div className="flex items-center justify-between text-sm">
@@ -883,7 +839,6 @@ export function BulkClient() {
           </div>
         )}
 
-        {/* ---------------- Result ---------------- */}
         {status === 'done' && zip && (
           <div className="space-y-4">
             <Button type="button" asChild size="lg">

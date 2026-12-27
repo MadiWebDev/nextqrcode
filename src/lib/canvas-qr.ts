@@ -1,4 +1,3 @@
-// This module is browser-only — always import from 'use client' components only.
 import { create as createQRCode } from 'qrcode';
 import type {
   CustomizationOptions,
@@ -293,13 +292,11 @@ export async function drawCustomQR(
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
   const qrOffsetY = frameStyle === 'banner' ? frameHeight : 0;
-  // Quiet zone: spec minimum is 4 modules; user-controllable (0–10).
   const quietModules = Math.max(0, Math.min(10, Math.round(quietZone ?? 4)));
   const totalModules = moduleCount + quietModules * 2;
   const moduleSize = qrAreaSize / totalModules;
   const originX = moduleSize * quietModules;
   const originY = qrOffsetY + moduleSize * quietModules;
-  // Foreground fill: solid color or a diagonal linear gradient across the QR area.
   const fgFill: string | CanvasGradient = (() => {
     if (!fgGradient) return fgColor;
     const g = ctx.createLinearGradient(

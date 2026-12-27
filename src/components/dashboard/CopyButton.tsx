@@ -1,7 +1,5 @@
 'use client';
 
-/** Copies the code's short URL to the clipboard. */
-
 import { useState } from 'react';
 import { CheckIcon, CopyIcon } from 'lucide-react';
 import { toast } from 'sonner';

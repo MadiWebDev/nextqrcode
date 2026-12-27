@@ -36,7 +36,6 @@ function SitemapSection({
 }
 
 export default function SitemapPage() {
-  // Step 5: the HTML sitemap must not link policy-removed posts.
   const articles = getAllArticleMeta().filter((a) => !isRemoved(`/blog/${a.slug}`));
 
   return (

@@ -64,7 +64,6 @@ export default function RulesPanel() {
   };
 
   const testRule = async (rule: AutomationRule) => {
-    // Test = evaluate as suggestion-only so nothing mutates.
     const evaluation = evaluateRule(
       { ...rule, suggestionOnly: true },
       posts,

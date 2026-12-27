@@ -9,14 +9,6 @@ import type { EntryPayload, HeaderPayload, SkillsPayload } from '../_lib/templat
 import { fontPair } from '../_lib/fonts';
 import { isSafeLink } from '../_lib/validation';
 
-/**
- * Template renderer: consumes the shared block list (reading order is
- * fixed by buildBlocks) and paints it per the template's layout,
- * header and heading primitives. Pages come from the shared paginator;
- * page boxes use min-height so content can never be clipped — a page
- * that overflows its estimate grows instead of losing text.
- */
-
 const PAGE_W = { a4: 794, letter: 816 };
 const PAGE_H = { a4: 1123, letter: 1056 };
 
@@ -414,7 +406,7 @@ function BlockView({
   const t = template.tokens;
   switch (block.kind) {
     case 'header':
-      return null; // rendered separately at page top
+      return null;
     case 'section-title':
       return (
         <div style={{ marginTop: t.sectionGap, marginBottom: 6, breakAfter: 'avoid' }}>
@@ -581,8 +573,6 @@ export function TemplateView(props: {
   qrUrl?: string;
 }) {
   const { doc, template } = props;
-  // The user's chosen font pair overrides the template's designed
-  // stacks (spec §7); everything else about the tokens stays.
   const pair = fontPair(doc.theme.fontPair);
   const effTemplate = useMemo<TemplateDef>(
     () => ({

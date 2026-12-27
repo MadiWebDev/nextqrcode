@@ -1,15 +1,3 @@
-/**
- * Programmatic SEO pages (spec §11, reconciled by D-RB-01): the full
- * data model and the automated quality gate are built as specified;
- * only pages that PASS the gate ship, and the starter set is small
- * on purpose while the platform's indexing freeze holds. A page must
- * have a unique title and description, substantial role-specific
- * content, the required blocks (intro, employer expectations, skills,
- * template recommendation, mistakes, FAQ) and low similarity to its
- * siblings. Failing pages are excluded from routes and the sitemap
- * by `publishedSeoPages()` — the gate is the shipping filter.
- */
-
 export interface SeoPage {
   slug: string;
   type: 'role' | 'country' | 'guide';
@@ -1357,8 +1345,6 @@ export const SEO_PAGES: SeoPage[] = [
   },
 ];
 
-// ── Quality gate ─────────────────────────────────────────────────────────────
-
 function wordSetOf(page: SeoPage): Set<string> {
   const text = [
     page.title,
@@ -1384,7 +1370,6 @@ export interface GateFailure {
   reasons: string[];
 }
 
-/** Evaluate one page; similarity is checked against its siblings. */
 export function evaluateSeoPage(page: SeoPage, siblings: SeoPage[]): string[] {
   const reasons: string[] = [];
   const words = wordSetOf(page);
@@ -1424,7 +1409,6 @@ export function gateReport(pages: SeoPage[] = SEO_PAGES): GateFailure[] {
     .filter((r) => r.reasons.length > 0);
 }
 
-/** Only gate-passing pages become routes and sitemap entries. */
 export function publishedSeoPages(): SeoPage[] {
   const failing = new Set(gateReport().map((f) => f.slug));
   return SEO_PAGES.filter((p) => !failing.has(p.slug));

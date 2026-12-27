@@ -36,7 +36,6 @@ export default function ErrorCorrectionSimulatorPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const baseCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // Recovery capacity mapping
   const capacityMap = {
     L: 7,
     M: 15,
@@ -44,7 +43,6 @@ export default function ErrorCorrectionSimulatorPage() {
     H: 30,
   };
 
-  // Run jsQR on the active canvas
   const testReadability = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -55,7 +53,6 @@ export default function ErrorCorrectionSimulatorPage() {
     const code = jsQR(imgData.data, canvas.width, canvas.height);
     setIsDecodable(Boolean(code));
 
-    // Calculate approximate % difference from pristine canvas
     if (baseCanvasRef.current) {
       const bCtx = baseCanvasRef.current.getContext('2d');
       if (bCtx) {
@@ -76,8 +73,6 @@ export default function ErrorCorrectionSimulatorPage() {
     }
   };
 
-  // Generate base QR code onto the canvas. All state updates happen inside the
-  // async QR-generation callbacks — never synchronously in the calling effect.
   const renderQRCode = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -96,7 +91,6 @@ export default function ErrorCorrectionSimulatorPage() {
       },
     })
       .then(() => {
-        // Save a pristine copy in an offscreen canvas
         const base = document.createElement('canvas');
         base.width = size;
         base.height = size;
@@ -116,7 +110,6 @@ export default function ErrorCorrectionSimulatorPage() {
     renderQRCode();
   }, [text, eccLevel]);
 
-  // Drawing / Scratching mechanics
   const draw = (e: React.MouseEvent<HTMLCanvasElement>) => {
     if (!isDrawing) return;
     const canvas = canvasRef.current;
@@ -183,7 +176,6 @@ export default function ErrorCorrectionSimulatorPage() {
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Controls & Interactive Drawing Canvas (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           <Card className="p-6 border-border/80 shadow-xs space-y-5">
             <div>
@@ -201,7 +193,6 @@ export default function ErrorCorrectionSimulatorPage() {
               />
             </div>
 
-            {/* ECC Level Buttons */}
             <div>
               <Label className="text-xs font-semibold uppercase text-muted-foreground">
                 Error Correction Level (ECC):
@@ -225,7 +216,6 @@ export default function ErrorCorrectionSimulatorPage() {
               </div>
             </div>
 
-            {/* Damage Brush Tool Settings */}
             <div className="pt-2 border-t border-border/60 space-y-4">
               <div className="flex items-center justify-between">
                 <Label className="text-xs font-semibold uppercase text-muted-foreground flex items-center gap-1.5">
@@ -278,7 +268,6 @@ export default function ErrorCorrectionSimulatorPage() {
               </div>
             </div>
 
-            {/* Interactive Scratch Canvas */}
             <div className="flex flex-col items-center justify-center pt-2">
               <div className="p-3 bg-white rounded-2xl shadow-md border border-border inline-block cursor-crosshair">
                 <canvas
@@ -300,7 +289,6 @@ export default function ErrorCorrectionSimulatorPage() {
           </Card>
         </div>
 
-        {/* Right Sticky Readability Verdict (5 cols) */}
         <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
           <Card className="p-6 border-border/80 shadow-md space-y-5">
             <div className="border-b border-border/60 pb-3">
@@ -309,7 +297,6 @@ export default function ErrorCorrectionSimulatorPage() {
               </span>
             </div>
 
-            {/* Status Indicator */}
             <div
               className={`p-5 rounded-2xl text-center border ${
                 isDecodable
@@ -334,7 +321,6 @@ export default function ErrorCorrectionSimulatorPage() {
               </div>
             </div>
 
-            {/* Metrics */}
             <div className="space-y-2.5 text-xs">
               <div className="flex justify-between py-1.5 border-b border-border/50">
                 <span className="text-muted-foreground">Active ECC Level:</span>
@@ -368,7 +354,6 @@ export default function ErrorCorrectionSimulatorPage() {
 
       <AdSlot id="damage-sim-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
         <h2 className="text-2xl font-bold text-foreground">
           The Mathematics of Reed-Solomon Error Correction in 2D Symbology
@@ -413,9 +398,7 @@ export default function ErrorCorrectionSimulatorPage() {
         </p>
       </article>
 
-      {/* Structured FAQ Section */}
       <AdSlot id="error-correction-simulator-pre-related" format="horizontal-banner" />
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {faqs.length > 0 && (
         <JsonLd
           data={{

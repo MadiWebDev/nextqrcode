@@ -58,7 +58,7 @@ const PRESETS: Record<string, Preset> = {
 
 const SHEET_W = 1800;
 const SHEET_H = 1200;
-const TILE_GAP = 24; // 2 mm at 300 dpi
+const TILE_GAP = 24;
 
 const FAQS = [
   {

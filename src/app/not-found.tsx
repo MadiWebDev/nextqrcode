@@ -10,7 +10,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-/** Helpful 404 — search-friendly links instead of a dead end. */
 export default function NotFound() {
   const popular = footerNav[1].links.slice(0, 6);
   return (

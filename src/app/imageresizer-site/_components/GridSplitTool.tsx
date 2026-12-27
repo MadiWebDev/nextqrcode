@@ -1,12 +1,5 @@
 'use client';
 
-/**
- * Instagram grid splitter: cut one image into a 3×1 / 3×2 / 3×3 (or custom)
- * grid of tiles. Files are numbered in POSTING order — Instagram shows the
- * newest post first, so you post tile 01 (the bottom-right piece) first
- * and the top-left piece last; the finished profile grid then reads as
- * one big image.
- */
 import { useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { cropImage } from '../_lib/engine/crop';
@@ -37,7 +30,6 @@ export default function GridSplitTool() {
     setTiles([]);
     try {
       const { width: W, height: H } = loaded.decoded;
-      // Centre-crop to the grid's aspect first so tiles are equal.
       const gridAspect = cols / rows;
       const imgAspect = W / H;
       let cropW = W;
@@ -50,7 +42,6 @@ export default function GridSplitTool() {
       const tileH = Math.floor(cropH / rows);
 
       const out: Tile[] = [];
-      // Posting order: bottom row first, right to left within each row.
       let order = 0;
       const byPosition = new Map<string, Tile>();
       for (let r = rows - 1; r >= 0; r--) {

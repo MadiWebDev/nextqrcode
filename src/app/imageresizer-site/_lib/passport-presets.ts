@@ -1,12 +1,3 @@
-/**
- * Passport / visa / ID photo presets. Each entry carries its official
- * source and the date we last verified it (2026-11-13). Requirements
- * change and acceptance is always the issuing authority's decision — the
- * tool shows a compliance disclaimer with every preset and never promises
- * acceptance. The tool does positioning/cropping guidance only: NO face
- * recognition or biometric measurement anywhere.
- */
-
 export interface PassportPreset {
   id: string;
   country: string;
@@ -148,7 +139,6 @@ export const PASSPORT_PRESETS: PassportPreset[] = [
   },
 ];
 
-/** Pixel size for a preset at a print DPI. */
 export function passportPixels(
   preset: PassportPreset,
   dpi = 300

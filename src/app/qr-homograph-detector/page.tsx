@@ -8,8 +8,6 @@ import { Label } from '@/components/ui/label';
 import { ScanEye } from 'lucide-react';
 import { AdSlot } from '@/components/AdSlot';
 
-// Confusable characters mapped to the ASCII letter they visually resemble.
-// Cyrillic, Greek, and other scripts that contain lookalikes of Latin letters.
 const CONFUSABLES: Record<string, string> = {
   а: 'a',
   е: 'e',

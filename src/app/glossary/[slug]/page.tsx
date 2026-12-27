@@ -33,12 +33,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/* ------------------------------------------------------------------ */
-/* Minimal markdown → HTML renderer (no new dependencies).            */
-/* Supports: headings, bold, inline code, fenced code, ul/ol lists,   */
-/* tables, links, paragraphs. All raw text is HTML-escaped first.     */
-/* ------------------------------------------------------------------ */
-
 function escapeHtml(s: string): string {
   return s
     .replace(/&/g, '&amp;')
@@ -191,8 +185,6 @@ function renderMarkdown(md: string): string {
   return html.join('\n');
 }
 
-/* ------------------------------------------------------------------ */
-
 const CATEGORY_LABELS: Record<GlossaryEntry['category'], string> = {
   encoding: 'Encoding & Structure',
   'error-correction': 'Error Correction',
@@ -320,7 +312,6 @@ export default async function GlossaryTermPage({ params }: Props) {
 
       <article dangerouslySetInnerHTML={{ __html: renderMarkdown(entry.content) }} />
 
-      {/* In-content ad slot — renders only on audit-passing pages */}
       <AdSlot
         slot={siteConfig.adsense.slotInContent}
         format="in-article"

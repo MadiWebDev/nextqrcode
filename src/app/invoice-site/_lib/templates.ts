@@ -1,9 +1,3 @@
-// _lib/templates.ts — the invoice template system.
-// One definition per template drives BOTH the live preview (InvoiceApp) and
-// the PDF renderer (_lib/pdf.ts), so the two can never drift apart in
-// structure: header layout, table treatment, totals treatment and typeface
-// all come from here. Colours come from the invoice's profile/brand settings.
-
 export type TemplateName =
   | 'classic'
   | 'modern'
@@ -25,7 +19,6 @@ export interface TemplateDef {
   name: string;
   blurb: string;
   header: TemplateHeaderKind;
-  /** Band headers: brand colour, or a dark executive tone. */
   bandTone: 'brand' | 'dark';
   table: TemplateTableKind;
   totals: TemplateTotalsKind;
@@ -138,12 +131,10 @@ export const TEMPLATES: TemplateDef[] = [
 export const TEMPLATE_IDS = TEMPLATES.map((t) => t.id) as TemplateName[];
 
 export function templateDef(name: string): TemplateDef {
-  return TEMPLATES.find((t) => t.id === name) ?? TEMPLATES[1]; // modern fallback
+  return TEMPLATES.find((t) => t.id === name) ?? TEMPLATES[1];
 }
 
-/** Per-invoice presentation settings (never touches financial data). */
 export interface TemplateSettings {
-  /** Optional second colour for accents ('' = use the brand colour). */
   secondaryColor: string;
   fontScale: 'compact' | 'regular' | 'large';
   paperSize: 'a4' | 'letter';

@@ -1,10 +1,3 @@
-/**
- * RelatedTools — server-rendered internal-linking block for tool pages.
- *
- * Renders up to 6 real <Link>s: same-category siblings first, then tools
- * from other categories, always excluding the current page. Pure server
- * component — the links are in the initial HTML for crawlers.
- */
 import Link from 'next/link';
 import { TOOL_REGISTRY, getToolByPath, type ToolCategory } from '@/data/tool-registry';
 

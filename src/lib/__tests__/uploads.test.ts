@@ -1,7 +1,3 @@
-/**
- * Unit tests for the upload helpers in src/lib/cloudinary.ts:
- * real SVG sanitization behavior and signed-upload parameter shape.
- */
 import { afterEach, describe, expect, it } from 'vitest';
 import { sanitizeSvg, signUploadParams } from '@/lib/cloudinary';
 

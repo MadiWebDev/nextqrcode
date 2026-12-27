@@ -1,5 +1,4 @@
 // @vitest-environment node
-/** Pipeline runner tests: order, enable/disable, and step composition. */
 import { describe, expect, it } from 'vitest';
 import { createCanvas } from '@napi-rs/canvas';
 import { nodeEnv } from './node-env';
@@ -39,8 +38,8 @@ describe('runPipeline', () => {
       nodeEnv,
       photo(),
       def([
-        step('crop-percent', { x: 0, y: 0, w: 50, h: 50 }), // 50x40
-        step('resize-percent', { percent: 200 }), // 100x80
+        step('crop-percent', { x: 0, y: 0, w: 50, h: 50 }),
+        step('resize-percent', { percent: 200 }),
       ])
     );
     expect(out.width).toBe(100);
@@ -63,8 +62,8 @@ describe('runPipeline', () => {
       photo(),
       def([step('rotate', { angle: 90 }), step('border', { width: 10 })])
     );
-    expect(rotateFirst.width).toBe(100); // 80 + 2*10
-    expect(rotateFirst.height).toBe(120); // 100 + 2*10
+    expect(rotateFirst.width).toBe(100);
+    expect(rotateFirst.height).toBe(120);
   });
 
   it('empty-text watermark is a no-op; real text changes pixels', () => {
@@ -90,7 +89,7 @@ describe('runPipeline', () => {
       ])
     );
     const d1 = marked.getContext('2d').getImageData(100, 50, 1, 1).data;
-    expect(d1[0]).toBeGreaterThan(0x33); // white text over blue centre
+    expect(d1[0]).toBeGreaterThan(0x33);
   });
 
   it('built-in pipelines all run and produce sane output', () => {

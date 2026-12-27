@@ -38,7 +38,6 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
         <ol className="flex items-center gap-1.5">
           <li>
@@ -59,7 +58,6 @@ export default function ContactPage() {
         <h1 className="text-3xl font-extrabold tracking-tight">Contact QR Code Tools</h1>
       </header>
 
-      {/* Intro */}
       <section className="space-y-4 text-muted-foreground leading-relaxed">
         <p>
           Whether you&apos;ve spotted a bug, want to suggest a new QR type, have a question about a
@@ -80,7 +78,6 @@ export default function ContactPage() {
         </p>
       </section>
 
-      {/* Response time */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Response Time</h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -92,7 +89,6 @@ export default function ContactPage() {
         </p>
       </section>
 
-      {/* Before you write */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Before You Write</h2>
         <p className="text-muted-foreground leading-relaxed mb-3">
@@ -122,7 +118,6 @@ export default function ContactPage() {
       </section>
 
       <AdSlot id="contact-in-content" format="in-article" />
-      {/* Direct email addresses */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Direct Email Addresses</h2>
         <p className="text-muted-foreground leading-relaxed mb-4">
@@ -193,7 +188,6 @@ export default function ContactPage() {
       </section>
 
       <AdSlot id="contact-pre-related" format="horizontal-banner" />
-      {/* What to include */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">What to Include</h2>
         <div className="grid sm:grid-cols-2 gap-6">
@@ -232,19 +226,18 @@ export default function ContactPage() {
             security@freeqrcode.tools
           </a>{' '}
           with the full link and what it led to. Reported links can be flagged with a warning page
-          or blocked. For a static code, the destination is printed in the pattern itself and
-          cannot be changed or taken down by us — report it to the site it points to, or to your
+          or blocked. For a static code, the destination is printed in the pattern itself and cannot
+          be changed or taken down by us — report it to the site it points to, or to your
           browser&apos;s safe-browsing service.
         </p>
       </section>
 
-      {/* Contact form */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Send a Message</h2>
         <p className="text-muted-foreground text-sm mb-6">
-          The form below opens your mail client with the message pre-filled; nothing is submitted
-          to or stored on our servers by the form itself. If no mail client opens, email us
-          directly at one of the addresses above.
+          The form below opens your mail client with the message pre-filled; nothing is submitted to
+          or stored on our servers by the form itself. If no mail client opens, email us directly at
+          one of the addresses above.
         </p>
         <ContactForm />
       </section>

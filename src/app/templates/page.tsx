@@ -23,7 +23,6 @@ export const metadata: Metadata = {
 };
 
 export default async function TemplatesHubPage() {
-  // Step 5: policy-removed entries are withdrawn from the hub listing.
   const templates = getAllTemplates().filter((t) => !isRemoved(`/templates/${t.slug}`));
   const previews = await Promise.all(
     templates.map((t) =>

@@ -1,8 +1,3 @@
-/**
- * Shared "canvas → output blob" helper for the single-image tools: handles
- * the GIF single-frame path and the honest AVIF-unsupported error so every
- * tool reports format limits the same way.
- */
 import { browserEnv, type CanvasSurface } from './engine/canvas-env';
 import { encodeGif } from './engine/gif';
 import { MIME_BY_FORMAT, type OutputFormat } from './engine/types';

@@ -1,9 +1,3 @@
-/**
- * Localized vCard tool page (Phase 8).
- *
- * Thin wrapper: pins the request locale, then renders the existing
- * `VcardLandingPage` server component unchanged.
- */
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import VcardLandingPage from '@/app/vcard-qr-code-generator/page';

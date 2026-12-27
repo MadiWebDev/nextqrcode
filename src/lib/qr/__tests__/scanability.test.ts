@@ -100,7 +100,7 @@ describe('scoreScanability', () => {
   it('clamps the score at 0 when everything is wrong', () => {
     const result = scoreScanability({
       ...baseInput,
-      fgColor: '#111111', // poor contrast AND inverted vs black
+      fgColor: '#111111',
       bgColor: '#000000',
       hasLogo: true,
       logoSizeRatio: 0.4,
@@ -122,7 +122,6 @@ describe('scoreScanability', () => {
     const modules = estimateModules(30, 'M');
     expect(modules).toBe(29);
     const result = scoreScanability({ ...baseInput, payloadLength: 30 });
-    // (29 + 2×4 quiet zone) × 0.075 cm = 2.775 cm → 2.8 cm
     expect(result.printSize.minCm).toBeGreaterThan(2.4);
     expect(result.printSize.minCm).toBeLessThan(3.1);
     expect(result.printSize.recommendedCm).toBeCloseTo(result.printSize.minCm * 1.5, 1);

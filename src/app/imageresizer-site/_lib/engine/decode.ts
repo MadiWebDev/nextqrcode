@@ -1,14 +1,3 @@
-/**
- * Decode router: turns any supported input blob into a materialized canvas
- * surface the rest of the engine can work on uniformly.
- *
- * Routes by magic-byte signature (never by extension):
- *  - native formats → CanvasEnv.decodeRaster (EXIF orientation applied)
- *  - GIF → native first frame, or full frame decode when animation is kept
- *  - TIFF → UTIF.js (dynamic import, first page)
- *  - HEIC/HEIF → heic2any (dynamic import), then native decode of its output
- *  - SVG → sanitize, then rasterize at intrinsic size (scaled to a sane cap)
- */
 import { releaseDrawable, type CanvasEnv, type CanvasSurface, type Drawable } from './canvas-env';
 import { decodeGif, type GifFrame } from './gif';
 import { inspectFile } from './validate';
@@ -19,19 +8,14 @@ export interface DecodedImage {
   format: RasterFormat;
   width: number;
   height: number;
-  /** Materialized first-frame surface (all operations start from this). */
   surface: CanvasSurface;
-  /** All frames when an animated GIF was decoded with animation kept. */
   gifFrames?: GifFrame[];
-  /** Non-fatal notes the UI should surface (e.g. "TIFF: first page used"). */
   notes: string[];
   release(): void;
 }
 
 export interface DecodeOptions {
-  /** For GIF: decode every frame (default true). False = first frame only. */
   preserveAnimation?: boolean;
-  /** For SVG: longest-edge rasterization cap in px (default 2048). */
   svgMaxDimension?: number;
 }
 

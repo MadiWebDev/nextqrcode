@@ -8,8 +8,6 @@ import { Label } from '@/components/ui/label';
 import { ShieldOff } from 'lucide-react';
 import { AdSlot } from '@/components/AdSlot';
 
-// Same matcher semantics as the allowlist tester: exact host, "*.domain" for host +
-// subdomains, optional scheme prefix, optional path with "*" wildcard.
 function matchPattern(pattern: string, url: string): boolean {
   const p = pattern.trim();
   if (!p) return false;
@@ -217,7 +215,6 @@ export default function QRBlocklistTesterPage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-blocklist-tester-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -232,7 +229,6 @@ export default function QRBlocklistTesterPage() {
           anything unlisted is denied rather than waved through.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-blocklist-tester-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">Test with real URLs</h3>
@@ -242,7 +238,6 @@ export default function QRBlocklistTesterPage() {
           before the code ships.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-blocklist-tester-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -263,7 +258,6 @@ export default function QRBlocklistTesterPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-blocklist-tester-bottom" format="horizontal-banner" />
     </div>
   );

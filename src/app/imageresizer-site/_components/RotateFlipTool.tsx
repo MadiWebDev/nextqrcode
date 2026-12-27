@@ -12,12 +12,6 @@ import { FileDrop } from './FileDrop';
 import { FormatSelect, ResultPanel, STANDARD_FORMATS } from './ResultPanel';
 import { useImageLoader, useResultImage } from './use-image-loader';
 
-/**
- * Rotate + flip tool. One component powers both routes (/rotate-image
- * emphasises turns + free angle, /flip-image emphasises mirroring) — the
- * operations are one pipeline: rotate, then flip, rendered live so the
- * preview is always the true export.
- */
 export function RotateFlipTool({ variant }: { variant: 'rotate' | 'flip' }) {
   const { loaded, loading, error, load, setError } = useImageLoader();
   const { result, setResult } = useResultImage();
@@ -30,7 +24,6 @@ export function RotateFlipTool({ variant }: { variant: 'rotate' | 'flip' }) {
   const [busy, setBusy] = useState(false);
   const runRef = useRef(0);
 
-  // Live-render whenever the transform or inputs change.
   useEffect(() => {
     if (!loaded) return;
     const run = ++runRef.current;

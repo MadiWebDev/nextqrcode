@@ -1,14 +1,6 @@
 import type { QRType } from '@/types';
 import { getTypeConfig } from '@/lib/qr-helpers';
 
-/**
- * Per-type metadata for public QR pages (/q/[publicId]).
- *
- * Blurbs are functional descriptions of what each QR type encodes — no
- * marketing claims, no statistics, nothing that needs a primary source.
- * `generatorHref` points at a dedicated generator page when one exists,
- * otherwise the home generator.
- */
 export interface QrTypeMeta {
   label: string;
   generatorHref: string;
@@ -72,7 +64,6 @@ const BLURBS: Record<QRType, string> = {
   google_review: 'A Google Review QR code links to a business review page.',
 };
 
-/** Fallback for QR types stored before this map existed. */
 const FALLBACK_META: QrTypeMeta = {
   label: 'QR Code',
   generatorHref: '/',

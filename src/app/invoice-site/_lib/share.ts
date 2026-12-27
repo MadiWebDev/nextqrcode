@@ -1,29 +1,9 @@
-// _lib/share.ts — shareable read-only invoice links ("view QR").
-//
-// A finished invoice can be turned into a link (and a QR code of that link)
-// that opens a read-only view of the invoice at /v. The invoice data travels
-// INSIDE the URL fragment (#…): fragments are never sent to a server, so
-// nothing is uploaded or stored anywhere — the recipient's browser decodes
-// the invoice locally. The trade-off is stated in the share UI: anyone who
-// holds the link or QR code can view that invoice.
-//
-// Deliberately excluded from the payload: logo / stamp / signature images
-// (they would explode the URL size), the payment-ledger detail (only the
-// total paid travels, so the shared totals are identical), and the private
-// internal notes (they must never leave the device by accident).
-//
-// This module is pure: it takes the app's Invoice/Profile shapes as types
-// only (no runtime import of InvoiceApp, so there is no import cycle) and
-// reconstructs full objects on decode, which callers then pass through the
-// app's normalizers as a final safety pass.
 import type { DiscountType, Invoice, InvoiceStatus, Profile } from '../InvoiceApp';
 import { DEFAULT_TEMPLATE_SETTINGS, TEMPLATE_IDS, type TemplateName } from './templates';
 import type { TaxMode } from './invoice-engine';
 
-/** Public prefix of the invoice workspace on the apex. */
 export const INVOICE_BASE_PATH = '/invoice-generator';
 
-/** Above this URL length a QR code gets very dense — warn, but still render. */
 export const SHARE_URL_DENSE_LIMIT = 2000;
 
 export interface ShareItem {
@@ -76,7 +56,6 @@ export interface SharePayloadV1 {
   shipping: number;
   additionalCharges: number;
   roundingAdjustment: number;
-  /** Total paid (manual field + ledger sum). The ledger itself is not shared. */
   paidTotal: number;
   notes: string;
   terms: string;
@@ -84,7 +63,6 @@ export interface SharePayloadV1 {
   template: TemplateName;
 }
 
-/** Build the compact payload for a saved invoice + its business profile. */
 export function buildSharePayload(
   invoice: Invoice,
   profile: Profile,
@@ -146,8 +124,6 @@ export function buildSharePayload(
   };
 }
 
-/* ── base64url (UTF-8 safe) ─────────────────────────────────────────────── */
-
 function bytesToBase64Url(bytes: Uint8Array): string {
   let bin = '';
   const CHUNK = 0x8000;
@@ -174,8 +150,6 @@ function base64UrlToBytes(text: string): Uint8Array | null {
 export function encodeSharePayload(payload: SharePayloadV1): string {
   return bytesToBase64Url(new TextEncoder().encode(JSON.stringify(payload)));
 }
-
-/* ── decoding with strict structural validation ─────────────────────────── */
 
 function isRecord(x: unknown): x is Record<string, unknown> {
   return !!x && typeof x === 'object' && !Array.isArray(x);
@@ -302,15 +276,6 @@ export function decodeSharePayload(encoded: string): SharePayloadV1 | null {
   };
 }
 
-/* ── reconstruction into full app objects ───────────────────────────────── */
-
-/**
- * Rebuild a full Invoice from a validated payload. The paid total becomes
- * the manual `amountPaid` field with an empty ledger, which the totals
- * engine treats identically (total paid = amountPaid + sum(payments)).
- * Fields that are never shared (internal notes, recurring plan, images,
- * payment QR) get their safe defaults.
- */
 export function sharePayloadToInvoice(payload: SharePayloadV1): Invoice {
   return {
     id: '',
@@ -365,7 +330,6 @@ export function sharePayloadToInvoice(payload: SharePayloadV1): Invoice {
   };
 }
 
-/** Rebuild the issuing business as a Profile (no images, no bank details). */
 export function sharePayloadToProfile(payload: SharePayloadV1): Profile {
   return {
     id: 'shared',
@@ -398,17 +362,12 @@ export function sharePayloadToProfile(payload: SharePayloadV1): Profile {
   };
 }
 
-/**
- * The shareable view URL for an invoice. On the invoice subdomain the view
- * page is served at the root (/v); anywhere else the app lives under
- * /invoice-site, so the link points there instead.
- */
 export function buildShareUrl(
   invoice: Invoice,
   profile: Profile,
   totalPaid: number,
   loc: { origin: string; hostname: string }
 ): string {
-  void loc.hostname; // share links are always apex-prefixed now
+  void loc.hostname;
   return `${loc.origin}${INVOICE_BASE_PATH}/v#${encodeSharePayload(buildSharePayload(invoice, profile, totalPaid))}`;
 }

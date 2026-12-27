@@ -8,7 +8,6 @@ import { Mail, CheckCircle2, Loader2 } from 'lucide-react';
 const CALLBACK_URL = '/dashboard';
 
 interface LoginFormProps {
-  /** Available providers: 'google', 'email' (nodemailer). Empty when auth is not configured. */
   providers: string[];
 }
 

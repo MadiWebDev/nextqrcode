@@ -14,11 +14,6 @@ const inputCls =
 
 const STEPS = ['Welcome', 'Workspace', 'Platforms', 'First content', 'Done'];
 
-/**
- * Five-step onboarding (spec §13). Dismissible at any point, shown once
- * per workspace, and the sample content is realistic, clearly tagged
- * `sample`, and removable in one click.
- */
 export default function Onboarding({
   openEditor,
   goTab,
@@ -41,9 +36,7 @@ export default function Onboarding({
         if (!window.localStorage.getItem(dismissKey)) setVisible(true);
         const stored = window.localStorage.getItem(sampleKey);
         if (stored) setSampleIds(JSON.parse(stored) as string[]);
-      } catch {
-        // ignore
-      }
+      } catch {}
     }, 0);
     return () => clearTimeout(timer);
   }, [dismissKey, sampleKey]);
@@ -53,9 +46,7 @@ export default function Onboarding({
   const dismiss = () => {
     try {
       window.localStorage.setItem(dismissKey, '1');
-    } catch {
-      // ignore
-    }
+    } catch {}
     setVisible(false);
   };
 
@@ -209,9 +200,7 @@ export default function Onboarding({
     }
     try {
       window.localStorage.setItem(sampleKey, JSON.stringify(ids));
-    } catch {
-      // ignore
-    }
+    } catch {}
     setSampleIds(ids);
   };
 
@@ -223,9 +212,7 @@ export default function Onboarding({
     }
     try {
       window.localStorage.removeItem(sampleKey);
-    } catch {
-      // ignore
-    }
+    } catch {}
     setSampleIds([]);
   };
 

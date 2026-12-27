@@ -60,7 +60,6 @@ export default async function WhatsAppCountryPage({ params }: Props) {
         ]}
       />
 
-      {/* Embedded Generator with Pre-configured Specs */}
       <LandingGenerator
         type="whatsapp"
         data={{
@@ -80,10 +79,8 @@ export default async function WhatsAppCountryPage({ params }: Props) {
         }}
       />
 
-      {/* AdSlot */}
       <AdSlot id={`whatsapp-${country.slug}-mid`} format="horizontal-banner" />
 
-      {/* Deep-dive Country Guide & Regulatory Details */}
       <section className="bg-card border border-border/70 rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-3">
           <Globe className="w-6 h-6 text-emerald-500" />
@@ -96,7 +93,6 @@ export default async function WhatsAppCountryPage({ params }: Props) {
           {country.content.trim()}
         </div>
 
-        {/* Regulatory Banner */}
         <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-start gap-3 text-xs sm:text-sm text-amber-800 dark:text-amber-300">
           <ShieldAlert className="w-5 h-5 flex-shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
           <div>
@@ -107,7 +103,6 @@ export default async function WhatsAppCountryPage({ params }: Props) {
           </div>
         </div>
 
-        {/* Local Carrier Networks */}
         <div className="pt-4 border-t border-border/50">
           <h3 className="text-sm font-semibold text-foreground mb-2">
             Supported Mobile Operators in {country.name}:
@@ -126,7 +121,6 @@ export default async function WhatsAppCountryPage({ params }: Props) {
       </section>
 
       <AdSlot id={`whatsapp-${country.slug}-pre-related`} format="horizontal-banner" />
-      {/* Other Country Hub Links */}
       <section className="space-y-4">
         <h3 className="text-lg font-bold text-foreground">
           Explore WhatsApp QR Generators for Other Countries

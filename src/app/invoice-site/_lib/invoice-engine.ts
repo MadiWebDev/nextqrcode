@@ -1,8 +1,3 @@
-// _lib/invoice-engine.ts
-// Money engine: every amount is converted to integer minor units (cents, paisa, fils...)
-// before any arithmetic, so totals never drift and always equal the sum of the figures shown.
-// Rounding rule: half away from zero, applied once per derived amount (line, discount, tax).
-
 import { currencyDigits } from '../_data/currencies';
 
 export type TaxMode = 'afterDiscount' | 'beforeDiscount';
@@ -10,11 +5,8 @@ export type TaxMode = 'afterDiscount' | 'beforeDiscount';
 export interface EngineItem {
   qty: number;
   unitPrice: number;
-  /** Optional per-line percentage discount (0–100). */
   discountPct?: number;
-  /** Optional per-line fixed discount in major units. Applied after the % discount. */
   discountFixed?: number;
-  /** Defaults to true. Non-taxable lines are excluded from the tax base. */
   taxable?: boolean;
 }
 
@@ -23,32 +15,24 @@ export interface EngineInput {
   items: EngineItem[];
   discountType?: 'pct' | 'fixed';
   discountValue?: number;
-  /** Legacy field, used when discountValue is missing. */
   discountPct?: number;
   taxPct?: number;
-  /** afterDiscount (default): tax is charged on the discounted amount. beforeDiscount: on the undiscounted amount. */
   taxMode?: TaxMode;
   shipping?: number;
-  /** Extra charges such as handling or late fees (major units, >= 0). */
   additionalCharges?: number;
   amountPaid?: number;
   payments?: { amount: number }[];
 }
 
 export interface EngineLineResult {
-  /** qty * unitPrice, rounded to minor units. */
   gross: number;
-  /** Item-level discount taken off this line. */
   discount: number;
-  /** gross - discount: the amount the line contributes to the subtotal. */
   net: number;
 }
 
 export interface EngineResult {
   digits: number;
-  /** Per-line results, aligned by index with the input items. */
   lines: EngineLineResult[];
-  /** Everything below is in major units, already rounded to the currency's decimals. */
   subtotal: number;
   itemDiscounts: number;
   discountAmount: number;
@@ -68,7 +52,6 @@ const num = (v: unknown): number => {
 };
 const clampPct = (v: unknown): number => Math.min(100, Math.max(0, num(v)));
 
-/** Half away from zero, tolerant of binary float noise such as 1.005 * 100 = 100.49999999999999. */
 export function roundHalfUp(x: number): number {
   const fixed = Number(x.toPrecision(15));
   return fixed < 0 ? -Math.round(-fixed) : Math.round(fixed);
@@ -84,7 +67,7 @@ export function computeInvoice(inv: EngineInput): EngineResult {
   const f = 10 ** digits;
 
   let itemDiscounts = 0;
-  let net = 0; // sum of line nets
+  let net = 0;
   let taxableNet = 0;
   const linesMinor: EngineLineResult[] = [];
 
@@ -110,7 +93,6 @@ export function computeInvoice(inv: EngineInput): EngineResult {
       ? Math.min(Math.max(0, toMinor(num(dv), digits)), net)
       : roundHalfUp((net * clampPct(dv)) / 100);
 
-  // Spread the invoice-level discount across taxable / non-taxable lines in proportion.
   const taxableDiscount = net > 0 ? roundHalfUp((discount * taxableNet) / net) : 0;
   const mode: TaxMode = inv.taxMode ?? 'afterDiscount';
   const taxableBase =

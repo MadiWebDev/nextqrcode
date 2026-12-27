@@ -24,7 +24,6 @@ import { content as color } from '@/content/everyday/color-converter';
 import { content as ci } from '@/content/everyday/compound-interest-calculator';
 
 beforeAll(() => {
-  // jsdom lacks Web Crypto getRandomValues in some versions; Node provides it.
   if (!globalThis.crypto?.getRandomValues) {
     vi.stubGlobal('crypto', webcrypto);
   }
@@ -165,7 +164,6 @@ describe('CompoundTool', () => {
     const m = 0.1 / 12;
     const n = 180;
     const fv = 500000 * (1 + m) ** n + (20000 * ((1 + m) ** n - 1)) / m;
-    // The figure appears in the summary card and again as the final row of the yearly table.
     expect(
       screen.getAllByText(`PKR ${Math.round(fv).toLocaleString('en-US')}`).length
     ).toBeGreaterThanOrEqual(1);

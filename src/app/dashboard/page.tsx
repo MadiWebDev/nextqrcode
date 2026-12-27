@@ -1,8 +1,3 @@
-/**
- * "My QR Codes" — list + stats + filters. Server component; filters arrive
- * via searchParams and are applied to the ownership-scoped Mongoose query.
- */
-
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -102,7 +97,6 @@ export default async function DashboardPage({
   searchParams: Promise<SearchParams>;
 }) {
   const userId = await getUserId();
-  // Layout already gates, but double-check for direct renders.
   if (!userId) redirect('/login');
   const filters = parseFilters(await searchParams);
   const [stats, codes] = await Promise.all([

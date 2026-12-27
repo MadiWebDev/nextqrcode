@@ -1,12 +1,5 @@
 import type { RegionId, SectionKind, SensitiveKey } from './schema';
 
-/**
- * Regional modes (spec §6). Each sets default sections, the photo
- * recommendation, page-length guidance, date format and which sensitive
- * fields are *offered* (never pre-filled, never on by default).
- * Guidance is phrased as "commonly expected", not legal rules, and
- * carries the date it was last reviewed.
- */
 export interface RegionDef {
   id: RegionId;
   label: string;

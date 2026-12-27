@@ -1,9 +1,3 @@
-/**
- * Cover letters (spec §9): a starter generator that scaffolds an
- * honest letter from the resume's own facts (role, strongest recent
- * experience, top skills) with [bracketed] prompts where only the
- * user can supply the truth — plus plain-text and DOCX rendering.
- */
 import { Document, Packer, Paragraph, TextRun } from 'docx';
 import type { CoverLetter, ResumeDoc } from './schema';
 import { rt } from './schema';
@@ -38,11 +32,6 @@ export function letterPlainText(letter: CoverLetter, doc: ResumeDoc): string {
   return lines.join('\n').trimEnd();
 }
 
-/**
- * Build a starter letter. Every factual claim comes from the resume
- * itself; anything else is a bracketed prompt. Three tones change the
- * framing, never the facts.
- */
 export function starterLetter(
   doc: ResumeDoc,
   opts: { company: string; role: string; hiringManager?: string; tone: LetterTone }

@@ -23,7 +23,6 @@ import {
 import { JsonLd } from '@/lib/seo/jsonld';
 type PaymentProvider = 'raast' | 'jazzcash' | 'easypaisa' | 'upi';
 
-// Pure helper: build the standard payload string for a provider (no side effects).
 function buildPayload(
   provider: PaymentProvider,
   accountIdentifier: string,
@@ -34,16 +33,6 @@ function buildPayload(
   let payload = '';
 
   if (provider === 'raast') {
-    // EMVCo TLV payload approximation for SBP Raast P2M
-    // 00: Payload Format Indicator (01)
-    // 01: Point of Initiation Method (12 for dynamic/amount or 11 for static)
-    // 26: Merchant Info (PK.GOV.SBP.RAAST)
-    // 52: MCC (0000)
-    // 53: Currency (586 for PKR)
-    // 54: Amount
-    // 58: Country Code (PK)
-    // 59: Merchant Name
-    // 62: Additional Data (Reference)
     const amtStr = amount ? `54${String(amount.length).padStart(2, '0')}${amount}` : '';
     const refStr = reference ? `01${String(reference.length).padStart(2, '0')}${reference}` : '';
     const tag62 = refStr ? `62${String(refStr.length).padStart(2, '0')}${refStr}` : '';
@@ -68,7 +57,6 @@ function buildPayload(
 export default function RegionalPaymentQRPage() {
   const [provider, setProvider] = useState<PaymentProvider>('raast');
 
-  // Fields
   const [accountIdentifier, setAccountIdentifier] = useState('PK36SCBL0000001123456701');
   const [merchantName, setMerchantName] = useState('Lahore Tech Retail');
   const [amount, setAmount] = useState('1500');
@@ -77,10 +65,8 @@ export default function RegionalPaymentQRPage() {
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [copied, setCopied] = useState(false);
 
-  // Derive the payload string during render (pure computation, no state needed).
   const rawPayload = buildPayload(provider, accountIdentifier, merchantName, amount, reference);
 
-  // Render the payload to a QR image; state updates only in the async callback.
   useEffect(() => {
     let cancelled = false;
     QRCode.toDataURL(rawPayload, {
@@ -136,7 +122,6 @@ export default function RegionalPaymentQRPage() {
         </p>
       </header>
 
-      {/* Rail Tabs */}
       <div className="flex flex-wrap gap-2 mb-8 border-b border-border pb-3">
         {[
           { id: 'raast', label: 'Pakistan Raast (SBP EMVCo)' },
@@ -166,7 +151,6 @@ export default function RegionalPaymentQRPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Inputs (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           <Card className="p-6 border-border/80 shadow-xs space-y-4">
             <h2 className="text-base font-bold flex items-center gap-2">
@@ -243,7 +227,6 @@ export default function RegionalPaymentQRPage() {
           </Card>
         </div>
 
-        {/* Right Sticky Preview (5 cols) */}
         <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
           <Card className="p-6 border-border/80 shadow-md space-y-4 text-center">
             <div className="flex items-center justify-between border-b border-border/60 pb-3">
@@ -299,7 +282,6 @@ export default function RegionalPaymentQRPage() {
 
       <AdSlot id="payment-qr-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
         <h2 className="text-2xl font-bold text-foreground">
           Understanding Regional QR Payment Standards in South Asia
@@ -325,9 +307,7 @@ export default function RegionalPaymentQRPage() {
         </p>
       </article>
 
-      {/* Structured FAQ Section */}
       <AdSlot id="pakistan-payment-qr-pre-related" format="horizontal-banner" />
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {faqs.length > 0 && (
         <JsonLd
           data={{

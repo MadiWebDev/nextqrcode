@@ -1,9 +1,3 @@
-/**
- * Civil-date helpers (yyyy-mm-dd strings, zone-independent arithmetic).
- * Calendar grids are computed on civil dates; instants only appear when
- * a civil date + wall time is placed in a zone (see tz.ts).
- */
-
 export function parseDateStr(dateStr: string): { y: number; m: number; d: number } {
   const [y, m, d] = dateStr.split('-').map(Number);
   return { y, m, d };
@@ -34,7 +28,6 @@ export function daysInMonth(y: number, m: number): number {
   return new Date(Date.UTC(y, m, 0)).getUTCDate();
 }
 
-/** The 42-cell (6-week) month grid starting on the configured week start. */
 export function monthGrid(year: number, month: number, weekStart: number): string[] {
   const first = formatDateStr(year, month, 1);
   const lead = (weekdayOf(first) - weekStart + 7) % 7;
@@ -42,7 +35,6 @@ export function monthGrid(year: number, month: number, weekStart: number): strin
   return Array.from({ length: 42 }, (_, i) => addDays(start, i));
 }
 
-/** The 7 dates of the week containing `dateStr`, starting on `weekStart`. */
 export function weekDates(dateStr: string, weekStart: number): string[] {
   const lead = (weekdayOf(dateStr) - weekStart + 7) % 7;
   const start = addDays(dateStr, -lead);
@@ -62,7 +54,6 @@ export function shiftMonth(year: number, month: number, delta: number): { y: num
   return { y: Math.floor(total / 12), m: (total % 12) + 1 };
 }
 
-/** Inclusive list of dates from `from` to `to` (capped for safety). */
 export function dateRange(from: string, to: string, cap = 366): string[] {
   const out: string[] = [];
   let cur = from;

@@ -33,20 +33,9 @@ export const metadata: Metadata = {
   },
 };
 
-/**
- * The Social Calendar site's own chrome. The main site's AppHeader /
- * AppFooter are hidden on these pages by the :has() rule in
- * src/app/globals.css (external stylesheet on purpose — see the CSP
- * lesson documented there).
- */
 export default function SocialCalendarLayout({ children }: { children: ReactNode }) {
   return (
     <div className="socialcalendar-site-root flex min-h-screen flex-col">
-      {/* This site's own WebSite entity, on every socialcalendar-site
-          page. The shared apex WebSite is suppressed on this tree by
-          <WebSiteSchema /> in the root layout, so this is the only
-          WebSite entity these pages carry. Name/URL match the
-          homepage's previous inline entity exactly. */}
       <JsonLd
         data={{
           '@context': 'https://schema.org',

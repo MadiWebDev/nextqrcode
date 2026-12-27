@@ -1,13 +1,3 @@
-/**
- * Smart output file naming.
- *
- * Tokens: {name} original base name, {w} width, {h} height, {format},
- * {date} YYYY-MM-DD, {index} 1-based position (zero-padded to 3).
- * Output is always sanitized: no path separators, no control characters,
- * no leading dots, bounded length — a downloaded file name must never be
- * able to escape its folder or confuse the OS.
- */
-
 export interface NamingContext {
   originalName: string;
   width?: number;
@@ -50,5 +40,4 @@ export function buildOutputName(pattern: string, ctx: NamingContext, extension: 
   return `${base}.${extension.replace(/^\./, '')}`;
 }
 
-/** Default pattern used across tools: `photo-1200x800.webp`. */
 export const DEFAULT_NAME_PATTERN = '{name}-{w}x{h}';

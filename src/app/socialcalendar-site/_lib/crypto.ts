@@ -1,20 +1,10 @@
-/**
- * Encrypted backups (spec §18): AES-GCM-256 with a PBKDF2-derived key
- * (Web Crypto). The password is never stored anywhere — it exists only
- * in the caller's memory for the duration of the operation. A wrong
- * password fails GCM authentication and is reported as such.
- */
-
 export interface EncryptedEnvelope {
   app: 'socialcalendar-encrypted';
   version: 1;
   kdf: 'PBKDF2-SHA256';
   iterations: number;
-  /** base64 */
   salt: string;
-  /** base64 */
   iv: string;
-  /** base64 */
   ciphertext: string;
 }
 

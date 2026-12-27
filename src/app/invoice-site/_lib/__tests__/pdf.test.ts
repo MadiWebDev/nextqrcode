@@ -1,5 +1,3 @@
-// PDF structure tests (spec §18): multi-page invoices paginate, the paper
-// size / orientation settings are honoured, and every template renders.
 import { describe, expect, it } from 'vitest';
 import { buildInvoicePdf, type PdfInvoice, type PdfProfile, type PdfTotals } from '../pdf';
 import { computeInvoice } from '../invoice-engine';
@@ -94,7 +92,7 @@ describe('buildInvoicePdf', () => {
     const doc = await buildInvoicePdf(inv, profile, totalsFor(inv), 'Sent', null);
     const { width, height } = doc.internal.pageSize;
     expect(width).toBeGreaterThan(height);
-    expect(Math.round(width)).toBe(279); // Letter landscape width in mm
+    expect(Math.round(width)).toBe(279);
   });
 
   it('renders every one of the 10 templates without throwing', async () => {

@@ -4,14 +4,6 @@ import { formatDateRange } from '../dates';
 import type { Block, TemplateDef } from './types';
 import { usableWidth } from './types';
 
-/**
- * Convert a ResumeDoc into the ordered block list for a template.
- * Heights are estimated from text volume (chars-per-line from the
- * usable width and the template's base size); the preview re-measures
- * real DOM heights and re-paginates, and the PDF writer lays out the
- * same blocks — reading order never differs between outputs.
- */
-
 export interface HeaderPayload {
   name: string;
   headline: string;
@@ -123,15 +115,12 @@ export function buildBlocks(doc: ResumeDoc, template: TemplateDef): Block[] {
     .sort((a, b) => {
       const ia = template.sectionOrder.indexOf(a.kind);
       const ib = template.sectionOrder.indexOf(b.kind);
-      // Template order wins for kinds it lists; unlisted kinds keep doc order after.
       if (ia !== -1 && ib !== -1) return ia - ib;
       if (ia !== -1) return -1;
       if (ib !== -1) return 1;
       return 0;
     });
 
-  // Logical reading order: main column sections first, then side column
-  // (this is the order PDF text extraction is asserted against).
   const inReadingOrder = [
     ...ordered.filter((s) => columnFor(s) === 'main'),
     ...ordered.filter((s) => columnFor(s) === 'side'),

@@ -32,7 +32,6 @@ const FIELDS: FieldDef[] = [
       'Threads',
     ],
   },
-  // Username only — no @ prefix, no full URL needed. The generator builds the URL.
   { key: 'handle', label: 'Username', ph: 'yourusername', kind: 'text' },
   { key: 'displayName', label: 'Display name', ph: 'Your Name', kind: 'text' },
   { key: 'cta', label: 'Call to action', ph: 'Follow for weekly tips', kind: 'text' },
@@ -54,7 +53,6 @@ export default function Page() {
 
   const error = useMemo(() => {
     const h = (form.handle || '').trim().replace(/^@/, '');
-    // Empty: show no error (user hasn't typed yet)
     if (!h) return '';
     if (!/^[A-Za-z0-9._\-]{1,60}$/.test(h))
       return 'Enter a valid username: letters, numbers, dots, hyphens and underscores only. No @ or full URL needed.';
@@ -62,12 +60,9 @@ export default function Page() {
   }, [form]);
 
   const payload = useMemo(() => {
-    // Strip any accidental @ prefix or leading/trailing spaces — user only needs to type the username
     const h = (form.handle || '').trim().replace(/^@/, '');
     if (!h || error) return '';
 
-    // Profile URL base per platform. For LinkedIn we use /in/ for personal profiles,
-    // which is the most common case. Company pages (/company/) are less common for QR codes.
     const bases: Record<string, string> = {
       Instagram: 'https://instagram.com/',
       'X (Twitter)': 'https://x.com/',

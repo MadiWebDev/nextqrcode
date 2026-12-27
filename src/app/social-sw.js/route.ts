@@ -1,19 +1,5 @@
 import { NextResponse } from 'next/server';
 
-/**
- * Service worker for the Social Media Calendar app ONLY.
- *
- * Registered by PwaSetup with scope /social-media-calendar/ on the
- * apex. The same script URL is still fetched by browsers that
- * installed the old worker on socialcalendar.freeqrcode.tools: on
- * that host it acts as a kill-switch (clears the old caches,
- * unregisters, and sends open tabs to the new apex path) so nobody
- * is left on a stale cached shell after the 301s start. The main
- * site's own service worker (/sw.js) is a different file, untouched.
- *
- * Strategy: network-first for page navigations (fresh content wins,
- * cache is the offline fallback), cache-first for static assets.
- */
 const SW_SOURCE = `
 const CACHE = 'socialcalendar-v2';
 const BASE = '/social-media-calendar';

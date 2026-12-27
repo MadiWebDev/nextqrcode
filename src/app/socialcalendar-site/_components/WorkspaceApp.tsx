@@ -7,12 +7,6 @@ import dynamic from 'next/dynamic';
 import NotificationsPanel, { ReminderEngine } from './NotificationsPanel';
 import LocaleProvider, { useLocale } from './LocaleProvider';
 
-/**
- * Heavy tab panels are lazy chunks (Phase 10 bundle discipline): the
- * calendar is the workspace's first load; Intelligence (chrono-node),
- * Analytics (jsPDF) and the library/management panels load on demand
- * when their tab is first opened.
- */
 const PanelLoading = () => (
   <p className="py-8 text-muted-foreground" aria-busy="true">
     Loading…
@@ -554,9 +548,6 @@ function WorkspaceShell() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
 
-  // Keyboard shortcuts (Phase 8). Never fire while typing in a field,
-  // while the editor or palette is open, or with modifier combos other
-  // than the palette's own.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {

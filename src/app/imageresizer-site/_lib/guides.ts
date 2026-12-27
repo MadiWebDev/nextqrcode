@@ -1,9 +1,3 @@
-/**
- * Original guides for the image site. Each is written for this site,
- * links to the tools that do the job it describes, and carries real
- * publish/update dates for Article schema. No scraped or spun content.
- */
-
 export interface GuideSection {
   heading: string;
   paragraphs: string[];

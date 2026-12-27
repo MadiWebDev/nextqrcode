@@ -42,7 +42,6 @@ export default function WifiSignGeneratorPage() {
 
   const currentLang = LANGUAGE_PRESETS[langKey];
 
-  // Standard WIFI URI syntax with escaping
   const escapeWifiString = (str: string) => str.replace(/([\\;:,\"])/g, '\\$1');
   const wifiPayload = `WIFI:S:${escapeWifiString(ssid)};T:${authType};P:${escapeWifiString(password)};${isHidden ? 'H:true;' : ''};`;
 
@@ -101,7 +100,6 @@ export default function WifiSignGeneratorPage() {
         </p>
       </header>
 
-      {/* ── Current WiFi detector ─────────────────────────────────────────── */}
       <WifiDetector
         onFill={({ ssid: s, password: p, encryption: e, hidden: h }) => {
           setSsid(s);
@@ -114,7 +112,6 @@ export default function WifiSignGeneratorPage() {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Inputs (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           <Card className="p-6 border-border/80 shadow-xs space-y-4">
             <h2 className="text-base font-bold flex items-center gap-2">
@@ -176,7 +173,6 @@ export default function WifiSignGeneratorPage() {
               </div>
             </div>
 
-            {/* Language & Layout Selectors */}
             <div className="pt-2 border-t border-border/60 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <Label className="text-xs font-semibold uppercase text-muted-foreground flex items-center gap-1.5 mb-1.5">
@@ -226,7 +222,6 @@ export default function WifiSignGeneratorPage() {
           </Card>
         </div>
 
-        {/* Right Sticky Preview (5 cols) */}
         <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
           <Card className="p-6 border-border/80 shadow-md space-y-4">
             <div className="border-b border-border/60 pb-3 flex justify-between items-center">
@@ -236,7 +231,6 @@ export default function WifiSignGeneratorPage() {
               <span className="text-xs font-medium text-primary">Ready to Print</span>
             </div>
 
-            {/* Visual Sign Container */}
             <div
               id="printable-wifi-sign"
               className="bg-white text-slate-900 rounded-2xl p-6 border-2 border-slate-200 shadow-sm text-center flex flex-col items-center justify-between min-h-[380px]"
@@ -294,7 +288,6 @@ export default function WifiSignGeneratorPage() {
 
       <AdSlot id="wifi-sign-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
         <h2 className="text-2xl font-bold text-foreground">
           Hospitality WiFi Sign Design & RTL Cultural Typography
@@ -326,9 +319,7 @@ export default function WifiSignGeneratorPage() {
         </p>
       </article>
 
-      {/* Structured FAQ Section */}
       <AdSlot id="wifi-sign-generator-pre-related" format="horizontal-banner" />
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {faqs.length > 0 && (
         <JsonLd
           data={{

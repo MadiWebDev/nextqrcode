@@ -1,16 +1,3 @@
-/**
- * Image metadata reading — a small, real, dependency-free parser.
- *
- * JPEG: walks marker segments to APP1 "Exif\0\0" and parses the TIFF
- * structure (IFD0 + ExifIFD + GPS IFD), including GPS coordinate maths.
- * PNG: parses the eXIf chunk (raw TIFF) and lists tEXt/iTXt/zTXt keys.
- * WebP: reports EXIF chunk presence honestly (fields are not parsed).
- *
- * Privacy contract: this runs entirely locally. GPS is returned only to the
- * viewer UI on the user's own device — it is never sent anywhere, and the
- * caller must require an explicit action before copying/sharing it.
- */
-
 export interface MetadataField {
   label: string;
   value: string;
@@ -20,13 +7,8 @@ export interface MetadataReport {
   source: 'jpeg' | 'png' | 'webp';
   fields: MetadataField[];
   gps?: { latitude: number; longitude: number };
-  /** Raw tag count before de-duplication/formatting. */
   tagCount: number;
 }
-
-// ---------------------------------------------------------------------------
-// TIFF parser
-// ---------------------------------------------------------------------------
 
 const TYPE_SIZES: Record<number, number> = {
   1: 1,
@@ -45,7 +27,7 @@ const TYPE_SIZES: Record<number, number> = {
 
 interface TiffReader {
   dv: DataView;
-  base: number; // offset of TIFF header within the underlying buffer
+  base: number;
   littleEndian: boolean;
 }
 
@@ -187,7 +169,6 @@ function formatValue(tag: number, value: TiffValue): string | null {
     if (den === 0) return null;
     const v = num / den;
     if (tag === 0x829a) {
-      // Exposure time
       return v < 1 ? `1/${Math.round(1 / v)} s` : `${v.toFixed(1)} s`;
     }
     if (tag === 0x829d) return `f/${v.toFixed(1)}`;
@@ -283,10 +264,6 @@ export function parseTiff(bytes: Uint8Array, base: number): Omit<MetadataReport,
   return { fields, gps, tagCount };
 }
 
-// ---------------------------------------------------------------------------
-// Container-level entry points
-// ---------------------------------------------------------------------------
-
 export function parseJpegExif(bytes: Uint8Array): MetadataReport | null {
   if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return null;
   const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -294,7 +271,7 @@ export function parseJpegExif(bytes: Uint8Array): MetadataReport | null {
   while (offset + 4 <= bytes.length) {
     if (bytes[offset] !== 0xff) break;
     const marker = bytes[offset + 1];
-    if (marker === 0xda || marker === 0xd9) break; // SOS / EOI
+    if (marker === 0xda || marker === 0xd9) break;
     if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
       offset += 2;
       continue;
@@ -315,7 +292,7 @@ export function parseJpegExif(bytes: Uint8Array): MetadataReport | null {
 
 export function parsePngMetadata(bytes: Uint8Array): MetadataReport | null {
   const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  let offset = 8; // PNG signature
+  let offset = 8;
   const fields: MetadataField[] = [];
   let gps: MetadataReport['gps'];
   let tagCount = 0;
@@ -365,7 +342,7 @@ export function parsePngMetadata(bytes: Uint8Array): MetadataReport | null {
 }
 
 export function parseWebpMetadata(bytes: Uint8Array): MetadataReport | null {
-  let offset = 12; // RIFF header + 'WEBP'
+  let offset = 12;
   const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   let hasExif = false;
   let hasIcc = false;
@@ -390,7 +367,6 @@ export function parseWebpMetadata(bytes: Uint8Array): MetadataReport | null {
   return { source: 'webp', fields, tagCount: fields.length };
 }
 
-/** Parse whatever metadata a file carries, by sniffed container type. */
 export function parseMetadata(bytes: Uint8Array, format: string): MetadataReport | null {
   switch (format) {
     case 'jpeg':

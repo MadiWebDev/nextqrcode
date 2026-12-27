@@ -34,11 +34,6 @@ const TAB_KEYS: Record<WorkspaceTab, Parameters<ReturnType<typeof useLocale>['t'
   data: 'tab.data',
 };
 
-/**
- * Command palette (Cmd/Ctrl+K): jump to any tab or calendar view, run
- * workspace actions, or open any post in the editor. Every entry does
- * exactly what it says — no decorative commands.
- */
 export default function CommandPalette({
   open,
   onOpenChange,

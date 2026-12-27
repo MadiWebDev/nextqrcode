@@ -30,8 +30,6 @@ export function DynamicForm({ type, data, onChange }: DynamicFormProps) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
 
-  // Reset validation state when the QR type changes. Adjusted during render
-  // (the React-recommended pattern) instead of cascading setState from an effect.
   const [prevType, setPrevType] = useState(type);
   if (prevType !== type) {
     setPrevType(type);
@@ -88,7 +86,6 @@ export function DynamicForm({ type, data, onChange }: DynamicFormProps) {
           </div>
         </div>
 
-        {/* Cloudinary Media Uploader for Image, Video, Audio */}
         {isMediaType && (
           <div className="space-y-3">
             <MediaUploader
@@ -99,7 +96,6 @@ export function DynamicForm({ type, data, onChange }: DynamicFormProps) {
               }}
             />
 
-            {/* Premium Viewer Toggle */}
             <div className="flex items-center justify-between p-3 rounded-xl bg-slate-100/60 dark:bg-slate-900/60 border border-border/60">
               <div className="space-y-0.5 pr-2">
                 <Label
@@ -125,10 +121,8 @@ export function DynamicForm({ type, data, onChange }: DynamicFormProps) {
           </div>
         )}
 
-        {/* MongoDB Digital Business Card Builder */}
         {isCardType && <DigitalCardBuilder data={data} onChange={onChange} />}
 
-        {/* Regular Type Fields */}
         {config.fields.map((field) => (
           <div key={field.name} className="space-y-1.5">
             <Label htmlFor={field.name} className="text-sm font-medium">

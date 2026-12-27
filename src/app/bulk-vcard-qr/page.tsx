@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
+import Link from 'next/link';
 import QRCode from 'qrcode';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
@@ -8,15 +9,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import {
-  Users,
-  Upload,
-  Download,
-  FileSpreadsheet,
-  Printer,
-  Sparkles,
-  CheckCircle2,
-} from 'lucide-react';
+import { Users, Upload, Download, FileSpreadsheet, Printer, Sparkles } from 'lucide-react';
 
 import { JsonLd } from '@/lib/seo/jsonld';
 interface VCardRow {
@@ -51,7 +44,6 @@ export default function BulkVCardQRPage() {
     }
 
     const rows: VCardRow[] = [];
-    // Skip header line 0
     for (let i = 1; i < lines.length; i++) {
       const cols = lines[i].split(',').map((c) => c.trim().replace(/^"|"$/g, ''));
       if (cols.length >= 2) {
@@ -67,7 +59,6 @@ export default function BulkVCardQRPage() {
       }
     }
 
-    // Generate vCard string & QR code for each row
     const withQrs = await Promise.all(
       rows.map(async (row) => {
         const vcard = `BEGIN:VCARD
@@ -117,7 +108,7 @@ END:VCARD`;
   };
 
   const faqs = [
-{
+    {
       question: 'How many vCard QR codes can I generate at once?',
       answer:
         'The tool processes rows in your browser and renders each code locally. For smooth performance and a printable layout, work in batches of up to about 100 contacts at a time, then download or print that batch before starting the next.',
@@ -178,7 +169,6 @@ END:VCARD`;
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Inputs (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
           <Card className="p-6 border-border/80 shadow-xs space-y-4">
             <div className="flex justify-between items-center">
@@ -232,7 +222,6 @@ END:VCARD`;
           </Card>
         </div>
 
-        {/* Right Sticky Preview Grid (7 cols) */}
         <div className="lg:col-span-7 lg:sticky lg:top-20 space-y-4">
           <Card className="p-6 border-border/80 shadow-md">
             <div className="border-b border-border/60 pb-3 flex justify-between items-center mb-4">
@@ -266,7 +255,14 @@ END:VCARD`;
                   >
                     <div className="flex items-start gap-3">
                       {card.qrUrl && (
-                        <img src={card.qrUrl} alt={card.firstName} className="w-20 h-20 shrink-0" />
+                        <>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={card.qrUrl}
+                            alt={card.firstName}
+                            className="w-20 h-20 shrink-0"
+                          />
+                        </>
                       )}
                       <div className="min-w-0">
                         <div className="font-bold text-sm text-foreground truncate">
@@ -299,97 +295,95 @@ END:VCARD`;
 
       <AdSlot id="bulk-vcard-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
-<h2 className="text-2xl font-bold text-foreground">
+        <h2 className="text-2xl font-bold text-foreground">
           Bulk vCard QR Codes for Teams, Events and Conferences
         </h2>
         <p className="text-base leading-relaxed">
-          Printing business cards or event badges for a whole team usually means the same
-          contact details typed into design software dozens of times, with a different typo in
-          every third card. This tool takes the spreadsheet you already have — names, titles,
-          phone numbers, emails — and turns each row into a standard vCard QR code that a phone
-          camera can save straight into contacts. One batch covers a department, a conference
-          delegation or a trade-show team, with every card generated the same way from the same
-          source data.
+          Printing business cards or event badges for a whole team usually means the same contact
+          details typed into design software dozens of times, with a different typo in every third
+          card. This tool takes the spreadsheet you already have — names, titles, phone numbers,
+          emails — and turns each row into a standard vCard QR code that a phone camera can save
+          straight into contacts. One batch covers a department, a conference delegation or a
+          trade-show team, with every card generated the same way from the same source data.
         </p>
         <p className="text-base leading-relaxed">
-          The codes are static vCard 3.0 contacts. They work offline, need no account, never
-          expire and carry no scan tracking, because the contact details are inside the symbol
-          itself. The trade-off is permanence: if a phone number or job title changes, that
-          printed card is wrong and must be reprinted. For people whose details change often, a
-          code linking to a profile page you control may suit better; for stable team details,
-          a vCard is the simplest thing a recipient can scan and save.
+          The codes are static vCard 3.0 contacts. They work offline, need no account, never expire
+          and carry no scan tracking, because the contact details are inside the symbol itself. The
+          trade-off is permanence: if a phone number or job title changes, that printed card is
+          wrong and must be reprinted. For people whose details change often, a code linking to a
+          profile page you control may suit better; for stable team details, a vCard is the simplest
+          thing a recipient can scan and save.
         </p>
 
         <AdSlot id="bulk-vcard-qr-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">How to use the bulk generator</h3>
         <p className="text-base leading-relaxed">
-          Start with the sample CSV so the column order is exact: FirstName, LastName,
-          Organization, Title, Phone, Email, URL, one contact per row under the header. Paste
-          your rows into the box or upload the CSV file, then choose Generate All vCards. Each
-          contact appears as a card with its QR code, ready to download as an individual PNG for
-          your designer or print shop, or to print as a sheet with Print All Cards. Work in
-          batches of up to about 100 contacts so the page stays responsive and the print layout
-          stays manageable.
+          Start with the sample CSV so the column order is exact: FirstName, LastName, Organization,
+          Title, Phone, Email, URL, one contact per row under the header. Paste your rows into the
+          box or upload the CSV file, then choose Generate All vCards. Each contact appears as a
+          card with its QR code, ready to download as an individual PNG for your designer or print
+          shop, or to print as a sheet with Print All Cards. Work in batches of up to about 100
+          contacts so the page stays responsive and the print layout stays manageable.
         </p>
         <p className="text-base leading-relaxed">
-          Two data rules prevent most failures. First, keep commas out of individual fields —
-          write a job title without commas, or the row will split in the wrong place and fields
-          will shift. Second, use international phone format with country code, so contacts
-          save correctly for recipients in other countries. Before a full run, generate a small
-          test batch, scan two or three codes with different phones, and check the saved
-          contact field by field: name order, organisation, title, number, email and website.
+          Two data rules prevent most failures. First, keep commas out of individual fields — write
+          a job title without commas, or the row will split in the wrong place and fields will
+          shift. Second, use international phone format with country code, so contacts save
+          correctly for recipients in other countries. Before a full run, generate a small test
+          batch, scan two or three codes with different phones, and check the saved contact field by
+          field: name order, organisation, title, number, email and website.
         </p>
 
         <h3 className="text-xl font-semibold text-foreground">
           Why client-side generation protects your directory
         </h3>
         <p className="text-base leading-relaxed">
-          An employee spreadsheet is sensitive: direct phone numbers, internal emails and job
-          titles for the whole organisation. Uploading it to an unknown generator to make
-          business cards is a data-protection incident waiting for a date. This tool parses the
-          CSV and renders every QR code in your browser, on your device. Nothing is uploaded,
-          stored or tracked, and no account is needed. You remain responsible for the
-          spreadsheet itself — store it where only the people who need it can reach it, and send
-          your print shop finished artwork rather than the raw directory.
+          An employee spreadsheet is sensitive: direct phone numbers, internal emails and job titles
+          for the whole organisation. Uploading it to an unknown generator to make business cards is
+          a data-protection incident waiting for a date. This tool parses the CSV and renders every
+          QR code in your browser, on your device. Nothing is uploaded, stored or tracked, and no
+          account is needed. You remain responsible for the spreadsheet itself — store it where only
+          the people who need it can reach it, and send your print shop finished artwork rather than
+          the raw directory.
         </p>
 
         <h3 className="text-xl font-semibold text-foreground">Printing and proofing the batch</h3>
         <p className="text-base leading-relaxed">
-          On a finished business card, keep the code at least about 25 mm square, plain black
-          on white, with its full white margin and no logo or finish over the symbol. Matte
-          stock scans more reliably than gloss under venue lighting. Print one proof sheet,
-          scan several codes from the printed page — not the screen — and confirm the saved
-          contacts. Only then release the full run, and keep the source spreadsheet with the
-          artwork so a single reprint for a new starter matches the rest of the team. Our{' '}
-          <a href="/blog/how-to-make-a-qr-code-for-a-business-card" className="text-primary underline">
+          On a finished business card, keep the code at least about 25 mm square, plain black on
+          white, with its full white margin and no logo or finish over the symbol. Matte stock scans
+          more reliably than gloss under venue lighting. Print one proof sheet, scan several codes
+          from the printed page — not the screen — and confirm the saved contacts. Only then release
+          the full run, and keep the source spreadsheet with the artwork so a single reprint for a
+          new starter matches the rest of the team. Our{' '}
+          <Link
+            href="/blog/how-to-make-a-qr-code-for-a-business-card"
+            className="text-primary underline"
+          >
             business card QR guide
-          </a>{' '}
+          </Link>{' '}
           and{' '}
-          <a href="/vcard-qr-code-generator" className="text-primary underline">
+          <Link href="/vcard-qr-code-generator" className="text-primary underline">
             single vCard generator
-          </a>{' '}
+          </Link>{' '}
           cover one-off cards, and the{' '}
-          <a href="/bulk-vcard-generator" className="text-primary underline">
+          <Link href="/bulk-vcard-generator" className="text-primary underline">
             bulk vCard generator
-          </a>{' '}
+          </Link>{' '}
           offers an alternative batch workflow.
         </p>
         <p className="text-base leading-relaxed">
-          Common mistakes are all in the data: duplicate rows, a former employee left in the
-          sheet, titles with commas shifting fields, local-format phone numbers, and email
-          addresses typed from memory. Clean the spreadsheet first, generate second, proof
-          third. A batch produced that way gives every recipient the same experience — scan,
-          save, done — which is the entire point of putting the code on the card.
+          Common mistakes are all in the data: duplicate rows, a former employee left in the sheet,
+          titles with commas shifting fields, local-format phone numbers, and email addresses typed
+          from memory. Clean the spreadsheet first, generate second, proof third. A batch produced
+          that way gives every recipient the same experience — scan, save, done — which is the
+          entire point of putting the code on the card.
         </p>
       </article>
 
-      {/* Structured FAQ Section */}
       <AdSlot id="bulk-vcard-qr-pre-related" format="horizontal-banner" />
 
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {faqs.length > 0 && (
         <JsonLd
           data={{

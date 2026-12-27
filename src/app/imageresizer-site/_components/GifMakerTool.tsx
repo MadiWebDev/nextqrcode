@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * GIF maker: turn a sequence of images into an animated GIF with a
- * per-frame delay and loop control (gifenc encoder, loaded on demand).
- * Frames are cover-resized to a common size based on the first frame's
- * aspect, so mixed inputs produce a clean animation.
- */
 import { useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { decodeImage } from '../_lib/engine/decode';
@@ -27,7 +21,7 @@ export default function GifMakerTool() {
   const [frames, setFrames] = useState<FrameItem[]>([]);
   const [delayMs, setDelayMs] = useState(500);
   const [repeat, setRepeat] = useState(0);
-  const [width, setWidth] = useState(0); // 0 = first frame's width
+  const [width, setWidth] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{ url: string; size: number; w: number; h: number } | null>(

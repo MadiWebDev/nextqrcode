@@ -8,7 +8,6 @@ import { getClientIp } from '@/lib/security/rate-limit';
 import { hashIp, parseUserAgent, verifyUnlockToken, isBlockedScheme } from '@/lib/security/abuse';
 import { siteConfig } from '@/config/site';
 
-/** Minimal view of a QR document for the redirect flow. */
 interface QrForRedirect {
   _id: unknown;
   publicId: string;
@@ -45,11 +44,6 @@ function escapeHtml(s: string): string {
   });
 }
 
-/**
- * HTML interstitial shown when a QR was flagged for abuse and the visitor has
- * not acknowledged the warning yet. No ads, no tracking scripts — just the
- * warning, the destination, a continue link and a report note.
- */
 function flaggedInterstitial(publicId: string, destination: string): NextResponse {
   const safeDest = escapeHtml(destination);
   const html = `<!DOCTYPE html>
@@ -100,10 +94,6 @@ function referrerHost(req: NextRequest): string {
   }
 }
 
-/**
- * Fire-and-forget scan logging. Analytics must never break the redirect:
- * every failure is swallowed inside this function.
- */
 async function logScan(qrId: unknown, req: NextRequest): Promise<void> {
   try {
     await dbConnect();
@@ -113,11 +103,6 @@ async function logScan(qrId: unknown, req: NextRequest): Promise<void> {
     await ScanEvent.create({
       qrId: objectId,
       ts: new Date(),
-      // Geolocation header is host-specific: Cloudflare sends
-      // `CF-IPCountry`, Vercel sends `x-vercel-ip-country`. Read the
-      // Cloudflare header first so scan logging keeps working after the
-      // migration, and fall back to the Vercel header while both hosts
-      // are in play.
       country:
         req.headers.get('cf-ipcountry') ?? req.headers.get('x-vercel-ip-country') ?? 'unknown',
       deviceType: parsed.deviceType,
@@ -127,12 +112,9 @@ async function logScan(qrId: unknown, req: NextRequest): Promise<void> {
       ipHash: hashIp(getClientIp(req)),
     });
     await QrCode.updateOne({ _id: objectId }, { $inc: { scanCount: 1 } });
-  } catch {
-    // analytics never breaks redirects
-  }
+  } catch {}
 }
 
-/** Resolve the final redirect target for a QR, or an error message. */
 function resolveDestination(qr: QrForRedirect): { url: string } | { error: string } {
   if (qr.mode === 'static') {
     const payload = (qr.payload ?? '').trim();
@@ -160,7 +142,6 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ publicId: s
   try {
     await dbConnect();
   } catch {
-    // Short links require the database; without it this feature is unavailable.
     return plain(503, 'Dynamic links are not configured on this deployment.');
   }
   const qr = (await QrCode.findOne({ publicId }).lean()) as unknown as QrForRedirect | null;

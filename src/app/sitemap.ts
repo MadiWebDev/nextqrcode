@@ -1,37 +1,3 @@
-/**
- * QR Code Tools — Sitemap Index
- *
- * Uses Next.js generateSitemaps() to split into numbered child sitemaps.
- * /sitemap.xml  → sitemap index, served as the static file public/sitemap.xml
- *                 (Next.js 16.3.8 does not auto-generate the index for
- *                 generateSitemaps; keep that file in sync with the ids below)
- * /sitemap/N.xml → child sitemaps 0 … 11, generated from this file
- *
- * Id assignment (integer, NOT string, per Next.js generateSitemaps spec):
- *   0 → core       (home, /blog, /sitemap-page, /tools, /industries, /qr-labels, trust)
- *   1 → tools      (qr-*-calculator, qr-*-checker, qr-*-tool, individual utility pages)
- *   2 → generators (all *-qr-code-generator, /whatsapp-qr, /payment-qr top-level)
- *   3 → bulk       (all /bulk-*-qr-generator, /bulk-*-generator pages)
- *   4 → suites     (all /*-qr-suite pages)
- *   5 → blog       (all /blog/* articles — real stored publishedAt/updatedAt dates)
- *   6 → families   (all /industries/*, /glossary/*, /scan-guide/*, /qr-size-guide/*, /templates/*)
- *   7 → labels     (all /qr-labels/*, /whatsapp-qr/*, /payment-qr/* scheme pages)
- *   8 → invoice    (apex /invoice-generator/* path, absolute URLs)
- *   9 → imageresizer (apex /image-resizer path, absolute URLs)
- *   10 → social    (apex /social-media-calendar path, absolute URLs)
- *   11 → resume    (apex /resume-builder path, absolute URLs)
- *
- * Indexing policy (Step 5, 2026-11-17): every apex section (0–7) is
- * filtered through isIndexable() from src/lib/seo/indexing-policy.ts —
- * the single source of truth generated from the owner-approved Step 4
- * classification. A path classified REMOVE can never be emitted here.
- * Sections 8–11 list the four suite tools' apex-path corpora and are
- * not filtered by the apex policy. Section ids are unchanged from the
- * pre-Step-5 scheme, so public/sitemap.xml and the robots.txt sitemap
- * reference stay valid untouched.
- *
- * Each child sitemap stays well under the 50,000 URL limit.
- */
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/config/site';
 import { getAllArticleMeta } from '@/lib/articles';
@@ -44,7 +10,6 @@ import { publishedSeoPages } from './resumebuilder-site/_lib/seo-pages';
 
 const BASE = siteConfig.url;
 
-/** Build a sitemap entry. lastModified is only set when a real date is supplied. */
 function entry(
   path: string,
   opts?: Partial<{
@@ -58,41 +23,31 @@ function entry(
     changeFrequency: opts?.changeFrequency ?? 'monthly',
     priority: opts?.priority ?? 0.7,
   };
-  // Only include lastModified when a real date is provided — never use new Date() for static pages
   if (opts?.lastModified) out.lastModified = opts.lastModified;
   return out;
 }
 
-/**
- * Step 5 guard: drop any entry the indexing policy classifies REMOVE.
- * isIndexable() accepts absolute URLs, so entries are filtered as built.
- */
 function onlyIndexable(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
   return entries.filter((e) => isIndexable(e.url));
 }
 
-/** Declare the child sitemaps as numeric ids (0–11). */
 export async function generateSitemaps() {
   return [
-    { id: 0 }, // core
-    { id: 1 }, // tools
-    { id: 2 }, // generators
-    { id: 3 }, // bulk
-    { id: 4 }, // suites
-    { id: 5 }, // blog
-    { id: 6 }, // families
-    { id: 7 }, // labels
-    { id: 8 }, // invoice-site (apex /invoice-generator/* path)
-    { id: 9 }, // imageresizer-site (apex /image-resizer path)
-    { id: 10 }, // socialcalendar-site (apex /social-media-calendar path, absolute URLs)
-    { id: 11 }, // resumebuilder-site (apex /resume-builder path, absolute URLs)
+    { id: 0 },
+    { id: 1 },
+    { id: 2 },
+    { id: 3 },
+    { id: 4 },
+    { id: 5 },
+    { id: 6 },
+    { id: 7 },
+    { id: 8 },
+    { id: 9 },
+    { id: 10 },
+    { id: 11 },
   ];
 }
 
-/**
- * Main sitemap function. In Next.js 16+ the id is a Promise<string>.
- * We await it and cast to number for the switch.
- */
 export default async function sitemap(props: {
   id: Promise<string>;
 }): Promise<MetadataRoute.Sitemap> {
@@ -129,13 +84,9 @@ export default async function sitemap(props: {
   }
 }
 
-// ── SECTION 0: Core pages ────────────────────────────────────────────────────
-
 function coreEntries(): MetadataRoute.Sitemap {
   return onlyIndexable([
-    // Homepage — highest priority
     { url: BASE, changeFrequency: 'weekly', priority: 1.0 },
-    // Primary hub pages — key crawl bridges
     entry('/blog', { changeFrequency: 'weekly', priority: 0.9 }),
     entry('/tools', { changeFrequency: 'weekly', priority: 0.9 }),
     entry('/industries', { changeFrequency: 'weekly', priority: 0.9 }),
@@ -143,11 +94,8 @@ function coreEntries(): MetadataRoute.Sitemap {
     entry('/scan-guide', { changeFrequency: 'monthly', priority: 0.8 }),
     entry('/qr-size-guide', { changeFrequency: 'monthly', priority: 0.8 }),
     entry('/templates', { changeFrequency: 'monthly', priority: 0.8 }),
-    // QR Label sheets hub
     entry('/qr-labels', { changeFrequency: 'monthly', priority: 0.8 }),
-    // HTML sitemap
     entry('/sitemap-page', { changeFrequency: 'monthly', priority: 0.5 }),
-    // Trust / legal
     entry('/about', { changeFrequency: 'yearly', priority: 0.4 }),
     entry('/contact', { changeFrequency: 'yearly', priority: 0.4 }),
     entry('/privacy', { changeFrequency: 'yearly', priority: 0.4 }),
@@ -156,8 +104,6 @@ function coreEntries(): MetadataRoute.Sitemap {
     entry('/disclaimer', { changeFrequency: 'yearly', priority: 0.4 }),
   ]);
 }
-
-// ── SECTION 1: Utility / Engineering Tools ───────────────────────────────────
 
 function toolEntries(): MetadataRoute.Sitemap {
   const paths = [
@@ -305,8 +251,6 @@ function toolEntries(): MetadataRoute.Sitemap {
     .map((p) => entry(p, { changeFrequency: 'monthly', priority: 0.85 }));
 }
 
-// ── SECTION 2: QR Code Type Generators ───────────────────────────────────────
-
 function generatorEntries(): MetadataRoute.Sitemap {
   const paths = [
     '/url-qr-code-generator',
@@ -368,7 +312,6 @@ function generatorEntries(): MetadataRoute.Sitemap {
     '/appointment-booking-qr-generator',
     '/quote-request-qr-generator',
     '/kid-safe-qr-card-generator',
-    // Top-level payment / whatsapp hubs
     '/whatsapp-qr',
     '/payment-qr',
   ];
@@ -376,8 +319,6 @@ function generatorEntries(): MetadataRoute.Sitemap {
     .filter((p) => isIndexable(p))
     .map((p) => entry(p, { changeFrequency: 'monthly', priority: 0.85 }));
 }
-
-// ── SECTION 3: Bulk Generators ───────────────────────────────────────────────
 
 function bulkEntries(): MetadataRoute.Sitemap {
   const paths = [
@@ -419,8 +360,6 @@ function bulkEntries(): MetadataRoute.Sitemap {
     .map((p) => entry(p, { changeFrequency: 'monthly', priority: 0.85 }));
 }
 
-// ── SECTION 4: Industry QR Suites ────────────────────────────────────────────
-
 function suiteEntries(): MetadataRoute.Sitemap {
   const paths = [
     '/restaurant-qr-suite',
@@ -459,8 +398,6 @@ function suiteEntries(): MetadataRoute.Sitemap {
     .map((p) => entry(p, { changeFrequency: 'monthly', priority: 0.85 }));
 }
 
-// ── SECTION 5: Blog Articles ──────────────────────────────────────────────────
-
 async function blogEntries(): Promise<MetadataRoute.Sitemap> {
   try {
     const articles = getAllArticleMeta();
@@ -470,13 +407,8 @@ async function blogEntries(): Promise<MetadataRoute.Sitemap> {
       if (!art.slug || seen.has(art.slug)) continue;
       seen.add(art.slug);
       const path = `/blog/${art.slug}`;
-      // Step 5: posts classified REMOVE never enter the sitemap.
       if (!isIndexable(path)) continue;
-      // Use the post's own stored dates (updatedAt, else publishedAt) —
-      // never a fabricated shared fallback date. Omit lastmod when the
-      // article carries no valid stored date.
       const stored = art.updatedAt || art.publishedAt;
-      // Never emit a future lastmod (future Published dates are suppressed).
       const parsed = stored && !isFutureDate(stored) ? new Date(stored) : undefined;
       const lastModified = parsed && !Number.isNaN(parsed.getTime()) ? parsed : undefined;
       out.push(
@@ -493,8 +425,6 @@ async function blogEntries(): Promise<MetadataRoute.Sitemap> {
   }
 }
 
-// ── SECTION 6: Family Content Pages ──────────────────────────────────────────
-
 async function familyEntries(): Promise<MetadataRoute.Sitemap> {
   try {
     const { familyLoaders } = await import('@/content/families/index');
@@ -505,7 +435,6 @@ async function familyEntries(): Promise<MetadataRoute.Sitemap> {
       const entries = await familyLoaders[family]();
       for (const e of entries) {
         const path = `${prefix}/${e.slug}`;
-        // Step 5: family entries classified REMOVE never enter the sitemap.
         if (!isIndexable(path)) continue;
         out.push(
           entry(path, {
@@ -521,26 +450,21 @@ async function familyEntries(): Promise<MetadataRoute.Sitemap> {
   }
 }
 
-// ── SECTION 7: Label Sheets, WhatsApp Countries, Payment Schemes ─────────────
-
 async function labelEntries(): Promise<MetadataRoute.Sitemap> {
   const out: MetadataRoute.Sitemap = [];
 
-  // /qr-labels/[slug]
   for (const sheet of getAllLabelSheets()) {
     const path = `/qr-labels/${sheet.slug}`;
     if (!isIndexable(path)) continue;
     out.push(entry(path, { changeFrequency: 'monthly', priority: 0.8 }));
   }
 
-  // /whatsapp-qr/[country]
   for (const c of getAllCountries()) {
     const path = `/whatsapp-qr/${c.slug}`;
     if (!isIndexable(path)) continue;
     out.push(entry(path, { changeFrequency: 'monthly', priority: 0.8 }));
   }
 
-  // /payment-qr/[scheme]
   for (const p of getAllPaymentSchemes()) {
     const path = `/payment-qr/${p.slug}`;
     if (!isIndexable(path)) continue;
@@ -550,11 +474,6 @@ async function labelEntries(): Promise<MetadataRoute.Sitemap> {
   return out;
 }
 
-// ── SECTION 8: Invoice site (freeqrcode.tools/invoice-generator/*) ─────────
-// The invoice platform moved from its subdomain to the apex prefix (the
-// proxy rewrites /invoice-generator/* to /invoice-site/* and 301s the
-// legacy subdomain 1:1; the exact /invoice-generator tool entry lives in
-// section 1, so it is not duplicated here). Canonical tags point here.
 function invoiceSiteEntries(): MetadataRoute.Sitemap {
   const INV = 'https://freeqrcode.tools/invoice-generator';
   const paths: Array<[string, number]> = [
@@ -589,12 +508,6 @@ function invoiceSiteEntries(): MetadataRoute.Sitemap {
   }));
 }
 
-// ── SECTION 9: Image Resizer site (freeqrcode.tools/image-resizer) ──────────
-// The image toolkit moved from its subdomain to the apex /image-resizer
-// path (the proxy rewrites that path to /imageresizer-site/* and 301s the
-// legacy subdomain 1:1). Canonical tags point at the apex path. Tool
-// slugs mirror src/app/imageresizer-site/_lib/registry.ts — when a tool is
-// added to the registry, add its slug here in the same change.
 function imageresizerSiteEntries(): MetadataRoute.Sitemap {
   const IMG = 'https://freeqrcode.tools/image-resizer';
   const paths: Array<[string, number]> = [
@@ -636,7 +549,6 @@ function imageresizerSiteEntries(): MetadataRoute.Sitemap {
     ['/jpg-to-webp', 0.7],
     ['/png-to-webp', 0.7],
     ['/heic-to-jpg', 0.8],
-    // Guides and category hubs (Phase F) belong to section 9 too.
     ['/guides', 0.6],
     ['/guides/how-to-resize-an-image-without-losing-quality', 0.6],
     ['/guides/image-file-formats-explained', 0.6],
@@ -668,10 +580,6 @@ function imageresizerSiteEntries(): MetadataRoute.Sitemap {
   }));
 }
 
-// ── SECTION 10: Social Media Calendar site (apex /social-media-calendar) ────
-// Only genuinely indexable pages: the landing page, the guides hub and
-// the starter guide set. The workspace (/app) and share viewer (/view)
-// are noindex by design and are never listed here.
 function socialcalendarSiteEntries(): MetadataRoute.Sitemap {
   const SC = 'https://freeqrcode.tools/social-media-calendar';
   const paths: Array<[string, number]> = [
@@ -691,23 +599,12 @@ function socialcalendarSiteEntries(): MetadataRoute.Sitemap {
   }));
 }
 
-// ── SECTION 11: Resume Builder site (apex /resume-builder path) ────────────
-// Absolute URLs on the apex host under /resume-builder (Phase A: the
-// legacy subdomain still serves, but canonicals and this section point
-// at the apex; home has no trailing slash). Only genuinely published,
-// indexable pages are listed: the landing page in Phase 1; guides and
-// role/country pages are appended by the SEO phase as they pass the
-// content quality gate (docs/resumebuilder/DECISIONS.md D-RB-01). The
-// workspace (/app) and share viewer (/view) are noindex by design and
-// are never listed here.
 function resumebuilderSiteEntries(): MetadataRoute.Sitemap {
   const RB = 'https://freeqrcode.tools/resume-builder';
   const paths: Array<[string, number]> = [
     ['/', 1.0],
     ['/templates', 0.9],
   ];
-  // Phase 8: only SEO pages that PASS the quality gate are listed —
-  // publishedSeoPages() is the shipping filter (D-RB-01).
   const segment = { role: 'resume-templates', country: 'cv-templates', guide: 'guides' } as const;
   for (const page of publishedSeoPages()) {
     paths.push([`/${segment[page.type]}/${page.slug}`, page.type === 'guide' ? 0.7 : 0.8]);

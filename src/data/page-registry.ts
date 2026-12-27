@@ -1,15 +1,3 @@
-/**
- * QR Code Tools — Master Page Registry
- *
- * Central registry of all pages: existing (batch 0) and planned (batches 1–6).
- * Used by:
- *  - Internal linking engine (ensures no orphan pages)
- *  - Quality gate (checks inbound/outbound link counts)
- *  - Sitemap generator (only 'published' pages indexed)
- *  - Pruning report (impressions90d < threshold → pruning candidate)
- *  - Batch release manager (filters by batchNumber and status)
- */
-
 export type RegistrySection =
   | 'tools'
   | 'generators'
@@ -41,17 +29,15 @@ export interface RegistryPage {
   status: RegistryPageStatus;
   qualityScore?: number;
   wordCount?: number;
-  inboundLinks: string[]; // slugs of pages that link to this page
-  outboundLinks: string[]; // slugs this page links to
+  inboundLinks: string[];
+  outboundLinks: string[];
   author: string;
   publishedAt: string;
   updatedAt: string;
-  batchNumber: number; // 0 = existing pre-system, 1-6 = release batches
-  impressions90d?: number; // populated from Search Console API
+  batchNumber: number;
+  impressions90d?: number;
   pruningCandidate?: boolean;
 }
-
-// ── Batch 0: All existing published pages ────────────────────────────────────
 
 const BATCH_0_PAGES: RegistryPage[] = [
   {
@@ -359,7 +345,6 @@ const BATCH_0_PAGES: RegistryPage[] = [
     updatedAt: '2026-09-01',
     batchNumber: 0,
   },
-  // Standard QR Generators
   {
     id: 'url-qr-code-generator',
     slug: 'url-qr-code-generator',
@@ -456,7 +441,6 @@ const BATCH_0_PAGES: RegistryPage[] = [
     updatedAt: '2026-09-01',
     batchNumber: 0,
   },
-  // Blog and Trust Pages
   {
     id: 'blog',
     slug: 'blog',
@@ -551,12 +535,7 @@ const BATCH_0_PAGES: RegistryPage[] = [
   },
 ];
 
-// ── Batches 1-6: Planned Pages (draft status, 303 total) ─────────────────────
-// Abbreviated representative set — full 303 entries populated from data files
-// (countries.ts, payments.ts, labels.ts, industries.ts, devices.ts,
-//  size-guides.ts, templates-gallery.ts, glossary.ts)
 const BATCH_PLANNED_PAGES: RegistryPage[] = [
-  // Representative sample — full data populated dynamically from data files
   {
     id: 'labels-avery-5160',
     slug: 'qr-labels/avery-5160',
@@ -609,8 +588,6 @@ const BATCH_PLANNED_PAGES: RegistryPage[] = [
 ];
 
 export const PAGE_REGISTRY: RegistryPage[] = [...BATCH_0_PAGES, ...BATCH_PLANNED_PAGES];
-
-// ── Helper Functions ──────────────────────────────────────────────────────────
 
 export function getPageBySlug(slug: string): RegistryPage | undefined {
   return PAGE_REGISTRY.find((p) => p.slug === slug);

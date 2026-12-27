@@ -8,7 +8,6 @@ import { Label } from '@/components/ui/label';
 import { FlaskConical } from 'lucide-react';
 import { AdSlot } from '@/components/AdSlot';
 
-// Abramowitz & Stegun 7.1.26 error-function approximation.
 function erf(x: number): number {
   const sign = x < 0 ? -1 : 1;
   const ax = Math.abs(x);
@@ -18,7 +17,6 @@ function erf(x: number): number {
   const y = 1 - poly * Math.exp(-ax * ax);
   return sign * y;
 }
-// For 1 degree of freedom, p = 1 - erf(sqrt(chi2 / 2)).
 function chiSquarePValue(chi2: number): number {
   if (chi2 <= 0) return 1;
   return Math.max(0, Math.min(1, 1 - erf(Math.sqrt(chi2 / 2))));
@@ -45,7 +43,6 @@ export default function QRABTestSignificanceCalculatorPage() {
       aConv <= aScans &&
       bConv <= bScans;
     if (valid) {
-      // Expected counts: row total × column total / grand total.
       const expected = [
         (aScans * totalConv) / totalScans,
         (aScans * totalNon) / totalScans,
@@ -268,7 +265,6 @@ export default function QRABTestSignificanceCalculatorPage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-ab-test-significance-calculator-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -283,7 +279,6 @@ export default function QRABTestSignificanceCalculatorPage() {
           size: a tiny but significant uplift may not justify reprinting anything.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-ab-test-significance-calculator-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">Common traps</h3>
@@ -293,7 +288,6 @@ export default function QRABTestSignificanceCalculatorPage() {
           the test, run to it, and judge the winner on uplift as well as significance.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-ab-test-significance-calculator-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -314,7 +308,6 @@ export default function QRABTestSignificanceCalculatorPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-ab-test-significance-calculator-bottom" format="horizontal-banner" />
     </div>
   );

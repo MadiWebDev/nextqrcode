@@ -159,7 +159,6 @@ export function DigitalCardBuilder({ data, onChange }: DigitalCardBuilderProps) 
 
       {showAdvanced && (
         <div className="pt-2 border-t border-border/50 space-y-4">
-          {/* Avatar Upload via Cloudinary */}
           <div className="space-y-1.5">
             <Label className="text-xs font-medium">Profile Photo / Avatar</Label>
             <div className="flex items-center gap-3">
@@ -209,7 +208,6 @@ export function DigitalCardBuilder({ data, onChange }: DigitalCardBuilderProps) 
             </div>
           </div>
 
-          {/* Theme Selector */}
           <div className="space-y-1.5">
             <Label className="text-xs font-medium flex items-center gap-1.5">
               <Palette className="w-3.5 h-3.5 text-primary" />
@@ -236,7 +234,6 @@ export function DigitalCardBuilder({ data, onChange }: DigitalCardBuilderProps) 
             </div>
           </div>
 
-          {/* Bio / Tagline */}
           <div className="space-y-1.5">
             <Label htmlFor="card-bio" className="text-xs font-medium">
               Bio / Elevator Pitch
@@ -251,7 +248,6 @@ export function DigitalCardBuilder({ data, onChange }: DigitalCardBuilderProps) 
             />
           </div>
 
-          {/* Social Links */}
           <div className="space-y-2">
             <Label className="text-xs font-medium flex items-center gap-1">
               <Share2 className="w-3 h-3 text-primary" />
@@ -285,7 +281,6 @@ export function DigitalCardBuilder({ data, onChange }: DigitalCardBuilderProps) 
             </div>
           </div>
 
-          {/* Save & Publish Action */}
           <div className="pt-2 flex flex-col sm:flex-row gap-2">
             <Button
               type="button"

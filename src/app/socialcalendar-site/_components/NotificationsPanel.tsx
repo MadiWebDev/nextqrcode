@@ -11,14 +11,6 @@ const OFFSET_OPTIONS = [
   { minutes: 1440, label: '1 day before' },
 ];
 
-/**
- * Reminder engine (spec §18): checks every 45 seconds while the
- * workspace is open and fires due reminders exactly once per
- * (post, offset) — recording them as Reminder rows so the panel below
- * can show history, snooze and dismiss. Browser Notifications are used
- * only when the user has granted permission; the in-app list always
- * works. Nothing fires while the app is closed — stated in the UI.
- */
 export function ReminderEngine() {
   const store = useStore();
   const storeRef = useRef<StoreValue>(store);
@@ -36,7 +28,7 @@ export function ReminderEngine() {
       for (const post of s.data.posts) {
         if (post.workspaceId !== ws.id || !post.scheduledAt) continue;
         const start = new Date(post.scheduledAt).getTime();
-        if (start < now - 3_600_000) continue; // more than 1h past — stale
+        if (start < now - 3_600_000) continue;
         for (const offset of settings.offsetsMinutes) {
           const fireAt = start - offset * 60_000;
           if (now < fireAt) continue;

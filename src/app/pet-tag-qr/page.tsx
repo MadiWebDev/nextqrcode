@@ -43,22 +43,18 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
     });
   }, [payload]);
 
-  // Render printable tag canvas with front and back fold
   useEffect(() => {
     if (!qrDataUrl || !tagCanvasRef.current) return;
     const canvas = tagCanvasRef.current;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // 800 x 450 px
     canvas.width = 800;
     canvas.height = 450;
 
-    // White background
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Center fold dotted line
     ctx.strokeStyle = '#cbd5e1';
     ctx.lineWidth = 2;
     ctx.setLineDash([6, 6]);
@@ -68,7 +64,6 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Front Side (Left Panel)
     ctx.fillStyle = '#f8fafc';
     ctx.beginPath();
     ctx.arc(200, 225, 170, 0, Math.PI * 2);
@@ -77,7 +72,6 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
     ctx.lineWidth = 4;
     ctx.stroke();
 
-    // Keyring hole punch guide
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     ctx.arc(200, 85, 15, 0, Math.PI * 2);
@@ -86,7 +80,6 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // Front Text
     ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 36px sans-serif';
     ctx.textAlign = 'center';
@@ -104,7 +97,6 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
     ctx.fillStyle = '#059669';
     ctx.fillText(reward || 'REWARD IF FOUND', 200, 320);
 
-    // Back Side (Right Panel with QR)
     ctx.fillStyle = '#f8fafc';
     ctx.beginPath();
     ctx.arc(600, 225, 170, 0, Math.PI * 2);
@@ -113,7 +105,6 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
     ctx.lineWidth = 4;
     ctx.stroke();
 
-    // Keyring hole punch guide
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     ctx.arc(600, 85, 15, 0, Math.PI * 2);
@@ -126,7 +117,6 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
     ctx.fillStyle = '#0f172a';
     ctx.fillText('SCAN IF LOST', 600, 140);
 
-    // QR Image on Back
     const img = new Image();
     img.onload = () => {
       ctx.drawImage(img, 510, 160, 180, 180);
@@ -180,7 +170,6 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Inputs (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           <Card className="p-6 border-border/80 shadow-xs space-y-4">
             <h2 className="text-base font-bold flex items-center gap-2">
@@ -282,7 +271,6 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
           </Card>
         </div>
 
-        {/* Right Sticky Preview (5 cols) */}
         <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
           <Card className="p-6 border-border/80 shadow-md space-y-4">
             <div className="border-b border-border/60 pb-3 flex justify-between items-center">
@@ -292,7 +280,6 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
               <span className="text-xs font-bold text-emerald-600">Zero Monthly Fees</span>
             </div>
 
-            {/* Tag Canvas Preview */}
             <div className="rounded-xl overflow-hidden border border-border shadow-xs bg-slate-100 dark:bg-slate-900">
               <canvas
                 ref={tagCanvasRef}
@@ -334,7 +321,6 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
 
       <AdSlot id="pet-tag-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
         <h2 className="text-2xl font-bold text-foreground">
           Why QR Code Pet Tags Reunite Lost Pets 5x Faster Than Microchips Alone
@@ -345,7 +331,6 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
           possess universal 134.2 kHz RFID scanners.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="pet-tag-qr-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">
@@ -369,11 +354,8 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
         </p>
       </article>
 
-      {/* Pre-related AdSlot */}
       <AdSlot id="pet-tag-qr-pre-related" format="horizontal-banner" />
 
-      {/* Structured FAQ Section */}
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {faqs.length > 0 && (
         <JsonLd
           data={{
@@ -405,7 +387,6 @@ PLEASE HELP REUNITE ME WITH MY FAMILY!`;
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="pet-tag-qr-bottom" format="horizontal-banner" />
     </div>
   );

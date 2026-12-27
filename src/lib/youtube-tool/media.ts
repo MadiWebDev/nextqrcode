@@ -1,11 +1,4 @@
-/**
- * Pure media helpers for the video & audio utility: formatting, size
- * estimation, the resolution ladder, magic-byte sniffing for uploads,
- * and a MediaRecorder capability probe. No DOM access except the
- * guarded capability probe, so everything here is unit-testable.
- */
-
-export const MAX_UPLOAD_BYTES = 200 * 1024 * 1024; // 200 MB
+export const MAX_UPLOAD_BYTES = 200 * 1024 * 1024;
 
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes < 0) return '—';
@@ -30,7 +23,6 @@ export function formatDuration(totalSeconds: number): string {
   return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
 }
 
-/** Estimated file size in bytes for a constant-bitrate encode. */
 export function estimateSize(bitrateKbps: number, seconds: number): number {
   if (!Number.isFinite(bitrateKbps) || !Number.isFinite(seconds)) return 0;
   if (bitrateKbps <= 0 || seconds <= 0) return 0;
@@ -38,18 +30,12 @@ export function estimateSize(bitrateKbps: number, seconds: number): number {
 }
 
 export interface QualityOption {
-  /** Target height in px, or null for the source height. */
   height: number | null;
   label: string;
 }
 
 const LADDER = [1080, 720, 480, 360];
 
-/**
- * Resolution choices for a source of the given height. Never offers an
- * upscale: rungs above the source height are dropped, and "Original"
- * is always first.
- */
 export function qualityLadder(sourceHeight: number): QualityOption[] {
   const options: QualityOption[] = [
     {
@@ -67,7 +53,6 @@ export function qualityLadder(sourceHeight: number): QualityOption[] {
   return options;
 }
 
-/** Even-dimension output size for a target height, preserving aspect. */
 export function scaledDimensions(
   sourceWidth: number,
   sourceHeight: number,
@@ -81,7 +66,6 @@ export function scaledDimensions(
   return { width: even(sourceWidth * scale), height: even(targetHeight) };
 }
 
-/** Sensible default video bitrate (kbps) for an output height. */
 export function defaultBitrateKbps(height: number): number {
   if (height >= 1080) return 8000;
   if (height >= 720) return 5000;
@@ -96,11 +80,6 @@ export interface SniffResult {
   media: 'video' | 'audio';
 }
 
-/**
- * Identify a file from its magic bytes — never trust the extension or
- * the browser-reported MIME type alone. Returns null for anything that
- * is not a recognised audio/video container.
- */
 export function sniffMediaType(header: Uint8Array): SniffResult | null {
   const ascii = (start: number, length: number) =>
     String.fromCharCode(...header.slice(start, start + length));
@@ -110,9 +89,6 @@ export function sniffMediaType(header: Uint8Array): SniffResult | null {
   }
   if (header.length >= 4 && ascii(0, 4) === 'fLaC') return { kind: 'flac', media: 'audio' };
   if (header.length >= 4 && ascii(0, 4) === 'OggS') {
-    // Ogg can carry Opus/Vorbis audio or Theora video; the browser's
-    // own decoder decides at preview time, so classify by container
-    // and let loadedmetadata confirm. Audio is the common case.
     return { kind: 'ogg', media: 'audio' };
   }
   if (header.length >= 3 && ascii(0, 3) === 'ID3') return { kind: 'mp3', media: 'audio' };
@@ -120,12 +96,10 @@ export function sniffMediaType(header: Uint8Array): SniffResult | null {
     header.length >= 2 &&
     header[0] === 0xff &&
     (header[1] & 0xe0) === 0xe0 &&
-    (header[1] & 0x06) !== 0 // layer bits set — an MPEG audio frame sync
+    (header[1] & 0x06) !== 0
   ) {
     return { kind: 'mp3', media: 'audio' };
   }
-  // EBML header: WebM (and Matroska, which browsers generally cannot
-  // play — preview will surface that honestly).
   if (
     header.length >= 4 &&
     header[0] === 0x1a &&
@@ -135,7 +109,6 @@ export function sniffMediaType(header: Uint8Array): SniffResult | null {
   ) {
     return { kind: 'webm', media: 'video' };
   }
-  // ISO-BMFF family: bytes 4-7 are 'ftyp', brand follows.
   if (header.length >= 12 && ascii(4, 4) === 'ftyp') {
     const brand = ascii(8, 4);
     if (brand.startsWith('qt')) return { kind: 'mov', media: 'video' };
@@ -177,11 +150,6 @@ const RECORDER_CANDIDATES: RecorderFormat[] = [
   { mimeType: 'video/mp4', container: 'mp4', label: 'MP4', extension: 'mp4' },
 ];
 
-/**
- * Which video formats this browser can actually record. MP4 only
- * appears when MediaRecorder genuinely supports it (Safari, recent
- * Chrome) — the UI must never offer a format that is not in this list.
- */
 export function supportedRecorderFormats(): RecorderFormat[] {
   if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') {
     return [];
@@ -194,7 +162,6 @@ export function supportedRecorderFormats(): RecorderFormat[] {
     } catch {
       continue;
     }
-    // One entry per container: the best codec string for it.
     if (seenContainers.has(candidate.container)) continue;
     seenContainers.add(candidate.container);
     supported.push(candidate);

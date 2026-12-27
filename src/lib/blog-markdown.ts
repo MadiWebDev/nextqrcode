@@ -1,16 +1,3 @@
-/**
- * blog-markdown.ts — a deliberately small, safe Markdown renderer for the
- * trusted article corpus.
- *
- * The blog previously used a handful of regex replacements. That left
- * links, lists, and tables as literal Markdown and interpolated article
- * text into HTML without escaping. This renderer supports only the block
- * and inline forms used by the corpus (headings, paragraphs, lists,
- * blockquotes, fenced code, tables, emphasis, inline code, links, and
- * images), escapes all source text, and allow-lists link/image targets.
- * It intentionally does not support raw HTML.
- */
-
 export interface BlogHeading {
   id: string;
   text: string;
@@ -74,10 +61,6 @@ function isSafeImageSrc(src: string): boolean {
   );
 }
 
-/**
- * Render the inline subset. Source text is tokenised before escaping so
- * code spans and link destinations cannot inject markup or attributes.
- */
 function renderInline(value: string): string {
   const tokenRe =
     /(`[^`\n]+`|!\[[^\]]*\]\((?:[^()\s]|\([^()\s]*\))+(?:\s+"[^"]*")?\)|\[[^\]]+\]\((?:[^()\s]|\([^()\s]*\))+(?:\s+"[^"]*")?\)|\*\*(?:[^*]|\*(?!\*))+\*\*|\*[^*\n]+\*)/g;
@@ -323,9 +306,6 @@ export function renderBlogMarkdown(markdown: string): RenderedBlogMarkdown {
           index += 1;
           continue;
         }
-        // Loose lists (blank lines between items) are common in the
-        // corpus. Keep them as one list so ordered numbering does not
-        // restart at 1 for every item.
         if (/^\s{2,}\S/.test(lines[index]) && items.length > 0) {
           items[items.length - 1].text += ` ${lines[index].trim()}`;
           index += 1;

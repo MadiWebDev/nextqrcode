@@ -89,9 +89,6 @@ const EMPTY_DATA: WorkspaceData = {
   series: [],
 };
 
-/** Workspace-scoped tables mirrored into WorkspaceData (same key names).
- *  `kv` is deliberately not mirrored — small settings are read through
- *  the repository directly by the components that own them. */
 const DATA_TABLES = WORKSPACE_TABLES.filter((t) => t !== 'notificationSettings' && t !== 'kv');
 
 interface UndoEntry {
@@ -131,12 +128,6 @@ const StoreContext = createContext<StoreValue | null>(null);
 
 const ACTIVE_WS_KEY = 'socialcalendar:active-workspace';
 
-/**
- * Multi-tab sync (Phase 7): every mutation broadcasts on a
- * BroadcastChannel; other tabs reload their workspace data (debounced,
- * so a batch import in one tab causes one reload, not hundreds). Each
- * tab ignores its own messages via a per-tab client id.
- */
 const SYNC_CHANNEL = 'socialcalendar-sync-v1';
 const TAB_ID =
   typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -148,9 +139,7 @@ function broadcastChange(): void {
     const channel = new BroadcastChannel(SYNC_CHANNEL);
     channel.postMessage({ sender: TAB_ID, at: Date.now() });
     channel.close();
-  } catch {
-    // BroadcastChannel unsupported — tabs simply stay independent.
-  }
+  } catch {}
 }
 
 export function defaultBrand() {
@@ -212,7 +201,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setWorkspaces(await repo.all<Workspace>('workspaces'));
   }, [repo, loadWorkspaceData]);
 
-  // Listen for changes made in other tabs of this browser.
   const reloadRef = useRef(reload);
   useEffect(() => {
     reloadRef.current = reload;
@@ -232,7 +220,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Initialise: repository, workspaces, active workspace.
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -285,9 +272,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setActiveId(id);
       try {
         localStorage.setItem(ACTIVE_WS_KEY, id);
-      } catch {
-        /* storage may be unavailable; selection still applies in-memory */
-      }
+      } catch {}
       void loadWorkspaceData(repo, id).then(setData);
       setUndoStack([]);
       setRedoStack([]);

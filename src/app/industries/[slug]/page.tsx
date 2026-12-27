@@ -33,7 +33,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/** Minimal markdown → HTML converter (no new dependencies). */
 function escapeHtml(s: string): string {
   return s
     .replace(/&/g, '&amp;')
@@ -110,7 +109,6 @@ const WORD_FIX: Record<string, string> = {
   sms: 'SMS',
 };
 
-/** Turn a site path into a human-readable link label. */
 function linkLabel(path: string): string {
   const seg = path.split('/').filter(Boolean).pop() ?? 'home';
   return seg
@@ -190,7 +188,6 @@ export default async function IndustryUseCasePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: mdToHtml(entry.content) }}
       />
 
-      {/* In-content ad slot — renders only on audit-passing pages */}
       <AdSlot
         slot={siteConfig.adsense.slotInContent}
         format="in-article"

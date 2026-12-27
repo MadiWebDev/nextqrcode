@@ -20,7 +20,6 @@ export default async function UnlockPage({ params }: { params: Promise<{ publicI
 
   if (!qr) notFound();
   if (!qr.passwordHash) {
-    // Not actually protected — send the visitor straight to the redirect.
     redirect(`/r/${publicId}`);
   }
 

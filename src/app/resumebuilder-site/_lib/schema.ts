@@ -1,24 +1,5 @@
 import { z } from 'zod';
 
-/**
- * Resume document schema — the single source of truth for the whole
- * product (editor, preview, PDF/DOCX/TXT exports, share links, ATS
- * checks all derive from this one document).
- *
- * Design rules (spec §5):
- * - Versioned: every record carries `schemaVersion`; migrations are
- *   pure functions in migrations.ts.
- * - JSON Resume-compatible superset: `toJsonResume()` maps the core
- *   fields onto the JSON Resume schema; extra sections ride along in
- *   our own namespaces.
- * - Unknown fields are preserved on round-trip: every object schema is
- *   `.passthrough()`-equivalent via the `extras` capture below, so a
- *   document written by a newer version never loses data in this one.
- * - Rich text is a constrained AST, never raw HTML.
- */
-
-// ── Rich text AST ────────────────────────────────────────────────────────────
-
 export const RichMarkSchema = z.object({
   bold: z.boolean().optional(),
   italic: z.boolean().optional(),
@@ -32,7 +13,6 @@ export const RichSpanSchema = z.object({
 });
 export type RichSpan = z.infer<typeof RichSpanSchema>;
 
-/** A block is either a paragraph of spans or a bullet list of span-runs. */
 export const RichBlockSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('paragraph'), spans: z.array(RichSpanSchema) }),
   z.object({ type: z.literal('bullets'), items: z.array(z.array(RichSpanSchema)) }),
@@ -40,7 +20,6 @@ export const RichBlockSchema = z.discriminatedUnion('type', [
 export type RichBlock = z.infer<typeof RichBlockSchema>;
 export type RichText = RichBlock[];
 
-/** Convenience constructors used by the editor, samples and importers. */
 export const rt = {
   p: (text: string): RichBlock => ({ type: 'paragraph', spans: [{ text }] }),
   bullets: (items: string[]): RichBlock => ({
@@ -57,20 +36,14 @@ export const rt = {
       .join('\n'),
 };
 
-// ── Dates ────────────────────────────────────────────────────────────────────
-
-/** Month-precision date; `m` omitted = year-only. `end: null` + current flag = Present. */
 export const ResumeDateSchema = z.object({
   y: z.number().int().min(1900).max(2200),
   m: z.number().int().min(1).max(12).optional(),
 });
 export type ResumeDate = z.infer<typeof ResumeDateSchema>;
 
-// ── Entries ──────────────────────────────────────────────────────────────────
-
 const entryBase = {
   id: z.string(),
-  /** Free-form extra fields (profession-pack data) — preserved verbatim. */
   extras: z.record(z.string(), z.string()).optional(),
 };
 
@@ -185,8 +158,6 @@ export const SkillGroupSchema = z.object({
 });
 export type SkillGroup = z.infer<typeof SkillGroupSchema>;
 
-// ── Sections ─────────────────────────────────────────────────────────────────
-
 export const SECTION_KINDS = [
   'summary',
   'experience',
@@ -214,15 +185,10 @@ export type CustomSectionType = z.infer<typeof CustomSectionTypeSchema>;
 export const SectionSchema = z.object({
   id: z.string(),
   kind: z.enum(SECTION_KINDS),
-  /** Display title — renameable per resume. */
   title: z.string(),
   visible: z.boolean().default(true),
-  /** Manual page break before this section (spec §7). */
   pageBreakBefore: z.boolean().optional(),
-  /** Per-section layout options (e.g. skills display: tags|bars|columns). */
   layout: z.record(z.string(), z.string()).optional(),
-  // Payloads — exactly one is meaningful per kind; all optional so a
-  // section can be created empty and filled in any order.
   text: z.array(RichBlockSchema).optional(),
   experience: z.array(ExperienceEntrySchema).optional(),
   education: z.array(EducationEntrySchema).optional(),
@@ -240,8 +206,6 @@ export const SectionSchema = z.object({
   customType: CustomSectionTypeSchema.optional(),
 });
 export type Section = z.infer<typeof SectionSchema>;
-
-// ── Basics / sensitive / theme ───────────────────────────────────────────────
 
 export const LinkSchema = z.object({
   id: z.string(),
@@ -261,11 +225,6 @@ export const BasicsSchema = z.object({
 });
 export type Basics = z.infer<typeof BasicsSchema>;
 
-/**
- * Sensitive personal details (spec §6): OFF by default, only offered in
- * regional modes that customarily include them, each individually
- * includable, never pre-filled and never in share links unless ticked.
- */
 export const SENSITIVE_KEYS = [
   'dateOfBirth',
   'nationality',
@@ -293,7 +252,6 @@ export const SensitiveMapSchema = z.object({
 export type SensitiveMap = z.infer<typeof SensitiveMapSchema>;
 
 export const PhotoRefSchema = z.object({
-  /** Ids into the photos store (original kept alongside the crop). */
   originalId: z.string().optional(),
   croppedId: z.string().optional(),
   shape: z.enum(['circle', 'rounded', 'square', 'portrait', 'hexagon']).default('rounded'),
@@ -327,8 +285,6 @@ export const QrConfigSchema = z.object({
 });
 export type QrConfig = z.infer<typeof QrConfigSchema>;
 
-// ── The document ─────────────────────────────────────────────────────────────
-
 export const CURRENT_SCHEMA_VERSION = 1;
 
 export const RegionIdSchema = z.enum([
@@ -346,7 +302,6 @@ export const ResumeDocSchema = z.object({
   schemaVersion: z.literal(CURRENT_SCHEMA_VERSION),
   id: z.string(),
   meta: z.object({
-    /** Internal name shown in the resume library (not printed). */
     title: z.string().default('Untitled resume'),
     templateId: z.string().default('universal-minimal'),
     region: RegionIdSchema.default('us-ca'),
@@ -362,12 +317,9 @@ export const ResumeDocSchema = z.object({
   sections: z.array(SectionSchema).default([]),
   theme: ThemeSchema.default({}),
   qr: QrConfigSchema.default({}),
-  /** Fields written by newer versions that this schema does not know. */
   extras: z.record(z.string(), z.unknown()).optional(),
 });
 export type ResumeDoc = z.infer<typeof ResumeDocSchema>;
-
-// ── Other stored records ─────────────────────────────────────────────────────
 
 export const SnapshotSchema = z.object({
   id: z.string(),
@@ -408,9 +360,6 @@ export const TrackerItemSchema = z.object({
 });
 export type TrackerItem = z.infer<typeof TrackerItemSchema>;
 
-// ── JSON Resume mapping ──────────────────────────────────────────────────────
-
-/** Map the core of a ResumeDoc onto the JSON Resume schema (jsonresume.org). */
 export function toJsonResume(doc: ResumeDoc): Record<string, unknown> {
   const find = (kind: SectionKind) => doc.sections.find((s) => s.kind === kind && s.visible);
   const exp = find('experience');

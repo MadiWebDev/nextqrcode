@@ -19,9 +19,7 @@ async function fetchCard(slug: string): Promise<DigitalCard | null> {
           _id: card._id?.toString(),
         };
       }
-    } catch {
-      // Fallback
-    }
+    } catch {}
   }
   return getMemoryCard(slug) || null;
 }

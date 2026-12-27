@@ -6,17 +6,6 @@ import type { PhotoRef } from '../../_lib/schema';
 import type { ResumeStore } from '../../_lib/db';
 import { uid } from '../../_lib/defaults';
 
-/**
- * Profile photo studio (spec §8). Everything happens locally:
- * - Input by file picker, drag-drop, paste or camera (the camera
- *   stream is stopped the moment a frame is captured).
- * - Type is validated by magic bytes (not the file name), with size
- *   and pixel caps as decompression-bomb protection.
- * - EXIF orientation is honoured by the decoder, then stripped by
- *   re-encoding; the original and the crop are both stored as Blobs
- *   in the local store. The photo is never uploaded anywhere.
- */
-
 const MAX_INPUT_BYTES = 12 * 1024 * 1024;
 const MAX_PIXELS = 40_000_000;
 const FRAME = 264;
@@ -59,7 +48,6 @@ async function canvasBlob(canvas: HTMLCanvasElement, type: string, quality: numb
   );
 }
 
-/** Encode under a byte budget by stepping quality down. */
 async function encodeBudget(
   canvas: HTMLCanvasElement,
   type: string,
@@ -76,13 +64,13 @@ async function encodeBudget(
 
 interface CropState {
   zoom: number;
-  x: number; // px offsets in frame space
+  x: number;
   y: number;
-  rotation: number; // degrees, baked into the working canvas
+  rotation: number;
   flipH: boolean;
   flipV: boolean;
-  brightness: number; // %
-  contrast: number; // %
+  brightness: number;
+  contrast: number;
   background: 'none' | 'white' | 'accent' | 'blur';
 }
 
@@ -141,13 +129,10 @@ export function PhotoStudio(props: {
     ctx.filter = `brightness(${c.brightness}%) contrast(${c.contrast}%)`;
     ctx.drawImage(bmp, -bmp.width / 2, -bmp.height / 2);
     workingCanvas.current = canvas;
-    // The preview shows the working canvas itself, so what the user
-    // sees (rotation, flips, brightness) is exactly what saveCrop draws.
     setSrcDims({ w: canvas.width, h: canvas.height });
     setPreviewUrl(canvas.toDataURL('image/jpeg', 0.82));
   }, []);
 
-  // Load the stored original when the component mounts / photo changes hands.
   useEffect(() => {
     let cancelled = false;
     void (async () => {
@@ -192,7 +177,6 @@ export function PhotoStudio(props: {
         throw new Error('That image has too many pixels to process safely in a browser.');
       }
       originalBitmap.current = bmp;
-      // Store a re-encoded original (EXIF/GPS stripped), max 1600px.
       const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
       const oc = document.createElement('canvas');
       oc.width = Math.round(bmp.width * scale);
@@ -209,7 +193,6 @@ export function PhotoStudio(props: {
         createdAt: Date.now(),
       });
       if (photo.originalId && photo.originalId !== originalId) {
-        // Old blobs are left for the store's resume cascade; remove refs now.
       }
       const nextCrop = DEFAULT_CROP;
       setCrop(nextCrop);
@@ -218,7 +201,6 @@ export function PhotoStudio(props: {
       setNotice(
         'Photo added. Adjust the crop, then choose "Save crop" — both versions stay on this device only.'
       );
-      // Face-centred assist availability.
       setFaceAssist(
         typeof (window as unknown as { FaceDetector?: unknown }).FaceDetector === 'function'
       );
@@ -248,7 +230,6 @@ export function PhotoStudio(props: {
       ctx.drawImage(src, 0, 0, outW, outH);
       ctx.filter = 'none';
     }
-    // Map frame-space crop onto the working canvas.
     const scaleCover = Math.max(frameW / src.width, frameH / src.height) * crop.zoom;
     const drawW = src.width * scaleCover * (outW / frameW);
     const drawH = src.height * scaleCover * (outH / frameH);
@@ -341,12 +322,11 @@ export function PhotoStudio(props: {
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
     canvas.getContext('2d')?.drawImage(video, 0, 0);
-    stopCamera(); // stream stops immediately after capture, per spec
+    stopCamera();
     const blob = await canvasBlob(canvas, 'image/jpeg', 0.9);
     await ingest(blob);
   };
 
-  // Live preview geometry (mirrors saveCrop's math in frame space).
   const cover = srcDims ? Math.max(frameW / srcDims.w, frameH / srcDims.h) * crop.zoom : 1;
   const imgW = srcDims ? srcDims.w * cover : frameW;
   const imgH = srcDims ? srcDims.h * cover : frameH;

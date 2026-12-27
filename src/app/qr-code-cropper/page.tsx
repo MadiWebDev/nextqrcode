@@ -294,7 +294,6 @@ export default function QrCodeCropperPage() {
           </p>
         </Card>
       </div>
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-code-cropper-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -312,7 +311,6 @@ export default function QrCodeCropperPage() {
           begins.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-code-cropper-in-content" format="in-article" />
 
         <p className="text-base leading-relaxed">
@@ -351,7 +349,6 @@ export default function QrCodeCropperPage() {
           final and must not be trimmed further, and check the finished design before it ships.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-code-cropper-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -372,7 +369,6 @@ export default function QrCodeCropperPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-code-cropper-bottom" format="horizontal-banner" />
     </div>
   );

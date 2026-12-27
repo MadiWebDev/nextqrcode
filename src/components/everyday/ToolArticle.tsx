@@ -67,7 +67,6 @@ function renderBlock(b: Block, i: number) {
   }
 }
 
-/** Page shell: header, the live tool, a long-form guide, FAQ and related links. */
 export function ToolArticle({
   content: c,
   children,

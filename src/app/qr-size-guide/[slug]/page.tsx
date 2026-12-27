@@ -41,7 +41,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-/** Minimal markdown → HTML renderer for guide content (no new dependencies). */
 function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
@@ -210,7 +209,6 @@ export default async function SizeGuidePage({ params }: PageProps) {
         </div>
       </header>
 
-      {/* Spec table */}
       <section aria-label="Size specifications" className="mb-8">
         <div className="rounded-2xl border border-border/70 bg-card overflow-hidden">
           <table className="w-full text-sm">
@@ -267,19 +265,16 @@ export default async function SizeGuidePage({ params }: PageProps) {
         eligible={verdict.passed}
       />
 
-      {/* Guide content */}
       <article className="text-slate-700 dark:text-slate-300 leading-relaxed">
         <div dangerouslySetInnerHTML={{ __html: markdownToHtml(entry.content) }} />
       </article>
 
-      {/* In-content ad slot — renders only on audit-passing pages */}
       <AdSlot
         slot={siteConfig.adsense.slotInContent}
         format="in-article"
         eligible={verdict.passed}
       />
 
-      {/* FAQ */}
       <section className="mt-12 pt-8 border-t border-border/60">
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight mb-6">
           Frequently Asked Questions
@@ -294,7 +289,6 @@ export default async function SizeGuidePage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Sources */}
       {entry.sources.length > 0 && (
         <section className="mt-12 pt-8 border-t border-border/60">
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight mb-6">Sources</h2>
@@ -321,7 +315,6 @@ export default async function SizeGuidePage({ params }: PageProps) {
         eligible={verdict.passed}
       />
 
-      {/* Related guides */}
       <section className="mt-12 pt-8 border-t border-border/60">
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight mb-6">Related Size Guides</h2>
         <div className="grid gap-4 sm:grid-cols-3">
@@ -343,7 +336,6 @@ export default async function SizeGuidePage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Tools CTA */}
       <section className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/20">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>

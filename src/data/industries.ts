@@ -1,17 +1,3 @@
-/**
- * QR Code Tools — Industry × Use-Case Page Data
- *
- * Each entry represents a distinct search intent combining an industry vertical
- * with a specific QR code deployment use case. All 40 combinations are
- * approved from the canonical combo list — no keyword cannibalization.
- *
- * Content quality guarantees:
- *  ✓ 400+ words of unique industry-specific content per page
- *  ✓ Working QR generator pre-configured for each use case
- *  ✓ Workflow steps, payload design, and implementation notes
- *  ✓ No fabricated statistics, testimonials, or unverifiable claims
- */
-
 export interface IndustryUseCasePage {
   slug: string;
   industry: string;
@@ -35,7 +21,6 @@ export interface IndustryUseCasePage {
 }
 
 export const INDUSTRY_USE_CASES: IndustryUseCasePage[] = [
-  // ── RETAIL ───────────────────────────────────────────────────────────────
   {
     slug: 'retail-product-authentication',
     industry: 'Retail',
@@ -321,7 +306,6 @@ Static QR codes pointing to your own domain are the right call for coupons: the 
     updatedAt: '2026-10-19',
     batchNumber: 4,
   },
-  // ── RESTAURANTS ──────────────────────────────────────────────────────────
   {
     slug: 'restaurant-digital-menu',
     industry: 'Restaurants',
@@ -593,7 +577,6 @@ The bill presenter is the highest-converting placement, but it should not be the
     updatedAt: '2026-10-19',
     batchNumber: 4,
   },
-  // ── HEALTHCARE ────────────────────────────────────────────────────────────
   {
     slug: 'healthcare-patient-wristband-id',
     industry: 'Healthcare',
@@ -854,7 +837,6 @@ The natural placement is the dispensing label or the outer carton, sized at leas
     updatedAt: '2026-10-19',
     batchNumber: 4,
   },
-  // ── EDUCATION ────────────────────────────────────────────────────────────
   {
     slug: 'education-classroom-learning-materials',
     industry: 'Education',
@@ -1111,7 +1093,6 @@ Shelf-end codes live in a low-light, high-touch environment. Print at least 3 ×
     updatedAt: '2026-10-19',
     batchNumber: 4,
   },
-  // ── LOGISTICS ─────────────────────────────────────────────────────────────
   {
     slug: 'logistics-shipment-tracking',
     industry: 'Logistics',
@@ -1376,7 +1357,6 @@ The windshield's lower corner (passenger side, outside the wiper sweep) is the s
     updatedAt: '2026-10-19',
     batchNumber: 4,
   },
-  // ── REAL ESTATE ───────────────────────────────────────────────────────────
   {
     slug: 'real-estate-listing-flyers',
     industry: 'Real Estate',
@@ -1636,7 +1616,6 @@ Rental applications collect sensitive personal data, so the QR system inherits s
     updatedAt: '2026-10-19',
     batchNumber: 4,
   },
-  // ── EVENTS ─────────────────────────────────────────────────────────────────
   {
     slug: 'events-ticket-entry-validation',
     industry: 'Events',
@@ -1897,7 +1876,6 @@ Registration is the primary placement: the agenda QR on the badge pickup signage
     updatedAt: '2026-10-19',
     batchNumber: 4,
   },
-  // ── HOSPITALITY ───────────────────────────────────────────────────────────
   {
     slug: 'hospitality-hotel-express-check-in',
     industry: 'Hospitality',
@@ -2159,7 +2137,6 @@ The strategic use of spa QR codes is demand shaping, not just demand capture. Pr
     updatedAt: '2026-10-19',
     batchNumber: 4,
   },
-  // ── MANUFACTURING ─────────────────────────────────────────────────────────
   {
     slug: 'manufacturing-work-instructions',
     industry: 'Manufacturing',
@@ -2420,7 +2397,6 @@ Digital inspection data enables what paper never could: real-time statistical pr
     updatedAt: '2026-10-19',
     batchNumber: 4,
   },
-  // ── FITNESS ───────────────────────────────────────────────────────────────
   {
     slug: 'fitness-gym-member-check-in',
     industry: 'Fitness',

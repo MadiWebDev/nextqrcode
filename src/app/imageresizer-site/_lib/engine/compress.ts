@@ -1,29 +1,11 @@
-/**
- * Compression engine.
- *
- * Two honest paths:
- *  - compressWithSettings: one encode at the user's quality/format/size.
- *  - compressToTarget: the exact-size algorithm. For quality formats it
- *    binary-searches quality; if the target still isn't met it steps the
- *    dimensions down and searches again. It NEVER claims success it didn't
- *    achieve: `achieved` is computed from the real output byte size, and on
- *    failure the smallest result found is returned with an explanation.
- *
- * PNG has no quality control in canvas encoding; its path is re-encode
- * (which strips metadata) plus optional dimension steps, and the result
- * notes say exactly that.
- */
 import type { CanvasEnv, CanvasSurface, Drawable } from './canvas-env';
 import { flattenOnto, renderResize } from './resize';
 import { ImageToolError, MIME_BY_FORMAT, type OutputFormat } from './types';
 
 export interface CompressSettings {
   format: Exclude<OutputFormat, 'gif'>;
-  /** 0–1, quality formats only. */
   quality?: number;
-  /** Cap the longest edge (px) — the image is scaled down to fit if larger. */
   maxDimension?: number;
-  /** Background used to flatten transparency for JPEG. Default #ffffff. */
   background?: string;
 }
 
@@ -55,7 +37,6 @@ function prepareCanvas(
     return flattenOnto(env, working, background ?? '#ffffff');
   }
   if (working === source) {
-    // Nothing to transform: still materialize so encode has a canvas.
     const canvas = env.createCanvas(source.width, source.height);
     canvas.getContext('2d').drawImage(source, 0, 0);
     return canvas;
@@ -95,15 +76,10 @@ export async function compressWithSettings(
   };
 }
 
-// ---------------------------------------------------------------------------
-// Exact-target compression
-// ---------------------------------------------------------------------------
-
 export interface TargetCompressOptions {
   targetBytes: number;
   format: Exclude<OutputFormat, 'gif'>;
   background?: string;
-  /** Checked between attempts; set .cancelled = true to abort. */
   signal?: { cancelled: boolean };
   onProgress?: (info: {
     attempt: number;
@@ -115,9 +91,7 @@ export interface TargetCompressOptions {
 
 export interface TargetCompressResult extends CompressedResult {
   targetBytes: number;
-  /** True only when sizeBytes <= targetBytes — measured, never assumed. */
   achieved: boolean;
-  /** True when dimensions had to be reduced to approach the target. */
   scaledDown: boolean;
   scale: number;
   attempts: number;
@@ -133,7 +107,6 @@ interface EncodeOutcome {
   canvas: CanvasSurface;
 }
 
-/** Binary-search the highest quality whose output fits `targetBytes`. */
 async function searchQuality(
   env: CanvasEnv,
   canvas: CanvasSurface,
@@ -144,7 +117,6 @@ async function searchQuality(
   let lo = 0.02;
   let hi = 0.98;
   let best: EncodeOutcome | null = null;
-  // First probe the top: if max quality already fits, refine upward is moot.
   const top = await env.encode(canvas, mime, hi);
   countAttempt(top.size, hi);
   if (top.size <= targetBytes) return { blob: top, quality: hi, canvas };
@@ -230,8 +202,6 @@ export async function compressToTarget(
         options.onProgress?.({ attempt: attempts, sizeBytes: size, scale, quality });
       });
       if (!outcome) {
-        // Even the lowest quality at this scale was too big; encode once at
-        // the floor quality to record the honest best-effort candidate.
         const floor = await env.encode(canvas, mime, 0.02);
         if (!smallest || floor.size < smallest.sizeBytes) {
           smallest = {

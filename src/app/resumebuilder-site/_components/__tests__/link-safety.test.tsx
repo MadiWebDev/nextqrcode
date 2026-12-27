@@ -3,12 +3,6 @@ import { render, screen } from '@testing-library/react';
 import { TemplateView } from '../TemplateView';
 import { loadTemplate } from '../../_lib/templates/registry';
 
-/**
- * Phase 9 security regression: a resume that arrives via import or a
- * share link is untrusted data. A `javascript:` (or other unsafe-scheme)
- * link mark must never become a clickable anchor in the renderer; a
- * normal https link must still render as one.
- */
 describe('TemplateView link safety', () => {
   it('renders unsafe-scheme link marks as plain text, keeps https links', async () => {
     const template = await loadTemplate('teacher-classroom-classic');

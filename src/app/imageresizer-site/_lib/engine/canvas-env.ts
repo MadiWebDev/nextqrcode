@@ -1,21 +1,9 @@
-/**
- * Canvas environment seam (DECISIONS D7).
- *
- * The engine never touches `document` directly. It works against the small
- * structural interfaces below. In the browser, `browserEnv` wraps real DOM
- * canvases / ImageBitmap. In vitest (node environment), tests inject an env
- * backed by @napi-rs/canvas (real Skia rasterizer + encoders). One engine
- * codebase, real pixels on both sides — this is an architecture boundary,
- * not a mock.
- */
-
 export interface PixelData {
   data: Uint8ClampedArray;
   width: number;
   height: number;
 }
 
-/** Anything drawable: a canvas, an ImageBitmap, an <img>, a napi Image. */
 export interface Drawable {
   width: number;
   height: number;
@@ -54,7 +42,6 @@ export interface Ctx2D {
   rotate(angle: number): void;
   scale(x: number, y: number): void;
   beginPath(): void;
-  /** Optional: absent in older browsers — callers must feature-check. */
   roundRect?: (x: number, y: number, w: number, h: number, r: number) => void;
   fill(): void;
   fillText(text: string, x: number, y: number): void;
@@ -67,24 +54,12 @@ export interface CanvasSurface extends Drawable {
 
 export interface CanvasEnv {
   createCanvas(width: number, height: number): CanvasSurface;
-  /** Build a canvas from raw RGBA pixels (TIFF/GIF frame paths). */
   canvasFromPixels(data: Uint8ClampedArray, width: number, height: number): CanvasSurface;
-  /**
-   * Decode a natively-supported raster blob (JPEG/PNG/WebP/GIF first frame/
-   * BMP/AVIF/ICO). EXIF orientation is applied where the platform supports it.
-   */
   decodeRaster(blob: Blob): Promise<Drawable>;
-  /** Encode a canvas to a Blob. Rejects when the format is unsupported. */
   encode(canvas: CanvasSurface, mime: string, quality?: number): Promise<Blob>;
-  /** Cached probe: can this environment encode `mime` at all? */
   probeEncode(mime: string): Promise<boolean>;
-  /** Rasterize (already-sanitized) SVG text at an exact pixel size. */
   rasterizeSvg(svgText: string, width: number, height: number): Promise<Drawable>;
 }
-
-// ---------------------------------------------------------------------------
-// Browser environment
-// ---------------------------------------------------------------------------
 
 const encodeProbeCache = new Map<string, Promise<boolean>>();
 
@@ -123,15 +98,12 @@ export const browserEnv: CanvasEnv = {
   },
 
   async decodeRaster(blob) {
-    // createImageBitmap is the fast path and honours EXIF orientation.
     if (typeof createImageBitmap === 'function') {
       try {
         return (await createImageBitmap(blob, {
           imageOrientation: 'from-image',
         } as ImageBitmapOptions)) as unknown as Drawable;
-      } catch {
-        // Fall through to the <img> path (some browsers reject some formats).
-      }
+      } catch {}
     }
     const url = URL.createObjectURL(blob);
     try {
@@ -144,7 +116,6 @@ export const browserEnv: CanvasEnv = {
       });
       return img as unknown as Drawable;
     } finally {
-      // The bitmap data is decoded by load time; the URL can be released.
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
   },
@@ -190,14 +161,11 @@ export const browserEnv: CanvasEnv = {
   },
 };
 
-/** Release a decoded drawable's backing store where the platform allows. */
 export function releaseDrawable(drawable: Drawable): void {
   const maybe = drawable as unknown as { close?: () => void };
   if (typeof maybe.close === 'function') {
     try {
       maybe.close();
-    } catch {
-      // already released
-    }
+    } catch {}
   }
 }

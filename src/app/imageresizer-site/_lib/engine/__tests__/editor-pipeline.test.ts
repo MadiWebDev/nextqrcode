@@ -1,5 +1,4 @@
 // @vitest-environment node
-/** Editor pipeline tests: stage order and composition behave end-to-end. */
 import { describe, expect, it } from 'vitest';
 import { createCanvas } from '@napi-rs/canvas';
 import { nodeEnv } from './node-env';
@@ -34,7 +33,7 @@ describe('renderEditorPipeline', () => {
       nodeEnv,
       photo(),
       settings({
-        crop: { x: 0, y: 0, w: 0.5, h: 0.5 }, // → 50x40
+        crop: { x: 0, y: 0, w: 0.5, h: 0.5 },
         resize: { width: 200, height: 160 },
       })
     );
@@ -71,7 +70,7 @@ describe('renderEditorPipeline', () => {
     );
     expect(out.width).toBe(100);
     const d = out.getContext('2d').getImageData(50, 70, 1, 1).data;
-    expect(d[0]).toBe(d[1]); // grayscale held away from the watermark corner
+    expect(d[0]).toBe(d[1]);
     expect(d[1]).toBe(d[2]);
   });
 });

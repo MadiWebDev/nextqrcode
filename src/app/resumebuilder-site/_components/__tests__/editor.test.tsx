@@ -25,7 +25,6 @@ describe('Editor', () => {
     await waitFor(() => {
       expect(screen.getByTestId('template-view')).toHaveTextContent('Ayesha Khan');
     });
-    // Debounced autosave persists to the store.
     await waitFor(
       async () => {
         const saved = await store.getResume(doc.id);

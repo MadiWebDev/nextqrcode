@@ -1,25 +1,7 @@
-/**
- * Minimal env-gated error tracking + privacy-friendly analytics hooks.
- *
- * - Error tracking: forwards to Sentry only when `SENTRY_DSN`
- *   (server) or `NEXT_PUBLIC_SENTRY_DSN` (client) is configured.
- *   Without a DSN, errors are logged via `console.error` in
- *   development and silently dropped in production.
- * - Analytics: opt-in only. Events are recorded only when the
- *   visitor accepted cookies (`qrs_cookie_consent === 'accepted'`
- *   in localStorage), never include PII, and are batched and
- *   delivered with `navigator.sendBeacon` to `/api/analytics`
- *   when that route exists (checked once at runtime). When the
- *   route is absent, events are dropped (no-op).
- *
- * Server-safe: every browser API is guarded by `typeof window`.
- */
-
 const CONSENT_KEY = 'qrs_cookie_consent';
 const ANALYTICS_ENDPOINT = '/api/analytics';
 const SENTRY_TIMEOUT_MS = 5000;
 
-/** Event property values: primitives only, never PII. */
 export type AnalyticsProps = Record<string, string | number | boolean>;
 
 type SentryDsnParts = {
@@ -37,10 +19,6 @@ function isDev(): boolean {
   return process.env.NODE_ENV !== 'production';
 }
 
-/**
- * Parse a Sentry DSN of the form
- * `https://<public-key>@<host>/<project-id>`.
- */
 function parseDsn(dsn: string): SentryDsnParts | null {
   const match = /^(https?):\/\/([^@]+)@([^/]+)\/(\d+)\/?$/.exec(dsn.trim());
   if (!match) return null;
@@ -62,10 +40,6 @@ function serializeError(err: unknown): { message: string; stack: string | undefi
   }
 }
 
-/**
- * Forward an error payload to Sentry's store endpoint, fire-and-forget.
- * Any failure is swallowed so error tracking can never break the app.
- */
 function sendToSentry(err: unknown, context: Record<string, unknown> | undefined): void {
   const rawDsn = getSentryDsn();
   if (!rawDsn) return;
@@ -100,9 +74,7 @@ function sendToSentry(err: unknown, context: Record<string, unknown> | undefined
     try {
       navigator.sendBeacon(storeUrl, new Blob([payload], { type: 'application/json' }));
       return;
-    } catch {
-      // fall through to fetch below
-    }
+    } catch {}
   }
 
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -114,22 +86,12 @@ function sendToSentry(err: unknown, context: Record<string, unknown> | undefined
     signal: controller?.signal,
     keepalive: true,
   })
-    .catch(() => {
-      /* error tracking must never throw */
-    })
+    .catch(() => {})
     .finally(() => {
       if (timeout) clearTimeout(timeout);
     });
 }
 
-/**
- * Report an error. With `SENTRY_DSN` set, the error is forwarded to
- * Sentry (fire-and-forget). Without one, it is logged in development
- * and ignored in production.
- *
- * @param err - the thrown value (Error, string, or anything)
- * @param context - optional structured context; keep it PII-free
- */
 export function reportError(err: unknown, context?: Record<string, unknown>): void {
   if (getSentryDsn()) {
     sendToSentry(err, context);
@@ -149,7 +111,6 @@ let flushTimer: ReturnType<typeof setInterval> | null = null;
 let analyticsRouteChecked = false;
 let analyticsRouteExists = false;
 
-/** True when the visitor opted into analytics via the cookie banner. */
 function hasAnalyticsConsent(): boolean {
   if (!isBrowser()) return false;
   try {
@@ -159,11 +120,6 @@ function hasAnalyticsConsent(): boolean {
   }
 }
 
-/**
- * One-time check for the presence of the `/api/analytics` ingestion route.
- * Events queue locally until the check resolves; if the route is absent
- * the queue is dropped.
- */
 async function ensureAnalyticsRoute(): Promise<boolean> {
   if (analyticsRouteChecked) return analyticsRouteExists;
   analyticsRouteChecked = true;
@@ -189,9 +145,7 @@ function flushEvents(): void {
       ANALYTICS_ENDPOINT,
       new Blob([JSON.stringify({ events: batch })], { type: 'application/json' })
     );
-  } catch {
-    /* analytics must never throw */
-  }
+  } catch {}
 }
 
 function scheduleFlush(): void {
@@ -203,16 +157,6 @@ function scheduleFlush(): void {
   });
 }
 
-/**
- * Record a privacy-friendly analytics event.
- *
- * Requirements for callers:
- * - `name` and `props` must contain no personally identifiable
- *   information (no emails, names, IPs, full URLs, QR payloads).
- * - The visitor must have accepted cookies; otherwise the call is a no-op.
- * - The `/api/analytics` route must exist; otherwise the call is a no-op.
- *   (Checked at runtime — this repo does not ship that route today.)
- */
 export function trackEvent(name: string, props: AnalyticsProps = {}): void {
   if (!isBrowser()) return;
   if (!hasAnalyticsConsent()) return;

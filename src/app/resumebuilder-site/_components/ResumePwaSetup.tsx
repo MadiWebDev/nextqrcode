@@ -1,16 +1,5 @@
 'use client';
 
-/**
- * Resume Builder PWA setup: registers /resume-sw.js scoped to
- * /resume-builder/ on the apex (Phase A migration), and shows the
- * update prompt ONLY for that worker (checked by script URL — the
- * 2026-11-18 social-calendar loop came from two workers on one scope
- * prompting for each other). On the legacy subdomain it registers
- * nothing: the old scope-/ worker updates itself to the kill-switch
- * build of resume-sw.js and unregisters. The apex /sw.js (scope /)
- * and this worker (scope /resume-builder/) coexist — longest scope
- * wins for resume pages.
- */
 import { useEffect, useState } from 'react';
 
 export function ResumePwaSetup() {
@@ -43,9 +32,7 @@ export function ResumePwaSetup() {
           });
         });
       })
-      .catch(() => {
-        // Offline support is best-effort; the builder works without it.
-      });
+      .catch(() => {});
     return () => {
       cancelled = true;
     };

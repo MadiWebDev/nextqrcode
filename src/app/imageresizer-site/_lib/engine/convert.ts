@@ -1,17 +1,10 @@
-/**
- * Format conversion: decode once (decode.ts), optionally resize, encode to
- * the target format. Alpha handling is explicit: formats without an alpha
- * channel (JPEG) flatten onto `background`; the caller must say so in the UI.
- */
 import type { CanvasEnv, Drawable } from './canvas-env';
 import { flattenOnto, renderResize, type ResizeSpec } from './resize';
 import { ImageToolError, MIME_BY_FORMAT, type OutputFormat } from './types';
 
 export interface ConvertOptions {
   format: Exclude<OutputFormat, 'gif'>;
-  /** 0–1 for quality formats (jpeg/webp/avif). Ignored for png. */
   quality?: number;
-  /** Flatten background for formats without alpha. Default #ffffff. */
   background?: string;
   resize?: ResizeSpec;
 }

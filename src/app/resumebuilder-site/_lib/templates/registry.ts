@@ -1,12 +1,5 @@
 import type { TemplateDef } from './types';
 
-/**
- * Typed template registry. Templates are lazy-loaded modules; the
- * registry maps id → dynamic import so no template's code or sample
- * data enters a bundle until it is chosen. Adding a template = add a
- * defs/<id>.ts file + one line here (see docs/resumebuilder/
- * ADD_A_TEMPLATE.md and scripts/new-resume-template.mjs).
- */
 const LOADERS: Record<string, () => Promise<{ default: TemplateDef }>> = {
   'teacher-classroom-classic': () => import('./defs/teacher-classroom-classic'),
   'software-engineer-clean': () => import('./defs/software-engineer-clean'),
@@ -74,7 +67,6 @@ export async function loadAllTemplates(): Promise<TemplateDef[]> {
   return Promise.all(TEMPLATE_IDS.map((id) => loadTemplate(id)));
 }
 
-/** Lightweight metadata for pickers that must not load every sample. */
 export interface TemplateMeta {
   id: string;
   name: string;

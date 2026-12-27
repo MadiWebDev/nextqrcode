@@ -1,24 +1,3 @@
-/**
- * Spec-verified regional payment QR payload builders.
- *
- * Companion to `@/lib/qr/payloads` — same conventions (pure functions, Zod
- * input schemas, {@link PayloadError} on invalid input), covering regional
- * instant-payment rails whose formats are defined by their central banks or
- * standards bodies:
- *
- * - **Pix** (Brazil) — BR Code (EMVCo merchant-presented mode), per the
- *   Banco Central do Brasil "Manual de Padrões para Iniciação do Pix".
- * - **UPI merchant intent** (India) — the `upi://pay` deep link with the
- *   merchant parameter set from the NPCI UPI Linking Specification, fired
- *   by the merchant app as an OS intent.
- * - **EPC GiroCode** (Europe) — SEPA credit-transfer payload per
- *   EPC069-12 "Quick Response Code: Guidelines to Enable Data Capture for
- *   the Initiation of a SEPA Credit Transfer".
- *
- * Every constant below comes from the cited spec. Raast (Pakistan) is
- * intentionally NOT implemented here — see
- * `@/data/regional-payment-specs` for the reason.
- */
 import { z } from 'zod';
 import { PayloadError } from './payloads';
 
@@ -28,7 +7,6 @@ function isBlank(value: string | undefined): boolean {
 
 const encoder = new TextEncoder();
 
-/** Printable ASCII only, no control characters. */
 const PRINTABLE_ASCII_RE = /^[\x20-\x7E]*$/;
 
 function requirePrintableAscii(value: string, field: string): void {
@@ -36,19 +14,8 @@ function requirePrintableAscii(value: string, field: string): void {
     throw new PayloadError(`${field} must be printable ASCII (transliterate accented characters)`);
 }
 
-/* ------------------------------------------------------------------ */
-/* Pix (BR Code / EMVCo)                                               */
-/* ------------------------------------------------------------------ */
-
-/** Pix GUI registered with EMVCo for the Banco Central do Brasil. */
 const PIX_GUI = 'br.gov.bcb.pix';
 
-/**
- * CRC16-CCITT (polynomial 0x1021, initial value 0xFFFF) rendered as 4
- * uppercase hex characters, per EMVCo MPM §4.7.3 (ISO/IEC 13239) and the
- * BCB BR Code manual. Computed over the payload with the `6304` ID+length
- * of the CRC field appended, excluding the CRC value itself.
- */
 function crc16ccitt(data: string): string {
   let crc = 0xffff;
   for (let i = 0; i < data.length; i += 1) {
@@ -60,68 +27,25 @@ function crc16ccitt(data: string): string {
   return crc.toString(16).toUpperCase().padStart(4, '0');
 }
 
-/** TLV data object: 2-digit ID + 2-digit length + value. */
 function tlv(id: string, value: string): string {
   if (value.length > 99) throw new PayloadError(`BR Code field ${id} exceeds 99 characters`);
   return `${id}${String(value.length).padStart(2, '0')}${value}`;
 }
 
 export interface PixQrInput {
-  /**
-   * `'static'` — reusable code embedding the chave Pix (field 26,
-   * subfield 01); `'dynamic'` — one-time code embedding the PSP receiver
-   * URL (field 26, subfield 25). The BCB manual's worked examples put
-   * subfield 25 (not 01) inside field 26 for dynamic QR codes.
-   */
   mode: 'static' | 'dynamic';
-  /** Chave Pix. Required for static QR codes; max 77 characters. */
   key?: string;
-  /**
-   * PSP receiver URL. Required for dynamic QR codes; max 77 characters,
-   * WITHOUT the protocol prefix (always HTTPS per the BCB security
-   * manual §4.1).
-   */
   url?: string;
-  /** Receiver name as registered in the DICT. Max 25 characters. */
   name: string;
-  /** Receiver city. Max 15 characters. */
   city: string;
-  /** Amount in BRL, e.g. `"123.45"`. Omitted = the payer enters the amount. */
   amount?: string;
-  /**
-   * Transaction identifier: `"***"` (default, no txid) or 1–25
-   * alphanumeric characters.
-   */
   txid?: string;
-  /** Merchant category code, 4 digits. Default `"0000"` (not informed). */
   mcc?: string;
 }
 
 const PIX_AMOUNT_RE = /^\d+(\.\d{1,2})?$/;
 const PIX_TXID_RE = /^(\*\*\*|[A-Za-z0-9]{1,25})$/;
 
-/**
- * Build a Pix BR Code payload (Banco Central do Brasil, "Manual de Padrões
- * para Iniciação do Pix", latest version published at
- * https://www.bcb.gov.br/estabilidadefinanceira/pix).
- *
- * Layout (TLV per EMVCo QRCPS merchant-presented mode):
- *
- * - `00` = `"01"` (payload format indicator)
- * - `01` = `"12"` (point of initiation; only for dynamic codes, matching
- *   the manual's dynamic example)
- * - `26` = merchant account info: `00` = `br.gov.bcb.pix`, then `01` =
- *   chave (static) or `25` = PSP URL (dynamic)
- * - `52` = MCC (`"0000"` default), `53` = `"986"` (BRL),
- *   `54` = amount (optional), `58` = `"BR"`
- * - `59` = receiver name (≤25), `60` = receiver city (≤15)
- * - `62` = additional data field containing `05` = txid (`"***"` default)
- * - `63` = CRC16-CCITT over the payload plus the literal `"6304"`
- *
- * "Last reviewed: 2026-10-19". Verified against the manual's worked
- * dynamic example, which ends in `…630464E4` — reproduced byte-for-byte
- * by the unit test below.
- */
 export function pixQr(input: PixQrInput): string {
   if (isBlank(input.name) || input.name.trim().length > 25)
     throw new PayloadError('Pix receiver name is required (max 25 characters)');
@@ -172,59 +96,24 @@ export function pixQr(input: PixQrInput): string {
   return `${raw}6304${crc16ccitt(`${raw}6304`)}`;
 }
 
-/* ------------------------------------------------------------------ */
-/* UPI merchant intent deep link                                       */
-/* ------------------------------------------------------------------ */
-
 export interface UpiIntentInput {
-  /** Payee VPA (`<handle>@<bank>`). */
   pa: string;
-  /** Payee name shown on the MPIN screen (mandatory per NPCI). Max 99 chars. */
   pn: string;
-  /** Merchant category code (ISO 18245), 4 digits. Optional, P2M. */
   mc?: string;
-  /** NPCI transaction ID. */
   tid?: string;
-  /** Merchant transaction reference. Max 35 characters. */
   tr?: string;
-  /** Transaction note. Max 80 characters. */
   tn?: string;
-  /** Amount, decimal with up to 2 places. Omitted = open amount. */
   amount?: string;
-  /** Invoice / order confirmation URL. */
   refUrl?: string;
-  /** Order URL. */
   url?: string;
-  /** Generation mode: `01` static QR, `02` dynamic QR, `04` mobile intent. */
   mode?: '01' | '02' | '04';
-  /** NPCI-assigned PSP / bank organisation identifier, 4 digits. */
   orgid?: string;
-  /** RSA/ECC signature for verified-merchant flows (UPI 2.0 signed intent). */
   sign?: string;
 }
 
 const UPI_VPA_RE = /^[\w.\-]{2,256}@[a-zA-Z]{2,64}$/;
 const UPI_AMOUNT_RE = /^\d+(\.\d{1,2})?$/;
 
-/**
- * Build an NPCI UPI merchant **intent** deep link: the `upi://pay` URI with
- * the merchant parameter set from the NPCI UPI Linking Specification
- * (pa, pn, mc, tid, tr, tn, am, cu, refUrl, url, mode, orgid, sign).
- *
- * This is the payload a merchant app dispatches via
- * `Intent(Intent.ACTION_VIEW, Uri.parse(uri))` on Android (the "intent
- * call" model — see NPCI circular NPCI/UPI/OC No. 18/2016-17 and PayU's
- * "UPI Intent — Non SDK Flow"), or opens directly on iOS. It differs from
- * {@link buildUpi} in `@/lib/qr/payloads` (the simple collect/P2P form)
- * by carrying the merchant-only fields (`mc`, `tid`, `tr`, `refUrl`,
- * `mode`, `orgid`, `sign`).
- *
- * Sources:
- * - https://www.npci.org.in/uploads/Circular18_Bank_Compliances_to_enbale_UPI_Merchantecosystem_0_2b8c52b989.pdf
- * - https://docs.payu.in/docs/upi-smart-intent-non-sdk-flow
- *
- * "Last reviewed: 2026-10-19".
- */
 export function upiIntent(input: UpiIntentInput): string {
   if (!UPI_VPA_RE.test(input.pa)) throw new PayloadError('Invalid UPI ID (pa)');
   if (isBlank(input.pn) || (input.pn as string).length > 99)
@@ -272,41 +161,18 @@ export function upiIntent(input: UpiIntentInput): string {
   return `upi://pay?${params.join('&')}`;
 }
 
-/* ------------------------------------------------------------------ */
-/* EPC GiroCode                                                        */
-/* ------------------------------------------------------------------ */
-
 export interface GirocodeInput {
-  /** Beneficiary name. Max 70 characters. */
   name: string;
-  /** IBAN (spaces/dashes tolerated). Validated: format + ISO 13616 mod-97. */
   iban: string;
-  /**
-   * BIC. Mandatory with version `'001'`; optional with `'002'`
-   * (BIC optional within the EEA).
-   */
   bic?: string;
-  /** Amount, e.g. `"149.90"`. Omitted = open amount (`EUR` prefix only). */
   amount?: string;
-  /** `'001'` (BIC mandatory) or `'002'` (BIC optional). Default `'002'`. */
   version?: '001' | '002';
-  /** 4-character purpose code (e.g. `CHAR`), line 9. */
   purpose?: string;
-  /**
-   * Structured creditor reference (`RF…`, ISO 11649), line 10.
-   * Mutually exclusive with `reference`.
-   */
   structuredReference?: string;
-  /**
-   * Unstructured remittance information (e.g. invoice number), max 140
-   * characters, line 11. Mutually exclusive with `structuredReference`.
-   */
   reference?: string;
-  /** Hint text shown to the payer, max 70 characters, line 12. */
   info?: string;
 }
 
-/** Basic IBAN validation: format check plus the ISO 13616 mod-97 checksum. */
 function isValidIban(iban: string): boolean {
   const s = iban.replace(/[\s-]+/g, '').toUpperCase();
   if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(s)) return false;
@@ -317,7 +183,6 @@ function isValidIban(iban: string): boolean {
 
 const BIC_RE = /^[A-Za-z]{4}[A-Za-z]{2}[A-Za-z0-9]{2}([A-Za-z0-9]{3})?$/;
 
-/** ISO 11649 creditor reference: `RF` + 2 check digits + up to 21 chars, mod-97 valid. */
 function isValidCreditorReference(ref: string): boolean {
   const s = ref.toUpperCase();
   if (!/^RF\d{2}[A-Z0-9]{1,21}$/.test(s)) return false;
@@ -326,42 +191,6 @@ function isValidCreditorReference(ref: string): boolean {
   return BigInt(numeric) % BigInt(97) === BigInt(1);
 }
 
-/**
- * Build an EPC GiroCode payload per EPC069-12, "Quick Response Code:
- * Guidelines to Enable Data Capture for the Initiation of a SEPA Credit
- * Transfer" (European Payments Council;
- * https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/quick-response-code-guidelines-enable-data-capture-initiation).
- *
- * The 12 `\n`-separated lines:
- *
- * ```
- * BCD
- * <001|002>
- * 1
- * SCT
- * <bic>
- * <name>
- * <iban>
- * EUR<amount>
- * <purpose>
- * <structured RF reference>
- * <unstructured reference>
- * <info>
- * ```
- *
- * Rules enforced from the standard: IBAN format + mod-97 checksum; BIC
- * mandatory with version `001`, optional with `002`; amount `EUR` +
- * decimal with a dot, max 999999999.99; purpose exactly 4 characters;
- * line 10 OR line 11 (never both); trailing empty lines omitted; whole
- * payload ≤ 331 bytes.
- *
- * This is the structured counterpart to {@link buildSepa} in
- * `@/lib/qr/payloads` (which covers the simple name/IBAN/amount/reason
- * case): it adds version selection, BIC requirement logic, purpose code,
- * structured RF references, the payer-hint line, and the 331-byte cap.
- *
- * "Last reviewed: 2026-10-19".
- */
 export function girocode(input: GirocodeInput): string {
   const version = input.version ?? '002';
   if (version !== '001' && version !== '002')
@@ -418,7 +247,6 @@ export function girocode(input: GirocodeInput): string {
     reference,
     info,
   ];
-  // Trailing empty lines may be omitted.
   while (lines.length > 1 && lines[lines.length - 1] === '') lines.pop();
 
   const payload = lines.join('\n');
@@ -427,11 +255,6 @@ export function girocode(input: GirocodeInput): string {
   return payload;
 }
 
-/* ------------------------------------------------------------------ */
-/* Zod schemas for form / API validation                               */
-/* ------------------------------------------------------------------ */
-
-/** Validation schema for the Pix (BR Code) form. */
 export const PixQrSchema = z
   .object({
     mode: z.enum(['static', 'dynamic']),
@@ -485,7 +308,6 @@ export const PixQrSchema = z
     }
   });
 
-/** Validation schema for the UPI merchant intent form. */
 export const UpiIntentSchema = z.object({
   pa: z
     .string()
@@ -523,7 +345,6 @@ export const UpiIntentSchema = z.object({
   sign: z.string().optional(),
 });
 
-/** Validation schema for the EPC GiroCode form. */
 export const GirocodeSchema = z
   .object({
     name: z

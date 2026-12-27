@@ -1,14 +1,5 @@
 import { SocialCalendarDB, TABLE_NAMES, WORKSPACE_TABLES, type TableName } from './db';
 
-/**
- * Repository abstraction over the local database (spec §6).
- *
- * The UI and store only ever talk to this interface. Two implementations:
- * Dexie (IndexedDB, persistent) and an in-memory fallback used when
- * IndexedDB is unavailable (e.g. some private-browsing modes) — the
- * fallback reports `persistent: false` so the UI can show a persistent
- * warning instead of pretending data is saved.
- */
 export interface Repository {
   readonly persistent: boolean;
   ready(): Promise<void>;
@@ -34,8 +25,6 @@ class DexieRepository implements Repository {
   }
 
   private table(table: TableName) {
-    // Dexie Table typing is per-entity; the repository is intentionally
-    // generic, so access goes through a narrow structural cast.
     return this.db.table(table as string) as unknown as {
       toArray(): Promise<unknown[]>;
       where(index: string): {
@@ -114,7 +103,6 @@ class DexieRepository implements Repository {
   }
 }
 
-/** In-memory fallback — same semantics, zero persistence. */
 export class MemoryRepository implements Repository {
   readonly persistent = false;
   private store = new Map<TableName, Map<string, unknown>>();
@@ -123,9 +111,7 @@ export class MemoryRepository implements Repository {
     for (const t of TABLE_NAMES) this.store.set(t, new Map());
   }
 
-  async ready(): Promise<void> {
-    /* nothing to open */
-  }
+  async ready(): Promise<void> {}
 
   private keyOf(table: TableName, value: unknown): string {
     const v = value as Record<string, unknown>;
@@ -199,10 +185,6 @@ export class MemoryRepository implements Repository {
   }
 }
 
-/**
- * Create the best available repository. IndexedDB is probed with a real
- * open; any failure (private mode, blocked storage) falls back to memory.
- */
 export async function createRepository(): Promise<Repository> {
   try {
     const repo = new DexieRepository();

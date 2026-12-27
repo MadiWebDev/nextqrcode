@@ -155,7 +155,6 @@ export default function QRPlacementGuidePage() {
         </p>
       </header>
 
-      {/* Material Selector Buttons */}
       <div className="flex flex-wrap gap-2 mb-8 border-b border-border pb-3">
         {SUBSTRATES.map((sub) => (
           <button
@@ -174,7 +173,6 @@ export default function QRPlacementGuidePage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Substrate Analysis (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           <Card className="p-6 border-border/80 shadow-xs space-y-5">
             <div className="flex items-center justify-between border-b border-border/60 pb-3">
@@ -222,7 +220,6 @@ export default function QRPlacementGuidePage() {
           </Card>
         </div>
 
-        {/* Right Sticky Pre-Print Checklist (5 cols) */}
         <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
           <Card className="p-6 border-border/80 shadow-md space-y-4">
             <div className="border-b border-border/60 pb-3 flex justify-between items-center">
@@ -232,7 +229,6 @@ export default function QRPlacementGuidePage() {
               <span className="text-xs font-bold text-primary">{readinessPercent}% Ready</span>
             </div>
 
-            {/* Progress bar */}
             <div className="w-full bg-muted rounded-full h-2 overflow-hidden">
               <div
                 className="bg-primary h-2 transition-all duration-300"
@@ -293,7 +289,6 @@ export default function QRPlacementGuidePage() {
 
       <AdSlot id="placement-guide-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
         <h2 className="text-2xl font-bold text-foreground">
           Substrate Physics: How Print Materials Influence Optical Scanners
@@ -321,8 +316,6 @@ export default function QRPlacementGuidePage() {
 
       <AdSlot id="qr-placement-guide-pre-related" format="horizontal-banner" />
 
-      {/* Structured FAQ Section */}
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {faqs.length > 0 && (
         <JsonLd
           data={{

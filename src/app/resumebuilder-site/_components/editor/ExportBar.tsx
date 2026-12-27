@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Export bar (spec §10). PDF goes through the browser print pipeline
- * (see docs/resumebuilder/PDF_SPIKE.md — the only route that renders
- * complex scripts correctly); DOCX/PNG/TXT/MD/HTML/JSON/ZIP download
- * directly. A floating button mirrors the actions on mobile.
- */
 import { useCallback, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import type { ResumeDoc } from '../../_lib/schema';
@@ -59,9 +53,7 @@ export function ExportBar({
       widthPx = bmp.width;
       heightPx = bmp.height;
       bmp.close();
-    } catch {
-      /* dimensions fall back to square */
-    }
+    } catch {}
     return { photo: { data, widthPx, heightPx } };
   }, [doc.photo, store]);
 
@@ -301,7 +293,6 @@ export function ExportBar({
         </p>
       ) : null}
 
-      {/* Mobile: floating download button + sheet with the same actions. */}
       <div className="lg:hidden">
         <button
           type="button"

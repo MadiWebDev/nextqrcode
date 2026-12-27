@@ -45,7 +45,6 @@ export default function UTMBuilderPage() {
   const [qrDataUrl, setQrDataUrl] = useState('');
   const [copied, setCopied] = useState(false);
 
-  // The tagged URL is derived directly from the inputs (pure memo, no state sync)
   const taggedUrl = useMemo(() => {
     try {
       const cleanBase = baseUrl.trim().startsWith('http')
@@ -71,9 +70,7 @@ export default function UTMBuilderPage() {
 
   const fullUrl = taggedUrl.value;
 
-  // Generate the QR image whenever the tagged URL changes (async callback only)
   useEffect(() => {
-    // On invalid input the previous QR stays shown, matching prior behavior
     if (!taggedUrl.valid) return;
 
     let cancelled = false;
@@ -144,7 +141,6 @@ export default function UTMBuilderPage() {
         </p>
       </header>
 
-      {/* Quick Channel Presets */}
       <div className="mb-6 space-y-2">
         <span className="text-xs font-semibold uppercase text-muted-foreground">
           Quick Presets:
@@ -164,7 +160,6 @@ export default function UTMBuilderPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Inputs (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           <Card className="p-6 border-border/80 shadow-xs space-y-4">
             <div>
@@ -247,7 +242,6 @@ export default function UTMBuilderPage() {
           </Card>
         </div>
 
-        {/* Right Sticky Preview (5 cols) */}
         <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
           <Card className="p-6 border-border/80 shadow-md space-y-4 text-center">
             <div className="border-b border-border/60 pb-3 flex justify-between items-center">
@@ -297,7 +291,6 @@ export default function UTMBuilderPage() {
 
       <AdSlot id="utm-builder-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
         <h2 className="text-2xl font-bold text-foreground">
           Mastering Physical-to-Digital Campaign Attribution in Google Analytics 4
@@ -330,9 +323,7 @@ export default function UTMBuilderPage() {
         </ul>
       </article>
 
-      {/* Structured FAQ Section */}
       <AdSlot id="utm-builder-pre-related" format="horizontal-banner" />
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {faqs.length > 0 && (
         <JsonLd
           data={{

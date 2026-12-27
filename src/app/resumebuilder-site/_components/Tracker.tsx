@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Job application tracker (spec §9): a five-column board backed by
- * the local store. Cards move with an explicit status control (fully
- * keyboard accessible), and each card can link the resume version
- * used for that application.
- */
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

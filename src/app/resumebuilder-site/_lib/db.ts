@@ -2,15 +2,6 @@ import Dexie, { type Table } from 'dexie';
 import type { CoverLetter, ResumeDoc, Snapshot, TrackerItem } from './schema';
 import { migrateToCurrent } from './migrations';
 
-/**
- * Local store (spec §5): IndexedDB via Dexie holding resumes, version
- * snapshots, photo Blobs, cover letters, tracker items and settings.
- * The repository interface has two implementations — Dexie (persistent)
- * and in-memory (fallback when IndexedDB is blocked, e.g. some private
- * modes) — and the UI always shows which one is active, because data in
- * the fallback disappears when the tab closes.
- */
-
 export interface PhotoRecord {
   id: string;
   resumeId: string;
@@ -21,9 +12,7 @@ export interface PhotoRecord {
 }
 
 export interface StorageHealth {
-  /** True when data is in IndexedDB (survives reloads). */
   persistent: boolean;
-  /** Estimated usage/quota from navigator.storage, when available. */
   usage?: number;
   quota?: number;
   error?: string;
@@ -36,9 +25,7 @@ export interface ResumeStore {
   putResume(doc: ResumeDoc): Promise<void>;
   deleteResume(id: string): Promise<void>;
   listSnapshots(resumeId: string): Promise<Snapshot[]>;
-  /** Every snapshot (migration bridge payload; file backup excludes them). */
   listAllSnapshots(): Promise<Snapshot[]>;
-  /** Every settings row (migration bridge payload). */
   listSettings(): Promise<Array<{ key: string; value: unknown }>>;
   putSnapshot(snap: Snapshot): Promise<void>;
   deleteSnapshot(id: string): Promise<void>;
@@ -57,7 +44,6 @@ export interface ResumeStore {
   health(): Promise<StorageHealth>;
 }
 
-/** Retention: auto-snapshots are capped; named snapshots are kept. */
 export const MAX_AUTO_SNAPSHOTS = 20;
 
 async function pruneAutoSnapshots(
@@ -71,8 +57,6 @@ async function pruneAutoSnapshots(
     await remove(extra.id);
   }
 }
-
-// ── Dexie implementation ─────────────────────────────────────────────────────
 
 class ResumeDatabase extends Dexie {
   resumes!: Table<ResumeDoc, string>;
@@ -198,8 +182,6 @@ class DexieStore implements ResumeStore {
   }
 }
 
-// ── In-memory fallback ───────────────────────────────────────────────────────
-
 export class MemoryStore implements ResumeStore {
   readonly persistent = false;
   private resumes = new Map<string, ResumeDoc>();
@@ -297,11 +279,8 @@ export class MemoryStore implements ResumeStore {
   }
 }
 
-// ── Selection ────────────────────────────────────────────────────────────────
-
 let cached: ResumeStore | undefined;
 
-/** Pick Dexie when IndexedDB exists and opens; otherwise the memory fallback. */
 export async function getStore(): Promise<ResumeStore> {
   if (cached) return cached;
   if (typeof indexedDB !== 'undefined') {
@@ -316,7 +295,6 @@ export async function getStore(): Promise<ResumeStore> {
   return cached;
 }
 
-/** Test hook / delete-all path: forget the cached store instance. */
 export function resetStoreCache(): void {
   cached = undefined;
 }

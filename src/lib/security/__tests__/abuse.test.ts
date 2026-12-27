@@ -61,13 +61,11 @@ describe('isPrivateNetworkTarget', () => {
     'http://169.254.169.254/latest/meta-data/', // cloud metadata
     'http://[::1]/',
     'http://printer.local/',
-    // obfuscations of 127.0.0.1
     'http://2130706433/',
     'http://0177.0.0.1/',
     'http://0x7f.0.0.1/',
     'http://0x7f000001/',
     'http://0x7f.1/',
-    // obfuscation of 192.168.1.1
     'http://3232235777/',
     'http://0xC0.0xA8.0x1.0x1/',
   ])('blocks %s', (url) => {

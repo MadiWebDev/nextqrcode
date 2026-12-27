@@ -270,7 +270,6 @@ export default function QRCloneRiskScorerPage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-clone-risk-scorer-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -286,7 +285,6 @@ export default function QRCloneRiskScorerPage() {
           make a printed pattern uncopyable.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-clone-risk-scorer-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">
@@ -298,7 +296,6 @@ export default function QRCloneRiskScorerPage() {
           extra thickness, or a code that does not sit quite square on its backing.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-clone-risk-scorer-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -319,7 +316,6 @@ export default function QRCloneRiskScorerPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-clone-risk-scorer-bottom" format="horizontal-banner" />
     </div>
   );

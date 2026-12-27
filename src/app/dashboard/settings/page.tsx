@@ -1,7 +1,3 @@
-/**
- * Settings & data: export your QR codes, delete your account.
- */
-
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { getUserId } from '@/lib/auth';

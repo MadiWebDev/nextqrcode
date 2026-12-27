@@ -12,7 +12,6 @@ const SETS = {
 };
 const AMBIGUOUS = /[Il1O0o|`'"]/g;
 
-/** Uniform random integer in [0, max) using rejection sampling (no modulo bias). */
 function randInt(max: number): number {
   const limit = Math.floor(0x100000000 / max) * max;
   const buf = new Uint32Array(1);
@@ -64,7 +63,6 @@ export function PasswordTool() {
   });
   const [nonce, setNonce] = useState(0);
   const [copied, setCopied] = useState(false);
-  // false during server render and hydration, true in the browser, so random output never mismatches.
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -78,7 +76,6 @@ export function PasswordTool() {
       .map((k) => strip(SETS[k]));
   }, [opts]);
 
-   
   const password = useMemo(
     () => (mounted ? generate(length, pools) : ''),
     [mounted, length, pools, nonce]

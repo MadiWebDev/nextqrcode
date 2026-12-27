@@ -246,7 +246,6 @@ export default function QrAnalyticsSimulatorPage() {
           </p>
         </Card>
       </div>
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-analytics-simulator-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -264,7 +263,6 @@ export default function QrAnalyticsSimulatorPage() {
           pilot run, or an explicit scenario you are willing to defend.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-analytics-simulator-in-content" format="in-article" />
 
         <p className="text-base leading-relaxed">
@@ -304,7 +302,6 @@ export default function QrAnalyticsSimulatorPage() {
           that improves.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-analytics-simulator-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -325,7 +322,6 @@ export default function QrAnalyticsSimulatorPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-analytics-simulator-bottom" format="horizontal-banner" />
     </div>
   );

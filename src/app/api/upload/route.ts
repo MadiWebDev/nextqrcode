@@ -13,12 +13,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'No file provided' }, { status: 400 });
     }
 
-    // Determine resource type for Cloudinary
     let resourceType: 'image' | 'video' | 'auto' | 'raw' = 'auto';
     if (mediaType === 'image') resourceType = 'image';
-    else if (mediaType === 'video' || mediaType === 'audio') resourceType = 'video'; // Cloudinary handles audio under video
+    else if (mediaType === 'video' || mediaType === 'audio') resourceType = 'video';
 
-    // Check if Cloudinary is configured
     if (!isCloudinaryConfigured()) {
       return NextResponse.json(
         {

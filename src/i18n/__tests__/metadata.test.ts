@@ -49,7 +49,6 @@ describe('duplicate locale-route indexing policy', () => {
         const meta = localizedRouteMetadata(locale, route);
         expect(meta.robots).toEqual({ index: false, follow: true });
         expect(meta.alternates?.canonical).toBe(EXPECTED_CANONICAL[route]);
-        // No hreflang alternate may claim an untranslated duplicate.
         expect(Object.keys(meta.alternates?.languages ?? {}).sort()).toEqual(['en', 'x-default']);
         checked += 1;
       }

@@ -22,7 +22,6 @@ const ScanEventSchema = new Schema<IScanEvent>({
   ipHash: { type: String, index: true },
 });
 
-// Keep raw scan events for 400 days, then expire them automatically.
 ScanEventSchema.index({ ts: 1 }, { expireAfterSeconds: 34560000 });
 
 export const ScanEvent: mongoose.Model<IScanEvent> =

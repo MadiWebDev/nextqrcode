@@ -8,12 +8,6 @@ import { Label } from '@/components/ui/label';
 import { ListChecks } from 'lucide-react';
 import { AdSlot } from '@/components/AdSlot';
 
-// Convert one allowlist pattern to a matcher. Supported forms:
-//   "example.com"           — exact host
-//   "*.example.com"         — host and all subdomains
-//   "https://example.com/*" — scheme + host + path wildcard
-//   "example.com/shop/*"    — host + path wildcard
-// "*" in a pattern matches any characters (including slashes) within that segment.
 function matchPattern(pattern: string, url: string): boolean {
   const p = pattern.trim();
   if (!p) return false;
@@ -221,7 +215,6 @@ export default function QRAllowlistTesterPage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-allowlist-tester-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -233,7 +226,6 @@ export default function QRAllowlistTesterPage() {
           destination against the exact list before deployment turns policy into evidence.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-allowlist-tester-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">Keep the list tight</h3>
@@ -243,7 +235,6 @@ export default function QRAllowlistTesterPage() {
           have not created yet.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-allowlist-tester-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -264,7 +255,6 @@ export default function QRAllowlistTesterPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-allowlist-tester-bottom" format="horizontal-banner" />
     </div>
   );

@@ -1,28 +1,3 @@
-/**
- * Preset/history bridge for the subdomain → apex-path migration.
- *
- * Presets and history live in origin-scoped localStorage, so moving from
- * imageresizer.freeqrcode.tools to freeqrcode.tools/image-resizer would
- * strand them. The bridge is a user-consented, origin-checked postMessage
- * hand-off:
- *
- *   1. On the apex, PresetImportBanner offers the import. Clicking it is
- *      the user's consent to start; it opens a popup on the legacy origin
- *      (/preset-bridge?state=<nonce>).
- *   2. The bridge page (legacy origin, the only page still served there)
- *      shows what it found and asks again — Allow / Not now. Nothing is
- *      sent before Allow is clicked on that origin.
- *   3. On Allow it postMessages the payload to window.opener with the
- *      exact targetOrigin APEX_ORIGIN (never '*'), echoing the nonce.
- *   4. The apex listener accepts only messages whose origin is exactly
- *      LEGACY_ORIGIN, whose nonce matches the popup it opened, and whose
- *      payload passes validateBridgePayload; it then merges (never
- *      overwrites newer local data) and writes the merged stores.
- *
- * Payloads are CONFIG/TEXT ONLY (the same shapes presets.ts/history.ts
- * already store) — no image data ever crosses origins. This module is
- * pure (no window access) so the validation/merge rules are unit-tested.
- */
 import type { StoredPreset } from './presets';
 import type { HistoryEntry } from './history';
 
@@ -71,14 +46,7 @@ function validHistory(v: unknown): v is HistoryEntry {
   );
 }
 
-/**
- * Validate an untrusted postMessage payload. Returns a clean payload with
- * only well-formed entries (capped), or null if the envelope is wrong.
- */
-export function validateBridgePayload(
-  raw: unknown,
-  expectedState: string
-): BridgePayload | null {
+export function validateBridgePayload(raw: unknown, expectedState: string): BridgePayload | null {
   if (!isRecord(raw)) return null;
   if (raw.type !== BRIDGE_MESSAGE_TYPE) return null;
   if (typeof raw.state !== 'string' || raw.state !== expectedState) return null;
@@ -91,11 +59,6 @@ export function validateBridgePayload(
   };
 }
 
-/**
- * Merge imported presets into the local store. Identity is (scope, name);
- * on conflict the newer updatedAt wins, so importing can never clobber a
- * preset the user already re-saved on the apex.
- */
 export function mergePresets(
   local: StoredPreset[],
   imported: StoredPreset[]
@@ -116,7 +79,6 @@ export function mergePresets(
   return { merged: [...byKey.values()], added };
 }
 
-/** Merge history logs: union, de-duplicated, newest first, capped. */
 export function mergeHistory(
   local: HistoryEntry[],
   imported: HistoryEntry[]

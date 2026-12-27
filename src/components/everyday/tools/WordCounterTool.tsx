@@ -109,9 +109,7 @@ export function WordCounterTool() {
             onClick={async () => {
               try {
                 setText(await navigator.clipboard.readText());
-              } catch {
-                /* clipboard permission denied */
-              }
+              } catch {}
             }}
           >
             Paste

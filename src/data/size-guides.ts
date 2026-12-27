@@ -1,14 +1,3 @@
-/**
- * QR Studio — QR Code Size Guide Data
- *
- * 26 use-case-specific size guides, each with pre-filled calculator parameters,
- * recommended print sizes, substrate/printing guidance, and 400+ words of
- * unique practical content. Pages served at /qr-size-guide/[slug].
- *
- * Sizing figures are practical rules of thumb (distance-to-size ratios),
- * framed as guidance — not standards or measured statistics.
- */
-
 export type SubstrateType =
   'smooth-paper' | 'coated-paper' | 'corrugated' | 'fabric' | 'glass' | 'metal' | 'plastic';
 

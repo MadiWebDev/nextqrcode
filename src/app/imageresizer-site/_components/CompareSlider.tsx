@@ -1,10 +1,5 @@
 'use client';
 
-/**
- * Before/after comparison slider: the "after" image fills the frame, the
- * "before" image is clipped to the left of a draggable divider. Both images
- * share the frame so unchanged-aspect edits align pixel-for-pixel.
- */
 import { useState } from 'react';
 
 export default function CompareSlider({

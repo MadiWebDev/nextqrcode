@@ -1,12 +1,3 @@
-/* Minimal offline shell for the static QR generator.
- *
- * Strategy:
- *  - On install, precache the home page shell and core static assets.
- *  - Runtime: cache-first for same-origin GET requests (pages, chunks, images);
- *    network-first for navigations so content stays fresh, falling back to the
- *    cached home shell when offline.
- *  - Never caches /api/* or /r/* (dynamic/redirect endpoints).
- */
 const CACHE = 'qrstudio-shell-v1';
 const PRECACHE = ['/', '/manifest.webmanifest', '/qrcodelogo.png'];
 
@@ -36,12 +27,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/r/')) return;
-  // Migration bridges must always hit the network fresh (consent pages
-  // on legacy origins); never serve or store them from cache.
   if (url.pathname === '/migrate-bridge' || url.pathname === '/preset-bridge') return;
 
   if (request.mode === 'navigate') {
-    // Network-first for pages; offline → cached shell.
     event.respondWith(
       fetch(request)
         .then((res) => {
@@ -54,7 +42,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for static assets.
   event.respondWith(
     caches.match(request).then(
       (hit) =>

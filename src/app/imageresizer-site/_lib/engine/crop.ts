@@ -1,8 +1,3 @@
-/**
- * Crop + geometric transforms (rotate / flip), rendered through the
- * CanvasEnv seam. Rectangles are in source pixels and are clamped to the
- * image bounds; an empty result is an honest error, never a 0px canvas.
- */
 import type { CanvasEnv, CanvasSurface, Drawable } from './canvas-env';
 import { ImageToolError } from './types';
 
@@ -41,11 +36,6 @@ export function cropImage(
   return canvas;
 }
 
-/**
- * Rotate by an arbitrary angle (degrees, clockwise). The canvas grows to
- * the rotated bounding box; corners are filled with `background` when given,
- * transparent otherwise. Multiples of 90° stay pixel-exact.
- */
 export function rotateImage(
   env: CanvasEnv,
   source: Drawable,

@@ -1,23 +1,5 @@
 'use client';
 
-/**
- * YouTube Video & Audio Utility.
- *
- * Honest scope, by design:
- * - A pasted YouTube URL is validated and its PUBLIC metadata (title,
- *   channel, thumbnail) is looked up via YouTube's oEmbed endpoint.
- *   There is deliberately NO download-from-YouTube button: YouTube's
- *   Terms do not allow third-party downloading of other people's
- *   videos, and this page will not pretend otherwise.
- * - The studio processes media files the visitor already has rights
- *   to (their own uploads, licensed stock, recordings) entirely in
- *   the browser with native APIs — decodeAudioData/OfflineAudioContext
- *   for WAV extraction, canvas + MediaRecorder for video resize/convert,
- *   canvas for poster frames. No file is uploaded anywhere.
- * - Only formats the browser can genuinely produce are offered: WAV
- *   for audio; WebM, plus MP4 only where MediaRecorder supports it.
- */
-
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { toast } from 'sonner';
@@ -248,8 +230,6 @@ const faqs = [
   },
 ];
 
-// Capability probe, cached so useSyncExternalStore sees a stable snapshot.
-// Server snapshot is empty; the real list appears after hydration.
 let cachedFormats: RecorderFormat[] | null = null;
 const EMPTY_FORMATS: RecorderFormat[] = [];
 function recorderFormatsSnapshot(): RecorderFormat[] {
@@ -265,14 +245,12 @@ function baseName(fileName: string): string {
 }
 
 export default function YouTubeVideoDownloaderPage() {
-  // ── URL lookup state ──────────────────────────────────────────────
   const [urlInput, setUrlInput] = useState('');
   const [urlError, setUrlError] = useState<string | null>(null);
   const [metadata, setMetadata] = useState<VideoMetadata | null>(null);
   const [lookupStatus, setLookupStatus] = useState<Status>('idle');
   const [copied, setCopied] = useState(false);
 
-  // ── Studio state ──────────────────────────────────────────────────
   const [loaded, setLoaded] = useState<LoadedFile | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -294,7 +272,6 @@ export default function YouTubeVideoDownloaderPage() {
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<ResultFile | null>(null);
   const [previewTime, setPreviewTime] = useState(0);
-  // Advanced settings
   const [trimStart, setTrimStart] = useState('');
   const [trimEnd, setTrimEnd] = useState('');
   const [speed, setSpeed] = useState('1');
@@ -343,9 +320,7 @@ export default function YouTubeVideoDownloaderPage() {
       const next = appendHistory(current, { name, operation: op, size, at: Date.now() });
       try {
         window.localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
-      } catch {
-        // Storage may be unavailable; history is a convenience only.
-      }
+      } catch {}
       return next;
     });
   }, []);
@@ -390,7 +365,6 @@ export default function YouTubeVideoDownloaderPage() {
       ? wavByteSize(Math.ceil(loaded.duration * Number(sampleRate)), Number(channels))
       : null;
 
-  // ── URL lookup ────────────────────────────────────────────────────
   const lookup = useCallback(async () => {
     setUrlError(null);
     setCopied(false);
@@ -454,7 +428,6 @@ export default function YouTubeVideoDownloaderPage() {
     }
   }, [metadata]);
 
-  // ── File loading ──────────────────────────────────────────────────
   const acceptFile = useCallback(
     async (file: File) => {
       setFileError(null);
@@ -532,7 +505,6 @@ export default function YouTubeVideoDownloaderPage() {
     if (fileInputRef.current) fileInputRef.current.value = '';
   }, []);
 
-  // ── Operation: extract / convert audio to WAV ─────────────────────
   const runAudioWav = useCallback(async () => {
     if (!loaded) return;
     cancelRef.current = false;
@@ -608,7 +580,6 @@ export default function YouTubeVideoDownloaderPage() {
       source.connect(gainNode);
       gainNode.connect(offline.destination);
       source.start(0, range.start, range.duration);
-      // Real progress: suspend rendering at each tenth and report.
       for (let tenth = 1; tenth < 10; tenth++) {
         void offline
           .suspend((outSeconds * tenth) / 10)
@@ -629,9 +600,7 @@ export default function YouTubeVideoDownloaderPage() {
       }
       let blob: Blob;
       if (audioFormat === 'mp3') {
-        // Loaded only when needed, so the page stays light.
         const { encodeMp3Blob } = await import('@/lib/youtube-tool/mp3');
-        // Rates below 32 kHz cannot exceed 160 kbps in MP3.
         const kbps = targetRate < 32000 ? Math.min(160, Number(mp3Kbps)) : Number(mp3Kbps);
         blob = await encodeMp3Blob(
           channelData,
@@ -688,7 +657,6 @@ export default function YouTubeVideoDownloaderPage() {
     mp3Kbps,
   ]);
 
-  // ── Operation: resize / convert video via MediaRecorder ───────────
   const runVideoConvert = useCallback(async () => {
     if (!loaded || !selectedFormat) return;
     cancelRef.current = false;
@@ -733,8 +701,6 @@ export default function YouTubeVideoDownloaderPage() {
       }
       const stream = canvas.captureStream(30);
 
-      // Route the soundtrack through Web Audio so it is captured
-      // without blasting through the speakers.
       let replacementSource: AudioBufferSourceNode | null = null;
       try {
         const AudioCtx =
@@ -756,7 +722,7 @@ export default function YouTubeVideoDownloaderPage() {
           await audioCtx.resume();
         }
       } catch {
-        audioCtx = null; // Video-only output beats failing outright.
+        audioCtx = null;
       }
 
       const chunks: BlobPart[] = [];
@@ -830,9 +796,7 @@ export default function YouTubeVideoDownloaderPage() {
       });
       try {
         replacementSource?.stop();
-      } catch {
-        // Already stopped.
-      }
+      } catch {}
 
       window.clearInterval(progressTimer);
       cancelAnimationFrame(rafId);
@@ -899,7 +863,6 @@ export default function YouTubeVideoDownloaderPage() {
     recordHistory,
   ]);
 
-  // ── Operation: poster frame PNG ───────────────────────────────────
   const runPoster = useCallback(async () => {
     if (!loaded) return;
     const el = previewRef.current as HTMLVideoElement | null;
@@ -939,7 +902,6 @@ export default function YouTubeVideoDownloaderPage() {
     }
   }, [loaded, trackUrl]);
 
-  // ── Operation: GIF clip export ────────────────────────────────────
   const runGif = useCallback(async () => {
     if (!loaded) return;
     cancelRef.current = false;
@@ -1021,7 +983,6 @@ export default function YouTubeVideoDownloaderPage() {
     }
   }, [loaded, trimStart, trimEnd, aspect, trackUrl, recordHistory]);
 
-  // ── Waveform + loudness preview ───────────────────────────────────
   const analyzeWaveform = useCallback(async () => {
     if (!loaded) return;
     setStatusMessage('Decoding for waveform…');
@@ -1048,7 +1009,6 @@ export default function YouTubeVideoDownloaderPage() {
     }
   }, [loaded]);
 
-  // ── Batch queue: WAV for every queued file ────────────────────────
   const runBatch = useCallback(async () => {
     if (queue.length === 0) return;
     cancelRef.current = false;
@@ -1179,7 +1139,6 @@ export default function YouTubeVideoDownloaderPage() {
         </p>
       </header>
 
-      {/* ── URL lookup ─────────────────────────────────────────────── */}
       <Card className="p-5 sm:p-6 space-y-5">
         <h2 className="text-lg font-semibold flex items-center gap-2">
           <Link2 className="w-5 h-5" />
@@ -1250,8 +1209,6 @@ export default function YouTubeVideoDownloaderPage() {
         {metadata && (
           <div className="flex flex-col sm:flex-row gap-4 border rounded-lg p-4">
             {metadata.thumbnailUrl && (
-              // Plain img: the thumbnail is a remote YouTube image, not a
-              // local asset, so next/image optimisation does not apply.
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={metadata.thumbnailUrl}
@@ -1388,7 +1345,6 @@ export default function YouTubeVideoDownloaderPage() {
         </div>
       </Card>
 
-      {/* ── Chapters helper ────────────────────────────────────────── */}
       <Card className="p-5 sm:p-6 space-y-4">
         <h2 className="text-lg font-semibold flex items-center gap-2">
           <ListVideo className="w-5 h-5" />
@@ -1439,7 +1395,6 @@ export default function YouTubeVideoDownloaderPage() {
           })()}
       </Card>
 
-      {/* ── Studio ─────────────────────────────────────────────────── */}
       <Card className="p-5 sm:p-6 space-y-6">
         <h2 className="text-lg font-semibold flex items-center gap-2">
           <UploadCloud className="w-5 h-5" />
@@ -2032,7 +1987,6 @@ export default function YouTubeVideoDownloaderPage() {
               />
             )}
             {result.kind === 'image' && (
-              // Blob URL preview of the captured frame.
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={result.url}
@@ -2119,9 +2073,7 @@ export default function YouTubeVideoDownloaderPage() {
                 setHistory([]);
                 try {
                   window.localStorage.removeItem(HISTORY_KEY);
-                } catch {
-                  // ignore
-                }
+                } catch {}
               }}
             >
               Clear history
@@ -2138,7 +2090,6 @@ export default function YouTubeVideoDownloaderPage() {
 
       <AdSlot id="youtube-video-downloader-after-tool" format="horizontal-banner" />
 
-      {/* ── Guide content ──────────────────────────────────────────── */}
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">What this tool does — and what it refuses to do</h2>
         <p className="text-muted-foreground leading-relaxed">

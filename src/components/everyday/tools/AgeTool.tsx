@@ -61,7 +61,6 @@ export function AgeTool() {
     }
 
     const totalDays = Math.round((b.t - a.t) / DAY);
-    // Next birthday (Feb 29 birthdays are shown on Mar 1 in non-leap years).
     let ny = b.y;
     const bday = (y: number) => {
       const leapDay = a.m === 1 && a.d === 29 && daysInMonth(y, 1) === 28;

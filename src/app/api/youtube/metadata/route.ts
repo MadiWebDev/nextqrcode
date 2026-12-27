@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { parseYouTubeUrl } from '@/lib/youtube-tool/url';
 
-// Per-instance limiter. Use a shared store if you run several instances.
 const hits = new Map<string, { count: number; reset: number }>();
 function limited(key: string): boolean {
   const now = Date.now();
@@ -27,7 +26,6 @@ export async function POST(request: Request) {
   if (!parsed) return fail('Enter a valid YouTube video URL.', 400);
 
   try {
-    // Only fixed Google hosts are fetched, with the validated ID: no SSRF.
     const res = await get(
       `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(parsed.canonicalUrl)}`
     );
@@ -36,7 +34,6 @@ export async function POST(request: Request) {
       return fail('No public details: the video may be private, removed or restricted.', 404);
     const data = await res.json();
 
-    // Optional extras. A missing key or exhausted quota must not break the lookup.
     let extra = {};
     const key = process.env.YOUTUBE_API_KEY;
     if (key) {
@@ -55,9 +52,7 @@ export async function POST(request: Request) {
               .toLowerCase(),
           };
         }
-      } catch {
-        // Keep the basic details.
-      }
+      } catch {}
     }
 
     return NextResponse.json({

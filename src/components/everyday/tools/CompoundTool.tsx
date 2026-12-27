@@ -33,7 +33,6 @@ export function CompoundTool() {
 
   const res = useMemo(() => {
     if (!valid) return null;
-    // Effective monthly growth that is exactly equivalent to compounding `freq` times a year.
     const m = (1 + rate / 100 / freq) ** (freq / 12) - 1;
     const months = Math.round(years * 12);
     let bal = principal;

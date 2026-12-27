@@ -1,10 +1,3 @@
-/**
- * Pure planning helpers for the PDF → images tool: page-range parsing and
- * render-scale maths. Kept dependency-free so the fiddly parts are unit
- * tested without loading pdf.js.
- */
-
-/** Parse "1-3,5,8-10" (1-based, inclusive) against a page count. */
 export function parsePageRange(spec: string, totalPages: number): number[] {
   const trimmed = spec.trim();
   if (!trimmed || totalPages <= 0) {
@@ -27,10 +20,6 @@ export function parsePageRange(spec: string, totalPages: number): number[] {
   return [...pages].sort((a, b) => a - b);
 }
 
-/**
- * pdf.js renders at 72 DPI at scale 1. To hit a target print DPI, scale =
- * dpi / 72. Clamp so a huge page at 300 DPI can't allocate an absurd canvas.
- */
 export function scaleForDpi(dpi: number, pageWidthPt: number, pageHeightPt: number): number {
   const scale = dpi / 72;
   const maxEdge = 4200;

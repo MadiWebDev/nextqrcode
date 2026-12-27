@@ -1,11 +1,3 @@
-/**
- * Shared home page content (Phase 8).
- *
- * Renders the full home page body for both `/` (English, via `src/app/page.tsx`)
- * and `/[locale]` (via `src/app/[locale]/page.tsx`). Copy lives in
- * `src/i18n/messages/*.json` under the `home` namespace; icons, links and
- * layout stay in code.
- */
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { HomeGenerator } from '@/components/HomeGenerator';
@@ -140,11 +132,9 @@ interface HubMeta {
   href: string;
   icon: LucideIcon;
   accent: string;
-  /** Key into `home.hubs.counts`, or null when no live count is shown. */
   countKey: 'labelSheets' | 'countries' | 'paymentSchemes' | null;
 }
 
-/** Programmatic content hub cards shown below tools */
 const CONTENT_HUB_META: HubMeta[] = [
   {
     href: '/qr-labels',
@@ -195,12 +185,6 @@ const CONTENT_HUB_META: HubMeta[] = [
     countKey: null,
   },
   {
-    // Step 5 (2026-11-17): the templates hub was the only content hub
-    // missing here, which left it at click-depth 2 and every template
-    // page at depth 3 (seo-agent E-038). Appended last so the existing
-    // index-zip with locale copy cards (home.hubs.cards) is unchanged
-    // for indices 0–7; locales without a 9th card skip it via the
-    // `if (!copy) return null` guard until translated (R-013).
     href: '/templates',
     icon: LayoutTemplate,
     accent: 'bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400',
@@ -241,8 +225,6 @@ interface FaqItem {
 export async function HomePageContent() {
   const t = await getTranslations('home');
   const heroT = await getTranslations('hero');
-  // Step 5: never surface a policy-removed article as a homepage card,
-  // and keep the "view all" count consistent with what /blog now lists.
   const visibleArticles = getAllArticleMeta().filter((a) => !isRemoved(`/blog/${a.slug}`));
   const articles = visibleArticles.slice(0, 6);
   const countries = getAllCountries();
@@ -254,8 +236,6 @@ export async function HomePageContent() {
   const hubCards = t.raw('hubs.cards') as CopyCard[];
   const faqItems = t.raw('faq.items') as FaqItem[];
 
-  // Schema mirrors what is visible on this page (Phase 3 map: WebApplication
-  // + FAQPage). No ratings/reviews are claimed — none are shown on the page.
   const softwareSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -289,9 +269,6 @@ export async function HomePageContent() {
     <>
       <JsonLd data={softwareSchema} />
 
-      {/* Hero headline — the page's single <h1>. Copy comes from the existing
-          i18n `hero` namespace (previously unused by this component). The
-          interactive generator below it is the hero tool, not a headline. */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary mb-4">
           <Sparkles className="w-3.5 h-3.5" />
@@ -305,15 +282,12 @@ export async function HomePageContent() {
         </p>
       </section>
 
-      {/* Main Interactive Studio Hero */}
       <HomeGenerator />
 
-      {/* Zero-CLS Top Ad Slot */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AdSlot id="home-top" format="horizontal-banner" />
       </div>
 
-      {/* Architectural Value Props */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {valueProps.map((prop, i) => {
@@ -337,59 +311,60 @@ export async function HomePageContent() {
         </div>
       </section>
 
-      {/* Honest limits: static vs dynamic, scan verification, print proof.
-          Claims here are code-verified: this generator encodes the payload
-          directly into the code (no redirect, no account), while dynamic
-          account codes elsewhere on the site can carry an owner-set expiry.
-          Plan/scan limits for dynamic codes are not stated — not verified. */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-border/60">
         <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
           Static codes, honest limits
         </h2>
         <p className="text-muted-foreground text-sm mt-2 max-w-3xl leading-relaxed">
           Codes you create with the generator above are <strong>static</strong>: your link, WiFi
-          details or text are encoded directly into the pattern itself. There is no redirect
-          server and no account behind them, so they do not expire and cannot be switched off —
-          but the trade-off is real: once printed, a static code cannot be edited and it does not
-          report scans. If the destination changes, you print a new code.
+          details or text are encoded directly into the pattern itself. There is no redirect server
+          and no account behind them, so they do not expire and cannot be switched off — but the
+          trade-off is real: once printed, a static code cannot be edited and it does not report
+          scans. If the destination changes, you print a new code.
         </p>
         <div className="grid gap-4 md:grid-cols-3 mt-6">
           <div className="p-5 rounded-2xl border border-border/70 bg-card">
             <h3 className="font-bold text-sm text-foreground">Checked before you download</h3>
             <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-              Every PNG, SVG, JPEG and PDF download is decoded again in your browser and compared
-              to exactly what you entered. If the check fails — low contrast, an oversized logo —
-              you are told before the file is saved, not after it is printed.
+              Every PNG, SVG, JPEG and PDF download is decoded again in your browser and compared to
+              exactly what you entered. If the check fails — low contrast, an oversized logo — you
+              are told before the file is saved, not after it is printed.
             </p>
           </div>
           <div className="p-5 rounded-2xl border border-border/70 bg-card">
             <h3 className="font-bold text-sm text-foreground">Print proof at real sizes</h3>
             <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
               The print proof sheet shows your exact code at 2, 3, 5 and 8 cm. Print it at 100%
-              scale, scan each size with your phone, and pick the smallest size that scans
-              reliably at the distance people will use — with a margin for print quality.
+              scale, scan each size with your phone, and pick the smallest size that scans reliably
+              at the distance people will use — with a margin for print quality.
             </p>
           </div>
           <div className="p-5 rounded-2xl border border-border/70 bg-card">
             <h3 className="font-bold text-sm text-foreground">When you need dynamic instead</h3>
             <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
               Dynamic codes point at a redirect you can retarget later; account codes on this site
-              can also carry an expiry date the owner sets. That flexibility depends on the
-              redirect staying live. Read the{' '}
-              <Link href="/blog/static-vs-dynamic-qr-codes" className="text-primary hover:underline">
+              can also carry an expiry date the owner sets. That flexibility depends on the redirect
+              staying live. Read the{' '}
+              <Link
+                href="/blog/static-vs-dynamic-qr-codes"
+                className="text-primary hover:underline"
+              >
                 static vs dynamic guide
               </Link>{' '}
               before choosing, and see{' '}
               <Link href="/blog/how-qr-codes-work" className="text-primary hover:underline">
                 how QR codes work
               </Link>{' '}
-              or browse <Link href="/tools" className="text-primary hover:underline">all QR tools</Link>.
+              or browse{' '}
+              <Link href="/tools" className="text-primary hover:underline">
+                all QR tools
+              </Link>
+              .
             </p>
           </div>
         </div>
       </section>
 
-      {/* 15 Specialized Optical & QR Engineering Tools */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-border/60">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
@@ -450,12 +425,10 @@ export async function HomePageContent() {
         </div>
       </section>
 
-      {/* ── Mid-Page Compliant Ad Slot ── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
         <AdSlot id="home-mid" format="horizontal-banner" />
       </div>
 
-      {/* ── Programmatic Content Hub Grid ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-border/60">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
           <div>
@@ -477,7 +450,6 @@ export async function HomePageContent() {
             const copy = hubCards[i];
             const Icon = meta.icon;
             if (!copy) return null;
-            // Resolve live counts from data
             const count =
               meta.href === '/qr-labels'
                 ? labels.length
@@ -518,7 +490,6 @@ export async function HomePageContent() {
         </div>
       </section>
 
-      {/* ── Featured Country Quick-Links ── */}
       {countries.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-border/60">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
@@ -557,7 +528,6 @@ export async function HomePageContent() {
         </section>
       )}
 
-      {/* ── Payment QR Quick-Links ── */}
       {payments.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-border/60">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
@@ -598,7 +568,6 @@ export async function HomePageContent() {
         </section>
       )}
 
-      {/* Cornerstone Guides & Research */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-border/60">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
@@ -651,7 +620,6 @@ export async function HomePageContent() {
         </div>
       </section>
 
-      {/* FAQ Section — addresses common questions for SEO */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-border/60">
         <h2 className="text-xl font-extrabold tracking-tight text-foreground mb-6 flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-primary" />
@@ -670,7 +638,6 @@ export async function HomePageContent() {
             </details>
           ))}
         </div>
-        {/* FAQ Schema */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -687,15 +654,13 @@ export async function HomePageContent() {
         />
       </section>
 
-      {/* Explore All Tools — internal link section for SEO crawl bridge */}
-      {/* Links to underlinked tool pages that are not in the main nav or hero */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-border/60">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
           <div>
             <h2 className="text-xl font-extrabold tracking-tight text-foreground">More QR Tools</h2>
             <p className="text-muted-foreground text-xs mt-1">
-              Our free tools suite, popular QR generators, and specialised tools for print,
-              safety, design, analytics, and advanced engineering.
+              Our free tools suite, popular QR generators, and specialised tools for print, safety,
+              design, analytics, and advanced engineering.
             </p>
           </div>
           <Link
@@ -746,7 +711,6 @@ export async function HomePageContent() {
         </div>
       </section>
 
-      {/* AdSlot before footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         <AdSlot id="home-bottom" format="horizontal-banner" />
       </div>

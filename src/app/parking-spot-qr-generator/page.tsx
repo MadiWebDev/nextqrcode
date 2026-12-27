@@ -334,7 +334,6 @@ export default function Page() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="parking-spot-qr-generator-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -350,7 +349,6 @@ export default function Page() {
           it is fixed to before the car park opens.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="parking-spot-qr-generator-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">Labels that survive a car park</h3>
@@ -371,7 +369,6 @@ export default function Page() {
         </p>
       </article>
 
-      {/* Pre-related AdSlot */}
       <AdSlot id="parking-spot-qr-generator-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -392,7 +389,6 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="parking-spot-qr-generator-bottom" format="horizontal-banner" />
     </div>
   );

@@ -3,11 +3,6 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
-/**
- * Root error boundary — catches errors in the root layout itself.
- * Must be a client component and cannot use the root layout (it failed),
- * so it renders a complete minimal HTML shell.
- */
 export default function GlobalError({
   error,
   reset,

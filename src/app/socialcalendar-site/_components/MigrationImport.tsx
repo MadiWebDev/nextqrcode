@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { findDuplicateWorkspaces, remapBackupIds } from '../_lib/backup';
 import {
   MIGRATION_PROTOCOL,
@@ -26,31 +26,28 @@ type State =
   | { kind: 'done' }
   | { kind: 'error'; message: string };
 
-/**
- * Apex side of the subdomain -> path data handover. Nothing is read
- * from the legacy origin until the user clicks here AND clicks
- * "Share my data" inside the bridge frame (consent on the origin
- * that owns the data). Replies are accepted only from the exact
- * legacy origin, from the iframe created here, with our nonce, and
- * the payload is re-validated before import (see _lib/migration.ts).
- * If the bridge is unreachable, the export/import fallback below
- * (backup file from the legacy bridge page, restore in Data tab)
- * always works.
- */
+const emptySubscribe = () => () => {};
+
 export default function MigrationImport() {
   const store = useStore();
-  const [visible, setVisible] = useState(false);
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const [dismissed, setDismissed] = useState(false);
   const [state, setState] = useState<State>({ kind: 'idle' });
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const nonceRef = useRef<string>('');
   const timeoutRef = useRef<number | undefined>(undefined);
 
-  useEffect(() => {
-    if (window.location.origin !== 'https://freeqrcode.tools') return;
-    if (!window.location.pathname.startsWith('/social-media-calendar')) return;
-    if (window.localStorage.getItem(DISMISS_KEY) || window.localStorage.getItem(DONE_KEY)) return;
-    setVisible(true);
-  }, []);
+  const visible =
+    isClient &&
+    !dismissed &&
+    window.location.origin === 'https://freeqrcode.tools' &&
+    window.location.pathname.startsWith('/social-media-calendar') &&
+    !window.localStorage.getItem(DISMISS_KEY) &&
+    !window.localStorage.getItem(DONE_KEY);
 
   useEffect(() => () => window.clearTimeout(timeoutRef.current), []);
 
@@ -134,7 +131,8 @@ export default function MigrationImport() {
     } catch {
       setState({
         kind: 'error',
-        message: 'Import failed in this browser. Your old data is untouched — try the backup-file fallback.',
+        message:
+          'Import failed in this browser. Your old data is untouched — try the backup-file fallback.',
       });
     }
   };
@@ -142,7 +140,7 @@ export default function MigrationImport() {
   const dismiss = () => {
     cleanupFrame();
     window.localStorage.setItem(DISMISS_KEY, '1');
-    setVisible(false);
+    setDismissed(true);
   };
 
   return (
@@ -155,9 +153,9 @@ export default function MigrationImport() {
         <span>Your calendar was imported from the old address. You can keep using it here.</span>
       ) : (
         <span>
-          If you used it at socialcalendar.freeqrcode.tools, your workspaces are still saved in
-          this browser under the old address. Bring them here — nothing is read until you confirm
-          inside the box below.
+          If you used it at socialcalendar.freeqrcode.tools, your workspaces are still saved in this
+          browser under the old address. Bring them here — nothing is read until you confirm inside
+          the box below.
         </span>
       )}
       <div id="sc-migration-frame-slot" />
@@ -185,7 +183,9 @@ export default function MigrationImport() {
             Bring my calendar here
           </button>
         ) : null}
-        {state.kind === 'waiting' && <span role="status">Waiting for your confirmation below…</span>}
+        {state.kind === 'waiting' && (
+          <span role="status">Waiting for your confirmation below…</span>
+        )}
         {state.kind === 'preview' && (
           <>
             <button

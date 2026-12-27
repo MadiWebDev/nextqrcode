@@ -1,14 +1,3 @@
-/**
- * DOCX export via the `docx` library — the direct-download editable
- * format. Real named heading styles, a real bullet numbering
- * definition, tables preserved as tables, hyperlinks, photo and QR
- * images, RTL paragraph direction, and document core properties.
- *
- * Known, documented differences from the PDF (shown in the UI):
- * fonts fall back to the reader's installed set, pagination follows
- * Word/LibreOffice rules rather than the on-screen pages, and designed
- * templates simplify to a clean single-column reading layout.
- */
 import {
   AlignmentType,
   Document,
@@ -283,7 +272,7 @@ export async function buildDocx(
 
   const pageSize =
     doc.theme.pageSize === 'letter'
-      ? { width: 12240, height: 15840 } // twips
+      ? { width: 12240, height: 15840 }
       : { width: 11906, height: 16838 };
 
   const document = new Document({

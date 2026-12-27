@@ -118,16 +118,12 @@ body {
   color: var(--foreground);
 }
 
-/* ── Phase 1 design system ─────────────────────────────────────────────── */
-
 @theme inline {
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
 }
 
 :root {
-  /* Brand accent (used for display type, highlights, gradients — primary stays
-     neutral so the shadcn component set keeps its contrast guarantees). */
   --brand: oklch(0.55 0.19 262);
   --brand-foreground: oklch(0.98 0.01 262);
 }
@@ -141,20 +137,17 @@ body {
   --color-brand-foreground: var(--brand-foreground);
 }
 
-/* Distinctive display typography for page titles */
 .font-display {
   font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
 
-/* Visible keyboard focus everywhere (WCAG 2.2 AA 2.4.7) */
 :focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* Respect reduced-motion preferences (WCAG 2.2 AA 2.3.3) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -171,7 +164,6 @@ body {
   color: var(--brand-foreground);
 }
 
-/* Codified page typography (repo style rules, D0.7) */
 .page-wrap {
   max-width: 56rem;
   margin-inline: auto;
@@ -221,58 +213,26 @@ body {
   text-decoration: underline;
 }
 
-/*
- * Invoice workspace (freeqrcode.tools/invoice-generator/*): hide the main
- * site's AppHeader / AppFooter on invoice-site pages only.
- *
- * The root layout renders AppHeader (<header>) and AppFooter (<footer>) as
- * direct children of the same wrapper <div> that holds <main>, and invoice
- * pages render .invoice-site-root inside that <main> — so this selector can
- * only match on invoice-site pages. It lives in this external stylesheet on
- * purpose: an identical rule shipped as an inline <style> element was
- * blocked by the site's nonce-based CSP (style elements without the
- * per-request nonce are refused), while this file is served from 'self'
- * and always applies.
- */
 div:has(> main .invoice-site-root) > header,
 div:has(> main .invoice-site-root) > footer {
   display: none !important;
 }
 
-/*
- * Image Resizer subdomain site (imageresizer.freeqrcode.tools): same
- * treatment as the invoice site above — hide the main site's AppHeader /
- * AppFooter on imageresizer-site pages only (pages render
- * .imageresizer-site-root inside <main>).
- */
 div:has(> main .imageresizer-site-root) > header,
 div:has(> main .imageresizer-site-root) > footer {
   display: none !important;
 }
 
-/*
- * Social Media Calendar workspace (freeqrcode.tools/social-media-calendar):
- * same treatment as the two sites above — hide the main site's AppHeader /
- * AppFooter on socialcalendar-site pages only (pages render
- * .socialcalendar-site-root inside <main>).
- */
 div:has(> main .socialcalendar-site-root) > header,
 div:has(> main .socialcalendar-site-root) > footer {
   display: none !important;
 }
 
-/*
- * Resume Builder site (freeqrcode.tools/resume-builder; legacy subdomain still serving in Phase A):
- * same treatment — hide the main site's AppHeader / AppFooter on
- * resumebuilder-site pages only (pages render .resumebuilder-site-root
- * inside <main>). The resume site ships its own header/footer.
- */
 div:has(> main .resumebuilder-site-root) > header,
 div:has(> main .resumebuilder-site-root) > footer {
   display: none !important;
 }
 
-/* Resume Builder app: respect reduced-motion inside the workspace. */
 @media (prefers-reduced-motion: reduce) {
   .resumebuilder-site-root *,
   .resumebuilder-site-root *::before,
@@ -282,7 +242,6 @@ div:has(> main .resumebuilder-site-root) > footer {
   }
 }
 
-/* Social Calendar app: respect reduced-motion inside the workspace. */
 @media (prefers-reduced-motion: reduce) {
   .socialcalendar-site-root *,
   .socialcalendar-site-root *::before,
@@ -292,7 +251,6 @@ div:has(> main .resumebuilder-site-root) > footer {
   }
 }
 
-/* Social Calendar high-contrast theme (app-scoped, toggled by data attr). */
 .socialcalendar-site-root[data-contrast='high'] {
   --background: #ffffff;
   --foreground: #000000;
@@ -318,11 +276,6 @@ div:has(> main .resumebuilder-site-root) > footer {
   --primary-foreground: #000000;
 }
 
-/*
- * Invoice mobile side-scroll workspace: one-time swipe hint motion and the
- * live-preview change flash. External stylesheet on purpose (see the CSP
- * note above — inline <style> is refused on this site).
- */
 @keyframes inv-hint-nudge {
   0%,
   100% {
@@ -359,12 +312,6 @@ div:has(> main .resumebuilder-site-root) > footer {
   }
 }
 
-/*
- * Invoice site mobile ergonomics (below the lg breakpoint): tappable
- * controls are at least 44px and text fields render at 16px so iOS Safari
- * does not auto-zoom on focus. Scoped to .invoice-site-root — the main and
- * image-resizer sites keep their own sizing.
- */
 @media (max-width: 1023.98px) {
   .invoice-site-root [data-slot='input'],
   .invoice-site-root [data-slot='select-trigger'],
@@ -385,10 +332,6 @@ div:has(> main .resumebuilder-site-root) > footer {
   }
 }
 
-/* ── Resume Builder: print pipeline (docs/resumebuilder/PDF_SPIKE.md) ──
-   Only the resume pages print; the app chrome, editor and other sites'
-   content are hidden. @page size is injected at print time by the
-   export bar (A4 or Letter per the resume's own setting). */
 @media print {
   body * {
     visibility: hidden;
@@ -413,10 +356,6 @@ div:has(> main .resumebuilder-site-root) > footer {
     break-after: auto;
     page-break-after: auto;
   }
-  /* Print layout (Phase 9 fix): printing lays out at paper width, where
-     the editor's two-column grid would push the preview off the page and
-     the lg: breakpoint would hide it entirely. Collapse to the resume
-     alone: no site chrome, no editor column, no shell padding. */
   .resumebuilder-site-root > header,
   .resumebuilder-site-root > footer {
     display: none !important;

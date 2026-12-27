@@ -17,13 +17,6 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-/**
- * Every article slug is known at build time (generateStaticParams below
- * enumerates the full corpus), so unknown slugs must 404 without an
- * on-demand render attempt in the Worker (CPU/Error 1102 budget).
- * New articles already require a rebuild (generated meta), so this
- * removes no publishing path.
- */
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
@@ -57,8 +50,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: article.metaTitle ?? article.title,
       description: article.metaDescription ?? article.description,
       type: 'article',
-      // Suppress future Published dates (owner decision 2026-12-12):
-      // omit article:published_time rather than emit a future date.
       ...(visiblePublishedAt(article.publishedAt)
         ? { publishedTime: visiblePublishedAt(article.publishedAt) }
         : {}),
@@ -104,7 +95,6 @@ export default async function ArticlePage({ params }: Props) {
           '@type': 'Person',
           name: article.author,
         },
-    // Suppress future Published dates: omit datePublished, keep dateModified.
     ...(visiblePublishedAt(article.publishedAt)
       ? { datePublished: visiblePublishedAt(article.publishedAt) }
       : {}),
@@ -159,7 +149,6 @@ export default async function ArticlePage({ params }: Props) {
         eligible={auditVerdict('/blog/' + slug).passed}
       />
 
-      {/* Header */}
       <header className="mb-8 border-b border-border/60 pb-6">
         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary mb-3">
           <span>{article.category}</span>
@@ -213,7 +202,6 @@ export default async function ArticlePage({ params }: Props) {
         </nav>
       )}
 
-      {/* Main Editorial Content */}
       <article className="max-w-none text-slate-700 dark:text-slate-300">
         <div
           className="markdown-content min-w-0 [overflow-wrap:anywhere]"
@@ -221,17 +209,14 @@ export default async function ArticlePage({ params }: Props) {
         />
       </article>
 
-      {/* Mid-article ad slot */}
       <AdSlot
         slot={siteConfig.adsense.slotInContent || 'test-slot'}
         format="in-article"
         eligible={true}
       />
 
-      {/* Google AdSense in-content slot — below article body, above FAQ */}
       <AdInContent eligible={auditVerdict('/blog/' + slug).passed} />
 
-      {/* FAQ Section */}
       {article.faqs.length > 0 && (
         <section className="mt-12 pt-8 border-t border-border/60">
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight mb-6">
@@ -254,9 +239,6 @@ export default async function ArticlePage({ params }: Props) {
         eligible={auditVerdict('/blog/' + slug).passed}
       />
 
-      {/* Related guides — contextual internal links so deep articles are
-          discoverable from their topical neighbours, not only via blog
-          pagination. Deterministic selection, real anchors, no self-link. */}
       {relatedArticles.length > 0 && (
         <section aria-label="Related guides" className="mt-12 pt-8 border-t border-border/60">
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight mb-6">Related guides</h2>
@@ -283,7 +265,6 @@ export default async function ArticlePage({ params }: Props) {
         </section>
       )}
 
-      {/* Internal Linking Box: Direct link to related tool */}
       <section className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/20">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>

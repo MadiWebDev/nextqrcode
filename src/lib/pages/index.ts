@@ -343,8 +343,6 @@ export const NEW_ARTICLES: Article[] = [
   ...batch170,
 ];
 
-// Build-time guard. Word-count floor is 120 for these seed articles;
-// raise it to 600+ as you expand each one.
 export function validateArticles(list: Article[], minWords = 120) {
   const slugs = new Set<string>();
   for (const a of list) {

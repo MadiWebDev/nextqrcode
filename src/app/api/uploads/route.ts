@@ -5,7 +5,7 @@ import { isCloudinaryConfigured, sanitizeSvg, uploadToCloudinary } from '@/lib/c
 
 export const runtime = 'nodejs';
 
-const MAX_BYTES = 2 * 1024 * 1024; // 2 MB
+const MAX_BYTES = 2 * 1024 * 1024;
 const ALLOWED_MIME = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'] as const;
 type AllowedMime = (typeof ALLOWED_MIME)[number];
 

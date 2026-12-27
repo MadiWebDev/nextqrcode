@@ -26,11 +26,9 @@ import type {
   Workspace,
 } from './types';
 
-/** Current schema version. Bump + add a Dexie upgrade step when it changes. */
 export const SCHEMA_VERSION = 2;
 
 export interface KvEntry {
-  /** `${workspaceId}:${name}` */
   key: string;
   workspaceId: string;
   value: unknown;
@@ -89,15 +87,12 @@ export class SocialCalendarDB extends Dexie {
       ruleRuns: 'id, ruleId, workspaceId',
       series: 'id, workspaceId',
     });
-    // v2: generic per-workspace key-value settings (UTM presets, banned
-    // hashtag words, UI preferences, onboarding state).
     this.version(2).stores({
       kv: 'key, workspaceId',
     });
   }
 }
 
-/** Every table name, used by backup/restore and workspace deletion. */
 export const TABLE_NAMES = [
   'profiles',
   'workspaces',
@@ -127,7 +122,6 @@ export const TABLE_NAMES = [
 
 export type TableName = (typeof TABLE_NAMES)[number];
 
-/** Tables whose rows belong to a workspace (carry a workspaceId field). */
 export const WORKSPACE_TABLES: TableName[] = TABLE_NAMES.filter(
   (t) => t !== 'profiles' && t !== 'workspaces'
 ) as TableName[];
@@ -144,10 +138,6 @@ export function isBackupFile(value: unknown): value is BackupFile {
   );
 }
 
-/**
- * Validate an untrusted backup payload before it touches the database.
- * Returns a list of human-readable problems; empty = valid.
- */
 export function validateBackup(value: unknown): string[] {
   const problems: string[] = [];
   if (!isBackupFile(value)) {

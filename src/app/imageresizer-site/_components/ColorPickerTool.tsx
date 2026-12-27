@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Colour picker + palette extractor: click any pixel of the loaded image
- * to read its exact colour (sampled from the decoded pixels, not the
- * screen), and extract the image's dominant palette with one click.
- * Copy buttons put hex values on the clipboard.
- */
 import { useMemo, useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { extractPalette, rgbToHex, type PaletteColour } from '../_lib/engine/palette';

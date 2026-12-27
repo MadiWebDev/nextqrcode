@@ -24,7 +24,6 @@ import {
   TagsField,
 } from './fields';
 
-/** Generic entry-list wrapper: add / duplicate / delete / move controls. */
 function EntryList<T extends { id: string }>(props: {
   items: T[];
   onChange: (items: T[]) => void;
@@ -133,7 +132,6 @@ export interface PackHint {
   hint: string;
 }
 
-/** Renders the editor for one section's payload. */
 export function SectionEditor(props: {
   section: Section;
   onChange: (section: Section) => void;
@@ -673,7 +671,6 @@ export function SectionEditor(props: {
       );
     }
     default:
-      // research, volunteering, courses, memberships — generic entries
       return (
         <EntryList<GenericEntry>
           items={section.entries ?? []}

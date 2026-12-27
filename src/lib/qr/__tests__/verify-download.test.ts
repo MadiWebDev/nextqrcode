@@ -1,8 +1,3 @@
-/**
- * Phase 4 — scan-verified download logic.
- * Uses the real jsQR decoder against rasterized QR modules (same rasterizer
- * approach as roundtrip.test.ts) plus injected decoders for failure paths.
- */
 import { describe, expect, it } from 'vitest';
 import QRCode from 'qrcode';
 import jsQR from 'jsqr';

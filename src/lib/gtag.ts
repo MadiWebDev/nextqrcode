@@ -1,9 +1,5 @@
-// Google Analytics 4 (GA4) & Google Tag Helper
-// Supports Google Consent Mode v2
-
 export const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '';
 
-// Declare gtag on window
 declare global {
   interface Window {
     gtag?: (
@@ -16,9 +12,6 @@ declare global {
   }
 }
 
-/**
- * Log pageview in GA4
- */
 export function pageview(url: string) {
   if (typeof window === 'undefined' || !window.gtag || !GA_TRACKING_ID) return;
   window.gtag('config', GA_TRACKING_ID, {
@@ -34,9 +27,6 @@ export interface GTagEvent {
   [key: string]: unknown;
 }
 
-/**
- * Log generic custom event in GA4
- */
 export function event({ action, category, label, value, ...rest }: GTagEvent) {
   if (typeof window === 'undefined' || !window.gtag || !GA_TRACKING_ID) return;
   window.gtag('event', action, {
@@ -47,9 +37,6 @@ export function event({ action, category, label, value, ...rest }: GTagEvent) {
   });
 }
 
-/**
- * Helper to update Google Consent Mode v2 states
- */
 export function updateGoogleConsent(granted: boolean) {
   if (typeof window === 'undefined' || !window.gtag) return;
   const status = granted ? 'granted' : 'denied';
@@ -61,9 +48,6 @@ export function updateGoogleConsent(granted: boolean) {
   });
 }
 
-/**
- * Standard QR Code Tools event tracking helpers
- */
 export function trackQRGenerated(qrType: string) {
   event({
     action: 'generate_qr',

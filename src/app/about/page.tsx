@@ -74,7 +74,6 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
         <ol className="flex items-center gap-1.5">
           <li>
@@ -91,12 +90,10 @@ export default function AboutPage() {
 
       <AdSlot id="about-top" format="horizontal-banner" />
 
-      {/* H1 */}
       <header>
         <h1 className="text-3xl font-extrabold tracking-tight">About QR Code Tools</h1>
       </header>
 
-      {/* Author bio card */}
       <div className="rounded-xl border border-border bg-muted/30 p-6 flex flex-col sm:flex-row gap-4 items-start">
         <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center shrink-0 text-primary-foreground font-bold text-xl">
           C
@@ -107,12 +104,12 @@ export default function AboutPage() {
           <p className="text-sm text-muted-foreground leading-relaxed">
             I build tools that respect your privacy. QR Code Tools started as a personal project
             after frustration with paywalled generators that upload your data to servers you
-            don&apos;t control. The goal was simple: the core generators free, in the browser, with no sign-up wall.
+            don&apos;t control. The goal was simple: the core generators free, in the browser, with
+            no sign-up wall.
           </p>
         </div>
       </div>
 
-      {/* Our Story */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Our Story</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -129,21 +126,24 @@ export default function AboutPage() {
             generator — custom colours, dot styles, eye shapes, logo embedding, multiple formats —
             could be built entirely client-side without any compromises on quality. The{' '}
             <code>qrcode</code> library handles the low-level matrix generation; everything else —
-            styling, rendering, export — is handled by the browser. For a static code, no server receives the input data.
+            styling, rendering, export — is handled by the browser. For a static code, no server
+            receives the input data.
           </p>
           <p>
             Since that first version, QR Code Tools has grown to cover 40 QR types and serve users
             internationally. The tools now include region-specific payment formats (UPI for India;
             Raast, JazzCash, and Easypaisa for Pakistan), multilingual WiFi sign generators with RTL
             support for Urdu and Arabic, bulk vCard generation for teams, and specialised formats
-            like emergency medical ID cards and pet tag QR codes. The default rule for new tools is the same: if it can work in your browser, it does. The exceptions — optional accounts, dynamic links, hosted cards and media uploads — exist only where a server is what makes the feature work, and they are described in the Privacy Policy.
+            like emergency medical ID cards and pet tag QR codes. The default rule for new tools is
+            the same: if it can work in your browser, it does. The exceptions — optional accounts,
+            dynamic links, hosted cards and media uploads — exist only where a server is what makes
+            the feature work, and they are described in the Privacy Policy.
           </p>
         </div>
       </section>
 
       <AdSlot id="about-in-content" format="in-article" />
 
-      {/* Our Mission */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Our Mission</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -155,8 +155,8 @@ export default function AboutPage() {
           </p>
           <p>
             Privacy-first means the default path collects as little as possible. Static generation
-            runs locally, so there is no backend logging what you type into a static generator.
-            No registration is required to make a static code. Where the site does use a server —
+            runs locally, so there is no backend logging what you type into a static generator. No
+            registration is required to make a static code. Where the site does use a server —
             optional accounts, dynamic links and their scan counts, hosted cards, uploads — or
             third-party analytics and advertising scripts, the Privacy Policy says so plainly
             instead of hiding behind a blanket &quot;we collect nothing&quot; claim.
@@ -164,7 +164,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Technology */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">How It Works — Technology</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -189,7 +188,6 @@ export default function AboutPage() {
 
       <AdSlot id="about-in-content-2" format="in-article" />
 
-      {/* Key Features */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Key Features</h2>
         <ul className="space-y-2 text-muted-foreground">
@@ -211,17 +209,16 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      {/* Why Trust Us */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Why Trust Us?</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
           <p>
-            Static QR generation happens locally in your browser. You can verify this yourself:
-            open your browser&apos;s network panel while generating a static code and check that
-            no outbound request carries your content. That is a stronger guarantee than a policy
+            Static QR generation happens locally in your browser. You can verify this yourself: open
+            your browser&apos;s network panel while generating a static code and check that no
+            outbound request carries your content. That is a stronger guarantee than a policy
             promise — and it is also why the exceptions matter: saving a code to an account,
-            creating a dynamic link, publishing a hosted card or uploading media does send that
-            data to our servers, because the feature cannot work otherwise.
+            creating a dynamic link, publishing a hosted card or uploading media does send that data
+            to our servers, because the feature cannot work otherwise.
           </p>
           <p>
             The QR generation core uses the well-established open-source <code>qrcode</code> npm
@@ -232,9 +229,9 @@ export default function AboutPage() {
           </p>
           <p>
             Medical ID data encoded as a static code stays on your device: the QR code itself
-            contains everything and is readable offline by any standard scanner. Do not save
-            medical details into an account or dynamic code unless you understand that they will
-            then be stored on our servers. The{' '}
+            contains everything and is readable offline by any standard scanner. Do not save medical
+            details into an account or dynamic code unless you understand that they will then be
+            stored on our servers. The{' '}
             <Link href="/privacy" className="text-primary hover:underline">
               Privacy Policy
             </Link>{' '}
@@ -243,36 +240,33 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Static vs dynamic — honest limits */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">
           Static vs Dynamic — Honest Limits
         </h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
           <p>
-            A <strong className="text-foreground">static</strong> code has the data encoded
-            directly in the pattern. It does not expire, needs no account, carries no scan
-            tracking by itself, and keeps working even if this site disappears. In exchange, it
-            cannot be edited after printing — if the destination changes, you reprint.
+            A <strong className="text-foreground">static</strong> code has the data encoded directly
+            in the pattern. It does not expire, needs no account, carries no scan tracking by
+            itself, and keeps working even if this site disappears. In exchange, it cannot be edited
+            after printing — if the destination changes, you reprint.
           </p>
           <p>
             A <strong className="text-foreground">dynamic</strong> code points at a short link on
-            this site. The destination can be changed, paused or given an expiry date by its
-            owner, and scans are counted. In exchange, it depends on this service and the
-            owner&apos;s account staying active, and scan events are logged as described in the
-            Privacy Policy. For anything permanent — packaging, signage, a building — a static
-            code is usually the safer choice.
+            this site. The destination can be changed, paused or given an expiry date by its owner,
+            and scans are counted. In exchange, it depends on this service and the owner&apos;s
+            account staying active, and scan events are logged as described in the Privacy Policy.
+            For anything permanent — packaging, signage, a building — a static code is usually the
+            safer choice.
           </p>
           <p>
-            Before printing in quantity, scan the actual proof with the phones your audience
-            uses, at the real size and distance. Colour contrast, logo size, print quality and
-            lighting all affect scanning, and no generator can guarantee a scan in every
-            environment.
+            Before printing in quantity, scan the actual proof with the phones your audience uses,
+            at the real size and distance. Colour contrast, logo size, print quality and lighting
+            all affect scanning, and no generator can guarantee a scan in every environment.
           </p>
         </div>
       </section>
 
-      {/* The Author */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">The Author</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -294,7 +288,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* FAQ */}
       <AdSlot id="about-pre-related" format="horizontal-banner" />
 
       <section>
@@ -309,7 +302,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Get in Touch */}
       <section className="rounded-xl border border-border bg-muted/30 p-6 text-center">
         <h2 className="text-xl font-semibold mb-2 text-foreground">Get in Touch</h2>
         <p className="text-muted-foreground text-sm">

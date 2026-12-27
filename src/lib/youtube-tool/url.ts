@@ -1,20 +1,8 @@
-/**
- * Strict YouTube URL parsing.
- *
- * Only an allowlist of real YouTube hosts is accepted, and the video ID
- * must match YouTube's 11-character ID alphabet exactly. Anything else —
- * lookalike hosts, credentials in the URL, non-http(s) schemes, extra
- * path segments that do not fit a known shape — returns null. This is
- * what keeps the metadata API route free of SSRF: the server only ever
- * fetches a canonical URL rebuilt from a validated ID.
- */
-
 export type YouTubeUrlKind = 'watch' | 'shorts' | 'embed' | 'youtu.be' | 'live' | 'music';
 
 export interface ParsedYouTubeUrl {
   videoId: string;
   kind: YouTubeUrlKind;
-  /** Canonical watch URL rebuilt from the validated ID. */
   canonicalUrl: string;
 }
 
@@ -40,18 +28,11 @@ function result(videoId: string, kind: YouTubeUrlKind): ParsedYouTubeUrl | null 
   };
 }
 
-/**
- * Parse a user-pasted YouTube URL. Accepts watch, Shorts, embed, live,
- * youtu.be and YouTube Music links, with or without a scheme. Returns
- * null for anything that is not unambiguously a YouTube video URL.
- */
 export function parseYouTubeUrl(input: string): ParsedYouTubeUrl | null {
   if (typeof input !== 'string') return null;
   const trimmed = input.trim();
   if (!trimmed || trimmed.length > 2048) return null;
 
-  // Allow a bare host paste ("youtube.com/watch?v=…") by assuming https,
-  // but never honour an explicit non-http(s) scheme.
   const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(trimmed) ? trimmed : `https://${trimmed}`;
 
   let url: URL;
@@ -62,7 +43,6 @@ export function parseYouTubeUrl(input: string): ParsedYouTubeUrl | null {
   }
 
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
-  // Credentials in the URL are a classic host-spoofing trick — reject.
   if (url.username || url.password) return null;
   if (url.port) return null;
 

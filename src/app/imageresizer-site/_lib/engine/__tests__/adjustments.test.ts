@@ -1,8 +1,4 @@
 // @vitest-environment node
-/**
- * Adjustment + effect tests with pixel-level assertions on real canvases:
- * each operation must provably change the right pixels in the right way.
- */
 import { describe, expect, it } from 'vitest';
 import { createCanvas } from '@napi-rs/canvas';
 import { nodeEnv } from './node-env';
@@ -51,7 +47,7 @@ describe('adjustments', () => {
     expect(pixel(inv, 5, 5)).toEqual([245, 155, 5, 255]);
     const sep = applyAdjustments(nodeEnv, solid(200, 60, 30), adj({ sepia: 100 }));
     const [sr, , sb] = pixel(sep, 5, 5);
-    expect(sr).toBeGreaterThan(sb); // sepia shifts toward warm brown
+    expect(sr).toBeGreaterThan(sb);
   });
 
   it('saturation 0 equals grayscale; exposure brightens multiplicatively', () => {
@@ -60,11 +56,10 @@ describe('adjustments', () => {
     expect(r).toBe(g);
     expect(g).toBe(b);
     const exp = applyAdjustments(nodeEnv, solid(64, 64, 64), adj({ exposure: 50 }));
-    expect(pixel(exp, 5, 5)[0]).toBeGreaterThan(110); // ~2^1 gain
+    expect(pixel(exp, 5, 5)[0]).toBeGreaterThan(110);
   });
 
   it('blur reduces local contrast; sharpen increases edge contrast', () => {
-    // Half black / half white test card.
     const card = createCanvas(40, 30);
     const cctx = card.getContext('2d');
     cctx.fillStyle = '#000';
@@ -75,11 +70,11 @@ describe('adjustments', () => {
 
     const blurred = applyAdjustments(nodeEnv, surface, adj({ blur: 3 }));
     const edgePixel = pixel(blurred, 19, 15)[0];
-    expect(edgePixel).toBeGreaterThan(30); // no longer pure black at the edge
+    expect(edgePixel).toBeGreaterThan(30);
     expect(edgePixel).toBeLessThan(225);
 
     const sharpened = applyAdjustments(nodeEnv, surface, adj({ sharpen: 80 }));
-    expect(pixel(sharpened, 19, 15)[0]).toBe(0); // still clipped black
+    expect(pixel(sharpened, 19, 15)[0]).toBe(0);
     expect(pixel(sharpened, 10, 15)[0]).toBe(0);
     expect(pixel(sharpened, 30, 15)[0]).toBe(255);
   });
@@ -97,7 +92,6 @@ describe('adjustments', () => {
       gradient as unknown as CanvasSurface,
       adj({ pixelate: 10 })
     );
-    // Within one 10px block, pixels share a value.
     expect(pixel(out, 1, 5)).toEqual(pixel(out, 8, 5));
     expect(pixel(out, 1, 5)).not.toEqual(pixel(out, 35, 5));
   });
@@ -139,7 +133,7 @@ describe('effects', () => {
       color: '#000000',
     });
     const centre = pixel(marked, 100, 50);
-    expect(centre[0]).toBeLessThan(255); // dark text over white centre
+    expect(centre[0]).toBeLessThan(255);
 
     const logo = solid(255, 0, 0, 255, 20, 20);
     const withLogo = drawImageWatermark(nodeEnv, base, logo, {
@@ -147,7 +141,6 @@ describe('effects', () => {
       opacity: 1,
       widthFraction: 0.2,
     });
-    // Overlay: 40x40 at bottom-right with 6px margin → spans x 154-193, y 54-93.
     expect(pixel(withLogo, 170, 75)).toEqual([255, 0, 0, 255]);
     expect(pixel(withLogo, 5, 5)).toEqual([255, 255, 255, 255]);
   });

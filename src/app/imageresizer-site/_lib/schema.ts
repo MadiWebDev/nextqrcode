@@ -1,8 +1,3 @@
-/**
- * JSON-LD builders for the image site. Everything is generated from the
- * real registry/guide data — no invented ratings, reviews or prices
- * (the app is free; offers are stated plainly as price 0).
- */
 import type { ToolDef } from './registry';
 import { CATEGORY_LABELS } from './registry';
 import type { Guide } from './guides';

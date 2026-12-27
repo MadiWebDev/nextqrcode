@@ -2,20 +2,10 @@ import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import path from 'node:path';
 
-/**
- * Phase 2 — UI round-trip: drive the real generator pages, then decode the
- * rendered canvas in-browser with jsQR and assert the exact payload.
- *
- * bypassCSP: the app ships a nonce-based Content-Security-Policy (Phase 9);
- * jsQR is injected into the test page via addScriptTag, which the CSP would
- * block. Bypassing CSP is test-only and does not weaken the app's policy.
- */
 test.use({ bypassCSP: true });
 
 const JSQR_PATH = path.join(__dirname, '..', 'node_modules', 'jsqr', 'dist', 'jsQR.js');
 
-// The onboarding tour opens a modal on first visit; seed localStorage so tests
-// interact with the page directly.
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     window.localStorage.setItem('qr-onboarded', 'true');
@@ -50,7 +40,6 @@ async function waitForQr(page: Page) {
     },
     { timeout: 15000 }
   );
-  // Let the debounced render finish drawing
   await page.waitForTimeout(800);
 }
 
@@ -64,7 +53,6 @@ test('UI round-trip: URL QR decodes to the exact URL', async ({ page }) => {
 test('UI round-trip: WiFi QR decodes to the exact WIFI payload', async ({ page }) => {
   await page.goto('/wifi-qr-code-generator');
   await page.locator('#ssid').fill('E2E-Test-Net');
-  // Encryption is a required Radix Select — pick WPA/WPA2
   await page.getByRole('combobox').first().click();
   await page.getByRole('option', { name: 'WPA/WPA2' }).click();
   await waitForQr(page);

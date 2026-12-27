@@ -23,9 +23,7 @@ export default function QRScanTestSampleCalculatorPage() {
     const zb = POWER_Z[power];
     const p = baseline / 100;
     const e = mde / 100;
-    // One-sample proportion: n = z² · p(1−p) / e², where e is the margin of error.
     const oneSample = e > 0 ? Math.ceil((z * z * p * (1 - p)) / (e * e)) : 0;
-    // Two-sample A/B: per-variant n = (zα + zβ)² · [p1(1−p1) + p2(1−p2)] / (p2−p1)².
     const p2 = Math.min(0.999, p + e);
     const ab =
       p2 > p ? Math.ceil(((z + zb) ** 2 * (p * (1 - p) + p2 * (1 - p2))) / (p2 - p) ** 2) : 0;

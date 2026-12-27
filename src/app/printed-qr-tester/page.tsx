@@ -50,7 +50,6 @@ export default function PrintedQRTesterPage() {
       const imgData = ctx.getImageData(0, 0, img.width, img.height);
       const { data, width, height } = imgData;
 
-      // 1. Calculate Grayscale Luminance & Contrast
       let darkSum = 0;
       let darkCount = 0;
       let lightSum = 0;
@@ -58,7 +57,6 @@ export default function PrintedQRTesterPage() {
       const lumValues: number[] = [];
 
       for (let i = 0; i < data.length; i += 4) {
-        // Standard Rec. 709 luminance formula
         const lum = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
         lumValues.push(lum);
         if (lum < 128) {
@@ -74,10 +72,9 @@ export default function PrintedQRTesterPage() {
       const avgLight = lightCount > 0 ? lightSum / lightCount : 255;
       const contrastRatio = (avgLight + 0.05) / (avgDark + 0.05);
 
-      // 2. Blur / Sharpness Detection using simplified Laplacian edge gradient variance
       let laplacianSum = 0;
       let sampleCount = 0;
-      const step = 4; // Sample every 4th pixel for speed
+      const step = 4;
       for (let y = 1; y < height - 1; y += step) {
         for (let x = 1; x < width - 1; x += step) {
           const idx = y * width + x;
@@ -94,10 +91,8 @@ export default function PrintedQRTesterPage() {
       }
       const blurVariance = sampleCount > 0 ? laplacianSum / sampleCount : 0;
 
-      // 3. Optical Decode Verification using jsQR
       const qrResult = jsQR(data, width, height);
 
-      // Scoring & Recommendations
       const recommendations: string[] = [];
       let score = 100;
 
@@ -213,7 +208,6 @@ export default function PrintedQRTesterPage() {
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Upload & Image Preview (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           <Card className="p-6 border-border/80 shadow-xs">
             <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
@@ -254,7 +248,6 @@ export default function PrintedQRTesterPage() {
           </Card>
         </div>
 
-        {/* Right Sticky Quality Audit (5 cols) */}
         <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
           <Card className="p-6 border-border/80 shadow-md">
             <div className="border-b border-border/60 pb-3 mb-4">
@@ -273,7 +266,6 @@ export default function PrintedQRTesterPage() {
               </div>
             ) : (
               <div className="space-y-5">
-                {/* Score & Grade Display */}
                 <div className="flex items-center justify-between p-4 rounded-2xl bg-primary/5 border border-primary/20">
                   <div>
                     <div className="text-xs text-muted-foreground">Optical Readability Grade</div>
@@ -285,7 +277,6 @@ export default function PrintedQRTesterPage() {
                   </div>
                 </div>
 
-                {/* Metrics Breakdown */}
                 <div className="space-y-2.5 text-xs">
                   <div className="flex justify-between py-1.5 border-b border-border/50">
                     <span className="text-muted-foreground">Decodable by Camera:</span>
@@ -312,7 +303,6 @@ export default function PrintedQRTesterPage() {
                   </div>
                 </div>
 
-                {/* Recommendations */}
                 <div className="space-y-2 pt-2 border-t border-border/50 text-xs">
                   <div className="font-semibold text-foreground">Diagnostic Findings:</div>
                   {audit.recommendations.map((rec, i) => (
@@ -330,7 +320,6 @@ export default function PrintedQRTesterPage() {
 
       <AdSlot id="print-tester-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Print Quality Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
         <h2 className="text-2xl font-bold text-foreground">
           The Science of Printed QR Code Readability and Quality Assurance
@@ -343,7 +332,6 @@ export default function PrintedQRTesterPage() {
           symbol.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="printed-qr-tester-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">
@@ -368,11 +356,8 @@ export default function PrintedQRTesterPage() {
         </p>
       </article>
 
-      {/* Pre-related AdSlot */}
       <AdSlot id="printed-qr-tester-pre-related" format="horizontal-banner" />
 
-      {/* Structured FAQ Section */}
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {faqs.length > 0 && (
         <JsonLd
           data={{
@@ -404,7 +389,6 @@ export default function PrintedQRTesterPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="printed-qr-tester-bottom" format="horizontal-banner" />
     </div>
   );

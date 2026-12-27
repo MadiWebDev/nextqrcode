@@ -1,11 +1,5 @@
 import type { CustomSectionType, SectionKind } from './schema';
 
-/**
- * Profession packs (spec §6): data-driven configuration, not hard-coded
- * UI. A pack adds sections, pre-built custom sections and field hints
- * (carried in entry `extras`) for a profession. The editor reads packs;
- * it never branches on profession ids.
- */
 export interface PackCustomSection {
   title: string;
   customType: CustomSectionType;
@@ -17,7 +11,6 @@ export interface ProfessionPack {
   label: string;
   addSections: SectionKind[];
   customSections: PackCustomSection[];
-  /** Field hints shown on relevant entries (extras keys). */
   fieldHints: Array<{
     appliesTo: SectionKind | 'experience' | 'education';
     key: string;

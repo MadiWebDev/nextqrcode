@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Favicon & app-icon generator: one image → the full standard icon set
- * (16/32/48/180/192/512 PNG), a REAL .ico file (PNG entries packed into
- * the documented ICO container by _lib/engine/ico), a ZIP of everything,
- * and the matching HTML snippet.
- */
 import { useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { renderResize } from '../_lib/engine/resize';
@@ -42,7 +36,6 @@ export default function FaviconTool() {
     setBusy(true);
     setError(null);
     try {
-      // Centre square crop first so non-square logos aren't distorted.
       const out: IconFile[] = [];
       const pngBySize = new Map<number, Uint8Array>();
       for (const size of FAVICON_SIZES) {

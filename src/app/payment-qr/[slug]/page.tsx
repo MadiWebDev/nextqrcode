@@ -60,7 +60,6 @@ export default async function PaymentSchemePage({ params }: Props) {
         ]}
       />
       <AdSlot id={`payment-${scheme.slug}-top`} format="horizontal-banner" />
-      {/* Embedded Generator for Payment Rails */}
       <LandingGenerator
         type="finance"
         data={{
@@ -83,10 +82,8 @@ export default async function PaymentSchemePage({ params }: Props) {
         }}
       />
 
-      {/* AdSlot */}
       <AdSlot id={`payment-${scheme.slug}-mid`} format="horizontal-banner" />
 
-      {/* Technical Specifications & Regulatory Section */}
       <section className="bg-card border border-border/70 rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-3">
           <CreditCard className="w-6 h-6 text-blue-500" />
@@ -116,10 +113,8 @@ export default async function PaymentSchemePage({ params }: Props) {
           {scheme.content.trim()}
         </div>
 
-        {/* In-content AdSlot */}
         <AdSlot id={`payment-${scheme.slug}-in-content`} format="in-article" />
 
-        {/* Regulatory Note */}
         <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-start gap-3 text-xs sm:text-sm text-blue-800 dark:text-blue-300">
           <ShieldCheck className="w-5 h-5 flex-shrink-0 text-blue-600 dark:text-blue-400 mt-0.5" />
           <div>
@@ -129,10 +124,8 @@ export default async function PaymentSchemePage({ params }: Props) {
         </div>
       </section>
 
-      {/* Pre-related AdSlot */}
       <AdSlot id={`payment-${scheme.slug}-pre-related`} format="horizontal-banner" />
 
-      {/* Other Payment Schemes Grid */}
       <section className="space-y-4">
         <h3 className="text-lg font-bold text-foreground">Explore Other Payment QR Schemes</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -154,7 +147,6 @@ export default async function PaymentSchemePage({ params }: Props) {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id={`payment-${scheme.slug}-bottom`} format="horizontal-banner" />
     </div>
   );

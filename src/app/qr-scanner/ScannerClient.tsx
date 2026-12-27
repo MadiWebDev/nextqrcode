@@ -33,7 +33,6 @@ const URL_SHORTENERS = [
   'short.link',
 ];
 
-/** ASCII character combos commonly used in lookalike (typosquat) domains. */
 const LOOKALIKE_PATTERNS = ['rn', 'vv', 'cl', '0o', '1l'];
 
 interface UrlAnalysis {

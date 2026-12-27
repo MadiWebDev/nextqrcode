@@ -40,7 +40,6 @@ describe('template registry', () => {
       const blocks = buildBlocks(sample, t);
       expect(blocks[0].kind).toBe('header');
       expect(blocks.length).toBeGreaterThan(5);
-      // Reading order: all main-column blocks precede side-column blocks.
       const cols = blocks.map((b) => b.column);
       const firstSide = cols.indexOf('side');
       if (firstSide !== -1) {
@@ -61,7 +60,7 @@ describe('template registry', () => {
     for (const t of templates) {
       const empty = newResumeDoc({ templateId: t.id });
       const emptyBlocks = buildBlocks(empty, t);
-      expect(emptyBlocks).toHaveLength(1); // header only, no crash
+      expect(emptyBlocks).toHaveLength(1);
       const long = t.sample();
       const exp = long.sections.find((s) => s.kind === 'experience');
       if (exp?.experience) {

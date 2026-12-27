@@ -1,8 +1,3 @@
-/**
- * Text-based exports (TXT, Markdown, standalone HTML), all generated
- * from the same block model the templates render — never a second
- * hand-maintained copy of the content logic.
- */
 import type { ResumeDoc, RichText } from '../schema';
 import type { TemplateDef, Block } from '../templates/types';
 import {
@@ -26,7 +21,6 @@ interface FlatLine {
   text: string;
 }
 
-/** Flatten the block model into a linear reading-order line list. */
 export function flattenBlocks(doc: ResumeDoc, template: TemplateDef): FlatLine[] {
   const blocks = buildBlocks(doc, template);
   const out: FlatLine[] = [];
@@ -137,11 +131,6 @@ function escapeHtml(s: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/**
- * A single self-contained HTML file (inline styles, no external
- * requests) — safe to email or open offline. Simple semantic markup
- * with real heading levels: the most accessible export format.
- */
 export function toStandaloneHtml(doc: ResumeDoc, template: TemplateDef): string {
   const lines = flattenBlocks(doc, template);
   const parts: string[] = [];

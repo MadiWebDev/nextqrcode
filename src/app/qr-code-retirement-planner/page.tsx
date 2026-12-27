@@ -206,7 +206,6 @@ export default function QRCodeRetirementPlannerPage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-code-retirement-planner-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -218,7 +217,6 @@ export default function QRCodeRetirementPlannerPage() {
           customers, and, in the worst case, a lapsed domain re-registered by someone else.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-code-retirement-planner-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">Make retirement a habit</h3>
@@ -228,7 +226,6 @@ export default function QRCodeRetirementPlannerPage() {
           and update any page that still shows the code.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-code-retirement-planner-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -249,7 +246,6 @@ export default function QRCodeRetirementPlannerPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-code-retirement-planner-bottom" format="horizontal-banner" />
     </div>
   );

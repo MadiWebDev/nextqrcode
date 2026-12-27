@@ -16,7 +16,6 @@ export const STATUS_STYLES: Record<string, string> = {
   archived: 'opacity-50',
 };
 
-/** Compact draggable post chip used by the time-based views. */
 export function PostChip({
   placed,
   onOpen,

@@ -1,7 +1,5 @@
 'use client';
 
-/** Dashboard sidebar navigation with active-link highlighting. */
-
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { QrCodeIcon, SettingsIcon } from 'lucide-react';

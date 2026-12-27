@@ -1,10 +1,3 @@
-/**
- * Importers (spec §9): PDF (pdf.js), DOCX (mammoth), JSON Resume and
- * LinkedIn data-export ZIP. Everything is parsed locally into a
- * *draft* ResumeDoc plus plain-language warnings; the user reviews
- * the result and chooses to save it as a NEW resume. Imports never
- * overwrite an existing resume silently (or at all).
- */
 import JSZip from 'jszip';
 import type { ResumeDoc, Section } from './schema';
 import { rt } from './schema';
@@ -64,7 +57,6 @@ const HEADINGS: Array<{ kind: Section['kind']; patterns: RegExp }> = [
   { kind: 'awards', patterns: /^awards|honou?rs/i },
 ];
 
-/** Heuristic plain-text resume parser shared by the PDF/DOCX paths. */
 export function parseResumeText(text: string, source: string): ImportResult {
   const warnings: string[] = [
     'Imported resumes are a starting draft: check every date, title and bullet against the original before using it.',
@@ -76,7 +68,6 @@ export function parseResumeText(text: string, source: string): ImportResult {
   const phone = text.match(PHONE_RE)?.[0];
   if (phone) doc.basics.phone = phone.trim();
 
-  // Split into headed chunks.
   const chunks: Array<{ kind: Section['kind'] | 'header'; lines: string[] }> = [
     { kind: 'header', lines: [] },
   ];
@@ -102,7 +93,6 @@ export function parseResumeText(text: string, source: string): ImportResult {
       sections.push(s);
     } else if (chunk.kind === 'experience' || chunk.kind === 'education') {
       const s = makeSection(chunk.kind);
-      // Entries are separated by date-range lines or blank-line groups.
       let current: { head: string[]; bullets: string[]; dates?: RegExpMatchArray } | null = null;
       const flush = () => {
         if (!current || current.head.length === 0) return;
@@ -204,7 +194,6 @@ export async function importPdf(file: File): Promise<ImportResult> {
   for (let p = 1; p <= pdf.numPages; p++) {
     const page = await pdf.getPage(p);
     const content = await page.getTextContent();
-    // Group text items into lines by their y coordinate.
     const rows = new Map<number, Array<{ x: number; str: string }>>();
     for (const item of content.items) {
       if (!('str' in item)) continue;
@@ -314,7 +303,6 @@ export function importJsonResume(json: unknown): ImportResult {
   return { doc, warnings, source: 'JSON Resume' };
 }
 
-/** Minimal CSV parser (handles quoted fields and commas inside quotes). */
 function parseCsv(text: string): Array<Record<string, string>> {
   const rows: string[][] = [];
   let row: string[] = [];
@@ -435,7 +423,6 @@ export async function importFile(file: File): Promise<ImportResult> {
   if (name.endsWith('.zip')) return importLinkedInZip(file);
   if (name.endsWith('.json')) {
     const parsed: unknown = JSON.parse(await file.text());
-    // A native backup/resume JSON from this app also parses here.
     if (
       parsed &&
       typeof parsed === 'object' &&

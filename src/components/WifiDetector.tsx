@@ -1,19 +1,5 @@
 'use client';
 
-/**
- * WifiDetector
- *
- * Shows a contextual banner that lets users one-tap pre-fill the WiFi form
- * with the network they are currently on.
- *
- * Security reality: browsers deliberately hide SSID and credentials for
- * security — no web API can read them. What we *can* do:
- *   1. Detect connection type (wifi / cellular / ethernet) via navigator.connection
- *   2. If on WiFi, prompt the user to confirm or type their SSID (one word entry)
- *   3. Let them type their password — we never transmit it, it stays client-side
- *   4. Call onFill({ ssid, password, encryption }) to pre-fill the parent form
- */
-
 import { useState } from 'react';
 import {
   Wifi,
@@ -46,13 +32,11 @@ interface WifiFill {
 }
 
 interface WifiDetectorProps {
-  /** Called when the user clicks "Generate QR for This Network" */
   onFill: (values: WifiFill) => void;
 }
 
 type Step = 'idle' | 'detecting' | 'form' | 'done' | 'no_wifi';
 
-// Extend NavigatorUAData for TypeScript (experimental)
 interface NetworkInformation {
   type?: string;
   effectiveType?: string;
@@ -75,15 +59,12 @@ export function WifiDetector({ onFill }: WifiDetectorProps) {
 
   function handleDetect() {
     setStep('detecting');
-    // Simulate a brief "detecting" UX then open the form
     setTimeout(() => {
       const conn = navigator?.connection;
       const type = conn?.type;
       if (type && type !== 'wifi' && type !== 'none' && type !== 'unknown') {
-        // Clearly not WiFi (e.g. cellular)
         setStep('no_wifi');
       } else {
-        // Could be WiFi or unknown — show the form
         setStep('form');
       }
     }, 800);
@@ -104,7 +85,6 @@ export function WifiDetector({ onFill }: WifiDetectorProps) {
     setShowPassword(false);
   }
 
-  // ── Idle state ───────────────────────────────────────────────────────────
   if (step === 'idle') {
     return (
       <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-4 flex items-center justify-between gap-4">
@@ -134,7 +114,6 @@ export function WifiDetector({ onFill }: WifiDetectorProps) {
     );
   }
 
-  // ── Detecting ────────────────────────────────────────────────────────────
   if (step === 'detecting') {
     return (
       <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-4 flex items-center gap-3">
@@ -144,7 +123,6 @@ export function WifiDetector({ onFill }: WifiDetectorProps) {
     );
   }
 
-  // ── Not on WiFi ──────────────────────────────────────────────────────────
   if (step === 'no_wifi') {
     return (
       <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 flex items-center justify-between gap-4">
@@ -167,7 +145,6 @@ export function WifiDetector({ onFill }: WifiDetectorProps) {
     );
   }
 
-  // ── Done ─────────────────────────────────────────────────────────────────
   if (step === 'done') {
     return (
       <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 flex items-center justify-between gap-4">
@@ -195,10 +172,8 @@ export function WifiDetector({ onFill }: WifiDetectorProps) {
     );
   }
 
-  // ── Form step ─────────────────────────────────────────────────────────────
   return (
     <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 overflow-hidden">
-      {/* Header */}
       <div className="p-4 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-full bg-sky-500/10 flex items-center justify-center shrink-0">
@@ -222,9 +197,7 @@ export function WifiDetector({ onFill }: WifiDetectorProps) {
         </Button>
       </div>
 
-      {/* Form */}
       <div className="px-4 pb-4 space-y-3">
-        {/* SSID */}
         <div className="space-y-1.5">
           <Label htmlFor="wifi-det-ssid" className="text-xs font-medium">
             Network Name (SSID) <span className="text-destructive">*</span>
@@ -243,7 +216,6 @@ export function WifiDetector({ onFill }: WifiDetectorProps) {
           </p>
         </div>
 
-        {/* Password */}
         <div className="space-y-1.5">
           <Label htmlFor="wifi-det-pass" className="text-xs font-medium flex items-center gap-1">
             <Lock className="w-3 h-3 text-muted-foreground" />
@@ -270,7 +242,6 @@ export function WifiDetector({ onFill }: WifiDetectorProps) {
           </div>
         </div>
 
-        {/* Expanded options toggle */}
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
@@ -284,7 +255,6 @@ export function WifiDetector({ onFill }: WifiDetectorProps) {
 
         {expanded && (
           <div className="grid grid-cols-2 gap-3 pt-1">
-            {/* Encryption */}
             <div className="space-y-1.5">
               <Label className="text-xs font-medium">Encryption</Label>
               <Select value={encryption} onValueChange={setEncryption}>
@@ -299,7 +269,6 @@ export function WifiDetector({ onFill }: WifiDetectorProps) {
               </Select>
             </div>
 
-            {/* Hidden */}
             <div className="space-y-1.5">
               <Label className="text-xs font-medium">Hidden Network</Label>
               <Select value={hidden} onValueChange={setHidden}>
@@ -315,7 +284,6 @@ export function WifiDetector({ onFill }: WifiDetectorProps) {
           </div>
         )}
 
-        {/* CTA */}
         <Button
           onClick={handleFill}
           disabled={!ssid.trim()}

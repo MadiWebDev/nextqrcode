@@ -4,30 +4,14 @@ import { useEffect, useRef } from 'react';
 import { adsenseClient } from '@/lib/adsense';
 import { siteConfig } from '@/config/site';
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
 export interface AdSenseSlotProps {
-  /** AdSense data-ad-slot value (the numeric ID from your ad unit). */
   slot: string;
-  /** data-ad-format — defaults to "auto". */
   format?: string;
-  /** Whether to set data-full-width-responsive="true". Defaults to true. */
   responsive?: boolean;
-  /**
-   * Minimum reserved height (px) to prevent CLS while the ad loads.
-   * Defaults to 90 (leaderboard height).
-   */
   minHeight?: number;
-  /**
-   * Page-level eligibility gate. Pass false on error pages, /login,
-   * /dashboard, /r/* redirects, and thin pages.
-   */
   eligible?: boolean;
-  /** Human-readable label shown above the unit (default "Advertisement"). */
   label?: string;
 }
-
-// ─── Dev-mode placeholder ─────────────────────────────────────────────────────
 
 function DevPlaceholder({
   slot,
@@ -54,12 +38,6 @@ function DevPlaceholder({
   );
 }
 
-// ─── Production unit (hooks live here) ───────────────────────────────────────
-
-/**
- * Inner component that owns all hooks. Rendered only in production after all
- * gate checks pass, so hooks are never called conditionally.
- */
 function AdSenseUnit({
   client,
   slot,
@@ -78,8 +56,6 @@ function AdSenseUnit({
   const pushed = useRef(false);
 
   useEffect(() => {
-    // Reset the guard on slot change so re-initialisation works after
-    // client-side navigation to a different page with the same component.
     pushed.current = false;
   }, [slot]);
 
@@ -88,9 +64,7 @@ function AdSenseUnit({
     pushed.current = true;
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch {
-      // adsbygoogle not yet loaded — the script picks up the slot on load
-    }
+    } catch {}
   });
 
   return (
@@ -114,24 +88,6 @@ function AdSenseUnit({
   );
 }
 
-// ─── Public component ─────────────────────────────────────────────────────────
-
-/**
- * Google AdSense display ad unit.
- *
- * Rendering gates (ALL must hold before any ad renders):
- *  1. siteConfig.flags.ads is true
- *  2. eligible !== false
- *  3. adsenseClient (NEXT_PUBLIC_ADSENSE_CLIENT or _CLIENT_ID) is set
- *  4. slot is a non-empty string
- *
- * Development:   renders a labeled placeholder box, never a real ad.
- * Production:    renders <ins class="adsbygoogle"> and calls push() once per mount.
- *
- * Anti-double-push: the `pushed` ref inside AdSenseUnit is reset on slot change
- * and guards the push call, so React Strict Mode double-invocations and
- * client-side navigations both behave correctly.
- */
 export function AdSenseSlot({
   slot,
   format = 'auto',
@@ -143,7 +99,6 @@ export function AdSenseSlot({
   const client = adsenseClient || siteConfig.adsense.client;
   const isDev = process.env.NODE_ENV !== 'production';
 
-  // All gate checks before any render — no hooks called in outer component.
   if (!siteConfig.flags.ads || !eligible || !client || !slot) return null;
 
   if (isDev) {

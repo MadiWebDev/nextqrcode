@@ -146,7 +146,6 @@ describe('gif encoder', () => {
     ]);
     expect(String.fromCharCode(...gif.slice(0, 6))).toBe('GIF89a');
     expect(gif[gif.length - 1]).toBe(0x3b);
-    // Two image descriptors (0x2c) after the palette.
     const descriptors = [...gif.slice(13 + 768)].filter((b) => b === 0x2c).length;
     expect(descriptors).toBeGreaterThanOrEqual(2);
   });

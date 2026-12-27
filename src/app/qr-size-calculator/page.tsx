@@ -27,24 +27,17 @@ export default function QRSizeCalculatorPage() {
   const [dataDensity, setDataDensity] = useState<'low' | 'medium' | 'high'>('medium');
   const [lightingCondition, setLightingCondition] = useState<'optimal' | 'suboptimal'>('optimal');
 
-  // Calculation formulas:
-  // Baseline ratio: 10:1 (distance:size)
-  // Suboptimal lighting or high density: 8:1
   const ratio = lightingCondition === 'suboptimal' || dataDensity === 'high' ? 8 : 10;
 
-  // Convert distance to centimeters
   const distanceCm = distanceUnit === 'meters' ? distance * 100 : distance * 30.48;
 
-  // Recommended width in cm and inches
   const recommendedWidthCm = distanceCm / ratio;
   const recommendedWidthInches = recommendedWidthCm / 2.54;
   const recommendedWidthMm = recommendedWidthCm * 10;
 
-  // Minimum width (strict optical boundary, 12:1)
   const minWidthCm = distanceCm / 12;
   const minWidthMm = minWidthCm * 10;
 
-  // Module count estimate based on data density
   const moduleCount = dataDensity === 'low' ? 25 : dataDensity === 'medium' ? 33 : 45;
   const individualModuleMm = recommendedWidthMm / moduleCount;
 
@@ -131,9 +124,7 @@ export default function QRSizeCalculatorPage() {
         </p>
       </header>
 
-      {/* Interactive 2-Column Split: Controls on Left, Sticky Output on Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Controls (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           <Card className="p-6 border-border/80 shadow-xs">
             <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
@@ -204,7 +195,6 @@ export default function QRSizeCalculatorPage() {
               <span>2. Environmental & Payload Factors</span>
             </h2>
 
-            {/* Data Density */}
             <div className="space-y-2">
               <Label className="text-xs font-semibold uppercase text-muted-foreground">
                 QR Payload Density
@@ -232,7 +222,6 @@ export default function QRSizeCalculatorPage() {
               </div>
             </div>
 
-            {/* Lighting */}
             <div className="space-y-2">
               <Label className="text-xs font-semibold uppercase text-muted-foreground">
                 Lighting & Glare Environment
@@ -271,7 +260,6 @@ export default function QRSizeCalculatorPage() {
           </Card>
         </div>
 
-        {/* Right Sticky Preview (5 cols) */}
         <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
           <Card className="p-6 border-primary/30 bg-card shadow-md space-y-5">
             <div className="flex items-center justify-between border-b border-border/60 pb-3">
@@ -284,7 +272,6 @@ export default function QRSizeCalculatorPage() {
               </span>
             </div>
 
-            {/* Recommended Size Box */}
             <div className="rounded-xl bg-primary/5 border border-primary/20 p-4 text-center">
               <div className="text-xs text-muted-foreground mb-1">Recommended Print Width</div>
               <div className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
@@ -297,7 +284,6 @@ export default function QRSizeCalculatorPage() {
               </div>
             </div>
 
-            {/* Specifications Matrix */}
             <div className="space-y-2.5 text-xs">
               <div className="flex justify-between py-1.5 border-b border-border/50">
                 <span className="text-muted-foreground">Absolute Minimum Size:</span>
@@ -347,10 +333,8 @@ export default function QRSizeCalculatorPage() {
         </div>
       </div>
 
-      {/* Reserved Zero-CLS Ad Slot */}
       <AdSlot id="calculator-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Editorial Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
         <h2 className="text-2xl font-bold text-foreground">
           How to Calculate the Exact Physical Print Size for Any QR Code
@@ -442,7 +426,6 @@ export default function QRSizeCalculatorPage() {
 
       <AdSlot id="qr-size-calculator-pre-related" format="horizontal-banner" />
 
-      {/* Structured FAQ Section */}
       <section className="mt-12 pt-8 border-t border-border/60">
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight mb-6">
           Frequently Asked Questions About QR Sizing

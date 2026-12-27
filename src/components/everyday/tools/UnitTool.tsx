@@ -10,7 +10,6 @@ interface Category {
   units: Unit[];
 }
 
-/** Factors convert one unit into the category base unit (exact international definitions). */
 const CATEGORIES: Record<string, Category> = {
   length: {
     name: 'Length',

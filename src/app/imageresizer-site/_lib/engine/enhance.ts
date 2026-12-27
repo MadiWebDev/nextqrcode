@@ -1,15 +1,6 @@
-/**
- * Enhance / upscale: honest, resampling-based enhancement.
- *
- * Multi-step resampling (never more than ~1.5× per step, high-quality
- * smoothing) avoids the blocky single-jump upscale, and a classic unsharp
- * mask (original + amount × (original − blurred)) restores edge contrast.
- * This adds NO new detail and the UI says so — it is not "AI upscaling".
- */
 import type { CanvasEnv, CanvasSurface, Drawable } from './canvas-env';
 import { boxBlur } from './adjustments';
 
-/** Multi-step upscale (or downscale) of a drawable to an exact target size. */
 export function resampleMultiStep(
   env: CanvasEnv,
   source: Drawable,
@@ -17,7 +8,6 @@ export function resampleMultiStep(
   targetHeight: number
 ): CanvasSurface {
   let current: Drawable = source;
-  // Walk toward the target in bounded steps.
   for (let guard = 0; guard < 12; guard++) {
     const ratioW = targetWidth / current.width;
     const ratioH = targetHeight / current.height;
@@ -51,7 +41,6 @@ export function resampleMultiStep(
   return current as CanvasSurface;
 }
 
-/** Unsharp mask: out = orig + amount × (orig − blurred(orig)). */
 export function unsharpMask(
   env: CanvasEnv,
   source: Drawable,
@@ -75,11 +64,6 @@ export function unsharpMask(
   return canvas;
 }
 
-/**
- * The Enhance operation: multi-step resample to the target size, then an
- * unsharp pass (radius scales mildly with size; amount kept moderate so
- * halos stay subtle).
- */
 export function enhanceToSize(
   env: CanvasEnv,
   source: Drawable,

@@ -142,7 +142,6 @@ export function CalendarApp({
   const [filter, setFilter] = useState<FilterState>(EMPTY_FILTER);
   const [savedViewName, setSavedViewName] = useState('');
 
-  // Shareable filter state: read once from the URL on mount…
   useEffect(() => {
     const timer = setTimeout(() => {
       const params = new URLSearchParams(window.location.search);
@@ -150,7 +149,6 @@ export function CalendarApp({
     }, 0);
     return () => clearTimeout(timer);
   }, []);
-  // …and write back (debounced) whenever it changes.
   useEffect(() => {
     const timer = setTimeout(() => {
       const params = filterToParams(filter);
@@ -213,7 +211,6 @@ export function CalendarApp({
     }
   };
 
-  // Keyboard navigation events dispatched by the workspace shell.
   const navigateRef = useRef(navigate);
   useEffect(() => {
     navigateRef.current = navigate;

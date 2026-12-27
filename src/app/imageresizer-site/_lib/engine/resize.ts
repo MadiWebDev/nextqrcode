@@ -1,16 +1,3 @@
-/**
- * Resize geometry + rendering.
- *
- * Geometry (computeResize) is pure and separately testable; rendering draws
- * through the CanvasEnv seam. Fit modes:
- *  - stretch: output is exactly the target box, aspect may change.
- *  - contain: whole image inside the box, letterboxed on `background`
- *    (transparent when no background is given).
- *  - cover:   image fills the box, centre-cropped.
- * Smoothing labels are honest: browsers do not expose Lanczos; 'smooth' is
- * the platform's high-quality resampling, 'nearest' disables smoothing
- * (pixel-art faithful).
- */
 import type { CanvasEnv, CanvasSurface, Drawable } from './canvas-env';
 import { ImageToolError, MAX_OUTPUT_PIXELS } from './types';
 
@@ -18,14 +5,10 @@ export type FitMode = 'stretch' | 'contain' | 'cover';
 export type SmoothingMode = 'smooth' | 'nearest';
 
 export interface ResizeSpec {
-  /** Exact output width in px (with targetHeight → box semantics per fit). */
   targetWidth?: number;
-  /** Exact output height in px. */
   targetHeight?: number;
-  /** Scale both dimensions by this percentage (1–1000). */
   percent?: number;
   fit?: FitMode;
-  /** Letterbox / flatten background, CSS colour. Undefined = transparent. */
   background?: string;
   smoothing?: SmoothingMode;
 }
@@ -154,7 +137,6 @@ export function computeResize(srcW: number, srcH: number, spec: ResizeSpec): Res
       dh,
     };
   }
-  // cover: crop the source centrally to the box's aspect.
   const scale = Math.max(boxW / srcW, boxH / srcH);
   const sw = Math.min(srcW, Math.round(boxW / scale));
   const sh = Math.min(srcH, Math.round(boxH / scale));
@@ -172,7 +154,6 @@ export function computeResize(srcW: number, srcH: number, spec: ResizeSpec): Res
   };
 }
 
-/** Render a resize of any drawable source into a fresh canvas. */
 export function renderResize(env: CanvasEnv, source: Drawable, spec: ResizeSpec): CanvasSurface {
   const geo = computeResize(source.width, source.height, spec);
   const canvas = env.createCanvas(geo.outWidth, geo.outHeight);
@@ -191,7 +172,6 @@ export function renderResize(env: CanvasEnv, source: Drawable, spec: ResizeSpec)
   return canvas;
 }
 
-/** Draw a source onto a same-size canvas filled with `background` (alpha flatten). */
 export function flattenOnto(env: CanvasEnv, source: Drawable, background: string): CanvasSurface {
   const canvas = env.createCanvas(source.width, source.height);
   const ctx = canvas.getContext('2d');
@@ -200,10 +180,6 @@ export function flattenOnto(env: CanvasEnv, source: Drawable, background: string
   ctx.drawImage(source, 0, 0);
   return canvas;
 }
-
-// ---------------------------------------------------------------------------
-// Print maths — pure conversions between pixels, physical size and DPI.
-// ---------------------------------------------------------------------------
 
 export type PrintUnit = 'in' | 'cm' | 'mm';
 
@@ -222,12 +198,10 @@ export function printSizeForPixels(pixels: number, dpi: number, unit: PrintUnit)
   return inches * (25.4 / MM_PER_UNIT[unit]);
 }
 
-/** ISO A4 at the given DPI. */
 export function a4Pixels(dpi: number): { width: number; height: number } {
   return { width: pixelsForPrint(210, 'mm', dpi), height: pixelsForPrint(297, 'mm', dpi) };
 }
 
-/** US Letter at the given DPI. */
 export function letterPixels(dpi: number): { width: number; height: number } {
   return { width: pixelsForPrint(8.5, 'in', dpi), height: pixelsForPrint(11, 'in', dpi) };
 }

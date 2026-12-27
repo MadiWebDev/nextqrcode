@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Pipeline builder: design an ordered chain of image operations once, save
- * it as a preset, and run it over a whole batch. Steps are the same engine
- * operations the single tools use; disabled steps are skipped; order is
- * exactly the order shown.
- */
 import { useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { decodeImage } from '../_lib/engine/decode';

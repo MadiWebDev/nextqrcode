@@ -1,8 +1,3 @@
-/**
- * File validation: magic-byte signature sniffing (never trust the extension
- * or the declared MIME type alone), size guards, and header dimension reads
- * for the formats whose headers expose them cheaply.
- */
 import {
   FORMAT_BY_MIME,
   ImageToolError,
@@ -14,8 +9,8 @@ import {
 const SIG = {
   jpeg: [0xff, 0xd8, 0xff],
   png: [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
-  gif: [0x47, 0x49, 0x46, 0x38], // GIF8
-  bmp: [0x42, 0x4d], // BM
+  gif: [0x47, 0x49, 0x46, 0x38],
+  bmp: [0x42, 0x4d],
   ico: [0x00, 0x00, 0x01, 0x00],
   tiffLE: [0x49, 0x49, 0x2a, 0x00],
   tiffBE: [0x4d, 0x4d, 0x00, 0x2a],
@@ -34,7 +29,6 @@ function ascii(bytes: Uint8Array, start: number, length: number): string {
   return out;
 }
 
-/** Sniff the real format from the file's leading bytes. */
 export function sniffFormat(bytes: Uint8Array): RasterFormat {
   if (startsWith(bytes, SIG.png)) return 'png';
   if (startsWith(bytes, SIG.jpeg)) return 'jpeg';
@@ -42,9 +36,7 @@ export function sniffFormat(bytes: Uint8Array): RasterFormat {
   if (startsWith(bytes, SIG.bmp)) return 'bmp';
   if (startsWith(bytes, SIG.ico)) return 'ico';
   if (startsWith(bytes, SIG.tiffLE) || startsWith(bytes, SIG.tiffBE)) return 'tiff';
-  // RIFF containers: WEBP or WEBP-adjacent
   if (ascii(bytes, 0, 4) === 'RIFF' && ascii(bytes, 8, 4) === 'WEBP') return 'webp';
-  // ISO-BMFF (AVIF / HEIC): 'ftyp' box at offset 4, brand at offset 8
   if (ascii(bytes, 4, 4) === 'ftyp') {
     const brand = ascii(bytes, 8, 4);
     if (brand === 'avif' || brand === 'avis') return 'avif';
@@ -52,7 +44,6 @@ export function sniffFormat(bytes: Uint8Array): RasterFormat {
       return 'heic';
     }
   }
-  // SVG is text: allow BOM + leading whitespace / XML prolog before <svg.
   const head = ascii(bytes, 0, Math.min(bytes.length, 1024))
     .replace(/^﻿/, '')
     .trimStart()
@@ -84,12 +75,6 @@ export function formatFromName(name: string): RasterFormat {
   return EXT_TO_FORMAT[ext] ?? 'unknown';
 }
 
-/**
- * Inspect a file before decode: reads the signature from the first bytes and
- * cross-checks it against the extension/MIME. Throws ImageToolError for
- * empty/oversized inputs; unknown signatures are reported, not thrown, so
- * the caller can decide (decode will fail honestly if it truly can't).
- */
 export async function inspectFile(file: Blob & { name?: string }): Promise<FileInspection> {
   if (file.size === 0) {
     throw new ImageToolError('empty-file', 'This file is empty (0 bytes).');
@@ -111,11 +96,6 @@ export async function inspectFile(file: Blob & { name?: string }): Promise<FileI
   return { format, signatureMismatch, declaredMime: file.type, sizeBytes: file.size };
 }
 
-/**
- * Read pixel dimensions from container headers where that is cheap and
- * reliable (used for fail-fast memory guards and instant UI feedback).
- * Returns null when the format doesn't expose them simply.
- */
 export function headerDimensions(
   bytes: Uint8Array,
   format: RasterFormat
@@ -159,7 +139,6 @@ export function headerDimensions(
         return null;
       }
       case 'jpeg': {
-        // Walk markers to SOF0/SOF2.
         let offset = 2;
         while (offset + 9 < bytes.length) {
           if (bytes[offset] !== 0xff) return null;

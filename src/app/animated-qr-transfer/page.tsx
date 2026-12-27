@@ -10,25 +10,12 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
-import {
-  Radio,
-  Play,
-  Pause,
-  RotateCcw,
-  Camera,
-  Download,
-  Copy,
-  Check,
-  CheckCircle2,
-  Tv,
-  Sparkles,
-} from 'lucide-react';
+import { Radio, Play, Pause, RotateCcw, Camera, Copy, Check, CheckCircle2, Tv } from 'lucide-react';
 
 import { JsonLd } from '@/lib/seo/jsonld';
 export default function AnimatedQRTransferPage() {
   const [activeTab, setActiveTab] = useState<'sender' | 'receiver'>('sender');
 
-  // Sender State
   const [payloadText, setPayloadText] = useState(
     'ANTIGRAVITY-DATA-TRANSFER: Air-gapped secure payload transmitting via high-speed animated optical matrix stream. Zero internet or wireless radios required.'
   );
@@ -38,7 +25,6 @@ export default function AnimatedQRTransferPage() {
   const [currentFrameIndex, setCurrentFrameIndex] = useState(0);
   const [senderQRDataUrls, setSenderQRDataUrls] = useState<string[]>([]);
 
-  // Derive the ordered frame payloads from the text during render (pure computation).
   const senderFrames = useMemo<string[]>(() => {
     if (!payloadText.trim()) return [];
     const pieces: string[] = [];
@@ -50,9 +36,6 @@ export default function AnimatedQRTransferPage() {
     return pieces;
   }, [payloadText, chunkLength]);
 
-  // Reset the frame index whenever the frame set changes, and clear stale QR
-  // images when the payload is emptied — as a render-time state adjustment
-  // instead of a syncing effect.
   const [prevFrames, setPrevFrames] = useState(senderFrames);
   if (prevFrames !== senderFrames) {
     setPrevFrames(senderFrames);
@@ -63,7 +46,6 @@ export default function AnimatedQRTransferPage() {
     }
   }
 
-  // Receiver State
   const [isScanning, setIsScanning] = useState(false);
   const [receivedParts, setReceivedParts] = useState<Record<number, string>>({});
   const [receiverTotalParts, setReceiverTotalParts] = useState(0);
@@ -74,8 +56,6 @@ export default function AnimatedQRTransferPage() {
   const streamRef = useRef<MediaStream | null>(null);
   const animationIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Generate QR data URLs for the current frames. State updates happen only
-  // in the async generation callback, never synchronously in the effect body.
   useEffect(() => {
     let cancelled = false;
     Promise.all(
@@ -94,7 +74,6 @@ export default function AnimatedQRTransferPage() {
     };
   }, [senderFrames]);
 
-  // Handle Play/Pause Animation Loop
   useEffect(() => {
     if (animationIntervalRef.current) {
       clearInterval(animationIntervalRef.current);
@@ -111,7 +90,6 @@ export default function AnimatedQRTransferPage() {
     };
   }, [isPlaying, fps, senderQRDataUrls.length]);
 
-  // Webcam Scanning Loop for Receiver
   const startCamera = async () => {
     try {
       setReceivedParts({});
@@ -128,7 +106,7 @@ export default function AnimatedQRTransferPage() {
         videoRef.current.play();
         requestAnimationFrame(scanVideoFrame);
       }
-    } catch (err) {
+    } catch {
       alert('Unable to access camera. Please allow camera permissions in your browser.');
       setIsScanning(false);
     }
@@ -232,7 +210,6 @@ export default function AnimatedQRTransferPage() {
         </p>
       </header>
 
-      {/* Mode Selector */}
       <div className="flex gap-2 mb-8 border-b border-border pb-3">
         <Button
           variant={activeTab === 'sender' ? 'default' : 'ghost'}
@@ -257,7 +234,6 @@ export default function AnimatedQRTransferPage() {
 
       {activeTab === 'sender' ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Controls (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
             <Card className="p-6 border-border/80 shadow-xs space-y-5">
               <div>
@@ -318,7 +294,6 @@ export default function AnimatedQRTransferPage() {
             </Card>
           </div>
 
-          {/* Right Sticky Animated Display (5 cols) */}
           <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
             <Card className="p-6 border-border/80 shadow-md text-center space-y-4">
               <div className="flex items-center justify-between border-b border-border/60 pb-3">
@@ -331,13 +306,13 @@ export default function AnimatedQRTransferPage() {
               {senderQRDataUrls[currentFrameIndex] ? (
                 <div className="flex flex-col items-center">
                   <div className="p-4 bg-white rounded-2xl border border-border shadow-xs">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={senderQRDataUrls[currentFrameIndex]}
                       alt="Animated QR Stream"
                       className="w-64 h-64"
                     />
                   </div>
-                  {/* Progress dots */}
                   <div className="flex gap-1.5 mt-4 max-w-xs overflow-x-auto py-1">
                     {senderQRDataUrls.map((_, i) => (
                       <div
@@ -377,7 +352,6 @@ export default function AnimatedQRTransferPage() {
           </div>
         </div>
       ) : (
-        /* Receiver Mode */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-6">
             <Card className="p-6 border-border/80 shadow-xs space-y-4">
@@ -489,7 +463,6 @@ export default function AnimatedQRTransferPage() {
 
       <AdSlot id="animated-qr-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
         <h2 className="text-2xl font-bold text-foreground">
           The Mechanics of Optical Air-Gapped Data Transfer
@@ -524,10 +497,8 @@ export default function AnimatedQRTransferPage() {
         </p>
       </article>
 
-      {/* Structured FAQ Section */}
       <AdSlot id="animated-qr-transfer-pre-related" format="horizontal-banner" />
 
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {faqs.length > 0 && (
         <JsonLd
           data={{

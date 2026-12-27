@@ -2,12 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { NextRequest } from 'next/server';
 import { proxy } from './proxy';
 
-/**
- * Host-routing tests for src/proxy.ts — every subdomain site, the
- * static-asset guard, and the cross-host redirects for internal site
- * trees (Resume Builder spec §4; the resume host joined in Phase 1).
- */
-
 function req(host: string, path: string): NextRequest {
   return new NextRequest(`https://${host}${path}`, {
     headers: { host },
@@ -46,7 +40,9 @@ describe('cross-host redirects for internal site trees', () => {
   it('redirects another site tree requested on the resume host (301, prefix stripped)', () => {
     const res = proxy(req('resumebuilder.freeqrcode.tools', '/invoice-site/dashboard'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/invoice-generator/dashboard');
+    expect(res.headers.get('location')).toBe(
+      'https://freeqrcode.tools/invoice-generator/dashboard'
+    );
   });
 
   it('redirects the resume tree requested on the main host to the apex path', () => {
@@ -64,7 +60,9 @@ describe('cross-host redirects for internal site trees', () => {
   it('redirects the socialcalendar tree requested on the resume host to the apex path', () => {
     const res = proxy(req('resumebuilder.freeqrcode.tools', '/socialcalendar-site/guides'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/social-media-calendar/guides');
+    expect(res.headers.get('location')).toBe(
+      'https://freeqrcode.tools/social-media-calendar/guides'
+    );
   });
 
   it('redirects the invoice tree on its legacy host to the apex app', () => {
@@ -84,14 +82,17 @@ describe('existing hosts keep their routing', () => {
   it('socialcalendar host 301s to the apex path, query preserved', () => {
     const res = proxy(req('socialcalendar.freeqrcode.tools', '/guides?x=1'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/social-media-calendar/guides?x=1');
+    expect(res.headers.get('location')).toBe(
+      'https://freeqrcode.tools/social-media-calendar/guides?x=1'
+    );
   });
-
 
   it('invoice host 301s into the apex prefix', () => {
     const res = proxy(req('invoicegenerator.freeqrcode.tools', '/dashboard'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/invoice-generator/dashboard');
+    expect(res.headers.get('location')).toBe(
+      'https://freeqrcode.tools/invoice-generator/dashboard'
+    );
   });
 
   it('invoice tool paths on the invoice host 301 to their apex selves', () => {
@@ -130,9 +131,7 @@ describe('imageresizer subdomain → apex /image-resizer migration', () => {
 
   it('does not double-prefix an already-prefixed legacy path', () => {
     const res = proxy(req('imageresizer.freeqrcode.tools', '/image-resizer/resize-image'));
-    expect(res.headers.get('location')).toBe(
-      'https://freeqrcode.tools/image-resizer/resize-image'
-    );
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/image-resizer/resize-image');
   });
 
   it('serves only the preset-bridge on the legacy origin (noindex)', () => {
@@ -167,9 +166,7 @@ describe('imageresizer subdomain → apex /image-resizer migration', () => {
   it('301s the internal tree on the apex to the public path', () => {
     const res = proxy(req('freeqrcode.tools', '/imageresizer-site/resize-image'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('location')).toBe(
-      'https://freeqrcode.tools/image-resizer/resize-image'
-    );
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/image-resizer/resize-image');
   });
 
   it('301s the internal tree on the legacy host straight to the apex path', () => {
@@ -180,9 +177,7 @@ describe('imageresizer subdomain → apex /image-resizer migration', () => {
   it('301s /image-resizer on a sibling subdomain to the apex', () => {
     const res = proxy(req('invoicegenerator.freeqrcode.tools', '/image-resizer/resize-image'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('location')).toBe(
-      'https://freeqrcode.tools/image-resizer/resize-image'
-    );
+    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/image-resizer/resize-image');
   });
 });
 
@@ -194,7 +189,9 @@ describe('invoice subdomain → apex /invoice-generator/* migration', () => {
   });
 
   it('301s legacy pages 1:1, preserving the query string', () => {
-    const res = proxy(req('invoicegenerator.freeqrcode.tools', '/blog/how-to-write-an-invoice?x=1'));
+    const res = proxy(
+      req('invoicegenerator.freeqrcode.tools', '/blog/how-to-write-an-invoice?x=1')
+    );
     expect(res.headers.get('location')).toBe(
       'https://freeqrcode.tools/invoice-generator/blog/how-to-write-an-invoice?x=1'
     );
@@ -242,7 +239,9 @@ describe('invoice subdomain → apex /invoice-generator/* migration', () => {
       '/invoice-site'
     );
     expect(
-      rewriteTarget(proxy(req('freeqrcode.tools', '/invoice-generator/blog/how-to-write-an-invoice')))
+      rewriteTarget(
+        proxy(req('freeqrcode.tools', '/invoice-generator/blog/how-to-write-an-invoice'))
+      )
     ).toContain('/invoice-site/blog/how-to-write-an-invoice');
   });
 
@@ -276,7 +275,9 @@ describe('social media calendar subdomain → apex /social-media-calendar migrat
     expect(rewriteTarget(res)).toContain('/socialcalendar-site');
     const app = proxy(req('freeqrcode.tools', '/social-media-calendar/app'));
     expect(rewriteTarget(app)).toContain('/socialcalendar-site/app');
-    const guide = proxy(req('freeqrcode.tools', '/social-media-calendar/guides/content-pillars-strategy'));
+    const guide = proxy(
+      req('freeqrcode.tools', '/social-media-calendar/guides/content-pillars-strategy')
+    );
     expect(rewriteTarget(guide)).toContain('/socialcalendar-site/guides/content-pillars-strategy');
   });
 
@@ -312,17 +313,27 @@ describe('social media calendar subdomain → apex /social-media-calendar migrat
   it('301s the public path on another subdomain host to the apex', () => {
     const res = proxy(req('imageresizer.freeqrcode.tools', '/social-media-calendar/guides'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('location')).toBe('https://freeqrcode.tools/social-media-calendar/guides');
+    expect(res.headers.get('location')).toBe(
+      'https://freeqrcode.tools/social-media-calendar/guides'
+    );
     expect(
-      proxy(req('resumebuilder.freeqrcode.tools', '/social-media-calendar/guides')).headers.get('location')
+      proxy(req('resumebuilder.freeqrcode.tools', '/social-media-calendar/guides')).headers.get(
+        'location'
+      )
     ).toBe('https://freeqrcode.tools/social-media-calendar/guides');
     expect(
-      proxy(req('invoicegenerator.freeqrcode.tools', '/social-media-calendar/guides')).headers.get('location')
+      proxy(req('invoicegenerator.freeqrcode.tools', '/social-media-calendar/guides')).headers.get(
+        'location'
+      )
     ).toBe('https://freeqrcode.tools/social-media-calendar/guides');
   });
 
   it('leaves legacy static assets (SW, manifest, icons) serving', () => {
-    for (const path of ['/social-sw.js', '/socialcalendar-manifest.webmanifest', '/socialcalendar-logo.svg']) {
+    for (const path of [
+      '/social-sw.js',
+      '/socialcalendar-manifest.webmanifest',
+      '/socialcalendar-logo.svg',
+    ]) {
       const res = proxy(req('socialcalendar.freeqrcode.tools', path));
       expect(res.status).not.toBe(301);
     }
@@ -335,7 +346,9 @@ describe('social media calendar subdomain → apex /social-media-calendar migrat
 
   it('does not swallow sibling apex paths or trees on the legacy host', () => {
     expect(
-      proxy(req('socialcalendar.freeqrcode.tools', '/invoice-generator/app')).headers.get('location')
+      proxy(req('socialcalendar.freeqrcode.tools', '/invoice-generator/app')).headers.get(
+        'location'
+      )
     ).toBe('https://freeqrcode.tools/invoice-generator/app');
     expect(
       proxy(req('socialcalendar.freeqrcode.tools', '/invoice-generator')).headers.get('location')
@@ -401,7 +414,11 @@ describe('resumebuilder subdomain → apex /resume-builder migration Phase A (30
   });
 
   it('leaves legacy static assets (SW kill-switch, manifest, logo) serving', () => {
-    for (const path of ['/resume-sw.js', '/resumebuilder-manifest.webmanifest', '/resumebuilder-logo.svg']) {
+    for (const path of [
+      '/resume-sw.js',
+      '/resumebuilder-manifest.webmanifest',
+      '/resumebuilder-logo.svg',
+    ]) {
       const res = proxy(req('resumebuilder.freeqrcode.tools', path));
       expect(rewriteTarget(res)).toBeNull();
       expect(res.status).toBe(200);
@@ -413,10 +430,14 @@ describe('resumebuilder subdomain → apex /resume-builder migration Phase A (30
       proxy(req('resumebuilder.freeqrcode.tools', '/image-resizer')).headers.get('location')
     ).toBe('https://freeqrcode.tools/image-resizer');
     expect(
-      proxy(req('resumebuilder.freeqrcode.tools', '/image-resizer/resize-image')).headers.get('location')
+      proxy(req('resumebuilder.freeqrcode.tools', '/image-resizer/resize-image')).headers.get(
+        'location'
+      )
     ).toBe('https://freeqrcode.tools/image-resizer/resize-image');
     expect(
-      proxy(req('resumebuilder.freeqrcode.tools', '/social-media-calendar/guides')).headers.get('location')
+      proxy(req('resumebuilder.freeqrcode.tools', '/social-media-calendar/guides')).headers.get(
+        'location'
+      )
     ).toBe('https://freeqrcode.tools/social-media-calendar/guides');
     expect(
       proxy(req('resumebuilder.freeqrcode.tools', '/invoice-generator/app')).headers.get('location')
@@ -428,9 +449,4 @@ describe('resumebuilder subdomain → apex /resume-builder migration Phase A (30
       proxy(req('resumebuilder.freeqrcode.tools', '/quote-generator')).headers.get('location')
     ).toBe('https://freeqrcode.tools/quote-generator');
   });
-  // Phase B (flip RESUME_SUBDOMAIN_REDIRECT_ENABLED, then add):
-  //  resumebuilder…/          → 301 https://freeqrcode.tools/resume-builder
-  //  resumebuilder…/templates → 301 …/resume-builder/templates
-  //  resumebuilder…/view      → 301 …/resume-builder/view (fragment kept by browser)
-  //  /migrate-bridge + /resume-sw.js stay 200 (exemptions above already cover).
 });

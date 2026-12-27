@@ -1,25 +1,3 @@
-/**
- * indexing-policy.ts — GENERATED FILE, do not edit by hand.
- *
- * Source of truth: seo-agent/output/url-actions.csv (Indexing Fix
- * Step 4 classification, owner-approved 2026-11-17). Regenerate with:
- *   python3 seo-agent/tools/generate_policy.py
- *
- * Classified URLs: 856 (KEEP-INDEX-READY 431, PROTECT 191, IMPROVE 144, REMOVE 87, ASSET-UTILITY 3, CONSOLIDATE 0).
- *
- * Defaulting rule (DECISIONS D-016): the policy is a denylist for
- * data-driven families — blog posts and family/label entries are
- * enumerated from data, so they are indexable unless classified
- * REMOVE. Route-based pages (tools, generators, suites, static)
- * enter the sitemap only via the explicit path lists in
- * src/app/sitemap.ts, which is the structural freeze for routes:
- * a brand-new route is not in the sitemap until a developer adds
- * it there, and every list is filtered through isIndexable() so a
- * removed path can never be re-listed by accident. The policy
- * covers the apex site (freeqrcode.tools) only; the invoice and
- * image-resizer subdomain sites have their own corpora.
- */
-
 export const POLICY_CLASSES = [
   'KEEP-INDEX-READY',
   'PROTECT',
@@ -31,7 +9,6 @@ export const POLICY_CLASSES = [
 
 export type PolicyClass = (typeof POLICY_CLASSES)[number];
 
-/** Every URL classified in Step 4, by apex path. */
 export const CLASSIFIED_PATHS: Readonly<Record<string, PolicyClass>> = {
   '/_next/static/immutable/media/0c89a48fa5027cee-s.p.1ii7211jqpzi_.woff2': 'ASSET-UTILITY',
   '/_next/static/immutable/media/83afe278b6a6bb3c-s.p.45535valc9rzk.woff2': 'ASSET-UTILITY',
@@ -891,8 +868,6 @@ export const CLASSIFIED_PATHS: Readonly<Record<string, PolicyClass>> = {
   '/zoom-meeting-qr-code-generator': 'KEEP-INDEX-READY',
 };
 
-/** The 87 paths classified REMOVE (Step 5: excluded from the
- * sitemap and internal links in Commit A; served 410 in Commit B). */
 export const REMOVED_PATHS: readonly string[] = [
   '/blog/bitcoin-payment-qr-code-bip21',
   '/blog/qr-code-analytics-tracking-complete-guide',
@@ -985,11 +960,6 @@ export const REMOVED_PATHS: readonly string[] = [
 
 const REMOVED_SET: ReadonlySet<string> = new Set(REMOVED_PATHS);
 
-/**
- * Normalise a path or absolute URL to a bare apex pathname:
- * strips the origin, query and fragment, and removes a trailing
- * slash (except for the root path).
- */
 export function normalizePathname(input: string): string {
   let p = input;
   const schemeEnd = p.indexOf('://');
@@ -1004,23 +974,14 @@ export function normalizePathname(input: string): string {
   return p;
 }
 
-/** Step 4 classification for a path, or undefined if unclassified. */
 export function getPolicyClass(input: string): PolicyClass | undefined {
   return CLASSIFIED_PATHS[normalizePathname(input)];
 }
 
-/** True when the path is classified REMOVE in the Step 4 policy. */
 export function isRemoved(input: string): boolean {
   return REMOVED_SET.has(normalizePathname(input));
 }
 
-/**
- * True when the path may be presented to search engines as an
- * indexable apex URL. Under the D-016 defaulting rule this is
- * exactly "not classified REMOVE": data-driven families are
- * enumerated unless removed, and route sections of the sitemap
- * are explicit lists filtered through this helper.
- */
 export function isIndexable(input: string): boolean {
   return !isRemoved(input);
 }

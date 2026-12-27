@@ -275,7 +275,6 @@ export default function QrCallToActionBuilderPage() {
           </p>
         </Card>
       </div>
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-call-to-action-builder-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -292,7 +291,6 @@ export default function QrCallToActionBuilderPage() {
           else is presentation.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-call-to-action-builder-in-content" format="in-article" />
 
         <p className="text-base leading-relaxed">
@@ -333,7 +331,6 @@ export default function QrCallToActionBuilderPage() {
           fast enough to act on it.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-call-to-action-builder-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -354,7 +351,6 @@ export default function QrCallToActionBuilderPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-call-to-action-builder-bottom" format="horizontal-banner" />
     </div>
   );

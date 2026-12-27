@@ -34,10 +34,8 @@ export default function WhatsAppHubPage() {
         </p>
       </header>
 
-      {/* Top Banner AdSlot */}
       <AdSlot id="whatsapp-hub-top" format="horizontal-banner" />
 
-      {/* Country Cards Grid */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mt-8">
         {countries.map((country) => (
           <article
@@ -87,7 +85,6 @@ export default function WhatsAppHubPage() {
         ))}
       </div>
 
-      {/* Bottom AdSlot */}
       <div className="mt-12">
         <AdSlot id="whatsapp-hub-bottom" format="horizontal-banner" />
       </div>

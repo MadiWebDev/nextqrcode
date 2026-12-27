@@ -1,19 +1,6 @@
-/**
- * Animated GIF decode/encode with real frame compositing.
- *
- * Decode: gifuct-js (dynamic import — only loaded for GIF inputs). Frames are
- * composited onto a full-size RGBA buffer honouring disposal modes:
- *   0/1 keep, 2 restore to transparent, 3 restore previous frame.
- * Encode: gifenc — per-frame quantization + palette application.
- *
- * GIF is an indexed format: encoding quantizes each frame to ≤256 colours,
- * so an animated round-trip is faithful in dimensions/timing but lossy in
- * colour fidelity. The UI says this where GIF output is offered.
- */
 import { ImageToolError } from './types';
 
 export interface GifFrame {
-  /** Full-frame composited RGBA pixels. */
   pixels: Uint8ClampedArray;
   delayMs: number;
 }
@@ -22,7 +9,6 @@ export interface DecodedGif {
   width: number;
   height: number;
   frames: GifFrame[];
-  /** True when the source actually has more than one frame. */
   animated: boolean;
 }
 
@@ -49,12 +35,9 @@ export async function decodeGif(bytes: ArrayBuffer): Promise<DecodedGif> {
   let previous: Uint8ClampedArray | null = null;
 
   for (const frame of rawFrames) {
-    // Disposal of the *previous* frame happens before drawing the next one;
-    // gifuct reports each frame's own disposal for use at that point.
     if (frames.length > 0) {
       const prevDisposal = rawFrames[frames.length - 1].disposalType;
       if (prevDisposal === 2) {
-        // Restore the previous frame's rect to transparent.
         const prev = rawFrames[frames.length - 1];
         for (let y = 0; y < prev.dims.height; y++) {
           const rowStart = ((prev.dims.top + y) * width + prev.dims.left) * 4;
@@ -70,7 +53,7 @@ export async function decodeGif(bytes: ArrayBuffer): Promise<DecodedGif> {
     for (let y = 0; y < dims.height; y++) {
       for (let x = 0; x < dims.width; x++) {
         const srcIdx = (y * dims.width + x) * 4;
-        if (patch[srcIdx + 3] === 0) continue; // transparent pixel: keep what's under it
+        if (patch[srcIdx + 3] === 0) continue;
         const dstIdx = ((dims.top + y) * width + (dims.left + x)) * 4;
         canvas[dstIdx] = patch[srcIdx];
         canvas[dstIdx + 1] = patch[srcIdx + 1];
@@ -88,11 +71,9 @@ export async function decodeGif(bytes: ArrayBuffer): Promise<DecodedGif> {
 }
 
 export interface EncodeGifOptions {
-  /** Loop count: 0 = forever. */
   repeat?: number;
 }
 
-/** Encode full-frame RGBA frames as an animated GIF blob. */
 export async function encodeGif(
   frames: GifFrame[],
   width: number,
@@ -111,7 +92,7 @@ export async function encodeGif(
       palette,
       first: i === 0,
       repeat: options.repeat ?? 0,
-      delay: frame.delayMs, // gifenc expects milliseconds (converts to 1/100s itself)
+      delay: frame.delayMs,
     });
   });
   encoder.finish();

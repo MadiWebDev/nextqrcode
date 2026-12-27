@@ -307,7 +307,6 @@ export default function PharmacyQrSuitePage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="pharmacy-qr-suite-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -320,7 +319,6 @@ export default function PharmacyQrSuitePage() {
           join the queue anyway, which defeats the purpose.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="pharmacy-qr-suite-in-content" format="in-article" />
 
         <p className="text-base leading-relaxed">
@@ -361,7 +359,6 @@ export default function PharmacyQrSuitePage() {
         </p>
       </article>
 
-      {/* Pre-related AdSlot */}
       <AdSlot id="pharmacy-qr-suite-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -382,7 +379,6 @@ export default function PharmacyQrSuitePage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="pharmacy-qr-suite-bottom" format="horizontal-banner" />
     </div>
   );

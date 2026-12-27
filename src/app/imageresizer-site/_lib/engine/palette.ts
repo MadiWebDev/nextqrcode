@@ -1,16 +1,8 @@
-/**
- * Dominant-colour palette extraction: histogram quantization over RGB
- * buckets (5 bits/channel), weighted by saturation so muddy background
- * averages don't drown out the colours a human would name, then greedy
- * diversity selection so the palette isn't five shades of the same beige.
- */
-
 export interface PaletteColour {
   hex: string;
   r: number;
   g: number;
   b: number;
-  /** Share of sampled pixels (0..1). */
   share: number;
 }
 
@@ -32,9 +24,8 @@ export function extractPalette(data: Uint8ClampedArray, count = 6): PaletteColou
   }
   const buckets = new Map<number, Bucket>();
   let total = 0;
-  // Sample every pixel of the (already downsampled by the caller) buffer.
   for (let i = 0; i < data.length; i += 4) {
-    if (data[i + 3] < 200) continue; // ignore (near-)transparent pixels
+    if (data[i + 3] < 200) continue;
     const r = data[i];
     const g = data[i + 1];
     const b = data[i + 2];
@@ -51,7 +42,7 @@ export function extractPalette(data: Uint8ClampedArray, count = 6): PaletteColou
     bucket.gSum += g;
     bucket.bSum += b;
     bucket.n += 1;
-    bucket.weight += 0.35 + saturation; // vibrant colours count more
+    bucket.weight += 0.35 + saturation;
     total += 1;
   }
   if (total === 0) return [];
@@ -69,14 +60,12 @@ export function extractPalette(data: Uint8ClampedArray, count = 6): PaletteColou
   const picked: typeof candidates = [];
   for (const candidate of candidates) {
     if (picked.length >= count) break;
-    // Diversity: skip colours too close to an already-picked one.
     const tooClose = picked.some((p) => {
       const d = Math.hypot(p.r - candidate.r, p.g - candidate.g, p.b - candidate.b);
       return d < 48;
     });
     if (!tooClose) picked.push(candidate);
   }
-  // If diversity filtering starved the list, top up with the next best.
   for (const candidate of candidates) {
     if (picked.length >= count) break;
     if (!picked.includes(candidate)) picked.push(candidate);

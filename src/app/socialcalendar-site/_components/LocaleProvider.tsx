@@ -47,9 +47,7 @@ export default function LocaleProvider({ children }: { children: ReactNode }) {
     setLocaleState(next);
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Preference is best-effort.
-    }
+    } catch {}
   };
 
   return (

@@ -104,7 +104,6 @@ export default function LandingPage() {
         ]}
       />
 
-      {/* Hero */}
       <section className="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
@@ -135,7 +134,6 @@ export default function LandingPage() {
           </p>
         </div>
 
-        {/* Example preview — illustrative sample content, rendered server-side */}
         <figure className="mt-10 overflow-hidden rounded-xl border border-border shadow-sm">
           <figcaption className="border-b border-border bg-muted/40 px-4 py-2 text-xs text-muted-foreground">
             Example preview — a planned month with sample posts
@@ -168,7 +166,6 @@ export default function LandingPage() {
         </figure>
       </section>
 
-      {/* Features */}
       <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-10 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold">Everything a content team actually needs</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -185,7 +182,6 @@ export default function LandingPage() {
         <AdSlot id="socialcalendar-landing-mid" format="horizontal-banner" />
       </div>
 
-      {/* Platforms */}
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold">Plan for 15 platforms in one place</h2>
         <p className="mt-3 max-w-3xl text-muted-foreground">
@@ -206,7 +202,6 @@ export default function LandingPage() {
         </ul>
       </section>
 
-      {/* Workflow */}
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold">From idea to published, in four steps</h2>
         <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -225,7 +220,6 @@ export default function LandingPage() {
         </ol>
       </section>
 
-      {/* Privacy */}
       <section id="privacy" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-10 sm:px-6 lg:px-8">
         <div className="rounded-xl border border-border bg-muted/30 p-6 sm:p-8">
           <h2 className="text-3xl font-bold">Private by architecture, not by promise</h2>
@@ -244,7 +238,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* FAQ */}
       <section id="faq" className="mx-auto max-w-4xl scroll-mt-20 px-4 py-10 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold">Frequently asked questions</h2>
         <div className="mt-6 space-y-4">

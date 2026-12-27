@@ -1,11 +1,3 @@
-/**
- * Node-side CanvasEnv for engine tests, backed by @napi-rs/canvas (real
- * Skia rasterizer and real PNG/JPEG/WebP/AVIF encoders). This is the test
- * implementation of the exact seam the browser implements with DOM canvas —
- * engine code under test is identical on both sides.
- *
- * Test-only: never imported by application code.
- */
 import { createCanvas, loadImage, ImageData as NapiImageData } from '@napi-rs/canvas';
 import type { CanvasEnv, CanvasSurface, Drawable } from '../canvas-env';
 
@@ -76,11 +68,6 @@ export const nodeEnv: CanvasEnv = {
   },
 };
 
-/**
- * Generate a realistic photo-like test image: smooth gradients + soft shapes
- * + a touch of deterministic grain. Compresses like a real photo (unlike a
- * flat colour block, which would make compression tests meaningless).
- */
 export function makePhotoFixture(width = 800, height = 600): CanvasSurface {
   const canvas = createCanvas(width, height);
   const ctx = canvas.getContext('2d');
@@ -90,7 +77,6 @@ export function makePhotoFixture(width = 800, height = 600): CanvasSurface {
   gradient.addColorStop(1, '#5d8a66');
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, width, height);
-  // Deterministic pseudo-random soft circles (seeded LCG — stable fixtures).
   let seed = 42;
   const rand = () => {
     seed = (seed * 1103515245 + 12345) % 2147483648;
@@ -105,7 +91,6 @@ export function makePhotoFixture(width = 800, height = 600): CanvasSurface {
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
   }
-  // Fine grain so encoders can't cheat on flat areas.
   const imageData = ctx.getImageData(0, 0, width, height);
   const data = imageData.data;
   for (let i = 0; i < data.length; i += 4) {
@@ -118,7 +103,6 @@ export function makePhotoFixture(width = 800, height = 600): CanvasSurface {
   return canvas as unknown as CanvasSurface;
 }
 
-/** Pure random-noise image: effectively incompressible — for honest-failure tests. */
 export function makeNoiseFixture(width = 512, height = 512): CanvasSurface {
   const canvas = createCanvas(width, height);
   const ctx = canvas.getContext('2d');

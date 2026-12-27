@@ -1,46 +1,19 @@
-/**
- * Pixel-level image adjustments.
- *
- * Pointwise adjustments (exposure, brightness, contrast, saturation, hue,
- * grayscale mix, sepia mix, invert) run in a single ImageData pass using the
- * standard colour matrices (the same math as SVG feColorMatrix). Spatial
- * adjustments (blur, sharpen, pixelate) run as separate convolution /
- * resampling passes. The pipeline order is fixed and documented in the
- * editor UI: pointwise first, then blur/sharpen, then pixelate.
- *
- * All values are plain numbers so adjustment sets serialize cleanly into
- * editor history / presets / pipelines.
- */
 import type { CanvasEnv, CanvasSurface, Drawable } from './canvas-env';
 
 export interface AdjustmentSet {
-  /** -100..100 (multiplicative gain = 1 + v/100 applied in linear-ish space) */
   exposure: number;
-  /** -100..100 (additive: v * 2.55) */
   brightness: number;
-  /** -100..100 */
   contrast: number;
-  /** -100..100 (0 = unchanged) */
   saturation: number;
-  /** -180..180 degrees */
   hue: number;
-  /** 0..100 mix toward grayscale */
   grayscale: number;
-  /** 0..100 mix toward sepia */
   sepia: number;
-  /** Invert colours. */
   invert: boolean;
-  /** Levels input black point 0..254 (default 0). */
   levelsBlack: number;
-  /** Levels input white point 1..255 (default 255). */
   levelsWhite: number;
-  /** Levels gamma 0.2..3 (default 1). */
   levelsGamma: number;
-  /** Box blur radius in px, 0..20 */
   blur: number;
-  /** 0..100 convolution sharpen strength */
   sharpen: number;
-  /** Pixel block size in px, 0 = off */
   pixelate: number;
 }
 
@@ -70,20 +43,18 @@ export function isDefaultAdjustments(a: AdjustmentSet): boolean {
 const clamp255 = (v: number) => (v < 0 ? 0 : v > 255 ? 255 : v);
 
 function applyPointwise(data: Uint8ClampedArray, a: AdjustmentSet): void {
-  const exposureGain = Math.pow(2, a.exposure / 50); // ±2 stops at ±100
+  const exposureGain = Math.pow(2, a.exposure / 50);
   const brightnessAdd = a.brightness * 2.55;
   const contrastFactor = (259 * (a.contrast * 2.55 + 255)) / (255 * (259 - a.contrast * 2.55));
   const sat = 1 + a.saturation / 100;
   const grayMix = a.grayscale / 100;
   const sepiaMix = a.sepia / 100;
 
-  // Saturation + hue combined matrix (feColorMatrix saturate ∘ hueRotate).
   const cosA = Math.cos((a.hue * Math.PI) / 180);
   const sinA = Math.sin((a.hue * Math.PI) / 180);
   const lumR = 0.213,
     lumG = 0.715,
     lumB = 0.072;
-  // hueRotate matrix rows
   const hr = [
     lumR + cosA * (1 - lumR) + sinA * -lumR,
     lumG + cosA * -lumG + sinA * -lumG,
@@ -99,11 +70,9 @@ function applyPointwise(data: Uint8ClampedArray, a: AdjustmentSet): void {
     lumG + cosA * -lumG + sinA * lumG,
     lumB + cosA * (1 - lumB) + sinA * lumB,
   ];
-  // saturation matrix rows
   const sr = [lumR + (1 - lumR) * sat, lumG * (1 - sat), lumB * (1 - sat)];
   const sg = [lumR * (1 - sat), lumG + (1 - lumG) * sat, lumB * (1 - sat)];
   const sb = [lumR * (1 - sat), lumG * (1 - sat), lumB + (1 - lumB) * sat];
-  // combined m = hue ∘ saturation (apply saturation first, then hue)
   const m = [
     [
       hr[0] * sr[0] + hr[1] * sg[0] + hr[2] * sb[0],
@@ -127,7 +96,6 @@ function applyPointwise(data: Uint8ClampedArray, a: AdjustmentSet): void {
     let g = data[i + 1];
     let b = data[i + 2];
 
-    // input levels first (black/white points + gamma)
     if (a.levelsBlack !== 0 || a.levelsWhite !== 255 || a.levelsGamma !== 1) {
       const range = Math.max(1, a.levelsWhite - a.levelsBlack);
       const gammaExp = 1 / Math.max(0.05, a.levelsGamma);
@@ -140,7 +108,6 @@ function applyPointwise(data: Uint8ClampedArray, a: AdjustmentSet): void {
       b = level(b);
     }
 
-    // colour matrix (saturation + hue)
     const mr = m[0][0] * r + m[0][1] * g + m[0][2] * b;
     const mg = m[1][0] * r + m[1][1] * g + m[1][2] * b;
     const mb = m[2][0] * r + m[2][1] * g + m[2][2] * b;
@@ -148,19 +115,16 @@ function applyPointwise(data: Uint8ClampedArray, a: AdjustmentSet): void {
     g = mg;
     b = mb;
 
-    // exposure + brightness + contrast
     r = contrastFactor * (r * exposureGain + brightnessAdd - 128) + 128;
     g = contrastFactor * (g * exposureGain + brightnessAdd - 128) + 128;
     b = contrastFactor * (b * exposureGain + brightnessAdd - 128) + 128;
 
-    // grayscale mix
     if (grayMix > 0) {
       const lum = lumR * r + lumG * g + lumB * b;
       r += (lum - r) * grayMix;
       g += (lum - g) * grayMix;
       b += (lum - b) * grayMix;
     }
-    // sepia mix
     if (sepiaMix > 0) {
       const tr = 0.393 * r + 0.769 * g + 0.189 * b;
       const tg = 0.349 * r + 0.686 * g + 0.168 * b;
@@ -180,7 +144,6 @@ function applyPointwise(data: Uint8ClampedArray, a: AdjustmentSet): void {
   }
 }
 
-/** Separable box blur, `passes` iterations approximate a gaussian. Exported for the enhance module's unsharp mask. */
 export function boxBlur(
   data: Uint8ClampedArray,
   width: number,
@@ -191,7 +154,6 @@ export function boxBlur(
   const tmp = new Uint8ClampedArray(data.length);
   const passes = 2;
   for (let pass = 0; pass < passes; pass++) {
-    // horizontal
     for (let y = 0; y < height; y++) {
       const acc = [0, 0, 0, 0];
       const row = y * width;
@@ -221,7 +183,6 @@ export function boxBlur(
       }
     }
     data.set(tmp);
-    // vertical
     for (let x = 0; x < width; x++) {
       const acc = [0, 0, 0, 0];
       for (let y = -radius; y <= radius; y++) {
@@ -293,7 +254,6 @@ function pixelatePass(env: CanvasEnv, canvas: CanvasSurface, blockSize: number):
   return out;
 }
 
-/** Apply an adjustment set to a source, returning a new canvas. */
 export function applyAdjustments(
   env: CanvasEnv,
   source: Drawable,

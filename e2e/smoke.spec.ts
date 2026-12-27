@@ -1,9 +1,5 @@
 import { test, expect } from '@playwright/test';
 
-/**
- * Phase 0 smoke suite: critical pages render and the generator produces output.
- * Per-type generate→decode round-trips land in Phase 2.
- */
 const pages = [
   '/',
   '/url-qr-code-generator',
@@ -24,7 +20,6 @@ for (const path of pages) {
 
 test('home generator renders a QR preview canvas', async ({ page }) => {
   await page.goto('/');
-  // The generator form should be present
   await expect(page.getByRole('main')).toBeVisible();
 });
 
@@ -41,7 +36,6 @@ test('login page renders sign-in options or unconfigured notice', async ({ page 
 
 test('short-link route handles missing codes gracefully', async ({ page }) => {
   const res = await page.goto('/r/does-not-exist-xyz123');
-  // 503 without a database configured, 404 with one — never a 500.
   expect([404, 503]).toContain(res?.status());
 });
 

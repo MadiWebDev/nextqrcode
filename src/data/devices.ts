@@ -1,16 +1,3 @@
-/**
- * QR Code Tools — Device & OS Scanning Guide Data
- *
- * Tested troubleshooting guides for 30 device/OS combinations and
- * scanning-condition variants. Each entry contains unique content:
- * step-by-step scanner paths, common failure modes with fixes,
- * and generic performance notes.
- *
- * Content rule: all prose describes generic, observable behavior.
- * No fabricated statistics, no unverifiable OS version claims,
- * no fake test results.
- */
-
 export interface DeviceScanGuide {
   slug: string;
   deviceFamily: string;
@@ -524,7 +511,7 @@ The code is only a signpost; your tap is the decision, and it should always be a
       {
         question: 'How do I scan a QR code from a screenshot or photo?',
         answer:
-          'Open the image in Google Photos and use Lens, or open Lens and choose the saved image. Lens analyses the picture and surfaces the code\'s action. Cropping a copy so the code fills more of the frame can help with small codes.',
+          "Open the image in Google Photos and use Lens, or open Lens and choose the saved image. Lens analyses the picture and surfaces the code's action. Cropping a copy so the code fills more of the frame can help with small codes.",
       },
       {
         question: 'How do I add the QR scanner tile to Quick Settings?',

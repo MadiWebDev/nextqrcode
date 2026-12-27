@@ -2,14 +2,6 @@ import type { ResumeStore } from './db';
 import { migrateToCurrent } from './migrations';
 import type { CoverLetter, ResumeDoc, TrackerItem } from './schema';
 
-/**
- * Backups (spec §5): full export/import as JSON with photos embedded as
- * base64, plus an optional password-protected format —
- * AES-256-GCM, PBKDF2-SHA-256 at 600,000 iterations, random salt + IV
- * per file, versioned header. A forgotten password cannot be recovered;
- * the UI states this before the user sets one.
- */
-
 export const BACKUP_FORMAT = 'resumebuilder-backup';
 export const ENCRYPTED_FORMAT = 'resumebuilder-backup-encrypted';
 export const PBKDF2_ITERATIONS = 600_000;
@@ -38,8 +30,6 @@ export interface EncryptedBackupFile {
   data: string;
 }
 
-// ── base64 helpers (browser + Node test runtime) ─────────────────────────────
-
 export function bytesToBase64(bytes: Uint8Array): string {
   let binary = '';
   const chunk = 0x8000;
@@ -61,14 +51,11 @@ async function blobToBase64(blob: Blob): Promise<string> {
   return bytesToBase64(buf);
 }
 
-// ── Plain backup ─────────────────────────────────────────────────────────────
-
 export async function buildBackup(store: ResumeStore): Promise<BackupFile> {
   const resumes = await store.listResumes();
   const coverLetters = await store.listCoverLetters();
   const trackerItems = await store.listTrackerItems();
   const photos: BackupFile['photos'] = [];
-  // Photos are reachable through each resume's photo refs.
   const photoIds = new Set<string>();
   for (const r of resumes) {
     if (r.photo.originalId) photoIds.add(r.photo.originalId);
@@ -111,7 +98,6 @@ export function parseBackup(text: string): BackupFile {
   return file as BackupFile;
 }
 
-/** Import replaces nothing silently: resumes are written by id (same id = explicit overwrite by user action). */
 export async function importBackup(
   store: ResumeStore,
   file: BackupFile
@@ -141,8 +127,6 @@ export async function importBackup(
   }
   return { resumes: count };
 }
-
-// ── Encrypted backup ─────────────────────────────────────────────────────────
 
 async function deriveKey(
   password: string,
@@ -207,8 +191,6 @@ export async function decryptBackup(file: EncryptedBackupFile, password: string)
     );
     return new TextDecoder().decode(plainBuf);
   } catch {
-    // AES-GCM authentication failure: wrong password or a damaged file.
-    // Deliberately one message for both — and no recovery exists.
     throw new Error(
       'That password did not unlock this backup (or the file is damaged). Encrypted backups cannot be recovered without the password.'
     );

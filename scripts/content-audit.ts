@@ -1,24 +1,5 @@
 #!/usr/bin/env npx tsx
-/**
- * Content quality gate (§7.5). Run at build time (prebuild) and in CI.
- *
- * What it does:
- *  1. Validates every typed content family against the Zod schemas in
- *     src/content/schema.ts, checking per-page minima: ≥400 words, 3–6
- *     unique FAQs, ≥5 internal links (resolving to real site paths), byline,
- *     lastReviewed date.
- *  2. Audits legacy blog articles against the same minima (words, FAQs,
- *     internal links extracted from markdown, byline).
- *  3. Writes src/content/__generated__/audit-manifest.json mapping each page
- *     URL to { passed, reasons }. Page components read this to set noindex;
- *     the sitemap excludes failing URLs.
- *  4. Writes content-audit-report.txt with the full failure list.
- *
- * Exit codes: 1 on corrupt data (schema violations, duplicate slugs) — the
- * build must not ship those. Quality failures do NOT fail the build; they
- * fail the PAGE (noindex + sitemap exclusion) per the spec.
- */
-import { readdirSync, statSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readdirSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -48,7 +29,6 @@ function pass(url: string) {
   if (!results.find((x) => x.url === url)) results.push({ url, passed: true, reasons: [] });
 }
 
-/** Collect all static route paths from page.tsx files under src/app. */
 function collectStaticRoutes(): Set<string> {
   const routes = new Set<string>(['/']);
   const appDir = join(ROOT, 'src', 'app');
@@ -146,7 +126,6 @@ async function auditFamilies(
   }
 }
 
-/** Extract internal (site-relative) links from markdown content. */
 function extractInternalLinks(markdown: string): string[] {
   const links: string[] = [];
   const re = /\[[^\]]*\]\((\/[^)\s]*)\)/g;
@@ -165,7 +144,6 @@ async function auditBlog(staticRoutes: Set<string>) {
     author: string;
     updatedAt: string;
   }[];
-  // Two passes: first find duplicate slugs (legacy data issue), then audit.
   const counts = new Map<string, number>();
   for (const a of articles) counts.set(a.slug, (counts.get(a.slug) ?? 0) + 1);
   const dupes = new Set([...counts.entries()].filter(([, n]) => n > 1).map(([s]) => s));
@@ -173,7 +151,6 @@ async function auditBlog(staticRoutes: Set<string>) {
   for (const a of articles) {
     const url = `/blog/${a.slug}`;
     if (dupes.has(a.slug)) {
-      // Both instances fail closed (noindex) until the dupe is resolved.
       if (!seenInstance.has(url)) fail(url, 'duplicate blog slug — shadowed content');
       seenInstance.add(url);
       continue;
@@ -210,7 +187,6 @@ function writeOutputs() {
 
   const passed = results.filter((r) => r.passed).length;
   const failed = results.filter((r) => !r.passed);
-  // Keep the report readable: summarize blog failures by reason, list family failures fully.
   const familyFailed = failed.filter((r) => !r.url.startsWith('/blog/'));
   const blogFailed = failed.filter((r) => r.url.startsWith('/blog/'));
   const blogReasons = new Map<string, number>();

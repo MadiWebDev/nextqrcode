@@ -281,7 +281,6 @@ export default function QRBrandImpersonationCheckerPage() {
           </Card>
         </div>
       </div>
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-brand-impersonation-checker-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -295,7 +294,6 @@ export default function QRBrandImpersonationCheckerPage() {
           that the registrable domain is example, not the brand.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-brand-impersonation-checker-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">The tricks this checker looks for</h3>
@@ -324,7 +322,6 @@ export default function QRBrandImpersonationCheckerPage() {
           record the evidence with the incident report builder.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-brand-impersonation-checker-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -345,7 +342,6 @@ export default function QRBrandImpersonationCheckerPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-brand-impersonation-checker-bottom" format="horizontal-banner" />
     </div>
   );

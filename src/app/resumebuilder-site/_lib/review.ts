@@ -1,19 +1,9 @@
-/**
- * Writing review, job-description matching and the ATS health check
- * (spec §9). All analysis is local, deterministic and explainable:
- * every finding names the rule that produced it. The ATS check is a
- * checklist-based estimate — it is labelled as such everywhere it
- * appears, because no tool can reproduce a specific employer's
- * proprietary screening system.
- */
 import type { ResumeDoc } from './schema';
 import { rt } from './schema';
 import type { TemplateDef } from './templates/types';
 import { buildBlocks } from './templates/build-blocks';
 import { paginate, usableHeight } from './templates/types';
 import { DEFAULT_SECTION_TITLES } from './defaults';
-
-// ── Writing analysis ─────────────────────────────────────────────────────────
 
 export const ACTION_VERBS = [
   'achieved',
@@ -126,7 +116,6 @@ export interface BulletIssue {
   message: string;
 }
 
-/** Individual text units: each paragraph and each bullet item. */
 export function richUnits(blocks: import('./schema').RichText): string[] {
   const out: string[] = [];
   for (const b of blocks) {
@@ -248,8 +237,6 @@ export function analyseWriting(doc: ResumeDoc): BulletIssue[] {
   return issues;
 }
 
-/** Original starter bullets per profession — patterns to rewrite in
- *  the user's own words, each with a metric prompt. */
 export const BULLET_LIBRARY: Record<string, string[]> = {
   generic: [
     'Delivered [project/result] for [team or customers], improving [metric] by [number]%',
@@ -289,8 +276,6 @@ export const BULLET_LIBRARY: Record<string, string[]> = {
     'Kept a zero-incident safety record across [number] months on site',
   ],
 };
-
-// ── Job-description matching ─────────────────────────────────────────────────
 
 const SKILL_LEXICON = new Set<string>([
   'excel',
@@ -385,7 +370,6 @@ export function matchJobDescription(doc: ResumeDoc, jd: string): JdMatchResult {
     .join('\n')
     .toLowerCase();
 
-  // Candidate terms: lexicon hits + the resume's own skill names found in the JD.
   const candidates = new Map<string, number>();
   const count = (term: string) => {
     const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -395,8 +379,6 @@ export function matchJobDescription(doc: ResumeDoc, jd: string): JdMatchResult {
     const c = count(term);
     if (c > 0) candidates.set(term, c);
   }
-  // Capitalised technical-looking terms the lexicon does not know
-  // (product and language names: Rust, COBOL, Kubernetes variants…).
   const STOP = new Set([
     'the',
     'we',
@@ -478,8 +460,6 @@ export function matchJobDescription(doc: ResumeDoc, jd: string): JdMatchResult {
         : 'Matching is literal: a term counts only when the same words appear in your resume. Add a missing term only where it is honestly true of you.',
   };
 }
-
-// ── ATS health check ─────────────────────────────────────────────────────────
 
 export interface AtsCheckItem {
   id: string;

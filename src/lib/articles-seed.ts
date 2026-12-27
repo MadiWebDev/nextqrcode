@@ -1,13 +1,3 @@
-/**
- * articles-seed.ts — the hand-written seed articles plus the SERP
- * meta-override table.
- *
- * Split out of articles.ts (2026-11-24, Cloudflare startup-CPU fix) so the
- * article access layer (articles.ts) can stay free of any eager full-corpus
- * import: this module holds ONLY the ~10 seed articles. The 170 generated
- * content batches live in src/lib/pages/ and are loaded on demand through
- * src/lib/pages/loaders.generated.ts — see articles.ts.
- */
 import type { Article } from './articles';
 
 export const ARTICLES: Article[] = [
@@ -22,10 +12,6 @@ export const ARTICLES: Article[] = [
     updatedAt: '2026-12-11',
     readTime: '52 min read',
     category: 'Fundamentals',
-    // Long-form pilot: the full body and FAQs are lazy-loaded from
-    // src/lib/articles/how-qr-codes-work.ts by long-form-articles.ts.
-    // Keeping only metadata here preserves corpus order without adding
-    // the guide to the eagerly imported seed module.
     content: '',
     faqs: [],
   },
@@ -79,7 +65,7 @@ $$\text{Resolution} = 2 \times 300 = 600 \times 600\text{ pixels minimum}$$
 ### 4. Quiet Zone Scaling Rules
 
 The ISO/IEC 18004 standard mandates a minimum **quiet zone margin of 4 modules** on all four sides. If your QR code has a module size of 1 mm, your quiet zone must be at least 4 mm wide on every edge. Cutting or cropping into this white border disrupts the scanner's binarization threshold, causing immediate scan failure.
-    
+
 
 ### Putting this into practice
 
@@ -213,7 +199,7 @@ Static and dynamic QR codes are not rivals where one is simply better; they are 
       {
         question: 'Why do free dynamic QR codes stop working?',
         answer:
-          'Dynamic codes rely on a provider\'s redirect server. Free trials usually end after a set period, and if you do not upgrade, the provider stops redirecting, so scanners see an error or upsell page instead of your destination — even on material you already printed.',
+          "Dynamic codes rely on a provider's redirect server. Free trials usually end after a set period, and if you do not upgrade, the provider stops redirecting, so scanners see an error or upsell page instead of your destination — even on material you already printed.",
       },
       {
         question: 'Can dynamic QR codes share Wi-Fi or contact details?',
@@ -223,17 +209,17 @@ Static and dynamic QR codes are not rivals where one is simply better; they are 
       {
         question: 'How can I measure scans of a static code?',
         answer:
-          'Add a campaign tag to the destination address and read arrivals in your own website analytics. That counts people who reached the page, which is usually the meaningful number, without recording anyone\'s scanning behaviour on a third-party service.',
+          "Add a campaign tag to the destination address and read arrivals in your own website analytics. That counts people who reached the page, which is usually the meaningful number, without recording anyone's scanning behaviour on a third-party service.",
       },
       {
         question: 'Are dynamic QR codes less private for scanners?',
         answer:
-          'Yes, by design. Every scan passes through the provider\'s server, which can log the time and approximate location and device. A static code is decoded on the phone and goes straight to the destination, so no intermediary learns the scan happened.',
+          "Yes, by design. Every scan passes through the provider's server, which can log the time and approximate location and device. A static code is decoded on the phone and goes straight to the destination, so no intermediary learns the scan happened.",
       },
       {
         question: 'Which type should I use for packaging?',
         answer:
-          'Packaging usually lives for months or years and cannot be recalled, so a static code to a stable page you control is the safer default. Choose dynamic only if the destination must change during the packaging\'s life and you will maintain the subscription for that whole period.',
+          "Packaging usually lives for months or years and cannot be recalled, so a static code to a stable page you control is the safer default. Choose dynamic only if the destination must change during the packaging's life and you will maintain the subscription for that whole period.",
       },
     ],
   },
@@ -274,7 +260,7 @@ When adding a brand logo to the center of a QR code, you are deliberately oblite
 * A code generated at **Level H (30%)** will still retain approximately 10% of recovery margin for physical scratches and optical noise.
 
 Always configure your QR generator to **Level H** before embedding custom center artwork.
-    
+
 
 ### Putting this into practice
 
@@ -355,7 +341,7 @@ WIFI:S:Guest\\;Lounge;T:WPA;P:Secret\\:Key\\;123;;
 ### 3. RTL Language Typography for Multi-lingual Table Tents
 
 In international hospitality settings (e.g., Middle East, Pakistan, North Africa), WiFi signage must clearly communicate instructions in both Latin and Right-to-Left (RTL) scripts such as Urdu (\`اردو\`) and Arabic (\`العربية\`). Always ensure the QR symbol maintains an unblemished quiet zone separate from RTL typography blocks.
-    
+
 
 ### Putting this into practice
 
@@ -428,7 +414,7 @@ Tabletop QR signage faces continuous exposure to alcohol sanitizers, food grease
 * **Avoid Unlaminated Paper Stickers:** Paper fibers absorb liquid spills within 48 hours, causing dark module ink bleed.
 * **Recommended:** Direct UV printing on acrylic blocks or matte-laminated synthetic polyester sheets (such as NeverTear).
 * **Matte vs Gloss Finish:** Always choose a **matte finish** to prevent ambient dining room overhead spotlights from reflecting glare into the customer's camera lens.
-    
+
 
 ### Putting this into practice
 
@@ -502,7 +488,7 @@ In public physical environments—such as municipal parking meters, restaurant t
 * **Recessed or Sub-Surface Printing:** Print QR codes behind clear polycarbonate or glass faceplates to make tactile sticker overlays obvious.
 * **Routine Visual Audits:** Instruct facility and restaurant staff to run physical finger checks across table codes daily to detect pasted label edges.
 * **Distinct Branded Framing:** Use custom visual frames with microprint that cannot be easily replicated by a generic sticker.
-    
+
 
 ### Putting this into practice
 
@@ -570,7 +556,7 @@ Every standard QR code is composed of functional patterns (which do not encode d
 * **Timing Tracks:** Alternating black and white modules connecting the finder patterns horizontally and vertically along row 6 and column 6. They provide the optical clock signal.
 * **Alignment Patterns:** Present in Version 2 and above. A Version 7 code has 6 alignment patterns, while a Version 40 code contains 137 alignment patterns arranged in a regular grid to eliminate warping across physical curvatures.
 * **Format Information:** A 15-bit sequence located adjacent to the separators. It encodes the 2-bit error correction level and 3-bit mask pattern, protected by 10 Bose-Chaudhuri-Hocquenghem (BCH) error correction bits.
-    
+
 
 ### Putting this into practice
 
@@ -643,7 +629,7 @@ To achieve reliable binarization across diverse lighting conditions:
 ### 2. Can You Invert QR Code Colors (Light-on-Dark)?
 
 While ISO/IEC 18004 allows for "reversed" or inverted symbols (white modules on a black background), **many legacy handheld barcode scanners, logistics imagers, and third-party scanning apps fail to decode inverted QR codes**. Unless your target audience exclusively uses modern iOS or flagship Android devices, always print **dark modules on a light background**.
-    
+
 
 ### Putting this into practice
 
@@ -710,7 +696,7 @@ The most common mistakes are easy to avoid once you know them. Long payloads mak
 ### 2. Why JPEG Must Never Be Used for QR Codes
 
 JPEG uses lossy discrete cosine transform (DCT) compression. At the crisp boundary between black and white modules, DCT compression generates "ringing artifacts" (fuzzy gray noise around high-frequency edges). This edge blur ruins scanner binarization and significantly increases scan failure rates.
-    
+
 
 ### Putting this into practice
 
@@ -790,7 +776,7 @@ For informal micro-merchants and freelance service providers operating outside f
 * **Easypaisa Format:** Encodes merchant wallet numbers with transaction reference parameters for instantaneous P2M settlement.
 
 All payment QR codes generated on QR Code Tools execute client-side with zero intermediary financial storage, ensuring full confidentiality for both merchant and consumer.
-    
+
 
 ### Putting this into practice
 
@@ -862,7 +848,7 @@ upi://pay?pa=merchant@upi&pn=Store%20Name&mc=5411&tid=TX123456&tr=INV001&tn=Paym
 * **\`am\` (Transaction Amount):** Fixed payment amount (e.g., \`150.00\`). If omitted, the payer enters the amount manually.
 * **\`cu\` (Currency Code):** Strictly \`INR\` (Indian Rupee).
 * **\`tn\` (Transaction Note):** Memo or invoice note visible to both parties.
-    
+
 
 ### Putting this into practice
 
@@ -932,7 +918,7 @@ $$4 \times 2\text{ mm} = 8\text{ mm on all sides}$$
 ### 2. Why Camera Sensors Require This Margin
 
 When a mobile scanner captures an image, it searches for the three 1:1:3:1:1 finder patterns. If text, packaging artwork, or dark borders touch the outer modules of the finder pattern, the scanner cannot calculate the ratio. The quiet zone provides a clean baseline reference level for the camera sensor's automatic gain and thresholding circuits.
-    
+
 
 ### Putting this into practice
 
@@ -1006,7 +992,7 @@ Never place logos or graphics over:
 1. The three corner **Finder Patterns** or their 1-module separators.
 2. The horizontal and vertical **Timing Tracks** along row 6 and column 6.
 3. The **Format Information Bits** bordering the finder patterns.
-    
+
 
 ### Putting this into practice
 
@@ -1081,7 +1067,7 @@ where $D$ is the outer diameter of the cylinder.
 For example, on a beverage can with a diameter of 66 mm:
 $$W_{\text{max}} \le \frac{3.14159 \times 66}{4} \approx 51.8\text{ mm}$$
 Adhering to this limit ensures that the perspective distortion angle across the outer finder patterns stays below 45 degrees.
-    
+
 
 ### Putting this into practice
 
@@ -1274,7 +1260,7 @@ $$\text{Minimum Symbol Width} = \frac{30\text{ meters}}{10} = 3.0\text{ meters (
 ### 2. The Dangerous Fallacy of Highway Driver QR Codes
 
 **Safety Warning:** Never place QR codes on highway billboards targeted at moving vehicular traffic. A vehicle traveling at 100 km/h (62 mph) moves approximately 28 meters per second. Attempting to locate, focus, and scan a QR code while driving introduces severe collision hazards. QR billboards should only be deployed in pedestrian-dense areas, transit waiting platforms, or static drive-thru lanes.
-    
+
 
 ### Putting this into practice
 
@@ -1342,7 +1328,7 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
 ### 2. The GS1 Digital Link Migration
 
 The global retail supply chain is actively transitioning from legacy 1D EAN/UPC barcodes to **GS1 Digital Link 2D QR codes**. A single GS1 QR code on retail packaging satisfies point-of-sale checkout scanners while simultaneously directing consumers to nutritional information, origin tracking, and recycling instructions when scanned by a smartphone.
-    
+
 
 ### Putting this into practice
 
@@ -1411,7 +1397,7 @@ For a blind or visually impaired individual, finding where a QR code is located 
 * **Embossed Borders:** Utilize blind debossing or raised spot UV varnish along the perimeter of the quiet zone.
 * **Braille Identification:** Include Grade 2 Braille text labeling the purpose of the code (e.g., "Scan for Audio Menu").
 * **Accessible Landing Pages:** Ensure the target URL is fully compliant with WCAG 2.2 AA standards, featuring proper ARIA labels and screen-reader optimized headings.
-    
+
 
 ### Putting this into practice
 
@@ -1485,7 +1471,7 @@ Micro QR codes conserve massive physical space through three architectural chang
    * **M2 (13x13 modules):** Stores up to 10 numeric digits or 6 alphanumeric characters.
    * **M3 (15x15 modules):** Stores up to 21 numeric digits or 15 bytes.
    * **M4 (17x17 modules):** Stores up to 35 numeric digits or 21 alphanumeric characters with Reed-Solomon error correction.
-    
+
 
 ### Putting this into practice
 
@@ -1535,11 +1521,6 @@ Codes that stay in circulation need occasional attention. Links change, pages mo
   },
 ];
 
-/**
- * SERP snippet overrides, keyed by slug. Rationale per entry is logged in
- * seo-agent/CHANGELOG.md (SEO program, 2026-11-17). Only listed articles are
- * affected; titles/descriptions remain the fallback everywhere else.
- */
 const META_OVERRIDES: Record<string, { metaTitle: string; metaDescription: string }> = {
   'how-qr-codes-work': {
     metaTitle: 'How QR Codes Work: Encoding, Scanning and Design',
@@ -1766,7 +1747,6 @@ const META_OVERRIDES: Record<string, { metaTitle: string; metaDescription: strin
     metaDescription:
       'A quick-choosing guide to static QR vs dynamic QR: 60-second questions, cost worked examples, print-run risk maths and a final checklist.',
   },
-
 };
 
 export function applyMetaOverrides(a: Article): Article {

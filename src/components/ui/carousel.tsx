@@ -54,9 +54,6 @@ function Carousel({
     },
     plugins
   );
-  // The embla api is an external mutable store: subscribe to its select/reInit
-  // events and read scrollability as snapshots, instead of syncing React
-  // state from an effect.
   const subscribeToScrollability = React.useCallback(
     (onStoreChange: () => void) => {
       if (!api) return () => {};

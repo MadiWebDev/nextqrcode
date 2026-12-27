@@ -208,8 +208,6 @@ function FitToPage(props: {
     usableHeight(doc.theme.pageSize, doc.theme.margin)
   ).length;
   const fit = () => {
-    // Shrink the font scale until the estimate fits one page, never
-    // below a ~9px effective body size (spec §7 readability floor).
     const floor = Math.max(0.6, 9 / template.tokens.baseSize);
     let scale = doc.theme.fontScale;
     let count = pages;
@@ -284,7 +282,6 @@ export function Editor(props: {
     docRef.current = doc;
   }, [doc]);
 
-  // ── persistence: debounced saver + tab channel + auto-snapshot ──
   const saver = useMemo(
     () =>
       createDebouncedSaver<ResumeDoc>(async (d) => {
@@ -313,7 +310,6 @@ export function Editor(props: {
     };
   }, [store, tabId]);
 
-  // Restore persisted undo history (survives reloads).
   useEffect(() => {
     let cancelled = false;
     void (async () => {
@@ -326,7 +322,6 @@ export function Editor(props: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [store]);
 
-  // Load the photo object URL for the preview.
   useEffect(() => {
     let url: string | undefined;
     let cancelled = false;
@@ -513,7 +508,6 @@ export function Editor(props: {
           onBlur={() => {
             const raw = docRef.current.basics.phone.trim();
             if (!raw) return;
-            // Lazy-loaded: libphonenumber-js stays out of the editor bundle until needed.
             void import('libphonenumber-js')
               .then(({ parsePhoneNumber }) => {
                 try {
@@ -524,9 +518,7 @@ export function Editor(props: {
                       patch((d) => ({ ...d, basics: { ...d.basics, phone: formatted } }));
                     }
                   }
-                } catch {
-                  // Not parseable as an international number — leave the user's text untouched.
-                }
+                } catch {}
               })
               .catch(() => undefined);
           }}

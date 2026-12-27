@@ -100,7 +100,6 @@ describe('sniffMediaType', () => {
 
 describe('supportedRecorderFormats', () => {
   it('returns an empty list when MediaRecorder is unavailable', () => {
-    // jsdom has no MediaRecorder — the probe must not throw.
     expect(supportedRecorderFormats()).toEqual([]);
   });
 });

@@ -1,10 +1,5 @@
 'use client';
 
-/**
- * On-device activity history (text summaries only — see _lib/history) with
- * a one-click clear. This is the visible proof of the privacy model: the
- * panel shows exactly what is stored, and it is never image data.
- */
 import { useState } from 'react';
 import { clearHistory, listHistory, type HistoryEntry } from '../_lib/history';
 

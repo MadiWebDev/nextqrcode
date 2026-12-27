@@ -1,10 +1,5 @@
 'use client';
 
-/**
- * OG / social card composer: 1200×630 (or X/LinkedIn variants) share cards
- * with a background image or colour, accent bar, wrapped title/subtitle
- * and a brand line — composed on canvas and exported as PNG/JPG.
- */
 import { useEffect, useRef, useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { composeOgCard } from '../_lib/engine/ogcard';

@@ -92,7 +92,6 @@ export function CardViewClient({ card }: CardViewClientProps) {
   const [showQrModal, setShowQrModal] = useState(false);
   const theme = THEME_STYLES[card.theme || 'luxury-dark'];
 
-  // Generate downloadable vCard 3.0 (.vcf)
   function handleDownloadVCard() {
     const vcard = [
       'BEGIN:VCARD',
@@ -144,7 +143,6 @@ export function CardViewClient({ card }: CardViewClientProps) {
     <div
       className={`min-h-screen ${theme.bg} py-8 px-4 sm:px-6 flex flex-col justify-between items-center transition-colors duration-500`}
     >
-      {/* Top action bar */}
       <div className="w-full max-w-md flex justify-between items-center mb-4">
         <Link
           href="/"
@@ -170,13 +168,10 @@ export function CardViewClient({ card }: CardViewClientProps) {
         </div>
       </div>
 
-      {/* Main Digital Card */}
       <div
         className={`w-full max-w-md rounded-3xl border p-6 sm:p-8 ${theme.cardBg} transition-all duration-300`}
       >
-        {/* Cover / Header Glow */}
         <div className="flex flex-col items-center text-center">
-          {/* Avatar with luxury ring */}
           <div className="relative mb-4">
             <div
               className={`w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 ${theme.border} p-1 shadow-2xl`}
@@ -194,13 +189,11 @@ export function CardViewClient({ card }: CardViewClientProps) {
                 </div>
               )}
             </div>
-            {/* Verified badge */}
             <div className="absolute bottom-1 right-1 bg-neutral-950 rounded-full p-0.5 border border-white/20">
               <CheckCircle2 className={`w-6 h-6 fill-current ${theme.accent}`} />
             </div>
           </div>
 
-          {/* Name & Title */}
           <h1 className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${theme.textPrimary}`}>
             {card.name}
           </h1>
@@ -215,7 +208,6 @@ export function CardViewClient({ card }: CardViewClientProps) {
             </div>
           )}
 
-          {/* Bio */}
           {card.bio && (
             <p
               className={`mt-4 text-xs sm:text-sm leading-relaxed ${theme.textSecondary} max-w-xs`}
@@ -224,7 +216,6 @@ export function CardViewClient({ card }: CardViewClientProps) {
             </p>
           )}
 
-          {/* Badges / Skills */}
           {card.badges && card.badges.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-1.5 justify-center">
               {card.badges.map((badge, i) => (
@@ -239,7 +230,6 @@ export function CardViewClient({ card }: CardViewClientProps) {
           )}
         </div>
 
-        {/* Primary Action: Save Contact */}
         <div className="mt-6">
           <button
             onClick={handleDownloadVCard}
@@ -250,7 +240,6 @@ export function CardViewClient({ card }: CardViewClientProps) {
           </button>
         </div>
 
-        {/* Quick Action Grid */}
         <div className="mt-6 grid grid-cols-4 gap-3 text-center">
           {card.phone && (
             <a
@@ -305,7 +294,6 @@ export function CardViewClient({ card }: CardViewClientProps) {
           )}
         </div>
 
-        {/* Address */}
         {card.address && (
           <div className="mt-4 p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
             <MapPin className="w-4 h-4 text-white/60 shrink-0" />
@@ -321,7 +309,6 @@ export function CardViewClient({ card }: CardViewClientProps) {
           </div>
         )}
 
-        {/* Social Links */}
         {card.socials && Object.values(card.socials).some(Boolean) && (
           <div className="mt-6 pt-6 border-t border-white/10">
             <h3 className="text-xs uppercase tracking-wider text-white/50 mb-3 font-semibold text-center">
@@ -393,7 +380,6 @@ export function CardViewClient({ card }: CardViewClientProps) {
         )}
       </div>
 
-      {/* Footer Powered By */}
       <footer className="mt-8 text-center">
         <Link
           href="/"
@@ -404,7 +390,6 @@ export function CardViewClient({ card }: CardViewClientProps) {
         </Link>
       </footer>
 
-      {/* Share / Scan QR Modal */}
       {showQrModal && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
           <div className="relative w-full max-w-sm rounded-3xl bg-neutral-900 border border-neutral-800 p-6 text-center text-white shadow-2xl">

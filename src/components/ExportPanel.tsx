@@ -26,12 +26,7 @@ import type { QRType, QRState, CustomizationOptions } from '@/types';
 import { drawCustomQR } from '@/lib/canvas-qr';
 import QRCodeLib from 'qrcode';
 import { trackQRDownloaded, trackQRCopied } from '@/lib/gtag';
-import {
-  verifyCanvas,
-  verifySvg,
-  verifyLabel,
-  type VerifyResult,
-} from '@/lib/qr/verify-download';
+import { verifyCanvas, verifySvg, verifyLabel, type VerifyResult } from '@/lib/qr/verify-download';
 
 interface ExportPanelProps {
   qrText: string;
@@ -52,11 +47,6 @@ function downloadBlob(blob: Blob | null, filename: string): void {
   URL.revokeObjectURL(url);
 }
 
-/**
- * Returns a fresh off-screen canvas rendered from qrText + customisation.
- * This is safe regardless of whether the visible canvas is on-screen,
- * hidden, or has not yet been painted (critical for mobile).
- */
 async function buildOffscreenCanvas(
   qrText: string,
   customization: CustomizationOptions
@@ -66,7 +56,6 @@ async function buildOffscreenCanvas(
   return offscreen;
 }
 
-/** Render a plain QR to a data-URL via the qrcode library (no canvas tricks) */
 async function plainDataUrl(qrText: string): Promise<string> {
   return QRCodeLib.toDataURL(qrText, {
     errorCorrectionLevel: 'H',
@@ -75,7 +64,6 @@ async function plainDataUrl(qrText: string): Promise<string> {
   });
 }
 
-/** Physical test sizes (mm) shown on the print proof sheet. */
 const PRINT_PROOF_SIZES_MM = [20, 30, 50, 80] as const;
 
 function escapeHtml(text: string): string {
@@ -86,12 +74,6 @@ function escapeHtml(text: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/**
- * Print proof sheet: the exact customized code at several physical sizes,
- * so the user can print at 100% scale and scan-test each size before
- * committing to a print run. Sizes are in CSS mm, which print at true
- * physical size when the printer dialog is set to 100% / actual size.
- */
 function printProofHtml(dataUrl: string, payload: string, verify: VerifyResult): string {
   const cells = PRINT_PROOF_SIZES_MM.map(
     (mm) =>
@@ -131,8 +113,6 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
   const [hasPending, setHasPending] = useState(false);
   const pendingRef = useRef<{ forText: string; deliver: () => void } | null>(null);
 
-  // A stale verdict must never describe a newly edited code. Adjusted
-  // during render (React-recommended pattern), not from an effect.
   const [verdictFor, setVerdictFor] = useState(qrText);
   if (verdictFor !== qrText) {
     setVerdictFor(qrText);
@@ -140,11 +120,6 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
     setHasPending(false);
   }
 
-  /**
-   * Scan-verified gate: deliver only when the artifact decodes back to the
-   * exact payload. On failure the delivery is held and the user is shown
-   * the honest verdict with an explicit "download anyway" override.
-   */
   function gate(result: VerifyResult, deliver: () => void) {
     setVerify(result);
     if (result.status === 'pass') {
@@ -162,13 +137,11 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
     const pending = pendingRef.current;
     pendingRef.current = null;
     setHasPending(false);
-    // Never deliver a held file for a payload the user has since edited.
     if (!pending || pending.forText !== qrText) return;
     pending.deliver();
     toast.warning('Downloaded without a passing scan check.');
   }
 
-  // ── Guard: must have qrText before any export ──────────────────────────
   function guardQR(action: string): boolean {
     if (!qrText) {
       toast.error(`No QR code to ${action}. Fill in the required fields first.`);
@@ -177,9 +150,6 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
     return true;
   }
 
-  // ── Download (scan-verified) ────────────────────────────────────────────
-  // Every format is decoded back with jsQR (lazy-loaded) and compared to
-  // the exact payload before the file is delivered. See gate() above.
   const handleDownload = async (format: string) => {
     if (!guardQR('download')) return;
     setVerifying(true);
@@ -203,7 +173,9 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
                     blob,
                     `qrcode-${type}${format === 'png-hd' ? '-hd' : ''}.${isJpeg ? 'jpg' : 'png'}`
                   );
-                  toast.success(`${isJpeg ? 'JPEG' : format === 'png-hd' ? 'HD PNG' : 'PNG'} downloaded`);
+                  toast.success(
+                    `${isJpeg ? 'JPEG' : format === 'png-hd' ? 'HD PNG' : 'PNG'} downloaded`
+                  );
                 } else {
                   toast.error('Download failed. Please try again.');
                 }
@@ -234,7 +206,6 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
           break;
         }
         case 'pdf': {
-          // Print-ready PDF via jsPDF (dynamically imported — stays out of the main bundle).
           const { jsPDF } = await import('jspdf');
           const canvas = await buildOffscreenCanvas(qrText, state.customization);
           const result = await verifyCanvas(canvas, qrText);
@@ -246,7 +217,6 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
             const qrMm = 80;
             const x = (pageW - qrMm) / 2;
             const y = (pageH - qrMm) / 2;
-            // Crop marks with 3mm bleed offset around the QR placement.
             const bleed = 3;
             const markLen = 6;
             doc.setDrawColor(100);
@@ -281,12 +251,10 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
     }
   };
 
-  // ── Copy ────────────────────────────────────────────────────────────────
   const handleCopy = async (mode: string) => {
     if (!guardQR('copy')) return;
     try {
       if (mode === 'image') {
-        // Build fresh off-screen canvas → blob → clipboard
         const c = await buildOffscreenCanvas(qrText, state.customization);
         await new Promise<void>((resolve, reject) => {
           c.toBlob(async (blob) => {
@@ -322,11 +290,9 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
     }
   };
 
-  // ── Share ───────────────────────────────────────────────────────────────
   const handleShare = async () => {
     if (!guardQR('share')) return;
     try {
-      // Always build a fresh blob — never rely on the DOM canvas
       const c = await buildOffscreenCanvas(qrText, state.customization);
       const blob = await new Promise<Blob | null>((resolve) => c.toBlob(resolve));
 
@@ -341,17 +307,14 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
           files: [new File([blob], `qrcode-${type}.png`, { type: 'image/png' })],
         });
       } else if (blob && navigator.share) {
-        // Share without files (Android fallback)
         const blobUrl = URL.createObjectURL(blob);
         await navigator.share({ title: 'QR Code', url: blobUrl });
         setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
       } else {
-        // Desktop fallback — shareable link dialog
         handleShareableLink();
         setShareDialogOpen(true);
       }
     } catch (err) {
-      // User cancelled share sheet — not an error
       const msg = err instanceof Error ? err.message : '';
       if (!msg.includes('cancel') && !msg.includes('abort')) {
         toast.error('Share failed. Try downloading instead.');
@@ -359,13 +322,8 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
     }
   };
 
-  // ── Print proof ─────────────────────────────────────────────────────────
-  // Prints the exact customized code (not a plain re-render) at physical
-  // sizes, after the same scan verification as downloads.
   const handlePrint = async () => {
     if (!guardQR('print')) return;
-    // Open the window synchronously so pop-up blockers allow it, then fill
-    // it once verification finishes.
     const w = window.open('', '_blank');
     if (!w) {
       toast.error('Pop-up blocked. Allow pop-ups and try again.');
@@ -387,7 +345,6 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
     }
   };
 
-  // ── Shareable link ──────────────────────────────────────────────────────
   const handleShareableLink = () => {
     try {
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
@@ -408,7 +365,6 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-2 sm:grid-cols-2 gap-2">
-        {/* Download */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
@@ -439,7 +395,6 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
           </DropdownMenuContent>
         </DropdownMenu>
 
-        {/* Copy */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
@@ -461,7 +416,6 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
           </DropdownMenuContent>
         </DropdownMenu>
 
-        {/* Print */}
         <Button
           variant="outline"
           size="sm"
@@ -474,7 +428,6 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
           <span className="text-xs">Print proof</span>
         </Button>
 
-        {/* Share */}
         <Button
           variant="outline"
           size="sm"
@@ -488,8 +441,6 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
         </Button>
       </div>
 
-      {/* Scan-verification verdict — every download is decoded back and
-          compared to the exact payload before delivery. */}
       <div role="status" aria-live="polite">
         {verifying && (
           <p className="text-xs text-muted-foreground">Checking the code scans correctly…</p>
@@ -526,7 +477,6 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
         )}
       </div>
 
-      {/* Shareable link */}
       <Button
         variant="ghost"
         size="sm"
@@ -538,7 +488,6 @@ export function ExportPanel({ qrText, canvasRef, type, state }: ExportPanelProps
         <span className="text-xs">Copy shareable link</span>
       </Button>
 
-      {/* Shareable link dialog */}
       <Dialog open={shareDialogOpen} onOpenChange={setShareDialogOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>

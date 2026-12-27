@@ -235,7 +235,6 @@ export default function QRDataCapacityCalculatorPage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-data-capacity-calculator-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -250,7 +249,6 @@ export default function QRDataCapacityCalculatorPage() {
           damage you want to survive, and how large you are willing to print.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-data-capacity-calculator-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">
@@ -303,7 +301,6 @@ export default function QRDataCapacityCalculatorPage() {
           actually works.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-data-capacity-calculator-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -324,7 +321,6 @@ export default function QRDataCapacityCalculatorPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-data-capacity-calculator-bottom" format="horizontal-banner" />
     </div>
   );

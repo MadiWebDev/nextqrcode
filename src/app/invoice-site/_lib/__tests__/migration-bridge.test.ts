@@ -79,7 +79,6 @@ describe('origin + nonce checks', () => {
         NONCE
       )
     ).toBeNull();
-    // non-JSON flag keys (swipe-hint-seen) must not reject the payload
     expect(
       validatePayload(
         {

@@ -7,7 +7,6 @@ import { categoryJsonLd, SITE_URL } from '../../_lib/schema';
 import { JsonLd } from '../../_components/JsonLd';
 import { AdSlot } from '@/components/ads/AdSlot';
 
-/** Unique, honest intro copy per category — hub pages, not thin listings. */
 const CATEGORY_INTROS: Record<ToolCategory, string[]> = {
   resize: [
     'Resizing is the first operation most images need: fitting a slot, a limit or a screen. These tools change pixel dimensions with high-quality smoothing, keep or deliberately change the aspect ratio, and show you the real before/after numbers.',

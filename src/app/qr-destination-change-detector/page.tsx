@@ -82,9 +82,7 @@ export default function QRDestinationChangeDetectorPage() {
   const clearBaseline = () => {
     try {
       window.localStorage.removeItem(KEY);
-    } catch {
-      /* ignore */
-    }
+    } catch {}
     setBaseline('');
     setSaved('');
     setSavedMsg('Baseline cleared.');
@@ -245,7 +243,6 @@ export default function QRDestinationChangeDetectorPage() {
           </Card>
         </div>
       </div>
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-destination-change-detector-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -259,7 +256,6 @@ export default function QRDestinationChangeDetectorPage() {
           checked on a schedule.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-destination-change-detector-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">How to use the baseline</h3>
@@ -287,7 +283,6 @@ export default function QRDestinationChangeDetectorPage() {
           </li>
         </ul>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-destination-change-detector-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -308,7 +303,6 @@ export default function QRDestinationChangeDetectorPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-destination-change-detector-bottom" format="horizontal-banner" />
     </div>
   );

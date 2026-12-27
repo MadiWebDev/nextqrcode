@@ -1,4 +1,3 @@
-// Adjust this import path to wherever your Article interface lives.
 import type { Article } from '../articles';
 
 export const AUTHOR = 'Codexengr, QR Systems Engineer';

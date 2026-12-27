@@ -33,7 +33,6 @@ export default function ImageResizerHome() {
   return (
     <main className="min-w-0">
       <JsonLd graph={homeJsonLd(FAQS)} />
-      {/* Hero + working workspace */}
       <section className="border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight tracking-tight">
@@ -55,7 +54,6 @@ export default function ImageResizerHome() {
         <AdSlot format="leaderboard" />
       </div>
 
-      {/* Tool directory */}
       <section aria-label="All image tools" className="border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <h2 className="text-2xl font-bold">Popular image tools</h2>
@@ -79,7 +77,6 @@ export default function ImageResizerHome() {
         </div>
       </section>
 
-      {/* Browse by category */}
       <section aria-label="Browse tools by category" className="border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <h2 className="text-2xl font-bold">Browse by job</h2>
@@ -103,12 +100,14 @@ export default function ImageResizerHome() {
         </div>
       </section>
 
-      {/* Guides */}
       <section aria-label="Guides and tutorials" className="border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="flex items-baseline justify-between gap-4">
             <h2 className="text-2xl font-bold">Guides worth your five minutes</h2>
-            <Link href="/image-resizer/guides" className="shrink-0 font-medium text-blue-700 underline">
+            <Link
+              href="/image-resizer/guides"
+              className="shrink-0 font-medium text-blue-700 underline"
+            >
               All guides
             </Link>
           </div>
@@ -129,14 +128,12 @@ export default function ImageResizerHome() {
         </div>
       </section>
 
-      {/* On-device history */}
       <section aria-label="Your recent activity" className="border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <HistoryPanel />
         </div>
       </section>
 
-      {/* Trust strip */}
       <section id="privacy" className="scroll-mt-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -176,7 +173,6 @@ export default function ImageResizerHome() {
         <AdSlot format="banner" />
       </div>
 
-      {/* FAQ */}
       <section id="faq" className="border-t border-border scroll-mt-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <h2 className="text-2xl font-bold">Frequently asked questions</h2>

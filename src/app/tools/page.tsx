@@ -1,12 +1,3 @@
-/**
- * /tools — QR Code Tools Directory Hub
- *
- * Critical crawl bridge: links to every tool, bulk generator, suite and
- * calculator page as real HTML <Link> elements so Googlebot can discover
- * and crawl all tool pages without relying solely on the sitemap.
- *
- * Server component (no 'use client'). Statically generated at build time.
- */
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { siteConfig, suiteTools } from '@/config/site';
@@ -320,7 +311,6 @@ const categories: ToolCategory[] = [
   },
 ];
 
-/** Reusable section component — renders heading, description and a responsive link grid. */
 function ToolsSection({ category }: { category: ToolCategory }) {
   return (
     <section aria-labelledby={`cat-${category.heading.replace(/\s+/g, '-').toLowerCase()}`}>
@@ -352,7 +342,6 @@ function ToolsSection({ category }: { category: ToolCategory }) {
 export default function ToolsDirectoryPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-      {/* BreadcrumbList JSON-LD for rich results */}
       <BreadcrumbJsonLd
         baseUrl={siteConfig.url}
         trail={[
@@ -361,7 +350,6 @@ export default function ToolsDirectoryPage() {
         ]}
       />
 
-      {/* Visible breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-500 dark:text-slate-400">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>

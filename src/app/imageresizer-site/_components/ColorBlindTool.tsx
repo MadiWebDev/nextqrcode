@@ -1,12 +1,5 @@
 'use client';
 
-/**
- * Colour-blindness simulator: shows (and exports) an image as seen with
- * protanopia, deuteranopia, tritanopia, their anomalous variants, or
- * achromatopsia — using the Machado et al. (2009) simulation matrices.
- * A design-check tool: if text is unreadable here, it is unreadable for
- * real users with that vision.
- */
 import { useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import {

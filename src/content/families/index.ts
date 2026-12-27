@@ -1,11 +1,3 @@
-/**
- * Content family registry.
- *
- * Each family has its own adapter module under ./families/ exporting a loader
- * that returns schema-validated ContentEntry objects. Adapters translate the
- * domain data files in src/data/ into the unified content schema (deriving
- * h1, internalLinks, lastReviewed, etc.).
- */
 import type { ContentEntry, ContentFamily } from '../schema';
 import { loadIndustries } from './industries';
 import { loadGlossary } from './glossary';

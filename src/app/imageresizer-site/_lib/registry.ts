@@ -1,10 +1,3 @@
-/**
- * Tool registry — the single source of truth for every tool on the image
- * site. Routes, navigation, landing content and (in Phase F) the sitemap
- * are all generated from this list. A tool only appears here once it is
- * fully functional: no placeholder entries, ever.
- */
-
 export type ToolCategory =
   | 'resize'
   | 'compress'
@@ -38,13 +31,10 @@ export interface ToolFaq {
 export interface ToolDef {
   slug: string;
   name: string;
-  /** Unique SEO title. */
   title: string;
-  /** Unique meta description. */
   description: string;
   h1: string;
   category: ToolCategory;
-  /** One-line summary used in cards and listings. */
   summary: string;
   intro: string[];
   howTo: string[];

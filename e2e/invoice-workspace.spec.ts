@@ -1,24 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 
-/**
- * Invoice workspace browser smoke test.
- *
- * This test class exists because Phases 2–8 of the invoice-platform program
- * shipped a workspace that was completely dead in a real browser while every
- * curl/unit gate stayed green: the proxy's CSP carried a nonce that a fully
- * static (SSG) site can never apply to its inline scripts, so browsers
- * refused Next.js's inline flight-data scripts and React hydration never
- * ran — dropdowns stayed empty, totals never updated, Save / Download PDF /
- * Print were all inert, with no visible error. Only a real browser that
- * interacts with the page can catch this class of failure.
- *
- * It also guards the related first-visit regression: the main site's QR
- * onboarding tour (root layout) must never open over the invoice workspace.
- *
- * Runs against the production build served by `next start`
- * (see playwright.config.ts webServer).
- */
 test.describe('invoice workspace (live browser)', () => {
   test('workspace hydrates and the full create → save → PDF flow works', async ({ page }) => {
     const pageErrors: string[] = [];
@@ -31,7 +13,6 @@ test.describe('invoice workspace (live browser)', () => {
 
     await page.goto('/invoice-generator/app');
 
-    // Hydration must have run: the workspace's currency control is live.
     const currencyTrigger = page
       .locator(
         'xpath=//label[normalize-space(.)="Currency"]/following-sibling::div[1]//*[@role="combobox"]'
@@ -39,18 +20,14 @@ test.describe('invoice workspace (live browser)', () => {
       .first();
     await expect(currencyTrigger).toBeVisible();
 
-    // The QR onboarding tour belongs to the main site; it must not open here.
     await expect(page.getByRole('dialog', { name: 'Welcome to QR Code Tools' })).toHaveCount(0);
     await expect(page.getByText('Choose a QR Type')).toHaveCount(0);
 
-    // The site-wide cookie banner does appear on first visit — dismiss it so
-    // it can't overlay the workspace controls during the flow.
     const rejectCookies = page.getByRole('button', { name: 'Reject Non-Essential' });
     if (await rejectCookies.isVisible().catch(() => false)) {
       await rejectCookies.click();
     }
 
-    // --- Currency: options exist, switching updates the money formatting ---
     await currencyTrigger.click();
     const options = page.getByRole('option');
     expect(await options.count()).toBeGreaterThanOrEqual(20);
@@ -58,7 +35,6 @@ test.describe('invoice workspace (live browser)', () => {
     await options.filter({ hasText: /^EUR/ }).first().click();
     await expect(currencyTrigger).toContainText('EUR');
 
-    // --- Items: 2 × 50 must flow into line total, Subtotal, Total, preview --
     await page.getByLabel('Item description').first().fill('Consulting work');
     await page.getByLabel('Quantity').first().fill('2');
     await page.getByLabel('Unit price').first().fill('50');
@@ -74,36 +50,26 @@ test.describe('invoice workspace (live browser)', () => {
     await expect(totalsRow('Total')).toContainText('€100.00');
     await expect(totalsRow('Balance due')).toContainText('€100.00');
 
-    // Live preview (the printable invoice) shows the same total.
     const previewTotal = page
       .locator('xpath=//dt[normalize-space()="Total"]/following-sibling::dd[1]')
       .first();
     await expect(previewTotal).toContainText('€100.00');
 
-    // --- Save: the invoice lands in My invoices ------------------------------
     await page.getByRole('button', { name: 'Save invoice' }).click();
     await expect(page.getByText(/find it any time under My invoices/)).toBeVisible();
     await expect(page.getByRole('button', { name: /My invoices \(1\)/ })).toBeVisible();
 
-    // --- Download PDF: a real .pdf download is produced ----------------------
     const downloadPromise = page.waitForEvent('download', { timeout: 20_000 });
     await page.getByRole('button', { name: 'Download PDF' }).click();
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
 
-    // --- The whole session must be error-free ---------------------------------
     expect(
       pageErrors,
       `browser errors during workspace session:\n${pageErrors.join('\n')}`
     ).toEqual([]);
   });
 });
-
-/* ── View-QR sharing ─────────────────────────────────────────────────────────
- * The share flow turns a finished invoice into a link whose fragment carries
- * the invoice itself; the /v page must decode it and render the same invoice
- * read-only, with a working PDF download. Guarded here because every layer
- * (panel, URL building, decode, view rendering) is browser-only behaviour. */
 
 test.describe('invoice view-QR sharing', () => {
   test('share panel → view link renders the same invoice and downloads a PDF', async ({
@@ -119,9 +85,6 @@ test.describe('invoice view-QR sharing', () => {
     });
 
     await page.goto('/invoice-generator/app');
-    // The consent banner mounts after a short delay and, on mobile, overlays
-    // the bottom of the screen where the share panel's buttons sit — dismiss
-    // it deterministically (short wait) instead of racing its first paint.
     await page
       .getByRole('button', { name: 'Reject Non-Essential' })
       .click({ timeout: 3_000 })
@@ -132,8 +95,6 @@ test.describe('invoice view-QR sharing', () => {
     await page.getByLabel('Unit price').first().fill('50');
     await page.getByRole('button', { name: 'Save invoice' }).click();
     await expect(page.getByText(/find it any time under My invoices/)).toBeVisible();
-    // The saved record lands in local storage via state effects — poll for it
-    // rather than assuming a synchronous write.
     let number = '';
     await expect
       .poll(async () => {
@@ -147,7 +108,6 @@ test.describe('invoice view-QR sharing', () => {
       })
       .toMatch(/^INV-/);
 
-    // --- Share panel: QR + link ---------------------------------------------
     await page.getByRole('button', { name: 'Share / QR code' }).click();
     const dialog = page.getByRole('dialog', { name: `Share invoice ${number}` });
     await expect(dialog).toBeVisible();
@@ -159,14 +119,12 @@ test.describe('invoice view-QR sharing', () => {
     expect(viewUrl).toContain('/v#');
     expect(viewUrl.length).toBeGreaterThan(80);
 
-    // Panel PDF download (with the view-QR footer option on) yields a .pdf.
     const panelDownload = page.waitForEvent('download', { timeout: 20_000 });
     await dialog.getByRole('button', { name: 'Download PDF' }).click();
     expect((await panelDownload).suggestedFilename()).toMatch(/\.pdf$/i);
     await dialog.getByRole('button', { name: 'Close share panel' }).click();
     await expect(dialog).toHaveCount(0);
 
-    // --- View page: same invoice, read-only, PDF works -----------------------
     const viewPage = await context.newPage();
     const viewErrors: string[] = [];
     viewPage.on('pageerror', (err) => viewErrors.push(err.message));
@@ -187,14 +145,6 @@ test.describe('invoice view-QR sharing', () => {
     expect(viewErrors, `view page errors:\n${viewErrors.join('\n')}`).toEqual([]);
   });
 });
-
-/* ── Responsiveness guards ───────────────────────────────────────────────────
- * Added with the responsive-invoice fix. Before it, the item editor's
- * non-wrapping flex row had a ~474px min-content width that sized the whole
- * single-column create grid on phones: the page rendered 530–743px wide at a
- * 360px viewport and the preview's totals box sat completely off-screen.
- * The PDF side generated totals values right-aligned exactly on the totals
- * box border (zero padding). These tests pin both surfaces. */
 
 const SEED_PROFILE = {
   id: 'prof-1',
@@ -312,8 +262,6 @@ async function seedWorkspace(page: import('@playwright/test').Page) {
   if (await rejectCookies.isVisible().catch(() => false)) {
     await rejectCookies.click();
   }
-  // Wait until the seeded draft is actually rendered (hydration + restore),
-  // so the geometry/PDF assertions below measure the loaded invoice.
   await expect(
     page.locator('xpath=//dl//dt[normalize-space()="Balance due"]/following-sibling::dd[1]').first()
   ).toContainText('$10,270.14', { timeout: 15_000 });
@@ -336,9 +284,6 @@ test.describe('invoice responsiveness', () => {
       `page is ${metrics.docScrollWidth}px wide in a ${metrics.innerWidth}px viewport`
     ).toBeLessThanOrEqual(metrics.innerWidth + 1);
 
-    // Every totals row of the on-screen preview is inside the viewport width.
-    // (Measured via evaluate: the workspace re-renders on autosave, which
-    // detaches Playwright element handles mid-action.)
     const rowBoxes = await page.evaluate(() => {
       const labels = [
         'Subtotal',
@@ -407,8 +352,6 @@ test.describe('invoice responsiveness', () => {
         expect(text, `PDF text should contain "${needle}"`).toContain(needle);
       }
     } else {
-      // No pdftotext in this environment — fall back to the printed source:
-      // the preview sheet's totals (the same data the PDF is generated from).
       await expect(
         page.locator('xpath=//dl//dt[normalize-space()="Total"]/following-sibling::dd[1]').first()
       ).toContainText('$10,770.14');

@@ -227,7 +227,6 @@ export default function QRBillboardSizeCalculatorPage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-billboard-size-calculator-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -241,7 +240,6 @@ export default function QRBillboardSizeCalculatorPage() {
           can be a postage stamp from the pavement across the road.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-billboard-size-calculator-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">
@@ -297,7 +295,6 @@ export default function QRBillboardSizeCalculatorPage() {
           ignores them is an expensive decoration.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-billboard-size-calculator-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -318,7 +315,6 @@ export default function QRBillboardSizeCalculatorPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-billboard-size-calculator-bottom" format="horizontal-banner" />
     </div>
   );

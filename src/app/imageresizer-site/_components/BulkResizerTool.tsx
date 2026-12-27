@@ -43,7 +43,6 @@ export function BulkResizerTool() {
       let outW: number;
       let outH: number;
       if (format === 'gif' && decoded.gifFrames && decoded.gifFrames.length > 1) {
-        // Preserve the animation: resize every frame.
         const resizedFrames = decoded.gifFrames.map((frame) => {
           const frameCanvas = browserEnv.canvasFromPixels(
             frame.pixels,

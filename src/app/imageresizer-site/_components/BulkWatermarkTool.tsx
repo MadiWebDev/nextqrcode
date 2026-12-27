@@ -1,10 +1,5 @@
 'use client';
 
-/**
- * Bulk watermark: the same text watermark applied to every image in the
- * batch, through the shared queue. One settings block, consistent branding
- * across a whole shoot.
- */
 import { useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { decodeImage } from '../_lib/engine/decode';

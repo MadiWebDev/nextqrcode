@@ -86,9 +86,7 @@ export default function QrCampaignPlannerPage() {
     if (!brief) buildBrief();
     try {
       await navigator.clipboard.writeText(brief || '');
-    } catch {
-      /* user can select the text manually */
-    }
+    } catch {}
   }
   function printBrief() {
     window.print();
@@ -244,7 +242,6 @@ export default function QrCampaignPlannerPage() {
           </ul>
         </Card>
       </div>
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-campaign-planner-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -261,7 +258,6 @@ export default function QrCampaignPlannerPage() {
           hope with a print order attached.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-campaign-planner-in-content" format="in-article" />
 
         <p className="text-base leading-relaxed">
@@ -304,7 +300,6 @@ export default function QrCampaignPlannerPage() {
           that nothing went wrong in the handoffs, which is exactly when things go wrong.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-campaign-planner-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -325,7 +320,6 @@ export default function QrCampaignPlannerPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-campaign-planner-bottom" format="horizontal-banner" />
     </div>
   );

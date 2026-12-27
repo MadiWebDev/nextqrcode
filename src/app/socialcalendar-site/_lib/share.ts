@@ -1,16 +1,6 @@
 import { decryptJson, encryptJson, type EncryptedEnvelope } from './crypto';
 import type { Post } from './types';
 
-/**
- * Read-only share links (spec §18). The payload lives entirely in the
- * URL fragment (#…), which browsers never send to a server — so sharing
- * a link transmits nothing to us or anyone else. Payloads are
- * gzip-compressed (CompressionStream) and base64url-encoded.
- *
- * Hard limit: if the encoded fragment would exceed SHARE_MAX_CHARS,
- * encoding refuses and the UI offers a file export instead.
- */
-
 export const SHARE_MAX_CHARS = 180_000;
 
 export interface SharePayload {
@@ -23,7 +13,6 @@ export interface SharePayload {
 }
 
 export interface ShareOptions {
-  /** Remove internal notes, assignee labels and checklist state. */
   stripPrivate: boolean;
   fromDate?: string;
   toDate?: string;
@@ -120,8 +109,6 @@ export async function decodeSharePayload(encoded: string): Promise<SharePayload>
 export function shareUrl(encoded: string, baseUrl: string): string {
   return `${baseUrl.replace(/\/$/, '')}/social-media-calendar/view#${encoded}`;
 }
-
-/* -------- Encrypted share links: fragment = "e." + base64url(envelope JSON) -------- */
 
 export async function encodeEncryptedSharePayload(
   payload: SharePayload,

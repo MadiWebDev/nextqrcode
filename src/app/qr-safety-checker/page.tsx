@@ -24,7 +24,7 @@ import {
 
 import { JsonLd } from '@/lib/seo/jsonld';
 interface SecurityCheckResult {
-  score: number; // 0 (dangerous) to 100 (safe)
+  score: number;
   status: 'safe' | 'caution' | 'danger';
   decodedPayload: string;
   isUrl: boolean;
@@ -44,7 +44,6 @@ export default function QRSafetyCheckerPage() {
   const [result, setResult] = useState<SecurityCheckResult | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Analyze URL or decoded text payload for security risks
   const analyzePayload = (payload: string) => {
     setIsAnalyzing(true);
     const trimmed = payload.trim();
@@ -59,7 +58,6 @@ export default function QRSafetyCheckerPage() {
     const safePoints: string[] = [];
     let score = 100;
 
-    // Check if dangerous non-http scheme
     if (trimmed.startsWith('javascript:') || trimmed.startsWith('data:text/html')) {
       score = 0;
       setResult({
@@ -95,7 +93,6 @@ export default function QRSafetyCheckerPage() {
           safePoints.push('Uses secure HTTPS protocol with encryption in transit.');
         }
 
-        // Check for raw IP address hostname
         const ipv4Regex = /^(\d{1,3}\.){3}\d{1,3}$/;
         if (ipv4Regex.test(domain)) {
           isRawIp = true;
@@ -105,7 +102,6 @@ export default function QRSafetyCheckerPage() {
           );
         }
 
-        // Check for Punycode / Homograph attacks
         if (domain.startsWith('xn--') || domain.includes('.xn--')) {
           isPunycode = true;
           score -= 35;
@@ -114,7 +110,6 @@ export default function QRSafetyCheckerPage() {
           );
         }
 
-        // Check for known URL shorteners
         const shorteners = [
           'bit.ly',
           'tinyurl.com',
@@ -138,7 +133,6 @@ export default function QRSafetyCheckerPage() {
           safePoints.push('Direct domain link (no intermediate URL shortener detected).');
         }
 
-        // Check for risky TLDs
         const riskyTlds = ['.zip', '.mov', '.top', '.work', '.click', '.loan', '.buzz'];
         if (riskyTlds.some((tld) => domain.toLowerCase().endsWith(tld))) {
           suspiciousTld = true;
@@ -149,7 +143,6 @@ export default function QRSafetyCheckerPage() {
         }
       }
     } catch {
-      // Plain text or non-URL
       isUrl = false;
       safePoints.push('Payload is offline plain text or standard contact data; no web redirect.');
     }
@@ -174,7 +167,6 @@ export default function QRSafetyCheckerPage() {
     setIsAnalyzing(false);
   };
 
-  // Decode QR code from uploaded image
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -256,7 +248,6 @@ export default function QRSafetyCheckerPage() {
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Input & Analyzer (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           <Card className="p-6 border-border/80 shadow-xs">
             <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
@@ -314,7 +305,6 @@ export default function QRSafetyCheckerPage() {
           </Card>
         </div>
 
-        {/* Right Sticky Security Verdict (5 cols) */}
         <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
           <Card className="p-6 border-border/80 shadow-md">
             <div className="border-b border-border/60 pb-3 mb-4">
@@ -333,7 +323,6 @@ export default function QRSafetyCheckerPage() {
               </div>
             ) : (
               <div className="space-y-5">
-                {/* Status Badge */}
                 <div
                   className={`rounded-2xl p-4 text-center border ${
                     result.status === 'safe'
@@ -362,7 +351,6 @@ export default function QRSafetyCheckerPage() {
                   <div className="text-xs mt-1">Trust Score: {result.score} / 100</div>
                 </div>
 
-                {/* Decoded Content */}
                 <div className="space-y-1.5">
                   <div className="text-xs font-semibold text-muted-foreground">Decoded String:</div>
                   <div className="p-3 rounded-lg bg-muted text-xs font-mono break-all max-h-32 overflow-y-auto">
@@ -370,7 +358,6 @@ export default function QRSafetyCheckerPage() {
                   </div>
                 </div>
 
-                {/* Checklist Breakdown */}
                 <div className="space-y-2 pt-2 border-t border-border/50 text-xs">
                   {result.riskReasons.map((risk, i) => (
                     <div
@@ -399,7 +386,6 @@ export default function QRSafetyCheckerPage() {
 
       <AdSlot id="safety-checker-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Security Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
         <h2 className="text-2xl font-bold text-foreground">
           Understanding QR Code Security Threats and Quishing Attacks
@@ -455,8 +441,6 @@ export default function QRSafetyCheckerPage() {
 
       <AdSlot id="qr-safety-checker-pre-related" format="horizontal-banner" />
 
-      {/* Structured FAQ Section */}
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {faqs.length > 0 && (
         <JsonLd
           data={{

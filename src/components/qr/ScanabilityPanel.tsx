@@ -15,7 +15,6 @@ type DecodeState = 'idle' | 'pass' | 'fail';
 
 const DEBOUNCE_MS = 300;
 
-/** Convert a linear-luminance value (0–1) to a grayscale hex color. */
 function grayHex(luminance: number): string {
   const clamped = Math.max(0, Math.min(1, luminance));
   const srgb = clamped <= 0.0031308 ? 12.92 * clamped : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055;
@@ -25,12 +24,6 @@ function grayHex(luminance: number): string {
   return `#${byte}${byte}${byte}`;
 }
 
-/**
- * Estimate the module (fg) and background (bg) colors of a rendered QR canvas.
- * The quiet zone forms a border, so the border band approximates the
- * background; the darkest decile of pixels approximates the module color.
- * Luminance alone drives contrast scoring, so grayscale is sufficient.
- */
 function sampleCanvasColors(imageData: ImageData): { fgColor: string; bgColor: string } {
   const { data, width, height } = imageData;
   const lumAt = (x: number, y: number): number => {
@@ -43,7 +36,6 @@ function sampleCanvasColors(imageData: ImageData): { fgColor: string; bgColor: s
     return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
   };
 
-  // Background: mean luminance of an 8%-wide border band (the quiet zone).
   const band = Math.max(1, Math.floor(Math.min(width, height) * 0.08));
   let bgSum = 0;
   let bgCount = 0;
@@ -57,7 +49,6 @@ function sampleCanvasColors(imageData: ImageData): { fgColor: string; bgColor: s
     }
   }
 
-  // Foreground: darkest decile of all sampled pixels.
   const samples: number[] = [];
   for (let y = 0; y < height; y += 3) {
     for (let x = 0; x < width; x += 3) {
@@ -80,14 +71,6 @@ function scoreColor(score: number): string {
   return 'bg-red-500';
 }
 
-/**
- * Live scan-ability guard for the rendered QR canvas.
- *
- * After the canvas settles (debounced), it runs a real decode with jsQR and
- * compares the decoded payload to the expected text, then scores contrast,
- * logo use, density and print size. Screen-reader friendly via
- * `role="status"` + `aria-live="polite"`.
- */
 export default function ScanabilityPanel({ canvasRef, qrText, hasLogo }: ScanabilityPanelProps) {
   const [decode, setDecode] = useState<DecodeState>('idle');
   const [report, setReport] = useState<ScanabilityResult | null>(null);
@@ -114,23 +97,18 @@ export default function ScanabilityPanel({ canvasRef, qrText, hasLogo }: Scanabi
         const { width, height } = canvas;
         const imageData = ctx.getImageData(0, 0, width, height);
 
-        // Lazy-load the decoder so jsQR stays out of the homepage's
-        // initial bundle (CWV); it loads once, on first check.
         const { default: jsQR } = await import('jsqr');
         if (cancelled) return;
         const decoded = jsQR(imageData.data, width, height);
         setDecode(decoded?.data === qrText ? 'pass' : 'fail');
 
         const { fgColor, bgColor } = sampleCanvasColors(imageData);
-        // Assume the generator's own EC convention (H whenever a logo is used).
         const ecLevel = getAutoECLevel(hasLogo, qrText.length);
         setReport(
           scoreScanability({
             fgColor,
             bgColor,
             hasLogo,
-            // The overlay size is unknown from pixels alone; assume a
-            // conservative in-spec default so the panel never cries wolf.
             logoSizeRatio: hasLogo ? 0.15 : 0,
             payloadLength: qrText.length,
             ecLevel,

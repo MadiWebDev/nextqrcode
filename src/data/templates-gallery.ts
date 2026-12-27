@@ -1,24 +1,3 @@
-/**
- * QR Code Tools — Template Gallery Data
- *
- * 30 distinct QR code design templates, each with a unique aesthetic,
- * industry target, and use-case advice. Each entry carries 400+ words of
- * design guidance, 3–6 FAQs, and explicit scanability notes.
- *
- * NOTE: This interface is SEPARATE from the TemplateName type in src/types/index.ts
- * which covers the 6 interactive studio templates.
- * These gallery entries represent distinct published design templates
- * with their own slug-based pages at /templates/[slug].
- *
- * Honesty policy: contrast ratios quoted below are computed from the two
- * module/background hex values with the WCAG relative-luminance formula.
- * Dark-on-light templates are the reliable default; light-on-dark
- * ("inverted") templates are flagged with explicit scanability warnings —
- * several stock scanner apps and all laser industrial imagers expect
- * dark modules on a light background, so inverted codes must be tested
- * on the actual devices your audience uses before they ship.
- */
-
 export type DesignStyle =
   | 'minimalist'
   | 'corporate'
@@ -65,11 +44,9 @@ export interface TemplateGalleryEntry {
   frameStyle: string;
   hasLogo: boolean;
   ctaText: string;
-  /** 400+ words: design rationale, palette justification, best/avoid guidance, scanability notes. */
   useCaseAdvice: string;
   bestFor: string[];
   avoidFor: string[];
-  /** 3–6 FAQs, unique questions per template. */
   faqs: { question: string; answer: string }[];
   title: string;
   metaDescription: string;

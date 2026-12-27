@@ -9,7 +9,6 @@ const QuerySchema = z.object({
   kind: z.enum(['logo', 'preview']),
 });
 
-// Simple in-memory per-user rate limit: 60 signing requests per minute.
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX = 60;
 const hitsByUser = new Map<string, number[]>();

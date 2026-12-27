@@ -2,14 +2,6 @@
 
 import { useEffect, useState } from 'react';
 
-/**
- * Registers the app-scoped service worker (/social-sw.js) with scope
- * /social-media-calendar/ on the apex — only under the public path,
- * so the rest of freeqrcode.tools and the legacy bridge page are
- * never affected — and surfaces an honest "update ready" notice
- * instead of silently swapping versions. The narrower scope wins
- * over the apex root worker (/sw.js) for these pages.
- */
 export default function PwaSetup() {
   const [updateReady, setUpdateReady] = useState(false);
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
@@ -23,9 +15,6 @@ export default function PwaSetup() {
       .register('/social-sw.js', { scope: '/social-media-calendar/' })
       .then((reg) => {
         registration = reg;
-        // Only ever prompt for OUR worker — a foreign script on the
-        // same scope (the main site's /sw.js, registered by the root
-        // layout before this guard existed) is not an app update.
         const ours = (w: ServiceWorker | null) => !!w && w.scriptURL.endsWith('/social-sw.js');
         if (ours(reg.waiting)) {
           setWaiting(reg.waiting);
@@ -46,9 +35,7 @@ export default function PwaSetup() {
           });
         });
       })
-      .catch(() => {
-        // Offline support is an enhancement; the app works without it.
-      });
+      .catch(() => {});
     const onControllerChange = () => window.location.reload();
     navigator.serviceWorker.addEventListener('controllerchange', onControllerChange);
     return () => {

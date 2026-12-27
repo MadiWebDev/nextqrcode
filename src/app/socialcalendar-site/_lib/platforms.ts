@@ -1,14 +1,3 @@
-/**
- * Platform specification registry (spec §14).
- *
- * A typed, versioned snapshot of widely published platform limits and
- * creative sizes, compiled on PLATFORM_SPECS_REVIEWED. These values are
- * GUIDANCE for planning and validation in the UI — platforms change
- * their limits without notice, and nothing here is live-verified
- * against a platform API. Users can override a character limit per
- * workspace (see PlatformConfig in types.ts).
- */
-
 import type { ContentType } from './types';
 
 export interface ImageSpec {
@@ -27,31 +16,20 @@ export interface VideoSpec {
 export interface PlatformSpec {
   id: string;
   name: string;
-  /** Brand colour used for chips/dots in the UI (hex). */
   color: string;
-  /**
-   * Guidance character limit for a caption/post. 0 means the platform
-   * is visual-first and has no caption field in this sense (any text
-   * is overlaid on the media itself).
-   */
   charLimit: number;
-  /** Weighted length a URL counts as, or null when a URL counts at its real length. */
   urlCountsAs: number | null;
-  /** Weighted cost of one emoji (2 on X, 1 everywhere else). */
   emojiWeight: number;
   hashtagGuidance: string;
-  /** Recommended maximum hashtag count; exceeding it is a warning, not an error. */
   maxHashtagsGuidance: number;
   imageSpecs: ImageSpec[];
   videoSpecs: VideoSpec[];
   contentTypes: ContentType[];
-  /** Honest guidance notes — never a claim of live verification. */
   notes: string;
 }
 
 export const PLATFORM_SPECS_VERSION = 1;
 
-/** Date this registry was compiled (yyyy-mm-dd); shown in the UI as guidance provenance. */
 export const PLATFORM_SPECS_REVIEWED = '2026-11-17';
 
 export const PLATFORMS: PlatformSpec[] = [
@@ -350,11 +328,6 @@ export const PLATFORM_IDS: string[] = PLATFORMS.map((p) => p.id);
 
 const BY_ID = new Map<string, PlatformSpec>(PLATFORMS.map((p) => [p.id, p]));
 
-/**
- * Darken a brand colour until white text on it meets WCAG AA contrast
- * (4.5:1). Brand colours are identity colours; chips that carry text
- * must use this adjusted variant (axe gate, Phase 10).
- */
 export function chipBackground(hex: string): string {
   const match = /^#([0-9a-fA-F]{6})$/.exec(hex);
   if (!match) return '#475569';

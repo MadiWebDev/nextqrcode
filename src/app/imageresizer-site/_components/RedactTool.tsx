@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Blur / pixelate / redact regions: draw rectangles over the parts of an
- * image that must not be shared (faces, plates, addresses, screens), pick
- * a treatment per region, and export. Drag on empty space to draw a
- * region; drag inside a region to move it.
- */
 import { useRef, useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { applyRedactions, type RedactMode, type RedactRegion } from '../_lib/engine/redact';
@@ -53,7 +47,6 @@ export default function RedactTool() {
   const onPointerDown = (e: React.PointerEvent) => {
     if (!loaded) return;
     const p = toFraction(e);
-    // Topmost region under the pointer → move it; otherwise draw a new one.
     const hitIndex = [...regions]
       .reverse()
       .findIndex((r) => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h);

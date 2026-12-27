@@ -1,14 +1,5 @@
 'use client';
 
-/**
- * Edit form for a single QR code. PATCHes /api/qrcodes/<id>.
- *
- * Password semantics: the input starts empty with placeholder "unchanged".
- * - Untouched (not dirty) → password is omitted from the PATCH body → kept.
- * - Dirty and empty → password: null → cleared on the server.
- * - Dirty with a value → password set to the new value.
- */
-
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
@@ -24,7 +15,6 @@ import {
 } from '@/components/ui/select';
 import { QR_STATUSES, QR_VISIBILITIES, type QrCodeDetail } from '@/components/dashboard/types';
 
-/** ISO → "yyyy-MM-ddTHH:mm" for datetime-local inputs (local time). */
 function toInputValue(iso: string | null): string {
   if (!iso) return '';
   const d = new Date(iso);

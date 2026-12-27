@@ -5,13 +5,6 @@ import Script from 'next/script';
 
 const CONSENT_KEY = 'qrs_cookie_consent';
 
-/**
- * Third-party scripts that must only load after the visitor accepts cookies.
- *
- * Reads the same `qrs_cookie_consent` localStorage key as GoogleAnalytics'
- * Consent Mode v2 setup. Renders nothing until consent is granted, and reacts
- * to the consent banner's accept action via the `storage` event.
- */
 export function ConsentScripts() {
   const [granted, setGranted] = useState(false);
 

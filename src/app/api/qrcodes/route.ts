@@ -14,7 +14,6 @@ import {
 } from '@/lib/security/abuse';
 import { siteConfig } from '@/config/site';
 
-/** Minimal structural view of a QrCode document / lean object. */
 export interface QrCodeLike {
   _id: unknown;
   publicId: string;
@@ -40,15 +39,10 @@ export interface QrCodeLike {
   updatedAt?: Date | string;
 }
 
-/**
- * Convert an authenticated user id string to the ObjectId the QrCode model
- * stores as ownerId. Returns null when the session id is not a valid ObjectId.
- */
 export function toOwnerObjectId(userId: string): Types.ObjectId | null {
   return Types.ObjectId.isValid(userId) ? new Types.ObjectId(userId) : null;
 }
 
-/** Serialize a QR document for API responses (never leaks passwordHash). */
 export function qrToDto(qr: QrCodeLike) {
   return {
     id: String(qr._id),
@@ -129,11 +123,6 @@ async function generateUniquePublicId(): Promise<string | null> {
   return null;
 }
 
-/**
- * Validate a dynamic destination URL.
- * Returns an error message when rejected, null when acceptable.
- * Safe Browsing 'threat' verdicts must be handled by the caller (flag + 400).
- */
 async function validateDestinationUrl(
   raw: string
 ): Promise<{ error: string | null; threat: boolean }> {
@@ -201,7 +190,6 @@ export async function POST(req: NextRequest) {
     const check = await validateDestinationUrl(input.destinationUrl);
     if (check.error) {
       if (check.threat) {
-        // Persist the flagged record for audit, but refuse the redirect.
         moderationStatus = 'flagged';
         moderationReason = 'safe-browsing:threat';
         blocked = true;

@@ -1,9 +1,5 @@
 'use client';
 
-/**
- * Save / load / delete / export / import bar for named presets of one tool
- * scope. Presets are settings-only JSON kept in this browser (see _lib/presets).
- */
 import { useRef, useState } from 'react';
 import {
   deletePreset,

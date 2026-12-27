@@ -1,17 +1,6 @@
 import type { ContentEntry } from '../schema';
 import { GLOSSARY_ENTRIES, type GlossaryEntry } from '../../data/glossary';
 
-/**
- * Adapter: src/data/glossary.ts → ContentEntry[].
- *
- * Maps each approved GlossaryEntry to the unified content schema:
- * - slug / title / metaDescription / h1 derived from the term
- * - content = shortDefinition + fullExplanation (+ diagram description)
- * - internalLinks = related terms (/glossary/<slug>) + verified tool paths
- * - lastReviewed pinned to the family review date, status 'published'
- */
-
-/** Static tool/generator routes verified to exist as page.tsx files under src/app. */
 const KNOWN_STATIC_ROUTES = new Set([
   '/qr-size-calculator',
   '/error-correction-simulator',
@@ -46,7 +35,6 @@ const KNOWN_STATIC_ROUTES = new Set([
   '/contact',
 ]);
 
-/** Truncate to maxLen at a word boundary, appending an ellipsis. */
 function truncateWords(s: string, maxLen: number): string {
   if (s.length <= maxLen) return s;
   const cut = s.slice(0, maxLen - 1);
@@ -74,7 +62,6 @@ function buildInternalLinks(entry: GlossaryEntry): string[] {
   for (const tool of entry.relatedTools) {
     if (KNOWN_STATIC_ROUTES.has(tool)) links.add(tool);
   }
-  // Fillers guarantee the ≥5 minimum with real, crawlable pages.
   for (const fallback of ['/qr-size-calculator', '/error-correction-simulator', '/blog']) {
     links.add(fallback);
   }
@@ -94,7 +81,6 @@ function toContentEntry(entry: GlossaryEntry): ContentEntry {
     lastReviewed: entry.updatedAt,
     sources: (entry.sources ?? []).map((s) => ({ label: s.label, url: s.url })),
     status: 'published' as const,
-    // Read by scripts/content-audit.ts: factual-claim entries must list sources.
     requiresSources: entry.requiresSources === true,
   };
   return raw as ContentEntry;

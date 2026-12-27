@@ -57,10 +57,7 @@ describe('countEmojis', () => {
 describe('countCaption', () => {
   it('applies X weighting: URL counts as 23 and an emoji counts as 2', () => {
     const counts = countCaption('Hi 😀 https://example.com/abc', x);
-    // chars: "Hi " (3) + emoji (1) + " " (1) + URL (23 code points) = 28
     expect(counts.chars).toBe(28);
-    // weighted: same 28, except the emoji costs 2 instead of 1 -> 29
-    // (the URL's real length is already 23, so its fixed price changes nothing here)
     expect(counts.weighted).toBe(29);
     expect(counts.urls).toBe(1);
     expect(counts.emojis).toBe(1);
@@ -75,7 +72,7 @@ describe('countCaption', () => {
   });
 
   it('lets a long URL fit on X because it is weighted at 23', () => {
-    const url = `https://example.com/${'a'.repeat(80)}`; // 100 code points
+    const url = `https://example.com/${'a'.repeat(80)}`;
     const counts = countCaption(`${'x'.repeat(250)} ${url}`, x);
     expect(counts.chars).toBe(351);
     expect(counts.weighted).toBe(274);
@@ -133,8 +130,6 @@ describe('trimSuggestion', () => {
     expect(suggestion.length).toBeLessThan(original.length);
     expect(countCaption(suggestion, x).weighted).toBeLessThanOrEqual(280);
     expect(countCaption(suggestion, x).overLimit).toBe(false);
-    // Prefix-preserving: the suggestion is the start of the original,
-    // cut where a sentence or word boundary was.
     expect(original.startsWith(suggestion)).toBe(true);
     expect([' ', '.']).toContain(original[suggestion.length]);
   });

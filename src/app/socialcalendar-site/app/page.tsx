@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://freeqrcode.tools/social-media-calendar/app' },
 };
 
-/** The local-first workspace. All data stays in the visitor's browser. */
 export default function WorkspacePage() {
   return (
     <StoreProvider>

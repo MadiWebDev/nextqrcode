@@ -1,12 +1,5 @@
 'use client';
 
-/**
- * Account deletion. DELETE /api/account removes the user's codes, scan
- * events, templates and user record; the client then signs out (JWT sessions
- * cannot be revoked server-side, so clearing the session cookie locally is
- * what completes the sign-out).
- */
-
 import { useState } from 'react';
 import { signOut } from 'next-auth/react';
 import { toast } from 'sonner';

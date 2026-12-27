@@ -3,15 +3,6 @@ import { createCanvas } from '@napi-rs/canvas';
 import JSZip from 'jszip';
 import { readFile } from 'node:fs/promises';
 
-/**
- * Image Resizer browser QA — the Phase H gate.
- *
- * Exists for the same reason as invoice-workspace.spec.ts: unit tests and
- * curl cannot prove the tools work in a real browser (hydration, canvas
- * encode, downloads). Every assertion here is on REAL output bytes:
- * downloaded files are parsed for dimensions, format signatures and size.
- */
-
 function photoBuffer(width: number, height: number, format: 'png' | 'jpeg'): Buffer {
   const canvas = createCanvas(width, height);
   const ctx = canvas.getContext('2d');
@@ -30,29 +21,25 @@ function photoBuffer(width: number, height: number, format: 'png' | 'jpeg'): Buf
   return format === 'png' ? canvas.toBuffer('image/png') : canvas.toBuffer('image/jpeg', 92);
 }
 
-/** JPEG with a hand-built EXIF APP1 (Make/Model) spliced after the SOI. */
 function exifJpegBuffer(): Buffer {
   const base = photoBuffer(320, 240, 'jpeg');
-  // TIFF: little-endian, IFD0 with Make (0x010F) + Model (0x0110) ASCII.
   const make = 'TestCam\0';
   const model = 'TC-1000\0';
   const tiff = Buffer.alloc(8 + 2 + 2 * 12 + 4 + make.length + model.length);
   tiff.write('II', 0);
   tiff.writeUInt16LE(42, 2);
   tiff.writeUInt32LE(8, 4);
-  tiff.writeUInt16LE(2, 8); // two entries
+  tiff.writeUInt16LE(2, 8);
   const dataStart = 8 + 2 + 24 + 4;
-  // Make entry
   tiff.writeUInt16LE(0x010f, 10);
-  tiff.writeUInt16LE(2, 12); // ASCII
+  tiff.writeUInt16LE(2, 12);
   tiff.writeUInt32LE(make.length, 14);
   tiff.writeUInt32LE(dataStart, 18);
-  // Model entry
   tiff.writeUInt16LE(0x0110, 22);
   tiff.writeUInt16LE(2, 24);
   tiff.writeUInt32LE(model.length, 26);
   tiff.writeUInt32LE(dataStart + make.length, 30);
-  tiff.writeUInt32LE(0, 34); // next IFD
+  tiff.writeUInt32LE(0, 34);
   tiff.write(make, dataStart);
   tiff.write(model, dataStart + make.length);
   const app1 = Buffer.concat([Buffer.from('Exif\0\0', 'latin1'), tiff]);

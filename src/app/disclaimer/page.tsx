@@ -37,7 +37,6 @@ export default function DisclaimerPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
         <ol className="flex items-center gap-1.5">
           <li>
@@ -61,7 +60,6 @@ export default function DisclaimerPage() {
         </p>
       </header>
 
-      {/* General */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">General Disclaimer</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -81,7 +79,6 @@ export default function DisclaimerPage() {
         </div>
       </section>
 
-      {/* Medical ID */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Medical ID QR Code</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -112,7 +109,6 @@ export default function DisclaimerPage() {
         </div>
       </section>
 
-      {/* Payment QR */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Payment QR Codes</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -137,7 +133,6 @@ export default function DisclaimerPage() {
       </section>
 
       <AdSlot id="disclaimer-in-content" format="in-article" />
-      {/* QR Scannability */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">QR Code Scannability</h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -149,7 +144,6 @@ export default function DisclaimerPage() {
         </p>
       </section>
 
-      {/* External Links */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">External Links</h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -161,7 +155,6 @@ export default function DisclaimerPage() {
         </p>
       </section>
 
-      {/* No Warranty */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">No Warranty</h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -174,7 +167,6 @@ export default function DisclaimerPage() {
         </p>
       </section>
 
-      {/* Affiliate / Advertising */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">
           Affiliate and Advertising Disclosure
@@ -188,7 +180,6 @@ export default function DisclaimerPage() {
       </section>
 
       <AdSlot id="disclaimer-pre-related" format="horizontal-banner" />
-      {/* Changes */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Changes to This Disclaimer</h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -198,7 +189,6 @@ export default function DisclaimerPage() {
         </p>
       </section>
 
-      {/* Contact */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Contact</h2>
         <p className="text-muted-foreground leading-relaxed">

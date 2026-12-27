@@ -1,10 +1,3 @@
-/**
- * Local preset store (browser localStorage). Presets are CONFIG ONLY —
- * settings objects, never image data — matching the site's privacy model.
- * Everything is namespaced per tool "scope" and versioned; corrupt data is
- * ignored rather than crashing a tool.
- */
-
 const KEY = 'imageresizer:presets:v1';
 
 export interface StoredPreset {
@@ -30,10 +23,7 @@ function writeAll(presets: StoredPreset[]): void {
   try {
     if (typeof window === 'undefined') return;
     window.localStorage.setItem(KEY, JSON.stringify(presets));
-  } catch {
-    // Storage full/blocked: presets are a convenience, failing silently is
-    // better than breaking the tool.
-  }
+  } catch {}
 }
 
 export function listPresets(scope: string): StoredPreset[] {
@@ -50,12 +40,10 @@ export function savePreset(scope: string, name: string, data: unknown): void {
   writeAll(all);
 }
 
-/** Every preset across all scopes (preset-bridge import/export). */
 export function listAllPresets(): StoredPreset[] {
   return readAll();
 }
 
-/** Replace the whole preset store (preset-bridge merge result). */
 export function writeAllPresets(presets: StoredPreset[]): void {
   writeAll(presets);
 }
@@ -64,7 +52,6 @@ export function deletePreset(scope: string, name: string): void {
   writeAll(readAll().filter((p) => !(p.scope === scope && p.name === name)));
 }
 
-/** Serialize one scope's presets for sharing/backup. */
 export function exportPresetsJson(scope: string): string {
   return JSON.stringify(
     {
@@ -79,7 +66,6 @@ export function exportPresetsJson(scope: string): string {
   );
 }
 
-/** Import presets JSON (same scope only). Returns how many were imported. */
 export function importPresetsJson(
   scope: string,
   json: string

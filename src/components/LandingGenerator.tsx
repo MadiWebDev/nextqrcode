@@ -76,13 +76,11 @@ export function LandingGenerator({ type, data }: LandingGeneratorProps) {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
-      {/* Hero */}
       <section className="text-center space-y-4 max-w-3xl mx-auto">
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">{data.title}</h1>
         <p className="text-lg text-muted-foreground leading-relaxed">{data.description}</p>
       </section>
 
-      {/* Embedded generator */}
       <section
         aria-label="QR code generator"
         className="grid grid-cols-1 md:grid-cols-[1fr_340px] gap-6"
@@ -111,7 +109,6 @@ export function LandingGenerator({ type, data }: LandingGeneratorProps) {
         </div>
       </section>
 
-      {/* How-to */}
       <section className="space-y-4 max-w-3xl mx-auto">
         <h2 className="text-2xl font-bold">How to create a {config?.label} QR code</h2>
         <ol className="space-y-3">
@@ -126,7 +123,6 @@ export function LandingGenerator({ type, data }: LandingGeneratorProps) {
         </ol>
       </section>
 
-      {/* FAQ structured data — generated from the exact faqs rendered below */}
       {data.faqs.length > 0 && (
         <JsonLd
           data={{
@@ -140,7 +136,6 @@ export function LandingGenerator({ type, data }: LandingGeneratorProps) {
           }}
         />
       )}
-      {/* FAQ */}
       <section className="space-y-4 max-w-3xl mx-auto">
         <h2 className="text-2xl font-bold">Frequently Asked Questions</h2>
         <Accordion type="multiple" className="space-y-2">
@@ -157,7 +152,6 @@ export function LandingGenerator({ type, data }: LandingGeneratorProps) {
         </Accordion>
       </section>
 
-      {/* Related tools */}
       {data.relatedTypes.length > 0 && (
         <section className="space-y-3 max-w-3xl mx-auto">
           <h2 className="text-xl font-bold">Related QR Code Tools</h2>

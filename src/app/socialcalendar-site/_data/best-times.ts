@@ -1,17 +1,6 @@
-/**
- * General best-posting-time guidance (spec §17).
- *
- * These are broad, commonly published patterns compiled as *general
- * guidance* — they are NOT the user's analytics and the UI always
- * labels them as such. Users can override with their own slots, and
- * slots computed from their own logged performance take precedence in
- * the UI.
- */
 export interface GuidanceSlot {
   platformId: string;
-  /** 0 = Sunday … 6 = Saturday. */
   weekday: number;
-  /** Recommended start hours (24h). */
   hours: number[];
   note: string;
 }

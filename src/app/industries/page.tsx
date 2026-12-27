@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-/** Industry label derived from the slug prefix (matches the data file grouping). */
 function industryOf(slug: string): string {
   const prefix = slug.split('-')[0];
   const map: Record<string, string> = {
@@ -33,10 +32,8 @@ function industryOf(slug: string): string {
 }
 
 export default function IndustriesHubPage() {
-  // Step 5: policy-removed entries are withdrawn from the hub listing.
   const entries = loadIndustries().filter((e) => !isRemoved(`/industries/${e.slug}`));
 
-  // Group entries by industry, preserving data order.
   const ordered: { industry: string; items: typeof entries }[] = [];
   const seen = new Map<string, (typeof entries)[number][]>();
   for (const entry of entries) {

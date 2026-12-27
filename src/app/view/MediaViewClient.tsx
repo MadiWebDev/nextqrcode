@@ -25,17 +25,14 @@ export function MediaViewClient() {
   const url = searchParams.get('url') || '';
   const title = searchParams.get('title') || 'Shared Media';
 
-  // Normalise type
   const type = ['image', 'video', 'audio'].includes(rawType) ? rawType : 'image';
 
-  // Audio player state
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isMuted, setIsMuted] = useState(false);
 
-  // Waveform bar heights randomized once per mount (impure Math.random must not run during render)
   const [waveHeights] = useState(() =>
     [40, 70, 30, 90, 60, 100, 50, 80, 45, 95, 35, 75, 65, 85].map(
       (h) => `${Math.max(15, Math.round(h * Math.random()))}%`
@@ -121,7 +118,6 @@ export function MediaViewClient() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-neutral-950 via-neutral-900 to-black text-white flex flex-col justify-between py-6 px-4 sm:px-6">
-      {/* Top Navbar */}
       <header className="max-w-3xl w-full mx-auto flex justify-between items-center mb-6">
         <Link
           href="/"
@@ -150,9 +146,7 @@ export function MediaViewClient() {
         </div>
       </header>
 
-      {/* Main Showcase Container */}
       <main className="max-w-2xl w-full mx-auto flex-1 flex flex-col justify-center items-center">
-        {/* Type Badge */}
         <div className="mb-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/15 text-white/90">
           {type === 'image' && <ImageIcon className="w-3.5 h-3.5 text-sky-400" />}
           {type === 'video' && <VideoIcon className="w-3.5 h-3.5 text-violet-400" />}
@@ -160,17 +154,13 @@ export function MediaViewClient() {
           <span className="capitalize">{type} Showcase</span>
         </div>
 
-        {/* Title */}
         <h1 className="text-xl sm:text-2xl font-bold text-center mb-6 max-w-lg px-2 text-white">
           {title}
         </h1>
 
-        {/* Media Frame */}
         <div className="w-full rounded-3xl bg-neutral-900/90 border border-neutral-800 shadow-2xl p-4 sm:p-6 backdrop-blur-xl">
-          {/* IMAGE VIEWER */}
           {type === 'image' && (
             <div className="flex flex-col items-center">
-              {/* Full-width image — click opens the website */}
               <a
                 href={url}
                 target="_blank"
@@ -184,7 +174,6 @@ export function MediaViewClient() {
                   alt={title}
                   className="w-full h-auto object-cover rounded-2xl shadow-lg transition-transform duration-300 group-hover:scale-[1.02]"
                 />
-                {/* Hover overlay hint */}
                 <div className="absolute inset-0 rounded-2xl bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 pointer-events-none">
                   <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 text-white text-xs font-medium backdrop-blur-sm">
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -205,7 +194,6 @@ export function MediaViewClient() {
             </div>
           )}
 
-          {/* VIDEO VIEWER */}
           {type === 'video' && (
             <div className="flex flex-col items-center">
               <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-lg">
@@ -226,19 +214,16 @@ export function MediaViewClient() {
             </div>
           )}
 
-          {/* AUDIO PLAYER */}
           {type === 'audio' && (
             <div className="flex flex-col items-center py-4">
               <audio ref={audioRef} src={url} preload="metadata" />
 
-              {/* Vinyl / Cover animation */}
               <div className="relative mb-6">
                 <div
                   className={`w-36 h-36 sm:w-44 sm:h-44 rounded-full border-4 border-neutral-800 bg-gradient-to-tr from-neutral-950 via-neutral-900 to-neutral-800 flex items-center justify-center shadow-2xl transition-transform duration-1000 ${
                     isPlaying ? 'animate-[spin_6s_linear_infinite]' : ''
                   }`}
                 >
-                  {/* Vinyl grooves */}
                   <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-neutral-800/80 flex items-center justify-center">
                     <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
                       <Music className="w-8 h-8" />
@@ -247,7 +232,6 @@ export function MediaViewClient() {
                 </div>
               </div>
 
-              {/* Animated Waveform Bars */}
               <div className="flex items-center gap-1 h-8 mb-6">
                 {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((i) => (
                   <span
@@ -262,7 +246,6 @@ export function MediaViewClient() {
                 ))}
               </div>
 
-              {/* Progress Slider */}
               <div className="w-full max-w-sm mb-4">
                 <input
                   type="range"
@@ -278,7 +261,6 @@ export function MediaViewClient() {
                 </div>
               </div>
 
-              {/* Player Controls */}
               <div className="flex items-center gap-4">
                 <button
                   onClick={toggleMute}
@@ -312,7 +294,6 @@ export function MediaViewClient() {
           )}
         </div>
 
-        {/* Feature note */}
         <div className="mt-4 flex items-center gap-2 text-[11px] text-neutral-400">
           <Sparkles className="w-3 h-3 text-amber-400" />
           <span>High-speed global CDN delivery</span>
@@ -329,7 +310,6 @@ export function MediaViewClient() {
         </div>
       </main>
 
-      {/* Footer */}
       <footer className="mt-8 text-center">
         <Link
           href="/"

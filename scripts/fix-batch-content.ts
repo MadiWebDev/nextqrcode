@@ -1,16 +1,4 @@
 #!/usr/bin/env npx tsx
-/**
- * AST-based fixer for blog content-audit deficiencies.
- *
- * - Parses each src/lib/pages/Batch*.ts with the TypeScript compiler API,
- *   locates art(...) calls, and inserts text via source offsets only.
- *   Existing content is never rewritten except broken-link URL remaps.
- * - Same approach for legacy object literals in src/lib/articles.ts.
- * - Fixes: <3 FAQs (append ONE contextual FAQ), <6 unique internal links
- *   (append a "Related tools and guides" section), <470 words (append
- *   on-topic subsections). Passing articles are left untouched.
- * - Usage: npx tsx scripts/fix-batch-content.ts [--dry-run]
- */
 import { readdirSync, statSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -53,7 +41,6 @@ function extractInternalLinks(markdown: string): string[] {
   return [...new Set(links)];
 }
 
-/** Cooked text of a string-like / template node (evaluates ${`...`} spans). */
 function evalText(node: ts.Node, sf: ts.SourceFile): string {
   if (ts.isStringLiteralLike(node)) return node.text;
   if (ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
@@ -65,7 +52,6 @@ function evalText(node: ts.Node, sf: ts.SourceFile): string {
     return out;
   }
   if (ts.isTemplateLiteralTypeNode(node)) return '';
-  // Fallback: raw text with backticks/quotes stripped (should not happen).
   return node.getText(sf).replace(/^[`'"]|[`'"]$/g, '');
 }
 
@@ -73,10 +59,6 @@ function esc(s: string): string {
   return s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 }
 
-// ---------------------------------------------------------------------------
-// FAQ bank: topic buckets, each with 3 Q/A pairs. No apostrophes, no
-// backticks, no ${, no invented statistics in any generated text.
-// ---------------------------------------------------------------------------
 type Faq = { q: string; a: string };
 const FAQ_BANK: Record<string, Faq[]> = {
   wifi: [
@@ -395,7 +377,6 @@ function pickFaq(haystack: string, existing: Set<string>, slug: string): Faq | n
       if (!existing.has(faq.q.trim().toLowerCase())) return faq;
     }
   }
-  // Generic rotation by slug hash, as a last resort.
   let h = 0;
   for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   for (let i = 0; i < FAQ_BANK.generic.length; i++) {
@@ -405,9 +386,6 @@ function pickFaq(haystack: string, existing: Set<string>, slug: string): Faq | n
   return null;
 }
 
-// ---------------------------------------------------------------------------
-// Link sentences + expansion prose. No apostrophes, no backticks, no ${.
-// ---------------------------------------------------------------------------
 const LINK_SENTENCES: Record<string, string> = {
   '/qr-size-calculator':
     'Use the [QR size calculator](/qr-size-calculator) to match the printed size to the expected scan distance before you commit to a print run.',
@@ -554,7 +532,6 @@ const CHECKLIST = `### Quick checklist
 - Confirm the destination page loads fast on a phone.
 - Recheck the code after any change to the link, design, or placement.`;
 
-/** Closest real route for a broken link target (fallback /blog). */
 function remapTarget(broken: string): string {
   const lower = broken.toLowerCase();
   if (lower.includes('size')) return '/qr-size-calculator';
@@ -571,9 +548,6 @@ function remapTarget(broken: string): string {
   return '/blog';
 }
 
-// ---------------------------------------------------------------------------
-// Edit engine
-// ---------------------------------------------------------------------------
 interface Edit {
   pos: number;
   del: number;
@@ -655,7 +629,6 @@ function buildFix(
   const existingLinks = extractInternalLinks(content);
   const existingSet = new Set(existingLinks);
 
-  // Broken-link remaps inside the content literal range.
   const broken = existingLinks.filter((l) => {
     const path = l.split('?')[0].split('#')[0];
     const isBlog = path === '/blog' || path.startsWith('/blog/');
@@ -664,12 +637,11 @@ function buildFix(
   for (const b of broken) {
     const to = remapTarget(b);
     fix.remaps.push({ from: b, to });
-    // Replace the URL text inside `](url)` occurrences within the content node.
     const range = sf.text.slice(contentNode.getStart(sf), contentNode.end);
     const needle = `](${b})`;
     let idx = range.indexOf(needle);
     while (idx >= 0) {
-      const absPos = contentNode.getStart(sf) + idx + 2; // start of URL
+      const absPos = contentNode.getStart(sf) + idx + 2;
       fix.edits.push({ pos: absPos, del: b.length, text: to });
       idx = range.indexOf(needle, idx + 1);
     }
@@ -677,7 +649,6 @@ function buildFix(
     existingSet.add(to);
   }
 
-  // FAQ fix.
   let faqCount = 0;
   let existingQuestions = new Set<string>();
   if (faqsNode) {
@@ -701,7 +672,6 @@ function buildFix(
     fix.warnings.push(`already ${faqCount} FAQs (>6) — left untouched`);
   }
 
-  // Link + word fix: build appended content block.
   const candidateLinks: string[] = [];
   const pushCandidate = (r: string) => {
     if (!candidateLinks.includes(r) && LINK_SENTENCES[r]) candidateLinks.push(r);
@@ -711,7 +681,6 @@ function buildFix(
     if (re.test(haystack)) routes.forEach(pushCandidate);
   }
   const catLinks = CATEGORY_LINKS[category] ?? GLOBAL_LINKS;
-  // Interleave: first two category links, then topic links, then rest.
   const ordered: string[] = [];
   for (const r of catLinks.slice(0, 2)) if (!ordered.includes(r)) ordered.push(r);
   for (const r of candidateLinks) if (!ordered.includes(r)) ordered.push(r);
@@ -738,7 +707,6 @@ function buildFix(
         add('### Putting this into practice\n\n' + EXPANSION_PARAGRAPHS[0]);
         add('### Common mistakes to avoid\n\n' + EXPANSION_PARAGRAPHS[1]);
         add(CHECKLIST);
-        // Top up with further paragraphs until the word target is met.
         let pi = 2;
         while (words + addedWords < WORD_TARGET && pi < EXPANSION_PARAGRAPHS.length) {
           add(EXPANSION_PARAGRAPHS[pi]);
@@ -766,9 +734,6 @@ function applyEdits(text: string, edits: Edit[]): string {
   return out;
 }
 
-// ---------------------------------------------------------------------------
-// Main: Batch files (art calls) + legacy ARTICLES in src/lib/articles.ts
-// ---------------------------------------------------------------------------
 function main() {
   const staticRoutes = collectStaticRoutes();
   for (const r of Object.keys(LINK_SENTENCES)) {
@@ -787,7 +752,6 @@ function main() {
   const warnings: string[] = [];
   const remapLog: { slug: string; from: string; to: string }[] = [];
 
-  // --- Batch files ---
   const pagesDir = join(ROOT, 'src', 'lib', 'pages');
   for (let i = 1; i <= 69; i++) {
     const fname = `Batch${i}.ts`;
@@ -848,7 +812,6 @@ function main() {
     }
   }
 
-  // --- Legacy ARTICLES in src/lib/articles.ts ---
   const artPath = join(ROOT, 'src', 'lib', 'articles.ts');
   const artText = readFileSync(artPath, 'utf8');
   const asf = ts.createSourceFile('articles.ts', artText, ts.ScriptTarget.Latest, true);

@@ -7,9 +7,6 @@ import { Label } from '@/components/ui/label';
 import { Grid3x3 } from 'lucide-react';
 import { AdSlot } from '@/components/AdSlot';
 
-// Maximum payload length (characters) in BYTE mode per version (1–40), per error-correction level.
-// Source: QR code capacity tables (Thonky / ISO 18004). Byte-mode capacity is used for every
-// payload here, so numeric/alphanumeric payloads get a conservative (safe) estimate.
 const BYTE_CAPACITY: Record<string, number[]> = {
   L: [
     17, 32, 53, 78, 106, 134, 154, 192, 230, 271, 321, 367, 425, 458, 520, 586, 644, 718, 792, 858,
@@ -45,7 +42,6 @@ export default function QRVersionEstimatorPage() {
   const [ec, setEc] = useState('M');
 
   const result = useMemo(() => {
-    // Length in bytes (UTF-8) is the honest measure for byte-mode capacity.
     const bytes = new TextEncoder().encode(payload).length;
     const capacities = BYTE_CAPACITY[ec];
     const versionIndex = capacities.findIndex((cap) => bytes <= cap);

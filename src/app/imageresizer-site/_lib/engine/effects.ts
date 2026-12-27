@@ -1,12 +1,5 @@
-/**
- * Canvas effects: rounded corners, borders/frames, background replacement,
- * and watermarks (text + image overlay). All render through the CanvasEnv
- * seam and return fresh canvases — the editor applies them as pipeline
- * stages over the untouched original.
- */
 import type { CanvasEnv, CanvasSurface, Drawable } from './canvas-env';
 
-/** Round the corners of an image (radius in px, or % of the short edge). */
 export function roundCorners(env: CanvasEnv, source: Drawable, radiusPx: number): CanvasSurface {
   const canvas = env.createCanvas(source.width, source.height);
   const ctx = canvas.getContext('2d');
@@ -15,9 +8,6 @@ export function roundCorners(env: CanvasEnv, source: Drawable, radiusPx: number)
     ctx.drawImage(source, 0, 0);
     return canvas;
   }
-  // Draw the source, then keep only the rounded-rect area via
-  // destination-in compositing; fall back to pixel clearing where the
-  // vector path API is unavailable (older browsers).
   ctx.drawImage(source, 0, 0);
   if (typeof ctx.roundRect === 'function') {
     ctx.save();
@@ -48,7 +38,6 @@ export function roundCorners(env: CanvasEnv, source: Drawable, radiusPx: number)
   return canvas;
 }
 
-/** Add a solid border (frame) around the image, growing the canvas. */
 export function addBorder(
   env: CanvasEnv,
   source: Drawable,
@@ -69,11 +58,6 @@ export function addBorder(
   return canvas;
 }
 
-/**
- * Replace transparent pixels with a solid background colour (the honest
- * version of "change background": it fills transparency — it does not claim
- * to cut out subjects).
- */
 export function setBackground(env: CanvasEnv, source: Drawable, color: string): CanvasSurface {
   const canvas = env.createCanvas(source.width, source.height);
   const ctx = canvas.getContext('2d');
@@ -89,9 +73,7 @@ export type WatermarkPosition =
 export interface TextWatermarkOptions {
   text: string;
   position: WatermarkPosition;
-  /** 0..1 */
   opacity: number;
-  /** Font size as a fraction of image width (0.01..0.2). */
   sizeFraction: number;
   color: string;
 }
@@ -139,9 +121,7 @@ export function drawTextWatermark(
 
 export interface ImageWatermarkOptions {
   position: Exclude<WatermarkPosition, 'tile'>;
-  /** 0..1 */
   opacity: number;
-  /** Overlay width as a fraction of image width (0.05..0.6). */
   widthFraction: number;
   marginFraction?: number;
 }
@@ -173,17 +153,10 @@ export function drawImageWatermark(
 
 export interface QrOverlayOptions {
   position: Exclude<WatermarkPosition, 'tile'>;
-  /** 0..1 — applied to the QR modules; the white backing stays solid so codes remain scannable. */
   opacity: number;
-  /** QR width as a fraction of image width (0.08..0.5). */
   widthFraction: number;
 }
 
-/**
- * Overlay a QR code drawable with a solid white backing + quiet-zone
- * padding: QR codes need contrast and a quiet zone to scan, so the backing
- * is never made transparent even when the code itself is softened.
- */
 export function drawQrOverlay(
   env: CanvasEnv,
   source: Drawable,

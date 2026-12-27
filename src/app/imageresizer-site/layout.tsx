@@ -25,20 +25,12 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
   },
   robots: { index: true, follow: true },
-  // The image site's own brand identity (overrides the root layout's QR
-  // logo icons for imageresizer-site routes only; the main site is unaffected).
   icons: {
     icon: [{ url: '/imageresizer-logo.svg', type: 'image/svg+xml' }],
     shortcut: '/imageresizer-logo.svg',
   },
 };
 
-/**
- * The image resizer site's own chrome. The main site's AppHeader / AppFooter
- * are hidden on these pages by the :has() rule in src/app/globals.css (the
- * rule lives in that external stylesheet — an inline <style> would be at the
- * mercy of CSP, the lesson learned on the invoice site).
- */
 export default function ImageResizerLayout({ children }: { children: ReactNode }) {
   return (
     <div className="imageresizer-site-root">

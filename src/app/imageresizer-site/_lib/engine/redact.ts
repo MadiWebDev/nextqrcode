@@ -1,9 +1,3 @@
-/**
- * Region redaction: blur, pixelate or solid-black rectangles over chosen
- * areas (faces, plates, addresses). Regions are fractions of the image so
- * they survive re-rendering at any size. Blur strength uses the shared box
- * blur; pixelation reuses the block-resample approach.
- */
 import type { CanvasEnv, CanvasSurface, Drawable } from './canvas-env';
 import { boxBlur } from './adjustments';
 
@@ -15,7 +9,6 @@ export interface RedactRegion {
   w: number;
   h: number;
   mode: RedactMode;
-  /** blur: radius px at full size · pixelate: block px · solid: unused */
   strength: number;
 }
 
@@ -44,13 +37,9 @@ export function applyRedactions(
     const imageData = ctx.getImageData(x, y, w, h);
     if (region.mode === 'blur') {
       const radius = Math.max(2, Math.round(region.strength));
-      // Pad-blur needs context around the edges; a tight crop slightly
-      // softens region borders, which is acceptable — and edges are also
-      // covered because the blur pass runs a few iterations.
       boxBlur(imageData.data, w, h, radius);
       boxBlur(imageData.data, w, h, radius);
     } else {
-      // pixelate: average each block
       const block = Math.max(2, Math.round(region.strength));
       const data = imageData.data;
       for (let by = 0; by < h; by += block) {

@@ -1,15 +1,8 @@
-/**
- * Font pairs (spec §7). Each pair is a heading stack + body stack built
- * from self-hosted next/font families (loaded in the site layout) with
- * system fallbacks, so resumes render identically in preview, print
- * PDF and PNG without any external font request at runtime.
- */
 export interface FontPair {
   id: string;
   name: string;
   heading: string;
   body: string;
-  /** Script families this pair is designed for. */
   scripts: Array<'latin' | 'arabic' | 'urdu'>;
 }
 

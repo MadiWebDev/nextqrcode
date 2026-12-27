@@ -14,16 +14,13 @@ export interface BulkProcessOutcome {
 }
 
 export interface BulkProcessorProps {
-  /** Tool-specific settings controls, rendered above the queue. */
   settings: ReactNode;
-  /** Process one file. Must honour ctx.signal.cancelled cooperatively. */
   processFile: (
     file: File,
     ctx: { signal: { cancelled: boolean }; report: (fraction: number) => void }
   ) => Promise<BulkProcessOutcome>;
   zipName: string;
   dropLabel?: string;
-  /** When set, finished files + ZIP downloads are logged to the on-device history. */
   historyLabel?: string;
 }
 
@@ -48,11 +45,6 @@ const STATUS_CLASS: Record<QueueItem<BulkProcessOutcome>['status'], string> = {
   cancelled: 'bg-muted text-muted-foreground',
 };
 
-/**
- * The shared batch workspace: multi-file drop, controlled-concurrency queue
- * (pause / resume / cancel / retry), per-file progress and errors, single
- * downloads and a ZIP of everything that succeeded.
- */
 export function BulkProcessor({
   settings,
   processFile,
@@ -86,7 +78,6 @@ export function BulkProcessor({
     return unsubscribe;
   }, [queue]);
 
-  // Release every thumbnail object URL when the tool unmounts.
   useEffect(() => {
     return () => {
       for (const entry of trackedRef.current.values()) URL.revokeObjectURL(entry.thumbUrl);

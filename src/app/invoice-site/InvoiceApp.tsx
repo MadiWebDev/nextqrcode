@@ -62,7 +62,6 @@ import { parseCsv, toCsv } from './_lib/csv';
 
 export type { TaxMode };
 
-/** Unit types offered for invoice lines ('' renders as no unit). */
 const UNIT_TYPES: Array<{ value: string; label: string }> = [
   { value: '', label: 'Unit' },
   { value: 'pcs', label: 'pieces' },
@@ -76,10 +75,7 @@ const UNIT_TYPES: Array<{ value: string; label: string }> = [
   { value: 'kg', label: 'kg' },
 ];
 
-/* ── Types ─────────────────────────────────────────────────────────── */
-
 export interface Profile {
-  /** Stable id — a user can keep several business profiles. */
   id: string;
   businessName: string;
   email: string;
@@ -89,15 +85,12 @@ export interface Profile {
   state: string;
   postalCode: string;
   country: string;
-  /** Tax identification number (NTN, EIN, TRN…). */
   taxId: string;
-  /** VAT / GST registration number, when registered. */
   vatNumber: string;
   bankName: string;
   accountTitle: string;
   iban: string;
   swift: string;
-  /** Default terms + footer applied to new invoices from this profile. */
   defaultTerms: string;
   defaultFooter: string;
   logoDataUrl: string;
@@ -108,7 +101,6 @@ export interface Profile {
   paymentDetails: string;
   brandColor: string;
   nextInvoiceNumber: number;
-  /** Invoice numbers are built as prefix + zero-padded number + suffix. */
   numberPrefix: string;
   numberSuffix: string;
 }
@@ -116,7 +108,6 @@ export interface Profile {
 export interface Client {
   id: string;
   name: string;
-  /** Company / organisation name, when different from the contact name. */
   company: string;
   contactPerson: string;
   email: string;
@@ -126,28 +117,20 @@ export interface Client {
   taxId: string;
   country: string;
   notes: string;
-  /** Preferred currency for new invoices to this client ('' = profile default). */
   defaultCurrency: string;
-  /** Client-specific payment terms text ('' = profile default). */
   terms: string;
 }
 
 export interface LineItem {
   id: string;
   description: string;
-  /** Longer detail shown under the item name on the document. */
   detail: string;
-  /** SKU / product code. */
   sku: string;
-  /** Unit type: hours, pieces, days, services… ('' = unspecified). */
   unit: string;
   qty: number;
   unitPrice: number;
-  /** Per-line percentage discount (0–100). */
   discountPct: number;
-  /** Per-line fixed discount in the invoice currency. */
   discountFixed: number;
-  /** Non-taxable lines are excluded from the tax base. */
   taxable: boolean;
 }
 
@@ -170,7 +153,6 @@ export type RecurringFrequency = 'weekly' | 'monthly' | 'quarterly' | 'yearly';
 
 export interface Recurring {
   frequency: RecurringFrequency;
-  /** Repeat every N x frequency (1 = plain weekly/monthly/…). */
   intervalCount: number;
   nextDate: string;
   active: boolean;
@@ -183,9 +165,7 @@ export interface Invoice {
   dueDate: string;
   dueTerms: DueTerms;
   poNumber: string;
-  /** Separate reference (contract, order confirmation…) shown next to the PO field. */
   referenceNumber: string;
-  /** Document heading override, e.g. "TAX INVOICE" ('' = default "INVOICE"). */
   docTitle: string;
   clientId: string | null;
   clientName: string;
@@ -194,28 +174,21 @@ export interface Invoice {
   clientAddress: string;
   currency: string;
   items: LineItem[];
-  /** Legacy mirror of discountValue when discountType is 'pct' (kept for older saved data). */
   discountPct: number;
   discountType: DiscountType;
   discountValue: number;
   taxPct: number;
   taxLabel: string;
-  /** Whether tax is charged on the amount after or before the invoice discount. */
   taxMode: TaxMode;
   shipping: number;
-  /** Extra charges (handling, late fee…) added after tax. */
   additionalCharges: number;
-  /** Manual rounding adjustment applied to the final total (may be negative). */
   roundingAdjustment: number;
-  /** Manual lump-sum paid field (legacy). Total paid = amountPaid + sum(payments). */
   amountPaid: number;
   payments: Payment[];
   status: InvoiceStatus;
   notes: string;
-  /** Private notes — never printed on the preview or the PDF. */
   internalNotes: string;
   terms: string;
-  /** Custom footer line printed at the bottom of the document ('' = none). */
   footerText: string;
   template: TemplateName;
   templateSettings: TemplateSettings;
@@ -228,7 +201,6 @@ export interface Invoice {
 
 export interface Totals {
   subtotal: number;
-  /** Sum of per-line discounts (already reflected in the subtotal). */
   itemDiscounts: number;
   discountAmount: number;
   taxAmount: number;
@@ -238,11 +210,8 @@ export interface Totals {
   totalPaid: number;
   balance: number;
   paidInFull: boolean;
-  /** Per-line net amounts, aligned by index with the invoice's items. */
   lines: Array<{ gross: number; discount: number; net: number }>;
 }
-
-/* ── Constants & helpers ───────────────────────────────────────────── */
 
 const PROFILE_KEY = 'invoicegenerator:profile';
 const PROFILES_KEY = 'invoicegenerator:profiles';
@@ -350,7 +319,6 @@ function shiftDateByFrequency(
   }
 }
 
-/** Due date implied by a terms preset, or null for the custom preset. */
 function dueDateForPreset(preset: DueTerms, issueIso: string): string | null {
   if (preset === 'receipt') return issueIso;
   const days = DUE_TERMS_DAYS[preset];
@@ -367,8 +335,6 @@ export function money(value: number, currency: string, forPdf = false): string {
     const out = new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency,
-      // The PDF uses built-in Latin fonts, which cannot draw symbols such as ₹ ₩ ₪ ₫,
-      // so PDFs show the ISO code (e.g. "INR 1,000.00") instead of a symbol.
       currencyDisplay: forPdf ? 'code' : 'symbol',
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
@@ -407,11 +373,7 @@ export function computeTotals(
   > &
     Partial<Pick<Invoice, 'currency'>>
 ): Totals {
-  // All arithmetic happens in integer minor units inside the engine (see _lib/invoice-engine.ts).
   const r = computeInvoice(inv);
-  // The rounding adjustment is a deliberate, user-entered correction to the
-  // final total (e.g. rounding a cash total to the nearest whole unit). It is
-  // applied after the engine so the engine's own figures stay exact.
   const adj = Number(inv.roundingAdjustment) || 0;
   const total = Math.max(0, r.total + adj);
   const balance = Math.max(0, total - r.totalPaid);
@@ -430,11 +392,6 @@ export function computeTotals(
   };
 }
 
-/**
- * The status a client would understand: stored 'draft' stays draft; a fully
- * covered invoice is paid; a past-due balance is overdue; a part-paid invoice
- * is partial; everything else falls back to the stored status.
- */
 export function effectiveStatus(inv: Invoice): EffectiveStatus {
   if (inv.status === 'cancelled') return 'cancelled';
   if (inv.status === 'draft') return 'draft';
@@ -492,9 +449,7 @@ function loadLSArray<T>(key: string): T[] {
 function saveLS(key: string, value: unknown): void {
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Storage full (usually a large logo) — the app keeps working in memory.
-  }
+  } catch {}
 }
 
 function hexToRgb(hex: string): { r: number; g: number; b: number } {
@@ -504,7 +459,6 @@ function hexToRgb(hex: string): { r: number; g: number; b: number } {
   return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
 }
 
-/** A fresh, fully-populated line item (all fields present, amounts zero). */
 export function blankLineItem(): LineItem {
   return {
     id: uid(),
@@ -522,7 +476,6 @@ export function blankLineItem(): LineItem {
 
 const INVOICE_STATUSES: InvoiceStatus[] = ['draft', 'sent', 'viewed', 'paid', 'cancelled'];
 
-/** Fill every field an older saved invoice might be missing, with safe defaults. */
 export function normalizeInvoice(raw: Partial<Invoice>): Invoice {
   const payments: Payment[] = Array.isArray(raw.payments)
     ? raw.payments
@@ -613,7 +566,6 @@ export function normalizeInvoice(raw: Partial<Invoice>): Invoice {
   };
 }
 
-/** Fill every field an older saved profile might be missing. */
 export function normalizeProfile(raw: Partial<Profile>): Profile {
   return {
     ...DEFAULT_PROFILE,
@@ -643,8 +595,6 @@ export function normalizeClient(raw: Partial<Client>): Client {
   };
 }
 
-/** The postal address block printed on documents: free-text address, then
- * the structured city/state/postal line, then the country. */
 export function profileAddressLines(profile: Profile): string[] {
   const cityLine = [profile.city, profile.state, profile.postalCode]
     .map((x) => (x || '').trim())
@@ -653,7 +603,6 @@ export function profileAddressLines(profile: Profile): string[] {
   return [profile.address, cityLine, profile.country].map((x) => (x || '').trim()).filter(Boolean);
 }
 
-/** Bank details assembled from the structured fields, when paymentDetails is empty. */
 export function profileBankText(profile: Profile): string {
   const lines: string[] = [];
   if (profile.bankName.trim()) lines.push(`Bank: ${profile.bankName.trim()}`);
@@ -663,12 +612,6 @@ export function profileBankText(profile: Profile): string {
   return lines.join('\n');
 }
 
-/**
- * Generate draft invoices for any due recurring templates. Runs inside the
- * invoices state initialiser: reads the stored list, appends due drafts
- * (bounded at 12 missed occurrences per template) and advances each
- * template's next date past today.
- */
 function generateRecurringDrafts(
   stored: Invoice[],
   profile: Profile
@@ -766,8 +709,6 @@ function makeDraft(profile: Profile): Invoice {
   };
 }
 
-/* ── Sharing / downloads ───────────────────────────────────────────── */
-
 function invoiceSummaryText(inv: Invoice, profile: Profile): string {
   const t = computeTotals(inv);
   const lines = [
@@ -815,7 +756,6 @@ function csvCell(value: string | number): string {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-/** Invoices that belong to a client: by stored id, or by matching typed name. */
 function invoicesForClient(client: Client, invoices: Invoice[]): Invoice[] {
   return invoices
     .filter(
@@ -827,8 +767,6 @@ function invoicesForClient(client: Client, invoices: Invoice[]): Invoice[] {
     )
     .sort((a, b) => a.issueDate.localeCompare(b.issueDate));
 }
-
-/* ── Small shared inputs ───────────────────────────────────────────── */
 
 function NumInput({
   value,
@@ -886,8 +824,6 @@ function Field({
 const SHARE_BTN_CLASS =
   'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-3 transition-colors';
 
-/* Which preview region each draft field belongs to (spec §2: the region
- * flashes in the preview on edit, and tapping it focuses the field). */
 const REGION_BY_KEY: Record<string, string> = {
   clientId: 'client',
   clientName: 'client',
@@ -923,17 +859,9 @@ const REGION_BY_KEY: Record<string, string> = {
   internalNotes: 'none',
 };
 
-/* ── Main app ──────────────────────────────────────────────────────── */
-
 type ViewName = 'create' | 'invoices' | 'dashboard' | 'settings';
 
 export function InvoiceApp() {
-  /*
-   * Invoices initialise FIRST: the initialiser normalises stored invoices and
-   * generates any due recurring drafts, persisting the combined list (and the
-   * advanced invoice-number sequence) back to storage immediately, so the
-   * profile initialiser below reads the already-updated profile.
-   */
   const [invoices, setInvoices] = useState<Invoice[]>(() => {
     const prof = loadLS(PROFILE_KEY, DEFAULT_PROFILE);
     const stored = loadLSArray<Invoice>(INVOICES_KEY).map(normalizeInvoice);
@@ -950,10 +878,8 @@ export function InvoiceApp() {
   const [profiles, setProfiles] = useState<Profile[]>(() => {
     const stored = loadLSArray<Profile>(PROFILES_KEY).map(normalizeProfile);
     if (stored.length > 0) return stored;
-    // Migration: the previous single profile becomes the first saved profile.
     return [normalizeProfile(loadLS(PROFILE_KEY, DEFAULT_PROFILE))];
   });
-  /** setProfile also keeps the profiles list in sync (same id is replaced). */
   const setProfile: React.Dispatch<React.SetStateAction<Profile>> = (action) => {
     setProfileState((cur) => {
       const next = typeof action === 'function' ? (action as (p: Profile) => Profile)(cur) : action;
@@ -973,15 +899,11 @@ export function InvoiceApp() {
     loadLSArray<Client>(CLIENTS_KEY).map(normalizeClient)
   );
   const [draft, setDraft] = useState<Invoice>(() => {
-    // Restore the autosaved working draft when there is one (§11/§14):
-    // closing the tab mid-invoice no longer loses the work.
     if (typeof window !== 'undefined') {
       try {
         const raw = window.localStorage.getItem(DRAFT_KEY);
         if (raw) return normalizeInvoice(JSON.parse(raw) as Partial<Invoice>);
-      } catch {
-        /* fall through to a fresh draft */
-      }
+      } catch {}
     }
     return makeDraft(normalizeProfile(loadLS(PROFILE_KEY, DEFAULT_PROFILE)));
   });
@@ -997,18 +919,9 @@ export function InvoiceApp() {
     note: string;
   }>(() => ({ date: todayIso(), amount: 0, method: 'Bank transfer', note: '' }));
 
-  /* ── Mobile side-scroll panels (spec §1) ──────────────────────────────
-   * Below lg the editor and the live preview are two full-width panels in
-   * one horizontal scroll-snap scroller; the segmented Edit | Preview
-   * toggle, swiping, the floating Preview button and the one-time hint all
-   * drive this single state. Desktop (≥lg) keeps the side-by-side grid and
-   * none of this state affects it. */
   const [mobilePanel, setMobilePanel] = useState<'edit' | 'preview'>('edit');
   const [previewUpdated, setPreviewUpdated] = useState(false);
   const [flash, setFlash] = useState<{ region: string; nonce: number } | null>(null);
-  /* The hint's seen-flag lives in localStorage; useSyncExternalStore reads
-   * it hydration-safely (server snapshot = seen, so SSR and the first
-   * client render agree — a lazy initializer read caused React #418). */
   const hintStored = useSyncExternalStore(
     (cb) => {
       window.addEventListener('storage', cb);
@@ -1040,9 +953,7 @@ export function InvoiceApp() {
     setHintDismissed(true);
     try {
       window.localStorage.setItem('invoicegenerator:swipe-hint-seen', '1');
-    } catch {
-      /* storage unavailable — the hint simply stays for this session */
-    }
+    } catch {}
   };
 
   const goToPanel = (panel: 'edit' | 'preview') => {
@@ -1072,7 +983,6 @@ export function InvoiceApp() {
     }
   };
 
-  /* Swipe ↔ toggle sync: whichever panel is ≥60% visible becomes active. */
   useEffect(() => {
     const scroller = snapRef.current;
     const editEl = editorPanelRef.current;
@@ -1102,10 +1012,6 @@ export function InvoiceApp() {
     return () => io.disconnect();
   }, [view]);
 
-  /* ── Preview intelligence (spec §2): every edit flashes the matching
-   * preview region and, while the user is on the Edit panel, badges the
-   * Preview tab "Updated" until viewed. Tapping a preview region jumps
-   * back here and focuses the matching field (focusRegion). */
   const flashTimeoutRef = useRef<number | null>(null);
   const flashNonceRef = useRef(0);
   const noteEdit = (region: string) => {
@@ -1121,7 +1027,6 @@ export function InvoiceApp() {
   const [pendingFocus, setPendingFocus] = useState<string | null>(null);
   const focusRegion = (region: string) => {
     if (region === 'business') {
-      /* Business identity is edited under Business & clients, not here. */
       setView('settings');
       setPendingFocus('[data-focus="businessName"]');
       return;
@@ -1160,7 +1065,6 @@ export function InvoiceApp() {
     return () => window.clearTimeout(t);
   }, [pendingFocus, view]);
 
-  /* Persist on change (writes only — no state is set inside effects). */
   useEffect(() => {
     saveLS(PROFILE_KEY, profile);
   }, [profile]);
@@ -1174,7 +1078,6 @@ export function InvoiceApp() {
     saveLS(INVOICES_KEY, invoices);
   }, [invoices]);
 
-  /* Draft autosave (debounced) — the indicator tells the user it is safe. */
   useEffect(() => {
     const t = window.setTimeout(() => {
       saveLS(DRAFT_KEY, draft);
@@ -1183,7 +1086,6 @@ export function InvoiceApp() {
     return () => window.clearTimeout(t);
   }, [draft]);
 
-  /* Payment QR — generated asynchronously; state is set only in callbacks. */
   const qrPayloadText = draft.showQr ? draft.qrPayload.trim() || profile.paymentDetails.trim() : '';
   useEffect(() => {
     if (!qrPayloadText) return;
@@ -1224,7 +1126,6 @@ export function InvoiceApp() {
     noteEdit(idx >= 0 ? `item-${idx}` : 'items');
   };
 
-  /* Drag-and-drop line reordering (native HTML5 DnD on the row handle). */
   const [dragItemId, setDragItemId] = useState<string | null>(null);
   const moveItem = (fromId: string, toId: string) =>
     setDraft((d) => {
@@ -1236,8 +1137,6 @@ export function InvoiceApp() {
       items.splice(to, 0, moved);
       return { ...d, items };
     });
-
-  /* ── Invoice actions ── */
 
   const handleSave = () => {
     const now = new Date().toISOString();
@@ -1368,7 +1267,6 @@ export function InvoiceApp() {
     clients?: Partial<Client>[];
     invoices?: Partial<Invoice>[];
   }) => {
-    // v2 backups carry the full profiles list; v1 backups carry one profile.
     const importedProfiles = Array.isArray(data.profiles)
       ? data.profiles.map(normalizeProfile)
       : [];
@@ -1388,7 +1286,6 @@ export function InvoiceApp() {
     const next = profiles.find((p) => p.id === id);
     if (!next || next.id === profile.id) return;
     setProfileState(next);
-    // A fresh, unsaved draft adopts the newly selected profile's defaults.
     if (!draft.id) setDraft(makeDraft(next));
   };
 
@@ -1481,8 +1378,6 @@ export function InvoiceApp() {
     setPayForm((f) => ({ ...f, amount: 0, note: '' }));
   };
 
-  /* ── PDF (shared renderer in _lib/pdf.ts) ── */
-
   const stampFor = (eff: EffectiveStatus): 'PAID' | 'OVERDUE' | 'DRAFT' | null =>
     eff === 'paid' ? 'PAID' : eff === 'overdue' ? 'OVERDUE' : eff === 'draft' ? 'DRAFT' : null;
 
@@ -1496,9 +1391,6 @@ export function InvoiceApp() {
   };
 
   const printPdf = async () => {
-    /* Open the tab synchronously inside the click: after an await, iOS
-     * Safari no longer treats window.open as user-activated and blocks
-     * it. If the popup is blocked anyway, fall back to a download. */
     const win = window.open('', '_blank');
     const doc = await buildPdf();
     const url = doc.output('bloburl');
@@ -1539,14 +1431,11 @@ export function InvoiceApp() {
     gaEvent({ action: 'pdf_downloaded', category: 'invoice', label: 'zip' });
   };
 
-  /* ── Render ── */
-
   const clientSelectValue = draft.clientId === 'new' ? 'new' : (draft.clientId ?? 'manual');
   const recurringCount = invoices.filter((i) => i.recurring).length;
 
   return (
     <div>
-      {/* Tabs */}
       <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Invoice workspace">
         <Button
           variant={view === 'create' ? 'default' : 'outline'}
@@ -1604,8 +1493,6 @@ export function InvoiceApp() {
               </span>
             </div>
           )}
-          {/* Mobile Edit | Preview segmented toggle (spec §1) — sticky above
-            the panels; hidden on desktop where both panels are visible. */}
           <div className="lg:hidden sticky top-0 z-30 bg-background/95 backdrop-blur-sm py-2">
             <div
               role="tablist"
@@ -1667,7 +1554,6 @@ export function InvoiceApp() {
               data-testid="inv-panels"
               className="relative flex gap-6 lg:grid lg:grid-cols-2 items-start [&>*]:min-w-0 overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none overscroll-x-contain h-[calc(100dvh-3.75rem)] lg:h-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {/* ── Editor ── */}
               <div
                 ref={editorPanelRef}
                 id="inv-panel-edit"
@@ -2223,8 +2109,6 @@ export function InvoiceApp() {
                             </Button>
                           </div>
                           <div className="flex flex-wrap gap-2 items-center pl-0 sm:pl-6">
-                            {/* Touch reorder (mobile): the drag handle is mouse-only,
-                          so phones get explicit up/down buttons. */}
                             <div className="flex items-center gap-1 lg:hidden">
                               <button
                                 type="button"
@@ -2701,7 +2585,6 @@ export function InvoiceApp() {
                 </div>
               </div>
 
-              {/* ── Live preview ── */}
               <div
                 ref={previewPanelRef}
                 id="inv-panel-preview"
@@ -2733,7 +2616,6 @@ export function InvoiceApp() {
               </div>
             </div>
 
-            {/* Floating Preview button (mobile, Edit panel only) */}
             {mobilePanel === 'edit' && (
               <button
                 type="button"
@@ -2749,7 +2631,6 @@ export function InvoiceApp() {
               </button>
             )}
 
-            {/* One-time swipe hint (mobile, until first preview view) */}
             {!hintSeen && mobilePanel === 'edit' && (
               <div className="inv-hint lg:hidden absolute bottom-[calc(9.25rem+env(safe-area-inset-bottom))] right-3 z-30 flex items-center gap-1.5 rounded-full bg-slate-900/90 py-1.5 pl-3 pr-1.5 text-xs font-medium text-white shadow-lg">
                 Swipe to see the preview
@@ -2768,10 +2649,6 @@ export function InvoiceApp() {
             )}
           </div>
 
-          {/* Mobile sticky action bar (spec §3): sticky inside this view —
-            never position:fixed — so it hugs the viewport bottom only
-            while the workspace is on screen and scrolls away before the
-            page content and ads below it. */}
           <div className="lg:hidden sticky bottom-0 z-30 mt-4 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] pt-2 backdrop-blur-sm">
             <div className="grid grid-cols-3 gap-2">
               <Button onClick={handleSave} className="gap-1.5 px-2">
@@ -2841,11 +2718,6 @@ export function InvoiceApp() {
   );
 }
 
-/* ── Share / view-QR panel ─────────────────────────────────────────────
- * Turns a finished invoice into a shareable read-only view link + QR code
- * (see _lib/share.ts). The invoice data travels inside the link's fragment;
- * nothing is uploaded. This is a VIEW link — not the payment QR. */
-
 function ShareInvoicePanel({
   inv,
   profile,
@@ -2894,9 +2766,7 @@ function ShareInvoicePanel({
       await navigator.clipboard.writeText(url);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* clipboard unavailable (permissions) — the link field stays selectable */
-    }
+    } catch {}
   };
 
   const downloadPdf = async () => {
@@ -3011,14 +2881,6 @@ function ShareInvoicePanel({
   );
 }
 
-/* ── Live preview ──────────────────────────────────────────────────── */
-
-/* ── Preview scaler (spec §2, mobile only) ─────────────────────────────
- * Renders the preview at a fixed 794px width (A4 at 96dpi) and scales it
- * with a CSS transform: Fit = whole page width, 100% = true size with
- * pan, pinch (two pointers) and double-tap anywhere in between. DOM text
- * scales as vectors, so it stays crisp. On desktop (≥1024px) the children
- * render untouched — the existing fluid layout is preserved exactly. */
 const PREVIEW_BASE_W = 794;
 
 function PreviewScaler({ children }: { children: React.ReactNode }) {
@@ -3164,9 +3026,6 @@ export function InvoicePreview({
   profile: Profile;
   totals: Totals;
   qrDataUrl: string;
-  /* Editor-only intelligence (spec §2): flashRegion names the region to
-   * highlight after an edit; onRegionTap makes regions tappable to jump
-   * back to the matching field. The read-only /v page passes neither. */
   flashRegion?: string | null;
   onRegionTap?: (region: string) => void;
 }) {
@@ -3571,8 +3430,6 @@ export function InvoicePreview({
   );
 }
 
-/* ── Invoices list ─────────────────────────────────────────────────── */
-
 function InvoicesView({
   invoices,
   profile,
@@ -3919,8 +3776,6 @@ function InvoicesView({
   );
 }
 
-/* ── Dashboard ─────────────────────────────────────────────────────── */
-
 type DashRange = 'all' | 'today' | '7d' | '30d' | 'month' | 'lastMonth' | 'year' | 'custom';
 
 function dashRangeBounds(
@@ -3941,7 +3796,6 @@ function dashRangeBounds(
       to: today,
     };
   if (range === 'year') return { from: `${now.getFullYear()}-01-01`, to: today };
-  // lastMonth
   const firstThis = new Date(now.getFullYear(), now.getMonth(), 1);
   const lastPrev = new Date(firstThis.getTime() - 86400000);
   const firstPrev = new Date(lastPrev.getFullYear(), lastPrev.getMonth(), 1);
@@ -3989,8 +3843,6 @@ function DashboardView({ invoices, profile }: { invoices: Invoice[]; profile: Pr
       perCurrency.set(cur, r);
       return r;
     };
-    // Payments received inside the period: ledger entries by their own date;
-    // the legacy lump sum is attributed to the invoice's issue date.
     const collectedInPeriod = (inv: Invoice, t: Totals): number => {
       let sum = inv.amountPaid > 0 && inRange(inv.issueDate) ? inv.amountPaid : 0;
       for (const pay of inv.payments) if (inRange(pay.date)) sum += pay.amount;
@@ -4034,15 +3886,12 @@ function DashboardView({ invoices, profile }: { invoices: Invoice[]; profile: Pr
       }
     }
 
-    // Status distribution — counts only (never money), across every invoice.
     const statusDist = new Map<EffectiveStatus, number>();
     for (const inv of invoices) {
       const eff = effectiveStatus(inv);
       statusDist.set(eff, (statusDist.get(eff) ?? 0) + 1);
     }
 
-    // Chart series in the profile currency: billed by issue month, or
-    // payments received by payment month (lump sums at their issue month).
     const months: Array<{ key: string; label: string; total: number }> = [];
     const now = new Date();
     for (let i = chartSpan - 1; i >= 0; i--) {
@@ -4088,7 +3937,6 @@ function DashboardView({ invoices, profile }: { invoices: Invoice[]; profile: Pr
       .sort((a, b) => b.billed - a.billed)
       .slice(0, 5);
 
-    // Revenue by year, per currency — billed and collected (all-time basis).
     const byYear = new Map<string, Map<string, { billed: number; collected: number }>>();
     for (const inv of issuedAll) {
       const t = computeTotals(inv);
@@ -4433,8 +4281,6 @@ function DashboardView({ invoices, profile }: { invoices: Invoice[]; profile: Pr
   );
 }
 
-/* ── Client statement PDF ──────────────────────────────────────────── */
-
 function downloadClientStatement(profile: Profile, client: Client, invoices: Invoice[]): void {
   const doc = new JsPDF();
   const pageW = doc.internal.pageSize.getWidth();
@@ -4575,8 +4421,6 @@ function downloadClientStatement(profile: Profile, client: Client, invoices: Inv
   doc.save(`statement-${client.name.replace(/[^\w-]+/g, '-').toLowerCase() || 'client'}.pdf`);
 }
 
-/* ── Settings: profile + clients ───────────────────────────────────── */
-
 interface ImportPayload {
   version?: number;
   profile?: Partial<Profile>;
@@ -4620,8 +4464,6 @@ function clientsToCsv(clients: Client[]): string {
   ]);
 }
 
-/** Parse a clients CSV. A header row (containing "name") maps columns by
- * title; without one, columns are positional: name, email, phone, address. */
 function clientsFromCsv(text: string): { clients: Partial<Client>[]; skipped: number } {
   const rows = parseCsv(text);
   if (rows.length === 0) return { clients: [], skipped: 0 };
@@ -4702,7 +4544,6 @@ function SettingsView({
   const [section, setSection] = useState<'profile' | 'clients' | 'data'>('profile');
   const patch = (p: Partial<Profile>) => setProfile((cur) => ({ ...cur, ...p }));
 
-  /* ── Backup / storage ── */
   const importRef = useRef<HTMLInputElement>(null);
   const readStorageKb = (): number | null => {
     if (typeof window === 'undefined') return null;
@@ -4803,8 +4644,6 @@ function SettingsView({
           window.alert('That file does not look like an Invoice Generator backup.');
           return;
         }
-        // Duplicate detection: imported invoices that match an existing one
-        // by id, or by number + client, are reported before anything changes.
         const imported = Array.isArray(data.invoices) ? data.invoices : [];
         const dupes = imported.filter(
           (inv) =>
@@ -4833,7 +4672,6 @@ function SettingsView({
       });
   };
 
-  /* ── Clients ── */
   const [clientQuery, setClientQuery] = useState('');
   const [clientForm, setClientForm] = useState<Partial<Client>>({});
   const [editingClientId, setEditingClientId] = useState<string | null>(null);

@@ -90,8 +90,6 @@ export function ResizerTool() {
         setWidthInput(String(decoded.width));
         setHeightInput(String(decoded.height));
         setKeepAnimation(true);
-        // Sensible default output: keep the source format when it's a
-        // normal encode target, else PNG (lossless, universal).
         setFormat(
           decoded.format === 'jpeg' || decoded.format === 'png' || decoded.format === 'webp'
             ? decoded.format

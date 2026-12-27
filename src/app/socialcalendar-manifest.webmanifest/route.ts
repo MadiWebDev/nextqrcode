@@ -1,10 +1,5 @@
 import { NextResponse } from 'next/server';
 
-/**
- * PWA manifest for the Social Media Calendar app
- * (freeqrcode.tools/social-media-calendar). Served from the app root
- * because the proxy exempts extensioned paths from rewriting.
- */
 export function GET() {
   return NextResponse.json(
     {

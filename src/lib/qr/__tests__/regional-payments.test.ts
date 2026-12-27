@@ -1,16 +1,3 @@
-/**
- * Unit tests for the spec-verified regional payment payload builders
- * (`@/lib/qr/regional-payments`).
- *
- * Real-world-format assertions (checked against the cited specs):
- * - `pixQr` dynamic output reproduces the Banco Central do Brasil "Manual de
- *   Padrões para Iniciação do Pix" worked example byte-for-byte, including
- *   the official `64E4` CRC — which also verifies the CRC16-CCITT
- *   implementation independently of this codebase.
- * - `girocode` reproduces the Belgian Red Cross EPC sample content
- *   (BCD/001/…/CHAR/…) from the EPC QR code specification examples.
- * - `upiIntent` produces an NPCI merchant deep link in `upi://pay` form.
- */
 import { describe, expect, it } from 'vitest';
 import {
   GirocodeSchema,
@@ -55,7 +42,6 @@ describe('pixQr', () => {
 
   it('omits the amount field when the payer enters the amount', () => {
     const out = pixQr({ mode: 'static', key: '11987654321', name: 'Loja', city: 'SAO PAULO' });
-    // Currency (53) is immediately followed by country (58): no amount (54) field.
     expect(out).toContain('53039865802BR');
     expect(out).toContain('62070503***');
   });

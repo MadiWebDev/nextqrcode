@@ -1,7 +1,5 @@
 'use client';
 
-/** Deletes a QR code via DELETE /api/qrcodes/<id> after confirmation. */
-
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Trash2Icon } from 'lucide-react';

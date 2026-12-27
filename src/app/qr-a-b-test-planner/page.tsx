@@ -226,7 +226,6 @@ export default function QrABTestPlannerPage() {
           </p>
         </Card>
       </div>
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-a-b-test-planner-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -244,7 +243,6 @@ export default function QrABTestPlannerPage() {
           the decision rules before the test starts.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-a-b-test-planner-in-content" format="in-article" />
 
         <p className="text-base leading-relaxed">
@@ -287,7 +285,6 @@ export default function QrABTestPlannerPage() {
           evidence instead of opinion.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-a-b-test-planner-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -308,7 +305,6 @@ export default function QrABTestPlannerPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-a-b-test-planner-bottom" format="horizontal-banner" />
     </div>
   );

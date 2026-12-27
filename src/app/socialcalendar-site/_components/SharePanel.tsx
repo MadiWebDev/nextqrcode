@@ -15,11 +15,6 @@ import { downloadText } from '../_lib/exporters';
 const inputCls =
   'w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground';
 
-/**
- * Sharing + encrypted backups (spec §18), shown in the Data tab.
- * Plain restore lives in DataPanel above; this panel adds the
- * password-protected variants and read-only share links.
- */
 export default function SharePanel() {
   const store = useStore();
   const ws = store.activeWorkspace;

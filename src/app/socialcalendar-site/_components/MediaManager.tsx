@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../_lib/store';
 import { nowIso, uid, type MediaItem } from '../_lib/types';
 
-export const MAX_MEDIA_BYTES = 50 * 1024 * 1024; // 50 MB per file
+export const MAX_MEDIA_BYTES = 50 * 1024 * 1024;
 const ACCEPTED = /^image\/|^video\//;
 
 async function imageThumbnail(file: File): Promise<Partial<MediaItem>> {
@@ -72,10 +72,6 @@ function MediaThumb({ item }: { item: MediaItem }) {
   );
 }
 
-/**
- * Local media attachments (spec §8). Files are stored as blobs in the
- * browser database — never uploaded anywhere.
- */
 export function MediaManager({
   mediaIds,
   onChange,

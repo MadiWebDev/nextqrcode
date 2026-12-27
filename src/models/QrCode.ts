@@ -26,7 +26,6 @@ export interface IQrCode extends Document {
   status: QrStatus;
   expiresAt?: Date;
   scanCount: number;
-  /** SHA-256 hex of the unlock password (set only for password-protected dynamic links). */
   passwordHash?: string;
   moderation: IModeration;
   createdAt: Date;

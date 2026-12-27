@@ -1,12 +1,5 @@
 'use client';
 
-/**
- * Professional image editor: upload once, then chain operations in a fixed,
- * documented stage order (crop → resize → rotate/flip → background →
- * adjustments → corners → border → watermark). Fully non-destructive — the
- * original is never modified; every preview and export re-renders from it,
- * and undo/redo walk snapshots of the settings object.
- */
 import { useEffect, useRef, useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { DEFAULT_ADJUSTMENTS, type AdjustmentSet } from '../_lib/engine/adjustments';
@@ -121,7 +114,6 @@ export default function EditorTool() {
   const stageW = Math.max(1, Math.round((settings.crop ? settings.crop.w : 1) * origW));
   const stageH = Math.max(1, Math.round((settings.crop ? settings.crop.h : 1) * origH));
 
-  /* ---- history ---- */
   const applyChange = (next: EditorSettings) => {
     setPast((p) => [...p.slice(-49), settings]);
     setFuture([]);
@@ -162,7 +154,6 @@ export default function EditorTool() {
     else applyChange(next);
   };
 
-  /* Generate the QR drawable whenever the overlay text changes. */
   useEffect(() => {
     let cancelled = false;
     const timer = setTimeout(() => {
@@ -188,9 +179,6 @@ export default function EditorTool() {
     };
   }, [settings.qrOverlay?.text]);
 
-  /* ---- render pipeline (debounced) ---- */
-  // A loaded logo activates the image-watermark stage with default settings
-  // until the user customizes them (derived, not stored, so undo stays clean).
   const pipelineSettings: EditorSettings =
     logoLoader.loaded && !settings.imageWatermark
       ? {
@@ -294,7 +282,6 @@ export default function EditorTool() {
   return (
     <div>
       <div className="grid gap-4 lg:grid-cols-[180px_minmax(0,1fr)] xl:grid-cols-[180px_minmax(0,1fr)_300px]">
-        {/* Tool tabs */}
         <nav
           aria-label="Editor tools"
           className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible"
@@ -321,7 +308,6 @@ export default function EditorTool() {
           </div>
         </nav>
 
-        {/* Canvas area */}
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="truncate text-sm font-medium">{loaded.name}</span>
@@ -368,7 +354,6 @@ export default function EditorTool() {
               {error}
             </p>
           )}
-          {/* Bottom bar */}
           <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-3">
             <button type="button" className={btnCls} onClick={undo} disabled={past.length === 0}>
               ↩ Undo
@@ -424,7 +409,6 @@ export default function EditorTool() {
           </div>
         </div>
 
-        {/* Settings panel */}
         <div className="rounded-xl border border-border bg-card p-4 lg:col-span-2 xl:col-span-1">
           {tab === 'adjust' && (
             <div className="space-y-3">
@@ -616,8 +600,6 @@ export default function EditorTool() {
                           className={btnCls}
                           onClick={() => {
                             const r = Number(ratio);
-                            // Largest centred crop with this aspect (in fraction space,
-                            // accounting for the source aspect).
                             const srcAspect = origW / origH;
                             let w = 1;
                             let h = (w * srcAspect) / r;

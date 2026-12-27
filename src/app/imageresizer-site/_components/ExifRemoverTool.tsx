@@ -1,10 +1,5 @@
 'use client';
 
-/**
- * EXIF / metadata remover: re-encodes the image through canvas (which
- * writes no metadata) and then PROVES it by parsing the produced file
- * again and showing the before/after reports side by side.
- */
 import { useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { parseMetadata, type MetadataReport } from '../_lib/engine/exif';
@@ -40,9 +35,7 @@ export default function ExifRemoverTool() {
         else if (bytes[0] === 0x89 && bytes[1] === 0x50) format = 'png';
         else if (bytes[8] === 0x57) format = 'webp';
         if (format) setBefore(parseMetadata(bytes, format));
-      } catch {
-        // The decode error path in the loader reports unreadable files.
-      }
+      } catch {}
     }
   };
 
@@ -60,7 +53,6 @@ export default function ExifRemoverTool() {
       const canvas = browserEnv.createCanvas(loaded.decoded.width, loaded.decoded.height);
       canvas.getContext('2d').drawImage(loaded.decoded.surface, 0, 0);
       const blob = await encodeCanvasOutput(canvas, format, 0.95);
-      // Verify: parse the actual output bytes.
       const outBytes = new Uint8Array(await blob.arrayBuffer());
       const outReport = parseMetadata(outBytes, format === 'jpeg' ? 'jpeg' : format);
       setAfter(outReport);

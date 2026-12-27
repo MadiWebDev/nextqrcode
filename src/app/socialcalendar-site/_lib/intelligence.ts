@@ -2,15 +2,12 @@ import { addDays, diffDays } from './dates';
 import { toDateStrInZone } from './tz';
 import type { Campaign, PerformanceEntry, Pillar, Post, Workspace } from './types';
 
-/** Content-intelligence computations (spec §9) — all from real local data. */
-
 export interface PillarBalance {
   pillarId: string;
   name: string;
   target: number;
   actual: number;
   count: number;
-  /** actual − target, in percentage points. */
   delta: number;
 }
 
@@ -79,7 +76,6 @@ export function detectGaps(
     return d >= today && d <= horizon;
   });
 
-  // Platforms with nothing coming up.
   for (const pid of workspace.platformIds) {
     if (!upcoming.some((p) => p.platformIds.includes(pid))) {
       out.push({
@@ -92,7 +88,6 @@ export function detectGaps(
     }
   }
 
-  // Empty days.
   const busyDays = new Set(
     upcoming.map((p) => toDateStrInZone(workspace.timezone, new Date(p.scheduledAt!)))
   );
@@ -109,7 +104,6 @@ export function detectGaps(
     });
   }
 
-  // Pillar balance over the window.
   const fromIso = new Date(`${today}T00:00:00.000Z`).toISOString();
   const toIso = new Date(`${horizon}T23:59:59.999Z`).toISOString();
   for (const b of pillarBalance(posts, pillars, fromIso, toIso)) {
@@ -130,7 +124,6 @@ export function detectGaps(
     }
   }
 
-  // Campaigns that are running but thin.
   for (const c of campaigns) {
     if (c.status !== 'active' && c.status !== 'planned') continue;
     if (c.endDate < today) continue;
@@ -146,7 +139,6 @@ export function detectGaps(
     }
   }
 
-  // Stale approvals.
   const now = Date.now();
   for (const p of posts) {
     if (p.status !== 'in-review') continue;
@@ -161,7 +153,6 @@ export function detectGaps(
     }
   }
 
-  // Missing alt text.
   for (const p of posts) {
     if (p.status === 'published' || p.status === 'archived') continue;
     const missing = p.mediaIds.some((id) => mediaAlt.get(id) === false);
@@ -175,7 +166,6 @@ export function detectGaps(
     }
   }
 
-  // Evergreen recycling candidates.
   for (const s of evergreenSuggestions(posts, workspace.timezone)) {
     out.push({
       kind: 'evergreen-eligible',
@@ -214,7 +204,6 @@ export function evergreenSuggestions(posts: Post[], timezone: string): Evergreen
   return out;
 }
 
-/** Platform/format combinations for repurposing one post (spec §9). */
 export interface RepurposeTarget {
   platformId: string;
   contentType: string;
@@ -293,7 +282,6 @@ export function repurposeTargets(post: Post): RepurposeTarget[] {
   return REPURPOSE_MAP[post.contentType] ?? REPURPOSE_MAP.text;
 }
 
-/** Engagement score for one performance entry (documented, simple sum). */
 export function engagementScore(m: PerformanceEntry['metrics']): number {
   return (
     (m.likes ?? 0) +
@@ -313,11 +301,6 @@ export interface ComputedBestTime {
   samples: number;
 }
 
-/**
- * Personalized best times from the user's OWN logged performance
- * (spec §17): average engagement per (platform, weekday, hour) with at
- * least 2 samples. Returns the best slot per platform.
- */
 export function computeBestTimes(posts: Post[], entries: PerformanceEntry[]): ComputedBestTime[] {
   const postById = new Map(posts.map((p) => [p.id, p]));
   const buckets = new Map<string, { total: number; samples: number }>();

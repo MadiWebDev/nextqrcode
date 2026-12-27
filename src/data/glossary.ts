@@ -1,14 +1,3 @@
-/**
- * QR Code Tools — Glossary Entry Data
- *
- * 30 technical QR/barcode terms with 300+ words of unique content each.
- * Pages at /glossary/[slug] require:
- *  ✓ Distinct search intent from sibling entries
- *  ✓ Formula/diagram where applicable
- *  ✓ Related tool links for internal linking (≥3 out)
- *  ✓ FAQ schema pairs
- */
-
 export interface GlossaryEntry {
   slug: string;
   term: string;
@@ -29,7 +18,6 @@ export interface GlossaryEntry {
   diagramDescription?: string;
   formulaLatex?: string;
   faqs: { question: string; answer: string }[];
-  /** True only when the entry cites a real, verifiable spec URL. */
   requiresSources?: boolean;
   sources?: { label: string; url: string }[];
   status: 'approved' | 'needs_review';
@@ -1088,7 +1076,7 @@ Structured append is a precise tool for a specific problem: a large, unshortenab
       {
         question: 'Will my phone camera reassemble structured-append codes?',
         answer:
-          'Maybe, and often not. The feature is in the ISO specification, but consumer camera apps vary; many decode each symbol standalone without reassembly. It is most reliable with dedicated scanners and software known to support it. Test your exact audience\'s phones first.',
+          "Maybe, and often not. The feature is in the ISO specification, but consumer camera apps vary; many decode each symbol standalone without reassembly. It is most reliable with dedicated scanners and software known to support it. Test your exact audience's phones first.",
       },
       {
         question: 'When should I use structured append instead of a shorter URL?',

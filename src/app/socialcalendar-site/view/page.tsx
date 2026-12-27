@@ -8,11 +8,6 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://freeqrcode.tools/social-media-calendar/view' },
 };
 
-/**
- * Read-only viewer for fragment share links. The StoreProvider is here
- * only so "Copy to my calendar" can save into the visitor's own local
- * workspace; viewing itself needs no account and uploads nothing.
- */
 export default function SharedCalendarPage() {
   return (
     <StoreProvider>

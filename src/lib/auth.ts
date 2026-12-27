@@ -4,15 +4,6 @@ import Nodemailer from 'next-auth/providers/nodemailer';
 import { MongoDBAdapter } from '@auth/mongodb-adapter';
 import { getMongoClientLazy, isMongoConfigured } from '@/lib/mongodb';
 
-/**
- * Auth.js v5 configuration: Google OAuth + email magic link.
- *
- * - Google is enabled when AUTH_GOOGLE_ID/SECRET are set.
- * - Email magic link is enabled when EMAIL_SERVER is set.
- * - With MongoDB configured, the MongoDBAdapter persists users/sessions/
- *   verification tokens; otherwise auth routes return 503 with a clear message
- *   (guests can still generate static QR codes — no account needed).
- */
 function buildProviders() {
   const providers = [];
   if (process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET) {
@@ -39,11 +30,6 @@ export function isAuthConfigured(): boolean {
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  // Adapter only when MongoDB is configured; without it, auth is disabled
-  // gracefully (see isAuthConfigured) instead of crashing at import time.
-  // The client promise is LAZY (see getMongoClientLazy): no connection is
-  // opened at module-evaluation time — the adapter first awaits it inside
-  // a per-request method. This keeps Worker startup free of DB work.
   ...(isMongoConfigured() ? { adapter: MongoDBAdapter(getMongoClientLazy()) } : {}),
   providers: buildProviders(),
   secret: process.env.AUTH_SECRET,
@@ -66,7 +52,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
 });
 
-/** Resolve the current user id or null (never throws for anonymous visitors). */
 export async function getUserId(): Promise<string | null> {
   try {
     const session = await auth();

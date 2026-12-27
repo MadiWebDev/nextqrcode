@@ -14,7 +14,6 @@ export interface SeoFaq {
 }
 
 export interface SeoLandingProps {
-  /** Route slug under /invoice-generator, e.g. "/invoice-for-freelancers". */
   slug: string;
   title: string;
   standfirst: string;
@@ -23,11 +22,6 @@ export interface SeoLandingProps {
   related: { href: string; label: string }[];
 }
 
-/**
- * Shared renderer for the invoice site's focused landing pages (spec §12B).
- * Every page supplies genuinely unique content; this component only provides
- * the common structure, breadcrumb + FAQ schema, and the paths into the app.
- */
 export function SeoLanding({ slug, title, standfirst, sections, faqs, related }: SeoLandingProps) {
   const url = `https://freeqrcode.tools/invoice-generator${slug}`;
   return (
@@ -144,7 +138,11 @@ export function SeoLanding({ slug, title, standfirst, sections, faqs, related }:
               {related.map((link) => (
                 <li key={link.href}>
                   <Link
-                    href={link.href.startsWith('/invoice-generator/') ? link.href : `/invoice-generator${link.href}`}
+                    href={
+                      link.href.startsWith('/invoice-generator/')
+                        ? link.href
+                        : `/invoice-generator${link.href}`
+                    }
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                   >
                     {link.label} <ArrowRight className="w-3.5 h-3.5" />

@@ -1,8 +1,3 @@
-/**
- * Histogram computation from real pixels: per-channel counts plus a
- * luminance channel. Pure function over ImageData-like buffers so it is
- * unit-testable and cheap to call on a downsampled copy of the canvas.
- */
 export interface HistogramData {
   r: Uint32Array;
   g: Uint32Array;
@@ -18,7 +13,7 @@ export function computeHistogram(data: Uint8ClampedArray, pixelCount: number): H
   const b = new Uint32Array(256);
   const lum = new Uint32Array(256);
   for (let i = 0; i < data.length; i += 4) {
-    if (data[i + 3] === 0) continue; // fully transparent pixels carry no colour
+    if (data[i + 3] === 0) continue;
     r[data[i]] += 1;
     g[data[i + 1]] += 1;
     b[data[i + 2]] += 1;

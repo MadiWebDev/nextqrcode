@@ -32,7 +32,6 @@ export function MediaUploader({ type, currentUrl, onUploadSuccess }: MediaUpload
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Reset state
     setUploading(true);
     setUploadError(null);
 

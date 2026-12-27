@@ -1,7 +1,5 @@
 'use client';
 
-/** 30-day scan time series (Recharts area chart). */
-
 import {
   Area,
   AreaChart,

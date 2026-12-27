@@ -43,7 +43,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/** Minimal markdown renderer for template prose: paragraphs, bold, bullet lists. */
 function renderContent(content: string): string {
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const inline = (s: string) =>
@@ -104,7 +103,6 @@ export default async function TemplatePage({ params }: Props) {
   const verdict = auditVerdict(`/templates/${slug}`);
   const url = `${siteConfig.url}/templates/${slug}`;
 
-  // Live preview: real QR symbol rendered server-side in the template's palette.
   const sampleUrl = `${siteConfig.url}/templates/${slug}`;
   const previewSvg = await QRCode.toString(sampleUrl, {
     type: 'svg',
@@ -219,7 +217,6 @@ export default async function TemplatePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: renderContent(entry.content) }}
       />
 
-      {/* In-content ad slot — renders only on audit-passing pages */}
       <AdSlot
         slot={siteConfig.adsense.slotInContent}
         format="in-article"

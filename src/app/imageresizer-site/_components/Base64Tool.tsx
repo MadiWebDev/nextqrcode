@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Base64 tools, both directions:
- * - encode: image file → data URL string (with the real size overhead shown)
- * - decode: pasted data URL / raw base64 → preview + downloadable image,
- *   with the format detected from magic bytes, never from a claim.
- */
 import { useState } from 'react';
 import { formatBytes } from '../_lib/format';
 import { FileDrop } from './FileDrop';

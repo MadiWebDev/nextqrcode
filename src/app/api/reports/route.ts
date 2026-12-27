@@ -10,8 +10,6 @@ import type { Types } from 'mongoose';
 const reportSchema = z.object({
   publicId: z.string().min(1).max(32),
   reason: z.enum(['phishing', 'malware', 'spam', 'other']),
-  // Accepted for forward-compatibility; the Report schema has no details
-  // field, so it is validated and then intentionally not persisted.
   details: z.string().max(500).optional(),
 });
 
@@ -38,12 +36,8 @@ export async function POST(req: NextRequest) {
   try {
     await dbConnect();
   } catch {
-    // Still acknowledge the report; the queue will be processed when the DB is back.
     return NextResponse.json({ ok: true });
   }
-  // Look up only to link the report; the response never reveals existence.
-  // Report.qrId is a required ObjectId, so when the QR is missing we persist
-  // nothing — the caller still receives { ok: true } either way.
   const qr = (await QrCode.findOne({ publicId: parsed.data.publicId })
     .select('_id')
     .lean()) as unknown as { _id: Types.ObjectId } | null;

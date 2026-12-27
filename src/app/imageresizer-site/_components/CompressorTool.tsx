@@ -38,10 +38,6 @@ export function CompressorTool() {
 
   const processSmart = async (cap: number) => {
     if (!loaded) return;
-    // "Smallest file" mode: encode the same image as JPG, WebP and (where
-    // the browser can) AVIF at the SAME quality, then show every real size
-    // and let the user pick. PNG is excluded on purpose: it is lossless, so
-    // a matched-quality comparison would be meaningless.
     const formats: CompressFormat[] =
       avifSupported === false ? ['jpeg', 'webp'] : ['jpeg', 'webp', 'avif'];
     const out = [];
@@ -59,10 +55,7 @@ export function CompressorTool() {
           width: r.width,
           height: r.height,
         });
-      } catch {
-        // A format that fails to encode (e.g. AVIF probe raced) is simply
-        // not offered — never shown with a fake size.
-      }
+      } catch {}
     }
     out.sort((a, b) => a.sizeBytes - b.sizeBytes);
     setCandidates(out);

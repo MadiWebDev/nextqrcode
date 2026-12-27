@@ -1,10 +1,3 @@
-/**
- * Colour-vision deficiency simulation. Uses the Machado, Oliveira &
- * Fernandes (2009) matrices at full severity for the -opia types (and a
- * 0.6-severity blend for the -omaly types), which are the standard
- * physiologically-based simulation matrices; achromatopsia uses the
- * Rec. 709 luminance the rest of the engine uses.
- */
 import type { CanvasEnv, CanvasSurface, Drawable } from './canvas-env';
 
 export type ColourVisionType =

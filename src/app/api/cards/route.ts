@@ -5,7 +5,6 @@ import type { DigitalCard } from '@/types/card';
 
 export const runtime = 'nodejs';
 
-// In-memory fallback cache when MongoDB URI is not configured yet (useful for testing)
 const memoryCards = new Map<string, DigitalCard>();
 
 export function getMemoryCard(slug: string): DigitalCard | undefined {
@@ -57,7 +56,6 @@ export async function POST(req: NextRequest) {
       const collection = db.collection<DigitalCard>('cards');
       await collection.updateOne({ slug }, { $set: newCard }, { upsert: true });
     } else {
-      // Store in in-memory fallback
       memoryCards.set(slug, newCard);
     }
 

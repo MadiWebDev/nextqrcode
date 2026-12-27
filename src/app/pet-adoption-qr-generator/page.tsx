@@ -340,7 +340,6 @@ export default function Page() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="pet-adoption-qr-generator-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -356,7 +355,6 @@ export default function Page() {
           lands on a homepage has to search again, and many will not bother.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="pet-adoption-qr-generator-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">Write the card for the adopter</h3>
@@ -377,7 +375,6 @@ export default function Page() {
         </p>
       </article>
 
-      {/* Pre-related AdSlot */}
       <AdSlot id="pet-adoption-qr-generator-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -398,7 +395,6 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="pet-adoption-qr-generator-bottom" format="horizontal-banner" />
     </div>
   );

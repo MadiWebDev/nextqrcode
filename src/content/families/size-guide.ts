@@ -1,14 +1,6 @@
 import type { ContentEntry } from '../schema';
 import { SIZE_GUIDES } from '../../data/size-guides';
 
-/**
- * Adapter: src/data/size-guides.ts → ContentEntry[].
- *
- * Maps each SizeGuide to the unified content schema. Internal links combine
- * the sizing tools every guide references with two rotating sibling guides so
- * each page carries ≥5 real site paths. Sizing advice is practical guidance
- * (rules of thumb), not factual claims about standards — hence sources: [].
- */
 export function loadSizeGuide(): ContentEntry[] {
   const n = SIZE_GUIDES.length;
   return SIZE_GUIDES.map((g, i): ContentEntry => {

@@ -1,10 +1,4 @@
 // @vitest-environment node
-/**
- * Engine core tests — run against @napi-rs/canvas (real Skia rasterizer +
- * encoders) through the same CanvasEnv seam the browser uses. Fixtures are
- * generated procedurally at test time; assertions read the produced bytes
- * (signatures, header dimensions, real byte sizes).
- */
 import { describe, expect, it } from 'vitest';
 import { nodeEnv, makePhotoFixture, makeNoiseFixture } from './node-env';
 import { sniffFormat, inspectFile, headerDimensions } from '../validate';
@@ -159,8 +153,6 @@ describe('compress', () => {
   }, 30000);
 
   it('compressToTarget honestly reports failure on incompressible noise', async () => {
-    // Random noise at the lowest quality, shrunk to the smallest sensible
-    // size, still cannot fit in 1 KB — the engine must say so, not claim it.
     const noise = makeNoiseFixture(1600, 1600);
     const result = await compressToTarget(nodeEnv, noise, {
       targetBytes: 1024,

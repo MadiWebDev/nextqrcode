@@ -60,7 +60,6 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-      {/* Name */}
       <div>
         <Label htmlFor="contact-name" className="text-sm font-medium text-foreground">
           Name <span className="text-destructive">*</span>
@@ -80,7 +79,6 @@ export function ContactForm() {
         )}
       </div>
 
-      {/* Email */}
       <div>
         <Label htmlFor="contact-email" className="text-sm font-medium text-foreground">
           Email <span className="text-destructive">*</span>
@@ -100,7 +98,6 @@ export function ContactForm() {
         )}
       </div>
 
-      {/* Subject */}
       <div>
         <Label htmlFor="contact-subject" className="text-sm font-medium text-foreground">
           Subject <span className="text-destructive">*</span>
@@ -128,7 +125,6 @@ export function ContactForm() {
         )}
       </div>
 
-      {/* Message */}
       <div>
         <Label htmlFor="contact-message" className="text-sm font-medium text-foreground">
           Message <span className="text-destructive">*</span>

@@ -1,9 +1,3 @@
-// _lib/pdf.ts — professional invoice PDF renderer (jsPDF).
-// Extracted from InvoiceApp so the editor download, the print/preview action
-// and the multi-invoice ZIP export all produce identical documents.
-// Layout is driven by the shared template definitions (_lib/templates.ts):
-// A4/Letter, portrait/landscape, repeated items-table header on every page,
-// page numbers, per-page footers, and PAID / OVERDUE / DRAFT stamps.
 import JsPDF from 'jspdf';
 import { toDataURL } from 'qrcode';
 import { currencyDigits } from '../_data/currencies';
@@ -85,12 +79,6 @@ export interface PdfTotals {
 export type PdfStamp = 'PAID' | 'OVERDUE' | 'DRAFT' | null;
 
 export interface BuildPdfOptions {
-  /**
-   * When set, a small "Scan to view this invoice online" QR code + caption +
-   * URL is drawn in the footer area of the last page. This is the read-only
-   * view link (see _lib/share.ts) — different from the payment QR, which is
-   * part of the document body. Default: off; existing callers are unaffected.
-   */
   viewUrl?: string;
 }
 
@@ -101,7 +89,6 @@ function hexToRgb(hex: string): { r: number; g: number; b: number } {
   return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
 }
 
-/** PDF money: ISO code instead of symbols the built-in Latin fonts cannot draw. */
 function moneyPdf(value: number, currency: string): string {
   const digits = currencyDigits(currency);
   try {
@@ -124,7 +111,6 @@ function moneyPdf(value: number, currency: string): string {
 
 const clampPct = (v: number): number => Math.min(100, Math.max(0, Number.isFinite(v) ? v : 0));
 
-/** Postal address lines: free-text address, city/state/postal line, country. */
 function profileAddressLines(profile: PdfProfile): string[] {
   const cityLine = [profile.city, profile.state, profile.postalCode]
     .map((x) => (x || '').trim())
@@ -144,9 +130,7 @@ function addImageSafe(
   if (!dataUrl) return;
   try {
     doc.addImage(dataUrl, dataUrl.startsWith('data:image/png') ? 'PNG' : 'JPEG', x, y, w, h);
-  } catch {
-    /* images are decorative in the PDF */
-  }
+  } catch {}
 }
 
 export async function buildInvoicePdf(
@@ -183,7 +167,6 @@ export async function buildInvoicePdf(
     }
   }
 
-  /* View-online QR (optional, footer of the last page — see the footer pass). */
   let viewQrDataUrl = '';
   if (options?.viewUrl) {
     try {
@@ -228,10 +211,6 @@ export async function buildInvoicePdf(
     }
   };
 
-  /**
-   * Shrink the current font until `text` fits `maxW` mm (floor `min` pt).
-   * Leaves the doc set to the fitted font/size and returns the size used.
-   */
   const fitFontSize = (
     text: string,
     style: 'bold' | 'normal',
@@ -249,13 +228,9 @@ export async function buildInvoicePdf(
     return size;
   };
 
-  /* ── Header ── */
   if (def.header === 'band') {
     const tone = def.bandTone === 'dark' ? dark : brand;
     const bizName = profile.businessName || 'Your Business';
-    /* Fit the business name into the space left of the title block: shrink
-     * the font first; if it still does not fit, wrap to a second line and
-     * grow the band — a long name must never run into the title. */
     doc.setFont(font, 'bold');
     doc.setFontSize(20);
     const titleW = doc.getTextWidth(title);
@@ -342,7 +317,6 @@ export async function buildInvoicePdf(
     doc.setFont(font, 'normal');
     doc.setFontSize(9);
     doc.setTextColor(100, 100, 100);
-    /* The contact line wraps instead of running off the page edge. */
     const contactLines = doc.splitTextToSize(
       [...profileAddressLines(profile), profile.email, profile.phone].filter(Boolean).join(' · '),
       pageW - 36
@@ -385,7 +359,6 @@ export async function buildInvoicePdf(
     doc.text(profile.businessName || 'Your Business', 15, y + 13);
     doc.setFont(font, 'normal');
     doc.setFontSize(9.5);
-    /* Wrap the contact line — as one long line it ran off the right edge. */
     const contactLines = doc.splitTextToSize(
       [...profileAddressLines(profile), profile.email, profile.phone].filter(Boolean).join(' · '),
       pageW - 30
@@ -396,7 +369,6 @@ export async function buildInvoicePdf(
     }
     y += Math.max(26, 21 + contactLines.length * 4.5);
   } else {
-    // plain (minimal)
     doc.setFont(font, 'normal');
     doc.setFontSize(15);
     doc.setTextColor(90, 90, 90);
@@ -431,7 +403,6 @@ export async function buildInvoicePdf(
     y += 6 + lines.length * 4.5;
   }
 
-  /* ── Meta: dates + bill to ── */
   ensure(34);
   doc.setFont(font, 'normal');
   doc.setFontSize(9.5);
@@ -467,7 +438,6 @@ export async function buildInvoicePdf(
   billLines.forEach((line, i) => doc.text(line, 15, y + 5 + i * 4.5));
   y += Math.max(16, metaY - y + 5, 5 + billLines.length * 4.5) + 4;
 
-  /* ── Items table (header repeats on every page) ── */
   drawTableHeader();
   doc.setFontSize(9.5);
   inv.items.forEach((item, idx) => {
@@ -492,7 +462,6 @@ export async function buildInvoicePdf(
     y += Math.max(6, rowLines.length * 4.8) + 1.5;
   });
 
-  /* ── Totals ── */
   const discountLabel =
     inv.discountType === 'fixed' ? 'Discount' : `Discount (${clampPct(inv.discountValue)}%)`;
   const rows: Array<[string, string, boolean]> = [
@@ -551,12 +520,6 @@ export async function buildInvoicePdf(
       : []),
     ['Balance due', moneyPdf(totals.balance, inv.currency), true],
   ];
-  /* Content-aware totals layout. The block is sized from the actual
-   * rendered strings: the widest label and widest value (measured in the
-   * fonts in use) set the width, so long tax labels and large amounts never
-   * collide, values sit INSIDE the optional box with real padding (before,
-   * they were right-aligned exactly on the border — the last digit was
-   * bisected by the stroke), and the whole block keeps together on a page. */
   const totalsBoxed = def.totals === 'boxed';
   const BOX_PAD_X = 4;
   const BOX_PAD_Y = 3;
@@ -571,7 +534,7 @@ export async function buildInvoicePdf(
     naturalLabelW = Math.max(naturalLabelW, doc.getTextWidth(label));
   });
   doc.setFont(font, 'normal');
-  const maxBlockW = rightEdge - 62; // keep clear of the stamp zone at x 15–57
+  const maxBlockW = rightEdge - 62;
   const blockW = Math.min(
     Math.max(
       totalsBoxed ? 82 : 77,
@@ -625,7 +588,6 @@ export async function buildInvoicePdf(
     addImageSafe(doc, profile.stampDataUrl, 15, y - 22, 40, 20);
   }
 
-  /* ── Payments received ── */
   if (s.showPayments && inv.payments.length > 0) {
     ensure(12 + inv.payments.length * 5);
     y += 3;
@@ -644,7 +606,6 @@ export async function buildInvoicePdf(
     y += 2;
   }
 
-  /* ── QR + notes + terms ── */
   if (qrDataUrl) {
     ensure(48);
     y += 4;
@@ -680,15 +641,11 @@ export async function buildInvoicePdf(
     });
   }
 
-  /* If the view-online QR will be drawn in the last page's footer area,
-   * make sure the content flow left that area clear — otherwise give the
-   * footer block a fresh last page instead of overprinting body content. */
   if (viewQrDataUrl && y > pageH - 42) {
     doc.addPage();
     y = 15;
   }
 
-  /* ── Stamp (last page, on top) ── */
   if (stamp) {
     const pageCount = doc.getNumberOfPages();
     doc.setPage(pageCount);
@@ -702,7 +659,6 @@ export async function buildInvoicePdf(
     doc.setFont(font, 'normal');
   }
 
-  /* ── Footers on every page: custom footer, credit line, page numbers ── */
   const total_pages = doc.getNumberOfPages();
   for (let i = 1; i <= total_pages; i++) {
     doc.setPage(i);
@@ -721,9 +677,6 @@ export async function buildInvoicePdf(
     );
     doc.text(`Page ${i} of ${total_pages}`, pageW - 15, pageH - 8, { align: 'right' });
 
-    /* View-online QR: last page only, bottom-left footer area. The QR is
-     * the functional element; the URL is printed beside it (truncated with
-     * an ellipsis when the encoded invoice makes it too long to print). */
     if (i === total_pages && viewQrDataUrl && options?.viewUrl) {
       addImageSafe(doc, viewQrDataUrl, 15, pageH - 34, 20, 20);
       doc.setFont(font, 'bold');

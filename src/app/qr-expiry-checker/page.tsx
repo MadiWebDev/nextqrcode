@@ -244,7 +244,6 @@ export default function QRExpiryCheckerPage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-expiry-checker-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -260,7 +259,6 @@ export default function QRExpiryCheckerPage() {
           destination, know when it ends, and retire it deliberately.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-expiry-checker-in-content" format="in-article" />
 
         <p className="text-base leading-relaxed">
@@ -300,7 +298,6 @@ export default function QRExpiryCheckerPage() {
         </p>
       </article>
 
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-expiry-checker-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -321,7 +318,6 @@ export default function QRExpiryCheckerPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-expiry-checker-bottom" format="horizontal-banner" />
     </div>
   );

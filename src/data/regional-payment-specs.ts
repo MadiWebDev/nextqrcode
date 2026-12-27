@@ -1,25 +1,10 @@
-/**
- * Regional payment rail spec registry (Phase 8).
- *
- * Drives the disclaimer UI for regional payment QR types: which rails have a
- * spec-verified payload builder in this codebase (`@/lib/qr/regional-payments`)
- * and which do not. Every `specUrl` below was read during the Phase 8 source
- * review ("Last reviewed: 2026-10-19").
- */
 export interface RegionalPaymentSpec {
-  /** Stable identifier used by the disclaimer UI. */
   id: 'upi' | 'pix' | 'epc' | 'raast';
-  /** Display name of the rail. */
   name: string;
-  /** Region where the rail operates. */
   region: string;
-  /** Official spec / standard URL. */
   specUrl: string;
-  /** ISO date the source was last reviewed. */
   lastReviewed: string;
-  /** Whether this repo ships a spec-verified payload builder for the rail. */
   supported: boolean;
-  /** Human-readable status note (shown in the disclaimer UI). */
   notes: string;
 }
 
@@ -82,7 +67,6 @@ export const REGIONAL_PAYMENT_SPECS: RegionalPaymentSpec[] = [
   },
 ];
 
-/** Look up a rail's spec entry by id. */
 export function getRegionalPaymentSpec(id: RegionalPaymentSpec['id']): RegionalPaymentSpec {
   const spec = REGIONAL_PAYMENT_SPECS.find((s) => s.id === id);
   if (!spec) throw new Error(`Unknown regional payment rail: ${id}`);

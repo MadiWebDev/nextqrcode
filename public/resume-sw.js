@@ -1,11 +1,3 @@
-/* Resume Builder service worker (spec §9): offline app shell for
-   freeqrcode.tools/resume-builder (scope /resume-builder/). On the
-   legacy resumebuilder.freeqrcode.tools host this same script is the
-   Phase A kill-switch: it clears the resume-* caches and unregisters
-   so the old scope-/ worker cannot serve a stale shell after the
-   Phase B 301. Cache-first for static assets, network-first for
-   pages with a cached fallback. Bump VERSION to ship an update; the
-   app's own prompt (bound to this script) offers the reload. */
 const VERSION = 'resume-v2';
 const IS_LEGACY_HOST = self.location.hostname === 'resumebuilder.freeqrcode.tools';
 const STATIC_CACHE = `${VERSION}-static`;

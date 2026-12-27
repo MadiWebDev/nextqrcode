@@ -4,7 +4,6 @@ export const alt = 'Invoice Generator — free professional invoices, no sign-up
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-/** OG card for the Invoice Generator site. */
 export default function OpengraphImage() {
   return new ImageResponse(
     <div

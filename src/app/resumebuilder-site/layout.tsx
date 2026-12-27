@@ -13,9 +13,6 @@ import { ResumeHeader } from './_components/ResumeHeader';
 import { ResumePwaSetup } from './_components/ResumePwaSetup';
 import { ResumeFooter } from './_components/ResumeFooter';
 
-// Self-hosted resume fonts (spec §7): loaded once for this site only,
-// referenced by the font pairs in _lib/fonts.ts. Arabic-script pairs
-// are first-class: Nastaliq for Urdu, Naskh for Arabic.
 const sourceSerif = Source_Serif_4({
   subsets: ['latin'],
   weight: ['400', '600', '700'],
@@ -78,12 +75,6 @@ export const metadata: Metadata = {
   manifest: '/resumebuilder-manifest.webmanifest',
 };
 
-/**
- * The Resume Builder site's own chrome. The main site's AppHeader /
- * AppFooter are hidden on these pages by the :has() rule in
- * src/app/globals.css (external stylesheet on purpose — see the CSP
- * lesson documented there).
- */
 export default function ResumeBuilderLayout({ children }: { children: ReactNode }) {
   return (
     <div className={`resumebuilder-site-root flex min-h-screen flex-col ${RESUME_FONT_CLASSES}`}>

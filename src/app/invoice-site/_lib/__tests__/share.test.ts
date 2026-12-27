@@ -1,7 +1,3 @@
-// View-QR share link tests: the payload that travels inside a share URL
-// fragment must round-trip losslessly (totals identical to the original
-// invoice), must never carry images or private internal notes, and damaged
-// or foreign payloads must be rejected cleanly by the /v page.
 import { describe, expect, it } from 'vitest';
 import { computeTotals, normalizeInvoice, normalizeProfile } from '../../InvoiceApp';
 import {
@@ -120,7 +116,6 @@ describe('view-QR share payload', () => {
     expect(t2.discountAmount).toBeCloseTo(t1.discountAmount, 6);
     expect(t2.taxAmount).toBeCloseTo(t1.taxAmount, 6);
     expect(t2.total).toBeCloseTo(t1.total, 6);
-    // Paid total survives as amountPaid with an empty ledger.
     expect(invoice2.payments).toEqual([]);
     expect(invoice2.amountPaid).toBe(50);
     expect(t2.totalPaid).toBe(t1.totalPaid);
@@ -195,7 +190,9 @@ describe('view-QR share payload', () => {
       origin: 'https://invoicegenerator.freeqrcode.tools',
       hostname: 'invoicegenerator.freeqrcode.tools',
     });
-    expect(sub.startsWith('https://invoicegenerator.freeqrcode.tools/invoice-generator/v#')).toBe(true);
+    expect(sub.startsWith('https://invoicegenerator.freeqrcode.tools/invoice-generator/v#')).toBe(
+      true
+    );
     const local = buildShareUrl(inv, profile, paid, {
       origin: 'http://localhost:3000',
       hostname: 'localhost',

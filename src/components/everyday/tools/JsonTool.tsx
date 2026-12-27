@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/button';
 const SAMPLE =
   '{"name":"QR Studio","tools":["json","base64"],"free":true,"stats":{"count":10,"rating":null}}';
 
-/** Turn a JSON.parse error into a line and column, when the engine reports a position. */
 function locate(text: string, message: string): string {
   const m = /position (\d+)/i.exec(message);
   if (!m) return message;

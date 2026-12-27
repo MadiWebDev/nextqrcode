@@ -1,10 +1,3 @@
-/**
- * User-defined processing pipelines: an ordered list of steps applied to
- * every image in a batch. Steps are plain serializable data (so pipelines
- * can be saved as presets and shared as JSON), and the runner maps each
- * step onto the same engine functions the single tools use — a pipeline
- * never does anything a single tool cannot.
- */
 import type { CanvasEnv, CanvasSurface, Drawable } from './engine/canvas-env';
 import { cropImage, flipImage, rotateImage } from './engine/crop';
 import { renderResize } from './engine/resize';
@@ -119,7 +112,6 @@ const bool = (step: PipelineStep, key: string, fallback: boolean): boolean => {
   return typeof v === 'boolean' ? v : fallback;
 };
 
-/** Apply every enabled step in order. Returns a fresh canvas. */
 export function runPipeline(env: CanvasEnv, source: Drawable, def: PipelineDef): CanvasSurface {
   let current: Drawable = source;
   for (const step of def.steps) {
@@ -195,7 +187,6 @@ export function runPipeline(env: CanvasEnv, source: Drawable, def: PipelineDef):
   return current as CanvasSurface;
 }
 
-/** Built-in starter pipelines — plain definitions of the same step types. */
 export const BUILTIN_PIPELINES: PipelineDef[] = [
   {
     name: 'Web optimize',

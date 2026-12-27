@@ -1,15 +1,5 @@
-/**
- * Bulk QR generation Web Worker.
- *
- * Self-contained: imports `qrcode` directly so the worker bundle carries its
- * own copy. Receives a {@link BulkQrRequest} with the rows to render, and
- * posts back typed {@link BulkQrMessage} progress messages (one per row,
- * carrying `{ index, dataUrl }`) followed by a final `done` message.
- */
-
 import QRCode from 'qrcode';
 
-/** One row of bulk input: the payload to encode and the base file name. */
 export interface BulkRow {
   payload: string;
   filename: string;
@@ -18,35 +8,26 @@ export interface BulkRow {
 export type BulkFormat = 'png' | 'svg';
 export type BulkErrorCorrectionLevel = 'L' | 'M' | 'Q' | 'H';
 
-/** Message sent from the main thread to start generation. */
 export interface BulkQrRequest {
   rows: BulkRow[];
   format: BulkFormat;
-  /** Output image size in pixels (PNG) / SVG width. */
   size: number;
   ecLevel: BulkErrorCorrectionLevel;
 }
 
-/** Per-row progress message: carries the generated QR for `index`. */
 export interface BulkQrProgress {
   type: 'progress';
   index: number;
   total: number;
-  /**
-   * PNG: full `data:image/png;base64,…` URL. SVG: raw SVG markup (not a data
-   * URL — written straight to the `.svg` file).
-   */
   dataUrl: string;
 }
 
-/** Posted when a single row fails; generation continues with the next row. */
 export interface BulkQrRowError {
   type: 'row-error';
   index: number;
   message: string;
 }
 
-/** Posted once after the last row has been attempted. */
 export interface BulkQrDone {
   type: 'done';
   total: number;
@@ -57,7 +38,6 @@ export interface BulkQrDone {
 export type BulkQrMessage = BulkQrProgress | BulkQrRowError | BulkQrDone;
 
 function postMessageToMain(message: BulkQrMessage): void {
-  // `postMessage` is global inside a worker scope.
   postMessage(message);
 }
 

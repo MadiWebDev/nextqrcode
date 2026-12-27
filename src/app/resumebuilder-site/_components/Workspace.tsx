@@ -39,7 +39,6 @@ function download(filename: string, content: Blob | string) {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
-/** Plain-text dump of a document for the snapshot compare view. */
 function docToText(doc: ResumeDoc): string {
   const lines: string[] = [
     doc.basics.name,
@@ -64,8 +63,6 @@ function docToText(doc: ResumeDoc): string {
   return lines.join('\n');
 }
 
-/** Auto-snapshot on open when the last one is stale (> 30 min) — the
- * debounced version history the spec requires, capped by the store. */
 async function maybeAutoSnapshot(store: ResumeStore, doc: ResumeDoc): Promise<void> {
   const snaps = await store.listSnapshots(doc.id);
   const lastAuto = snaps.find((s) => s.kind === 'auto');
@@ -339,27 +336,27 @@ export function Workspace() {
 
       {resumes.length === 0 ? (
         <>
-        <div className="mt-8">
-          <MigrationImport
-            onImported={() => {
-              if (store) void refresh(store);
-            }}
-          />
-        </div>
-        <div className="mt-8 rounded-lg border border-dashed border-border p-8 text-center">
-          <p className="font-medium">No resumes yet</p>
-          <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
-            Create your first resume — it is stored only in this browser, and you can download a
-            finished PDF or Word file whenever you are ready. No account, ever.
-          </p>
-          <button
-            type="button"
-            className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
-            onClick={() => void createResume()}
-          >
-            <FilePlus2 className="h-4 w-4" aria-hidden /> Create a resume
-          </button>
-        </div>
+          <div className="mt-8">
+            <MigrationImport
+              onImported={() => {
+                if (store) void refresh(store);
+              }}
+            />
+          </div>
+          <div className="mt-8 rounded-lg border border-dashed border-border p-8 text-center">
+            <p className="font-medium">No resumes yet</p>
+            <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
+              Create your first resume — it is stored only in this browser, and you can download a
+              finished PDF or Word file whenever you are ready. No account, ever.
+            </p>
+            <button
+              type="button"
+              className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
+              onClick={() => void createResume()}
+            >
+              <FilePlus2 className="h-4 w-4" aria-hidden /> Create a resume
+            </button>
+          </div>
         </>
       ) : (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

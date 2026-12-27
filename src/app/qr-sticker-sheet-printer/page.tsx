@@ -145,7 +145,6 @@ export default function QRStickerSheetPrinterPage() {
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Controls (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
           <Card className="p-6 border-border/80 shadow-xs space-y-5">
             <div>
@@ -165,7 +164,6 @@ export default function QRStickerSheetPrinterPage() {
               </select>
             </div>
 
-            {/* Mode Selector */}
             <div className="space-y-2">
               <Label className="text-xs font-semibold uppercase text-muted-foreground">
                 Batch Mode:
@@ -255,7 +253,6 @@ export default function QRStickerSheetPrinterPage() {
           </Card>
         </div>
 
-        {/* Right Sticky Preview (7 cols) */}
         <div className="lg:col-span-7 lg:sticky lg:top-20 space-y-4">
           <Card className="p-6 border-border/80 shadow-md">
             <div className="border-b border-border/60 pb-3 flex justify-between items-center mb-4">
@@ -265,7 +262,6 @@ export default function QRStickerSheetPrinterPage() {
               <span className="text-xs text-primary font-bold">100% Scale Calibrated</span>
             </div>
 
-            {/* Scaled Sheet Grid */}
             <div
               id="printable-label-sheet"
               className="bg-white text-slate-900 border border-slate-300 rounded-xl p-4 shadow-inner max-h-[520px] overflow-y-auto"
@@ -302,7 +298,6 @@ export default function QRStickerSheetPrinterPage() {
 
       <AdSlot id="sheet-printer-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
         <h2 className="text-2xl font-bold text-foreground">
           Calibrating and Printing QR Code Sticker Sheets Without Alignment Creep
@@ -341,8 +336,6 @@ export default function QRStickerSheetPrinterPage() {
 
       <AdSlot id="qr-sticker-sheet-printer-pre-related" format="horizontal-banner" />
 
-      {/* Structured FAQ Section */}
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {faqs.length > 0 && (
         <JsonLd
           data={{

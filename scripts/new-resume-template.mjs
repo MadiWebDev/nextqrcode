@@ -1,12 +1,4 @@
 #!/usr/bin/env node
-/**
- * Scaffold a new Resume Builder template (spec §7: under 30 minutes).
- * Usage: npm run new:template -- <template-id> "<Display Name>" "<Profession>" <Category>
- * Creates src/app/resumebuilder-site/_lib/templates/defs/<id>.ts with a
- * starter definition and prints the registry lines to add. The
- * uniqueness test will fail until (layout, header, heading) differs
- * from every existing template — choose a fresh combination.
- */
 import { writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

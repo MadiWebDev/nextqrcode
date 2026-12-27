@@ -1,18 +1,9 @@
-/**
- * Phase 2 — QR round-trip tests.
- *
- * For every QR content type: build the payload with generateQRData(), render the
- * module matrix with the `qrcode` library, rasterize it to raw pixels in Node,
- * decode with jsQR, and assert the decoded text equals the original payload.
- * This proves every generated code is actually scannable.
- */
 import { describe, expect, it } from 'vitest';
 import QRCode from 'qrcode';
 import jsQR from 'jsqr';
 import { generateQRData, qrTypeConfigs } from '@/lib/qr-helpers';
 import type { QRData, QRType } from '@/types';
 
-/** Rasterize a QR module matrix to raw RGBA pixels (white quiet zone included). */
 function rasterize(
   payload: string,
   scale = 8,
@@ -54,7 +45,6 @@ function decodeRoundTrip(payload: string): string | null {
   return result ? result.data : null;
 }
 
-/** Representative valid input per type (covers every required field). */
 const SAMPLE_DATA: Record<QRType, QRData> = {
   text: { text: 'Hello, QR world!' },
   url: { url: 'https://example.com/page?q=1' },

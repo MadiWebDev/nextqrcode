@@ -1,7 +1,6 @@
 import { CURRENT_SCHEMA_VERSION, type ResumeDoc, type Section, type SectionKind } from './schema';
 
 let counter = 0;
-/** Collision-safe-enough local id (not a security token). */
 export function uid(prefix = 'id'): string {
   counter += 1;
   return `${prefix}-${Date.now().toString(36)}-${counter.toString(36)}-${Math.floor(
@@ -67,7 +66,6 @@ export function makeSection(kind: SectionKind, title?: string): Section {
   }
 }
 
-/** A fresh, empty resume with the standard section set (region defaults refine this in the editor). */
 export function newResumeDoc(
   init?: Partial<Pick<ResumeDoc['meta'], 'title' | 'templateId' | 'region'>>
 ): ResumeDoc {

@@ -38,7 +38,6 @@ async function loadQr(publicId: string): Promise<QrDoc | null> {
   return doc;
 }
 
-/** The text encoded in the QR image. */
 export function qrEncodedText(qr: QrDoc): string {
   if (qr.mode === 'dynamic') return `${siteConfig.url}/r/${qr.publicId}`;
   return qr.payload ?? '';
@@ -114,8 +113,6 @@ export default async function QrPage({ params }: { params: Promise<{ publicId: s
   const qr = await loadQr(publicId);
   if (!qr) notFound();
 
-  // Deleted codes are hard-deleted by the API, so a missing document covers both
-  // "never existed" and "deleted" — both render the helpful 404 page (D4.1).
   if (qr.status !== 'active') return <StatusNotice status={qr.status} />;
 
   const meta = getQrTypeMeta(qr.type);
@@ -201,7 +198,6 @@ export default async function QrPage({ params }: { params: Promise<{ publicId: s
               </dl>
             </div>
 
-            {/* In-content ad slot — renders only on ads-eligible active QR pages */}
             <AdSlot
               slot={siteConfig.adsense.slotInContent}
               format="in-article"
@@ -243,7 +239,6 @@ export default async function QrPage({ params }: { params: Promise<{ publicId: s
           </div>
         </div>
 
-        {/* Bottom AdSlot */}
         <AdSlot slot={`q-${publicId}-bottom`} format="leaderboard" eligible={adsEligible} />
       </div>
     </div>

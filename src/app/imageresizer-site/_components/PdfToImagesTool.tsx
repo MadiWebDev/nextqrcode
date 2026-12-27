@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * PDF → images: renders chosen pages of a PDF to JPG/PNG at a chosen DPI,
- * entirely on-device via pdf.js (loaded only when a PDF is dropped).
- * Pages are rendered onto a white background; pick pages with a range
- * like "1-3,5" or leave blank for all.
- */
 import { useState } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { browserEnv } from '../_lib/engine/canvas-env';

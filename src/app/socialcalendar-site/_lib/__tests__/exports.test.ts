@@ -51,7 +51,7 @@ describe('postsToCsv', () => {
     const lines = csv.split('\r\n');
     expect(lines[0]).toContain('title');
     expect(lines[1]).toContain('2026-11-20');
-    expect(lines[1]).toContain('09:00'); // 04:00 UTC = 09:00 PKT
+    expect(lines[1]).toContain('09:00');
     expect(lines[1]).toContain("'=HYPERLINK");
   });
 });
@@ -132,7 +132,7 @@ describe('detectMapping + buildPostsFromRows', () => {
       defaultPlatformIds: ['instagram'],
     });
     expect(preview.posts).toHaveLength(1);
-    expect(preview.posts[0].scheduledAt).toBe('2026-12-01T05:30:00.000Z'); // 10:30 PKT
+    expect(preview.posts[0].scheduledAt).toBe('2026-12-01T05:30:00.000Z');
     expect(preview.duplicates).toHaveLength(1);
     expect(preview.errors).toHaveLength(1);
   });

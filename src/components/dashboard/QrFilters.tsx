@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Dashboard list filters. Updates the URL query string via router.replace so
- * the server component re-renders with the new filter set. Debounces the
- * free-text search; selects apply immediately.
- */
-
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Input } from '@/components/ui/input';
@@ -26,7 +20,6 @@ import {
 
 function buildParams(base: URLSearchParams, filters: DashboardFilters): string {
   const params = new URLSearchParams();
-  // Preserve unrelated params (e.g. pagination added later).
   base.forEach((value, key) => {
     if (!['q', 'visibility', 'status', 'mode'].includes(key)) params.set(key, value);
   });
@@ -45,7 +38,6 @@ export function QrFilters({ initial }: { initial: DashboardFilters }) {
   const [filters, setFilters] = useState<DashboardFilters>(initial);
   const [searchInput, setSearchInput] = useState(initial.q);
 
-  // Debounce free-text search → q param.
   useEffect(() => {
     const t = setTimeout(() => {
       setFilters((prev) => {

@@ -1,9 +1,5 @@
 'use client';
 
-/**
- * Read-only shared resume (/view#…): decodes the fragment locally
- * and renders the shared template. Nothing is fetched or stored.
- */
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { ResumeDoc } from '../_lib/schema';

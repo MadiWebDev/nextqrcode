@@ -1,9 +1,4 @@
 // @vitest-environment node
-/**
- * GIF round-trip (gifenc fixture → engine decode with compositing → engine
- * encode → decode again), SVG sanitizer, processing queue semantics,
- * smart naming and ZIP export.
- */
 import { describe, expect, it } from 'vitest';
 import { GIFEncoder, quantize, applyPalette } from 'gifenc';
 import JSZip from 'jszip';
@@ -55,7 +50,7 @@ describe('gif decode/encode round-trip', () => {
     expect(decoded.frames).toHaveLength(3);
     expect(decoded.frames.map((f) => f.delayMs)).toEqual([100, 200, 300]);
     expect(Array.from(decoded.frames[0].pixels.slice(0, 4))).toEqual([255, 0, 0, 255]);
-    expect(decoded.frames[2].pixels[2]).toBe(255); // blue channel of first pixel
+    expect(decoded.frames[2].pixels[2]).toBe(255);
   });
 
   it('re-encodes frames into a valid animated GIF', async () => {

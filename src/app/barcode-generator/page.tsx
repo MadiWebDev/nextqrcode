@@ -9,16 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
-import {
-  Barcode,
-  Download,
-  CheckCircle2,
-  AlertTriangle,
-  Settings2,
-  Printer,
-  Sparkles,
-  Info,
-} from 'lucide-react';
+import { Barcode, Download, CheckCircle2, AlertTriangle, Printer, Sparkles } from 'lucide-react';
 
 import { JsonLd } from '@/lib/seo/jsonld';
 type BarcodeFormat = 'EAN13' | 'UPC' | 'CODE128' | 'ISBN';
@@ -40,7 +31,6 @@ export default function BarcodeGeneratorPage() {
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  // Validate Modulo-10 checksum for EAN-13 / UPC / ISBN
   const validateChecksum = (input: string, fmt: BarcodeFormat) => {
     const clean = input.replace(/\D/g, '');
 
@@ -89,7 +79,6 @@ export default function BarcodeGeneratorPage() {
     return { valid: true, message: 'Code 128 Alphanumeric (Self-Checking Modulo-103)' };
   };
 
-  // Render Barcode
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -175,7 +164,6 @@ export default function BarcodeGeneratorPage() {
         </p>
       </header>
 
-      {/* Format Selector Tabs */}
       <div className="flex flex-wrap gap-2 mb-8 border-b border-border pb-3">
         {[
           {
@@ -206,7 +194,6 @@ export default function BarcodeGeneratorPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Controls (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           <Card className="p-6 border-border/80 shadow-xs space-y-4">
             <div>
@@ -236,7 +223,6 @@ export default function BarcodeGeneratorPage() {
               />
             </div>
 
-            {/* Checksum Status Box */}
             <div
               className={`p-3 rounded-xl border flex items-center gap-2 text-xs font-medium ${
                 checksumStatus.valid
@@ -252,7 +238,6 @@ export default function BarcodeGeneratorPage() {
               <span>{checksumStatus.message}</span>
             </div>
 
-            {/* Dimensional Sliders */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-border/60">
               <div className="space-y-2">
                 <div className="flex justify-between text-xs font-semibold">
@@ -297,7 +282,6 @@ export default function BarcodeGeneratorPage() {
           </Card>
         </div>
 
-        {/* Right Sticky Preview (5 cols) */}
         <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
           <Card className="p-6 border-border/80 shadow-md space-y-4 text-center">
             <div className="border-b border-border/60 pb-3 flex justify-between items-center">
@@ -331,7 +315,6 @@ export default function BarcodeGeneratorPage() {
 
       <AdSlot id="barcode-gen-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
         <h2 className="text-2xl font-bold text-foreground">
           The Modulo-10 Barcode Checksum Algorithm Explained
@@ -353,10 +336,8 @@ export default function BarcodeGeneratorPage() {
         </ol>
       </article>
 
-      {/* Structured FAQ Section */}
       <AdSlot id="barcode-generator-pre-related" format="horizontal-banner" />
 
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {faqs.length > 0 && (
         <JsonLd
           data={{

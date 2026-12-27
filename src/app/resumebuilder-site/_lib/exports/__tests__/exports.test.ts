@@ -11,7 +11,6 @@ describe('exports', () => {
     const flat = flattenBlocks(doc, template).map((l) => l.text);
     expect(flat[0]).toBe('Tomasz Nowak');
     const text = toPlainText(doc, template);
-    // Main-column experience appears before side-column skills content.
     expect(text.indexOf('EXPERIENCE')).toBeLessThan(text.indexOf('SolidWorks'));
     expect(text).toContain('Senior Mechanical Design Engineer');
   });

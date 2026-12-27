@@ -1,12 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
-// scripts/patch-opennext.cjs
-// Ensures @opennextjs/aws works reliably on Windows & Cloudflare Workers:
-// 1. Fixes copyTracedFiles symlink EPERM on Windows NTFS.
-// 2. Fixes cookie parser TypeError (Cannot read properties of undefined reading 'parse') in OpenNext edge/middleware.
 const fs = require('fs');
 const path = require('path');
 
-// 1. Patch copyTracedFiles.js
 const copyTracedFilesPath = path.join(__dirname, '..', 'node_modules', '@opennextjs', 'aws', 'dist', 'build', 'copyTracedFiles.js');
 if (fs.existsSync(copyTracedFilesPath)) {
   let content = fs.readFileSync(copyTracedFilesPath, 'utf8');
@@ -47,7 +42,6 @@ if (fs.existsSync(copyTracedFilesPath)) {
   }
 }
 
-// 2. Patch cookie/dist/index.js to export default for CJS/ESM interop
 const cookieDistPath = path.join(__dirname, '..', 'node_modules', 'cookie', 'dist', 'index.js');
 if (fs.existsSync(cookieDistPath)) {
   let cookieContent = fs.readFileSync(cookieDistPath, 'utf8');
@@ -58,7 +52,6 @@ if (fs.existsSync(cookieDistPath)) {
   }
 }
 
-// 3. Patch edge.js and node.js converters in @opennextjs/aws
 for (const file of ['edge.js', 'node.js']) {
   const converterPath = path.join(__dirname, '..', 'node_modules', '@opennextjs', 'aws', 'dist', 'overrides', 'converters', file);
   if (fs.existsSync(converterPath)) {
@@ -73,7 +66,6 @@ for (const file of ['edge.js', 'node.js']) {
   }
 }
 
-// 4. If .open-next/middleware/handler.mjs or server-functions exists, patch directly as well
 for (const relPath of [
   path.join('.open-next', 'middleware', 'handler.mjs'),
   path.join('.open-next', 'server-functions', 'default', 'handler.mjs'),
@@ -91,11 +83,6 @@ for (const relPath of [
   }
 }
 
-// 5. next-intl plugin eagerly requires @swc/core at config load; the SWC
-// native addon fails cache validation on Cloudflare Workers Builds
-// (ancestors writable by other users). Make it lazy: core is only used in
-// MessageExtractor.extract() for useExtracted/getExtracted, which this
-// codebase does not use.
 for (const rel of [
   path.join('node_modules', 'next-intl', 'dist', 'cjs', 'development', 'plugin.cjs'),
   path.join('node_modules', 'next-intl', 'dist', 'cjs', 'production', 'plugin.cjs'),

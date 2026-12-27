@@ -1,8 +1,3 @@
-// Phase 8 final-QA tests (spec §18): status derivation edges the engine
-// suite does not cover, PDF robustness (unicode, long content, JPY/KWD,
-// watermarks), ZIP archive validity, and backup export→import round-trip
-// fidelity at the data layer (the exact normalize-on-import path used by
-// handleImportData in InvoiceApp).
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
 import {
@@ -84,8 +79,6 @@ describe('effectiveStatus derivation (§18: fully paid / overdue / partial)', ()
     expect(effectiveStatus(makeStatusInvoice({ status: 'viewed' }))).toBe('viewed');
   });
 });
-
-/* ── PDF robustness ─────────────────────────────────────────────────── */
 
 const pdfProfile: PdfProfile = {
   businessName: 'QA Studio — Ünïcode',
@@ -221,12 +214,9 @@ describe('buildInvoicePdf robustness (§18 PDF matrix)', () => {
     const names = Object.keys(loaded.files).sort();
     expect(names).toEqual(['INV-QA-1.pdf', 'INV-QA-2.pdf']);
     const first = await loaded.files['INV-QA-1.pdf'].async('uint8array');
-    // %PDF magic bytes
     expect([first[0], first[1], first[2], first[3]]).toEqual([0x25, 0x50, 0x44, 0x46]);
   });
 });
-
-/* ── Backup round-trip (§18 data matrix) ────────────────────────────── */
 
 describe('backup export → import round-trip (§18 data matrix)', () => {
   it('re-normalizing an exported v2 backup reproduces the same records', () => {
@@ -253,7 +243,6 @@ describe('backup export → import round-trip (§18 data matrix)', () => {
       invoices,
     };
     const parsed = JSON.parse(JSON.stringify(backup)) as typeof backup;
-    // This is exactly what handleImportData applies on import.
     expect(parsed.profiles.map(normalizeProfile)).toEqual(profiles);
     expect(parsed.clients.map(normalizeClient)).toEqual(clients);
     expect(parsed.invoices.map(normalizeInvoice)).toEqual(invoices);

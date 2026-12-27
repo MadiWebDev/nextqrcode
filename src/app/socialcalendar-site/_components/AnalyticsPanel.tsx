@@ -125,7 +125,6 @@ function Stat({ label, value }: { label: string; value: number }) {
   );
 }
 
-/** Accessible bar list: every bar is also a text row, with a data-table alternative. */
 function Bars({ rows }: { rows: { key: string; count: number }[] }) {
   const max = Math.max(1, ...rows.map((r) => r.count));
   if (rows.length === 0) return <p className="mt-1 text-sm text-muted-foreground">No data yet.</p>;

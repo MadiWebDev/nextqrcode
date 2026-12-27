@@ -1,22 +1,8 @@
-/**
- * Minimal animated-GIF (GIF89a) encoder with zero dependencies.
- *
- * Frames arrive as RGBA pixel data (from a canvas) and are quantised
- * to a fixed 3-3-2 RGB palette (256 colours), then LZW-compressed.
- * The fixed palette keeps encoding fast and deterministic; quality is
- * what you would expect from a GIF — fine for short clips and memes,
- * not a video replacement. The UI caps clip length and width so files
- * stay sensible.
- */
-
 export interface GifFrame {
-  /** RGBA pixels, width*height*4 bytes. */
   data: Uint8ClampedArray;
-  /** Frame delay in hundredths of a second (GIF time unit). */
   delayCs: number;
 }
 
-/** 3-3-2 palette: 3 bits red, 3 bits green, 2 bits blue. */
 function buildPalette(): Uint8Array {
   const palette = new Uint8Array(256 * 3);
   for (let i = 0; i < 256; i++) {
@@ -42,7 +28,6 @@ export function quantizeFrame(data: Uint8ClampedArray): Uint8Array {
   return indexed;
 }
 
-/** GIF LZW compression of indexed pixels, as sub-blocked bytes. */
 export function lzwEncode(indexed: Uint8Array, minCodeSize = 8): Uint8Array {
   const out: number[] = [];
   let current = 0;
@@ -95,7 +80,6 @@ export function lzwEncode(indexed: Uint8Array, minCodeSize = 8): Uint8Array {
   emit(endCode, codeSize);
   if (currentBits > 0) out.push(current & 0xff);
 
-  // Split into ≤255-byte sub-blocks, terminated by a zero block.
   const blocked: number[] = [];
   for (let i = 0; i < out.length; i += 255) {
     const chunk = out.slice(i, i + 255);
@@ -105,7 +89,6 @@ export function lzwEncode(indexed: Uint8Array, minCodeSize = 8): Uint8Array {
   return new Uint8Array(blocked);
 }
 
-/** Encode frames into a complete animated GIF file. */
 export function encodeGif(width: number, height: number, frames: GifFrame[]): Uint8Array {
   if (width <= 0 || height <= 0) throw new Error('GIF dimensions must be positive.');
   if (frames.length === 0) throw new Error('At least one frame is required.');
@@ -119,31 +102,28 @@ export function encodeGif(width: number, height: number, frames: GifFrame[]): Ui
   pushAscii('GIF89a');
   pushShort(width);
   pushShort(height);
-  push(0xf7, 0, 0); // 256-colour global palette, background 0
+  push(0xf7, 0, 0);
   for (const value of buildPalette()) bytes.push(value);
 
-  // NETSCAPE2.0 looping extension (loop forever).
   push(0x21, 0xff, 11);
   pushAscii('NETSCAPE2.0');
   push(3, 1, 0, 0, 0);
 
   for (const frame of frames) {
-    // Graphic Control Extension with frame delay.
     push(0x21, 0xf9, 4, 0);
     pushShort(Math.max(2, Math.round(frame.delayCs)));
     push(0, 0);
-    // Image descriptor.
     push(0x2c);
     pushShort(0);
     pushShort(0);
     pushShort(width);
     pushShort(height);
     push(0);
-    push(8); // LZW minimum code size
+    push(8);
     for (const value of lzwEncode(quantizeFrame(frame.data))) bytes.push(value);
   }
 
-  push(0x3b); // trailer
+  push(0x3b);
   return new Uint8Array(bytes);
 }
 

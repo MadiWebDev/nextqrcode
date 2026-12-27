@@ -1,13 +1,5 @@
 'use client';
 
-/**
- * Bulk image compressor: the single-image compressor's two modes (quality,
- * or exact target size) applied to a whole batch through the shared queue.
- * Exact-size results report honestly per file — the output filename carries
- * the achieved size, and files that cannot reach the target are still
- * delivered at the smallest size the algorithm found (never silently
- * labelled as on-target).
- */
 import { useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { decodeImage } from '../_lib/engine/decode';

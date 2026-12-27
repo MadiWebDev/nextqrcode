@@ -26,7 +26,6 @@ const WEEKDAY_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'F
 
 type OpenEditor = (seed: EditorSeed) => void;
 
-/** Build a full new-post object the way the editor expects (mirrors its blankPost). */
 function draftPost(
   workspaceId: string,
   calendarId: string,
@@ -550,8 +549,6 @@ function EvergreenQueue({ openEditor }: { openEditor: OpenEditor }) {
 
   const recycle = async (post: Post, suggestedDate: string) => {
     if (!post.evergreen) return;
-    // The click is the decision: count this reuse on the original, then
-    // open the copy in the editor for final review.
     await store.savePost(
       {
         ...post,

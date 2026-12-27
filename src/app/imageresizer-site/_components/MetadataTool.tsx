@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Metadata viewer: parses EXIF/IPTC-ish fields and GPS from the actual
- * file bytes (JPEG APP1/TIFF parser + PNG/WebP readers in _lib/engine/exif)
- * and shows them in a table. GPS coordinates are displayed only here, in
- * your browser — nothing is transmitted anywhere.
- */
 import { useState } from 'react';
 import { parseMetadata, type MetadataReport } from '../_lib/engine/exif';
 import { FileDrop } from './FileDrop';
@@ -66,7 +60,6 @@ export default function MetadataTool() {
     setChecked(false);
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
-      // Format from magic bytes, not the (untrusted) file name.
       let format = '';
       if (bytes[0] === 0xff && bytes[1] === 0xd8) format = 'jpeg';
       else if (bytes[0] === 0x89 && bytes[1] === 0x50) format = 'png';

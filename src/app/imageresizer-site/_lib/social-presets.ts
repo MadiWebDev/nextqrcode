@@ -1,11 +1,3 @@
-/**
- * Social media image size presets. Dimensions are the platforms' own
- * published upload recommendations, reviewed 2026-11-13 against each
- * platform's help documentation. Platforms change specs — every value here
- * is a *starting point* the user can adjust, and the UI shows the review
- * date honestly.
- */
-
 export interface SocialPreset {
   label: string;
   width: number;

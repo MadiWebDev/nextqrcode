@@ -6,11 +6,6 @@ import { getPlatform, PLATFORM_SPECS_REVIEWED } from '../_lib/platforms';
 import { useStore } from '../_lib/store';
 import type { Post } from '../_lib/types';
 
-/**
- * Original preview cards (spec §8) — generic representations of how a
- * post reads per platform. They deliberately do NOT copy any platform's
- * proprietary interface design.
- */
 export function PlatformPreviews({ post }: { post: Post }) {
   const store = useStore();
   const brand = store.activeWorkspace?.brand;

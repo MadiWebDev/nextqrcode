@@ -7,12 +7,6 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://socialcalendar.freeqrcode.tools/migrate-bridge' },
 };
 
-/**
- * Data-handover bridge. Publicly reachable only as
- * socialcalendar.freeqrcode.tools/migrate-bridge (proxy exemption);
- * the apex path /social-media-calendar/migrate-bridge also resolves
- * through the rewrite but is useless there and stays noindex.
- */
 export default function MigrateBridgePage() {
   return <MigrateBridge />;
 }

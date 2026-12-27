@@ -1,10 +1,3 @@
-/**
- * Localized home page (Phase 8).
- *
- * Pins the request locale, then renders the same shared home body as `/`
- * (`src/components/home/HomePage.tsx`). Copy resolves from
- * `src/i18n/messages/<locale>.json`.
- */
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { HomePageContent } from '@/components/home/HomePage';

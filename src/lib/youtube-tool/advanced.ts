@@ -1,15 +1,5 @@
-/**
- * Pure helpers for the advanced studio features: timestamp links,
- * thumbnail sizes, description chapters, trim ranges, aspect crops,
- * rotation geometry, waveform peaks, loudness maths and job history.
- * No DOM access — everything here is unit-testable.
- */
-
 import { isValidVideoId } from './url';
 
-// ── Timestamps & share links ─────────────────────────────────────────
-
-/** Parse "90", "1:30" or "1:02:03" into seconds. Null when invalid. */
 export function parseTimestamp(input: string): number | null {
   const trimmed = input.trim();
   if (!trimmed) return null;
@@ -20,7 +10,6 @@ export function parseTimestamp(input: string): number | null {
   return Number(h ?? 0) * 3600 + Number(m) * 60 + Number(s);
 }
 
-/** Format seconds as YouTube-style "0:00" / "1:02:03". */
 export function formatTimestamp(totalSeconds: number): string {
   const seconds = Math.max(0, Math.floor(totalSeconds));
   const h = Math.floor(seconds / 3600);
@@ -43,8 +32,6 @@ export function embedSnippet(videoId: string, seconds = 0): string | null {
   return `<iframe width="560" height="315" src="${src}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
 }
 
-// ── Thumbnails ───────────────────────────────────────────────────────
-
 export interface ThumbnailSize {
   key: string;
   label: string;
@@ -61,11 +48,6 @@ const THUMBNAIL_VARIANTS: Array<Omit<ThumbnailSize, 'url'>> = [
   { key: 'default', label: 'Small (120×90)', width: 120, height: 90 },
 ];
 
-/**
- * Public thumbnail image URLs for a video ID. Note maxresdefault only
- * exists for videos uploaded in HD; YouTube serves a small placeholder
- * otherwise, which the UI warns about.
- */
 export function thumbnailSizes(videoId: string): ThumbnailSize[] {
   if (!isValidVideoId(videoId)) return [];
   return THUMBNAIL_VARIANTS.map((variant) => ({
@@ -73,8 +55,6 @@ export function thumbnailSizes(videoId: string): ThumbnailSize[] {
     url: `https://i.ytimg.com/vi/${videoId}/${variant.key}.jpg`,
   }));
 }
-
-// ── Description chapters ─────────────────────────────────────────────
 
 export interface Chapter {
   seconds: number;
@@ -84,14 +64,9 @@ export interface Chapter {
 export interface ChapterCheck {
   chapters: Chapter[];
   errors: string[];
-  /** Normalised "0:00 Title" lines, sorted, ready to paste. */
   formatted: string;
 }
 
-/**
- * Validate a chapter list against YouTube's rules: first chapter at
- * 0:00, at least three chapters, each at least 10 seconds long.
- */
 export function checkChapters(input: string): ChapterCheck {
   const chapters: Chapter[] = [];
   const errors: string[] = [];
@@ -128,15 +103,12 @@ export function checkChapters(input: string): ChapterCheck {
   return { chapters, errors, formatted };
 }
 
-// ── Trim, speed, crop, rotate ────────────────────────────────────────
-
 export interface TrimRange {
   start: number;
   end: number;
   duration: number;
 }
 
-/** Clamp a requested trim to the media duration; null when empty. */
 export function clampTrim(
   start: number,
   end: number | null,
@@ -177,7 +149,6 @@ export interface CropRect {
   height: number;
 }
 
-/** Centre-crop rectangle for an aspect preset, even dimensions. */
 export function cropRect(
   sourceWidth: number,
   sourceHeight: number,
@@ -214,9 +185,6 @@ export function rotatedDimensions(
   return rotation === 90 || rotation === 270 ? { width: height, height: width } : { width, height };
 }
 
-// ── Waveform & loudness ──────────────────────────────────────────────
-
-/** Peak amplitude per bucket, for drawing a waveform. */
 export function waveformPeaks(channelData: Float32Array, buckets: number): number[] {
   if (buckets <= 0 || channelData.length === 0) return [];
   const peaks: number[] = [];
@@ -257,18 +225,12 @@ export function measureLoudness(channels: Float32Array[]): Loudness {
   return { peak, peakDb: toDb(peak), rmsDb: toDb(rms) };
 }
 
-/**
- * Gain that peak-normalises to the target ceiling (default −1 dBFS,
- * a safe mastering ceiling). Never boosts silence or near-silence by
- * more than +24 dB, so hiss is not amplified into a roar.
- */
 export function normalizeGain(peak: number, targetDb = -1): number {
   if (!Number.isFinite(peak) || peak <= 0) return 1;
   const target = Math.pow(10, targetDb / 20);
   return Math.min(target / peak, Math.pow(10, 24 / 20));
 }
 
-/** Linear fade multiplier at a position, for preview maths/tests. */
 export function fadeGainAt(
   positionSeconds: number,
   durationSeconds: number,
@@ -285,8 +247,6 @@ export function fadeGainAt(
   }
   return gain;
 }
-
-// ── Job history (localStorage) ───────────────────────────────────────
 
 export interface JobRecord {
   name: string;

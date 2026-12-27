@@ -18,7 +18,6 @@ import { qrToDto, toOwnerObjectId, type QrCodeLike } from '../route';
 type RouteContext = { params: Promise<{ id: string }> };
 
 function notFoundResponse() {
-  // Ownership failures return 404 without leaking whether the QR exists.
   return NextResponse.json({ error: 'Not found' }, { status: 404 });
 }
 
@@ -27,7 +26,6 @@ async function findOwned(publicId: string, ownerId: Types.ObjectId) {
   return QrCode.findOne({ publicId, ownerId });
 }
 
-/** Authenticate and resolve the owner's ObjectId; null response when unauthenticated. */
 async function requireOwner(): Promise<{ ownerId: Types.ObjectId } | { response: NextResponse }> {
   const userId = await getUserId();
   const ownerId = userId ? toOwnerObjectId(userId) : null;
@@ -135,7 +133,6 @@ export async function PATCH(req: NextRequest, ctx: RouteContext) {
     qr.set('expiresAt', input.expiresAt === null ? undefined : new Date(input.expiresAt));
   }
   if (input.password !== undefined) {
-    // passwordHash is a declared schema field; normal set() persists it.
     if (input.password === '') {
       qr.set('passwordHash', undefined);
     } else {
@@ -173,14 +170,11 @@ export async function DELETE(_req: NextRequest, ctx: RouteContext) {
   await ScanEvent.deleteMany({ qrId: qr._id });
   await qr.deleteOne();
 
-  // Best-effort Cloudinary cleanup: never fails the delete.
   if (isCloudinaryConfigured()) {
     for (const assetId of assetIds) {
       try {
         await cloudinary.uploader.destroy(assetId);
-      } catch {
-        // ignore individual asset failures
-      }
+      } catch {}
     }
   }
 

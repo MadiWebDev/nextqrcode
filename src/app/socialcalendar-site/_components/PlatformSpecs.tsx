@@ -17,12 +17,6 @@ function aspectLabel(width: number, height: number): string {
   return `${width / g}:${height / g}`;
 }
 
-/**
- * Platform specifications viewer + per-workspace limit overrides
- * (spec §8). Registry values are guidance compiled on the review date
- * shown; a custom limit set here is what the post editor's counters
- * actually enforce for this workspace.
- */
 export default function PlatformSpecs() {
   const store = useStore();
   const ws = store.activeWorkspace!;

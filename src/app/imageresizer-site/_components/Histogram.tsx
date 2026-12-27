@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Live RGB + luminance histogram drawn from the real pixels of the given
- * canvas (downsampled first — a histogram doesn't need every pixel of a
- * 24MP photo to be truthful about distribution shape; counts are sampled,
- * the shape is exact). Redraws whenever the source canvas identity changes.
- */
 import { useEffect, useRef } from 'react';
 import { computeHistogram } from '../_lib/engine/histogram';
 import type { CanvasSurface } from '../_lib/engine/canvas-env';
@@ -21,7 +15,6 @@ export function Histogram({ canvas }: { canvas: CanvasSurface | null }) {
     if (!target || !canvas) return;
     const ctx = target.getContext('2d');
     if (!ctx) return;
-    // Downsample to at most ~200px wide for the sample.
     const scale = Math.min(1, 200 / canvas.width);
     const sw = Math.max(1, Math.round(canvas.width * scale));
     const sh = Math.max(1, Math.round(canvas.height * scale));
@@ -37,7 +30,6 @@ export function Histogram({ canvas }: { canvas: CanvasSurface | null }) {
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#0f172a';
     ctx.fillRect(0, 0, W, H);
-    // Use a sqrt scale so small peaks stay visible next to big ones.
     const max = Math.sqrt(hist.maxCount) || 1;
     const drawChannel = (counts: Uint32Array, style: string, fill: boolean) => {
       ctx.beginPath();

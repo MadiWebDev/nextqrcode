@@ -1,10 +1,3 @@
-/**
- * QR codes for resumes (spec §9): vCard / URL / WhatsApp / email
- * payloads, generation with the `qrcode` library, contrast and
- * quiet-zone validation, and a jsQR scan self-test that decodes the
- * generated image in the browser and compares it to the payload —
- * the code is only shown as "verified" when the scan round-trips.
- */
 import QRCode from 'qrcode';
 import type { ResumeDoc } from './schema';
 
@@ -16,7 +9,6 @@ function escapeVCard(value: string): string {
     .replace(/,/g, '\\,');
 }
 
-/** Fold lines at 75 octets per RFC 2425 (continuation = CRLF + space). */
 function foldLine(line: string): string {
   const bytes = new TextEncoder().encode(line);
   if (bytes.length <= 75) return line;
@@ -102,12 +94,6 @@ export interface QrResult {
   warnings: string[];
 }
 
-/**
- * Generate the QR image. Dark modules on a light background with a
- * 4-module quiet zone; the accent colour is only used when it keeps
- * a scanner-safe contrast ratio against white, otherwise black is
- * used and the substitution is reported (never silently).
- */
 export async function generateQr(doc: ResumeDoc, sizePx = 480): Promise<QrResult> {
   const payload = buildQrPayload(doc);
   const warnings: string[] = [];
@@ -127,7 +113,7 @@ export async function generateQr(doc: ResumeDoc, sizePx = 480): Promise<QrResult
   }
   const dataUrl = await QRCode.toDataURL(payload, {
     errorCorrectionLevel: 'M',
-    margin: 4, // quiet zone in modules
+    margin: 4,
     width: sizePx,
     color: { dark: fg, light: '#ffffff' },
   });
@@ -139,7 +125,6 @@ export async function generateQr(doc: ResumeDoc, sizePx = 480): Promise<QrResult
   return { dataUrl, payload, warnings };
 }
 
-/** Decode a generated QR image with jsQR and compare to the payload. */
 export async function selfTestQr(dataUrl: string, expectedPayload: string): Promise<boolean> {
   const { default: jsQR } = await import('jsqr');
   const img = new Image();

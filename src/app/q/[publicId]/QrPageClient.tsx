@@ -82,9 +82,7 @@ export function QrPageClient({ publicId, encodedText, design, title, pageUrl }: 
     if (navigator.share) {
       try {
         await navigator.share({ title, url: pageUrl });
-      } catch {
-        /* user dismissed */
-      }
+      } catch {}
     } else {
       await copyText(pageUrl, 'link');
     }
@@ -99,9 +97,7 @@ export function QrPageClient({ publicId, encodedText, design, title, pageUrl }: 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ publicId, reason: reportReason }),
       });
-    } catch {
-      /* report failures are silent by design */
-    }
+    } catch {}
     setReportState('done');
   };
 

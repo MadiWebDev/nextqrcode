@@ -1,14 +1,7 @@
 // @vitest-environment node
-/**
- * EXIF parser tests: a real TIFF structure is built byte-by-byte (IFD0 +
- * ExifIFD + GPS IFD with rational DMS coordinates) and wrapped in a JPEG
- * APP1 segment; the parser must recover the camera fields and the GPS
- * decimal coordinates. PNG text-chunk parsing uses a real chunk layout.
- */
 import { describe, expect, it } from 'vitest';
 import { parseJpegExif, parsePngMetadata } from '../exif';
 
-// --- little-endian TIFF value encoders --------------------------------------
 const ascii = (s: string) => new Uint8Array([...s.split('').map((c) => c.charCodeAt(0)), 0]);
 function shorts(...ns: number[]): Uint8Array {
   const b = new Uint8Array(ns.length * 2);
@@ -88,7 +81,7 @@ function buildExifJpeg(): Uint8Array {
   const total = cursor;
   const tiff = new Uint8Array(total);
   const dv = new DataView(tiff.buffer);
-  tiff[0] = 0x49; // II
+  tiff[0] = 0x49;
   tiff[1] = 0x49;
   dv.setUint16(2, 42, true);
   dv.setUint32(4, ifd0Off, true);
@@ -119,7 +112,6 @@ function buildExifJpeg(): Uint8Array {
   writeIfd(exif, exifOff);
   writeIfd(gps, gpsOff);
 
-  // Wrap: SOI + APP1("Exif\0\0" + TIFF) + EOI
   const app1Length = 2 + 6 + tiff.length;
   const jpeg = new Uint8Array(2 + 2 + app1Length + 2);
   jpeg[0] = 0xff;

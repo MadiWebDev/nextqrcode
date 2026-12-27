@@ -1,7 +1,3 @@
-/**
- * Phase 0 smoke test: payload builder sanity + contrast utility.
- * Comprehensive per-type payload tests land in Phase 2.
- */
 import { describe, expect, it } from 'vitest';
 import { generateQRData, getContrastRatio } from '@/lib/qr-helpers';
 

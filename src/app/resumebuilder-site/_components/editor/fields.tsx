@@ -5,9 +5,6 @@ import { Bold, Italic, Link2, Plus, Trash2, ArrowUp, ArrowDown } from 'lucide-re
 import type { ResumeDate, RichText } from '../../_lib/schema';
 import { rt } from '../../_lib/schema';
 
-/** Shared editor field components. All inputs are ≥44px touch targets
- * where they act as controls, labelled, and keyboard-operable. */
-
 export function TextField(props: {
   label: string;
   value: string;
@@ -99,7 +96,6 @@ const MONTH_NAMES = [
   'December',
 ];
 
-/** Month/year date input with a "current / Present" toggle. */
 export function DateField(props: {
   label: string;
   value?: ResumeDate;
@@ -168,13 +164,6 @@ export function DateField(props: {
   );
 }
 
-/**
- * Bullet editor over the rich-text AST. Each bullet is one span-run;
- * bold/italic/link apply to the whole bullet (span-level granularity is
- * preserved in storage; the Phase 3 UI edits per-bullet marks).
- * Bullets can be reordered by buttons (keyboard alternative to drag)
- * and moved between entries by the parent via onMoveOut.
- */
 export function BulletListField(props: {
   label: string;
   value: RichText;
@@ -357,7 +346,6 @@ function LinkEditor(props: { value?: string; onChange: (v: string | undefined) =
   );
 }
 
-/** Paragraph rich text: one textarea per paragraph, stored as AST paragraphs. */
 export function RichTextField(props: {
   label: string;
   value: RichText;
@@ -389,7 +377,6 @@ export function RichTextField(props: {
   );
 }
 
-/** Tag list editor (skills-style chips, interests, custom tag sections). */
 export function TagsField(props: {
   label: string;
   value: string[];

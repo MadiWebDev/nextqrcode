@@ -25,7 +25,6 @@ export function GoogleAnalytics() {
 
   return (
     <>
-      {/* Google Consent Mode v2 + Initial Gtag Config */}
       <Script
         id="google-analytics-init"
         strategy="afterInteractive"
@@ -61,12 +60,10 @@ export function GoogleAnalytics() {
           `,
         }}
       />
-      {/* Remote Google Tag Manager / Analytics Script */}
       <Script
         strategy="afterInteractive"
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
       />
-      {/* Track Next.js client-side navigations */}
       <Suspense fallback={null}>
         <PageViewTracker />
       </Suspense>

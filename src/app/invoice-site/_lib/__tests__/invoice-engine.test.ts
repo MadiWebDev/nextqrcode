@@ -1,11 +1,9 @@
-// Money-engine tests (spec §18): every amount runs through integer minor
-// units, so each expectation below is exact — no float tolerances.
 import { describe, expect, it } from 'vitest';
 import { computeInvoice, roundHalfUp, toMinor } from '../invoice-engine';
 
 describe('rounding helpers', () => {
   it('rounds half away from zero and tolerates float noise', () => {
-    expect(roundHalfUp(100.49999999999999)).toBe(101); // 1.005 * 100 in binary
+    expect(roundHalfUp(100.49999999999999)).toBe(101);
     expect(roundHalfUp(2.5)).toBe(3);
     expect(roundHalfUp(-2.5)).toBe(-3);
     expect(roundHalfUp(2.4)).toBe(2);
@@ -32,7 +30,7 @@ describe('line totals', () => {
   });
   it('handles decimal quantities with a single rounding per line', () => {
     const r = computeInvoice({ currency: 'USD', items: [{ qty: 2.5, unitPrice: 33.33 }] });
-    expect(r.lines[0].gross).toBe(83.33); // 8332.5 minor rounds half-up to 8333
+    expect(r.lines[0].gross).toBe(83.33);
     expect(r.total).toBe(83.33);
   });
   it('zero quantity and zero price contribute nothing', () => {
@@ -175,7 +173,7 @@ describe('tax', () => {
       discountValue: 10,
       taxPct: 10,
     });
-    expect(after.taxableBase).toBe(90); // half the 20 discount lands on the taxable line
+    expect(after.taxableBase).toBe(90);
     expect(after.taxAmount).toBe(9);
   });
 });
@@ -235,7 +233,7 @@ describe('currency exponents', () => {
     });
     expect(r.digits).toBe(0);
     expect(r.subtotal).toBe(999);
-    expect(r.taxAmount).toBe(100); // 99.9 rounds to 100
+    expect(r.taxAmount).toBe(100);
     expect(r.total).toBe(1099);
   });
   it('JPY: fractional yen prices round to whole yen', () => {
@@ -250,7 +248,7 @@ describe('currency exponents', () => {
     });
     expect(r.digits).toBe(3);
     expect(r.subtotal).toBe(2.468);
-    expect(r.taxAmount).toBe(0.123); // 0.1234 rounds to 0.123
+    expect(r.taxAmount).toBe(0.123);
     expect(r.total).toBe(2.591);
   });
   it('unknown currency codes default to 2 digits', () => {

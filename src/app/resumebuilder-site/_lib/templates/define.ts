@@ -1,7 +1,6 @@
 import type { TemplateDef, TemplateTokens } from './types';
 import { fontPair } from '../fonts';
 
-/** Fill token defaults so each template file states only what differs. */
 export function tokens(partial: Partial<TemplateTokens>): TemplateTokens {
   return {
     accent: '#0f766e',

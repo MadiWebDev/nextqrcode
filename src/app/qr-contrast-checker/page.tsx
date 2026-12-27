@@ -221,7 +221,6 @@ export default function QRContrastCheckerPage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-contrast-checker-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -237,7 +236,6 @@ export default function QRContrastCheckerPage() {
           not scan is not a design choice, it is a broken link printed on paper.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-contrast-checker-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">How the ratio works</h3>
@@ -287,7 +285,6 @@ export default function QRContrastCheckerPage() {
           nothing.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-contrast-checker-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -308,7 +305,6 @@ export default function QRContrastCheckerPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-contrast-checker-bottom" format="horizontal-banner" />
     </div>
   );

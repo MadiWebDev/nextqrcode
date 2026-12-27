@@ -1,10 +1,3 @@
-/**
- * next-intl request configuration (Phase 8).
- *
- * Resolves the active locale for the current request and loads its message
- * catalog. Unknown / missing locales fall back to the default locale —
- * never to a 500.
- */
 import { getRequestConfig } from 'next-intl/server';
 import { routing, type AppLocale } from './routing';
 

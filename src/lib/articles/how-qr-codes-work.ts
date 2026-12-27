@@ -1,12 +1,3 @@
-/**
- * how-qr-codes-work.ts — lazy-loaded body for the 10,000-word pilot guide.
- *
- * Metadata remains in articles-seed.ts to preserve corpus order. This
- * module is dynamically imported by long-form-articles.ts only for the
- * article page; offline full-corpus tooling imports it through
- * articles-full.ts.
- */
-
 export const howQrCodesWorkContent = `### 1. The short answer: a QR code is printed data, not a tiny website
 
 A QR code is best understood as printed data. The familiar black-and-white square does not contain a miniature web page, run software, or reach out to the internet by itself. It carries a payload: a short piece of information such as a web address, plain text, contact details, Wi-Fi joining information, or an identifier used by another system. Everything that happens after a scan is done by the phone, scanner, browser, or application that reads that payload.

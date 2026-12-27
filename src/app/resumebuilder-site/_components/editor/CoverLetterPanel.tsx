@@ -1,12 +1,5 @@
 'use client';
 
-/**
- * Cover letter panel (spec §9): create a letter for this resume,
- * generate an honest starter from the resume's own facts, edit it as
- * plain paragraphs, preview it in the resume's fonts, and export
- * (print-to-PDF via the same pipeline, DOCX, TXT). Letters live in
- * the same local store as resumes.
- */
 import { useCallback, useEffect, useState } from 'react';
 import type { CoverLetter, ResumeDoc } from '../../_lib/schema';
 import { rt } from '../../_lib/schema';

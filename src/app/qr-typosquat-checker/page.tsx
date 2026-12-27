@@ -66,7 +66,6 @@ function buildVariants(host: string): Variant[] {
   if (lastDot <= 0) return out;
   const name = host.slice(0, lastDot);
   const tld = host.slice(lastDot + 1);
-  // Omission: delete each character of the name
   for (let i = 0; i < name.length; i++) {
     push(
       `${name.slice(0, i)}${name.slice(i + 1)}.${tld}`,
@@ -74,7 +73,6 @@ function buildVariants(host: string): Variant[] {
       `Missing the character at position ${i + 1} — easy to mistype and hard to notice.`
     );
   }
-  // Transposition: swap each adjacent pair
   for (let i = 0; i < name.length - 1; i++) {
     push(
       `${name.slice(0, i)}${name[i + 1]}${name[i]}${name.slice(i + 2)}.${tld}`,
@@ -82,7 +80,6 @@ function buildVariants(host: string): Variant[] {
       `Two neighbouring characters swapped — a classic typing slip.`
     );
   }
-  // Duplication: double each character
   for (let i = 0; i < name.length; i++) {
     push(
       `${name.slice(0, i)}${name[i]}${name[i]}${name.slice(i + 1)}.${tld}`,
@@ -90,7 +87,6 @@ function buildVariants(host: string): Variant[] {
       `A character typed twice — common on fast typing.`
     );
   }
-  // Keyboard neighbours: replace each char with an adjacent key
   for (let i = 0; i < name.length; i++) {
     const neighbours = KEYBOARD[name[i].toLowerCase()];
     if (!neighbours) continue;
@@ -102,12 +98,10 @@ function buildVariants(host: string): Variant[] {
       );
     }
   }
-  // Homoglyph lookalikes
   for (const [re, replacement, why] of HOMOGLYPHS) {
     re.lastIndex = 0;
     if (re.test(name)) push(`${name.replace(re, replacement)}.${tld}`, 'Homoglyph lookalike', why);
   }
-  // Hyphen tricks
   push(
     `${name.replace(/-/g, '')}.${tld}`,
     'Hyphen removed',
@@ -119,7 +113,6 @@ function buildVariants(host: string): Variant[] {
       'Hyphen inserted',
       'An added hyphen can look legitimate in a printed code label.'
     );
-  // TLD swaps
   for (const alt of TLDS) {
     if (alt !== tld)
       push(

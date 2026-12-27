@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Review panel (spec §9): writing analysis, job-description matcher
- * and the ATS health check in one place. Every result explains the
- * rule behind it; nothing here phones home — the job description is
- * analysed in this tab and forgotten on reload.
- */
 import { useMemo, useState } from 'react';
 import type { ResumeDoc } from '../../_lib/schema';
 import { rt } from '../../_lib/schema';

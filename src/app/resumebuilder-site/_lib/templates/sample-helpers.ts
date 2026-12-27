@@ -2,11 +2,6 @@ import type { ResumeDoc, Section } from '../schema';
 import { rt } from '../schema';
 import { makeSection, uid } from '../defaults';
 
-/**
- * Terse builder for the fictional sample documents every template
- * carries. All people, employers, schools and numbers are invented;
- * emails use example.com and phone numbers use fictional ranges.
- */
 export interface SampleSpec {
   name: string;
   headline: string;

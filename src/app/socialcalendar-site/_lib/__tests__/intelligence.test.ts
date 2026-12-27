@@ -122,7 +122,7 @@ describe('repurposeTargets', () => {
 
 describe('computeBestTimes', () => {
   it('needs at least 2 samples and picks the best slot', () => {
-    const p1 = post({ id: 'p1', scheduledAt: '2026-11-16T04:00:00.000Z' }); // Mon 09:00 PKT
+    const p1 = post({ id: 'p1', scheduledAt: '2026-11-16T04:00:00.000Z' });
     const p2 = post({ id: 'p2', scheduledAt: '2026-11-23T04:00:00.000Z' });
     const entries: PerformanceEntry[] = [p1, p2].map((p) => ({
       id: `e-${p.id}`,
@@ -147,7 +147,7 @@ describe('proposeSchedule', () => {
       postsPerWeek: 2,
       preferredDays: [1, 3],
       preferredTimes: ['09:00'],
-      fromDate: '2026-11-16', // Monday
+      fromDate: '2026-11-16',
       weeks: 1,
       maxPerDay: 2,
     });
@@ -204,7 +204,7 @@ describe('natural language scheduling', () => {
     expect(parsed).not.toBeNull();
     expect(parsed!.time).toBe('18:00');
     expect(parsed!.date).toBe('2026-11-18');
-    expect(parsed!.instant).toBe('2026-11-18T13:00:00.000Z'); // 18:00 PKT = 13:00 UTC
+    expect(parsed!.instant).toBe('2026-11-18T13:00:00.000Z');
     expect(parsed!.platformIds).toContain('instagram');
   });
 

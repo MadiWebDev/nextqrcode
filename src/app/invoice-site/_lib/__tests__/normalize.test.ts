@@ -1,5 +1,3 @@
-// Data-compatibility tests (spec §11/§18): saves written by older versions
-// of the app must keep loading with safe defaults after every upgrade.
 import { describe, expect, it } from 'vitest';
 import { normalizeClient, normalizeInvoice, normalizeProfile } from '../../InvoiceApp';
 
@@ -34,7 +32,7 @@ describe('normalizeInvoice', () => {
       sku: '',
       unit: '',
     });
-    expect(inv.discountValue).toBe(10); // legacy discountPct mirrored
+    expect(inv.discountValue).toBe(10);
     expect(inv.additionalCharges).toBe(0);
     expect(inv.roundingAdjustment).toBe(0);
     expect(inv.internalNotes).toBe('');

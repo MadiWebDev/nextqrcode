@@ -154,7 +154,6 @@ export default function InvoiceSitePage() {
       />
 
       <main>
-        {/* ── Hero ──────────────────────────────────────────────────── */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 text-center">
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">
             Free Invoice Generator
@@ -185,25 +184,19 @@ export default function InvoiceSitePage() {
           </p>
         </section>
 
-        {/* AdSlot (between intro and generator) — canonical component; renders nothing when ads are
-            disabled, consent is denied, or the network is blocked. */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-center">
           <AdSlot format="leaderboard" />
         </div>
 
-        {/* ── The app ───────────────────────────────────────────────── */}
         <section id="create" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 scroll-mt-6">
           <MigrationImportBanner />
           <InvoiceApp />
         </section>
 
-        {/* AdSlot (below the generator) — canonical component; renders nothing when ads are
-            disabled, consent is denied, or the network is blocked. */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-center">
           <AdSlot format="banner" />
         </div>
 
-        {/* ── Features ──────────────────────────────────────────────── */}
         <section id="features" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 scroll-mt-6">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
             Everything a small business actually needs
@@ -243,7 +236,6 @@ export default function InvoiceSitePage() {
           </div>
         </section>
 
-        {/* ── Invoice tools family ──────────────────────────────────── */}
         <section
           id="tools"
           className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-border/60 scroll-mt-6"
@@ -318,13 +310,10 @@ export default function InvoiceSitePage() {
           </p>
         </section>
 
-        {/* AdSlot (between content sections) — canonical component; renders nothing when ads are
-            disabled, consent is denied, or the network is blocked. */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-center">
           <AdSlot format="in-article" />
         </div>
 
-        {/* ── Templates ─────────────────────────────────────────────── */}
         <section
           id="templates"
           className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-border/60 scroll-mt-6"
@@ -371,7 +360,6 @@ export default function InvoiceSitePage() {
           </div>
         </section>
 
-        {/* ── How it works ──────────────────────────────────────────── */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-border/60">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">How it works</h2>
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -410,7 +398,6 @@ export default function InvoiceSitePage() {
           </ol>
         </section>
 
-        {/* ── Who it's for ──────────────────────────────────────────── */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-border/60">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Who it&apos;s for</h2>
           <div className="mt-6 space-y-5 text-muted-foreground leading-relaxed max-w-4xl">
@@ -452,7 +439,6 @@ export default function InvoiceSitePage() {
           </div>
         </section>
 
-        {/* ── FAQ ───────────────────────────────────────────────────── */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-border/60">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
             How your totals are calculated
@@ -502,8 +488,6 @@ export default function InvoiceSitePage() {
             ))}
           </dl>
         </section>
-        {/* AdSlot (near bottom) — canonical component; renders nothing when ads are
-            disabled, consent is denied, or the network is blocked. */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-center">
           <AdSlot format="rectangle" />
         </div>

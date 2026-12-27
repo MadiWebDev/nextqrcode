@@ -1,13 +1,3 @@
-/**
- * long-form-articles.ts — lazy bodies for exceptional pillar guides.
- *
- * Seed-article metadata stays in articles-seed.ts so corpus order and the
- * generated metadata index do not change. The full body of a long-form
- * guide lives in its own module and is dynamically imported only when
- * that article page is rendered. This prevents a 10,000-word guide from
- * being added to the eagerly imported seed module used by metadata
- * consumers such as the homepage and blog index.
- */
 import type { Article } from './articles';
 
 export interface LongFormArticleBody {

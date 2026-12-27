@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Images → PDF: combine multiple images into one PDF with page size
- * (A4 / Letter / fit-to-image), orientation and margin controls, and
- * drag-free reorder buttons. Built on jsPDF; images are placed as JPEG
- * (or PNG when they carry transparency and PNG output is chosen).
- */
 import { useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { decodeImage } from '../_lib/engine/decode';
@@ -71,7 +65,6 @@ export default function ImagesToPdfTool() {
       for (let i = 0; i < items.length; i++) {
         const decoded = await decodeImage(browserEnv, items[i].file);
         try {
-          // Encode as JPEG on white (PDFs have no transparency in this flow).
           const flat = browserEnv.createCanvas(decoded.width, decoded.height);
           const fctx = flat.getContext('2d');
           fctx.fillStyle = '#ffffff';
@@ -88,7 +81,6 @@ export default function ImagesToPdfTool() {
           let pageW: number;
           let pageH: number;
           if (pageSize === 'fit') {
-            // Page = image at 150 DPI (a sane print density), in mm.
             pageW = (decoded.width / 150) * 25.4;
             pageH = (decoded.height / 150) * 25.4;
           } else {

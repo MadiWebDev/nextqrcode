@@ -3,7 +3,6 @@ import { Mp3Encoder } from '@breezystack/lamejs';
 const toInt16 = (input: Float32Array) =>
   Int16Array.from(input, (v) => Math.max(-1, Math.min(1, v)) * 32767);
 
-/** Encode mono or stereo PCM to MP3, yielding so the UI can update and cancel. */
 export async function encodeMp3Blob(
   channels: Float32Array[],
   sampleRate: number,

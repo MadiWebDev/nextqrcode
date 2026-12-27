@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/config/site';
 
-/** Web app manifest — served at /manifest.webmanifest. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${siteConfig.name} — ${siteConfig.tagline}`,

@@ -3,18 +3,10 @@ import { toDateStrInZone, utcToZonedParts, zonedTimeToUtc } from './tz';
 import type { Post } from './types';
 
 export interface Occurrence {
-  /** UTC instant ISO string. */
   scheduledAt: string;
-  /** yyyy-mm-dd of the occurrence in the post's zone. */
   localDate: string;
 }
 
-/**
- * Expand a recurring post into concrete occurrences inside [from, to]
- * (instants). Expansion happens on civil dates in the post's own zone —
- * the wall time is re-solved per occurrence, so a 9:00 post stays at
- * 9:00 local across DST changes (spec §23).
- */
 export function expandRecurrence(
   post: Pick<Post, 'scheduledAt' | 'timezone' | 'recurrence'>,
   from: Date,
@@ -69,7 +61,6 @@ export function expandRecurrence(
     }
   } else if (rule.freq === 'weekly') {
     const weekdays = (rule.weekdays?.length ? rule.weekdays : [masterWeekday]).slice().sort();
-    // Walk week by week from the master's week.
     let weekStart = addDays(masterDate, -masterWeekday);
     let guard = 0;
     while (weekStart <= hardEnd && guard < 600) {
@@ -83,7 +74,6 @@ export function expandRecurrence(
       weekStart = addDays(weekStart, 7 * rule.interval);
     }
   } else {
-    // monthly: same day-of-month, clamped to the month's length.
     let { y, m } = parseDateStr(masterDate);
     const dayWanted = parseDateStr(masterDate).d;
     let guard = 0;
@@ -101,7 +91,6 @@ export function expandRecurrence(
   return out.slice(0, limit);
 }
 
-/** All posts (recurring expanded) landing on a local date in a zone. */
 export function occurrencesOn(
   posts: Pick<Post, 'scheduledAt' | 'timezone' | 'recurrence' | 'id'>[],
   localDate: string,

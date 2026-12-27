@@ -2,23 +2,14 @@ import { expandRecurrence } from './recurrence';
 import { toDateStrInZone } from './tz';
 import type { Post } from './types';
 
-/** A post pinned to one concrete occurrence in the display zone. */
 export interface PlacedPost {
   post: Post;
-  /** UTC instant ISO of this occurrence. */
   scheduledAt: string;
-  /** yyyy-mm-dd in the display zone. */
   localDate: string;
-  /** HH:MM in the display zone. */
   localTime: string;
   isRecurrenceOccurrence: boolean;
 }
 
-/**
- * Expand posts (including recurrence masters) into placed occurrences
- * whose local date falls inside [fromDate, toDate] in `displayZone`.
- * Unscheduled posts are returned separately by unscheduledPosts().
- */
 export function placePosts(
   posts: Post[],
   displayZone: string,
@@ -26,7 +17,6 @@ export function placePosts(
   toDate: string
 ): PlacedPost[] {
   const from = new Date(`${fromDate}T00:00:00.000Z`);
-  // Expand generously: zone differences shift instants by < 2 days.
   const expandFrom = new Date(from.getTime() - 2 * 86_400_000);
   const expandTo = new Date(`${toDate}T23:59:59.999Z`);
   expandTo.setTime(expandTo.getTime() + 2 * 86_400_000);

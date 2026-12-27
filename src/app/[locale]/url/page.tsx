@@ -1,9 +1,3 @@
-/**
- * Localized URL tool page (Phase 8).
- *
- * Thin wrapper: pins the request locale, then renders the existing
- * `UrlLandingPage` server component unchanged.
- */
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import UrlLandingPage from '@/app/url-qr-code-generator/page';

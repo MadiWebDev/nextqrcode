@@ -1,8 +1,3 @@
-/**
- * Minimal local typings for the two untyped decoder/encoder packages the
- * engine dynamic-imports. Only the surface the engine actually uses is
- * declared — verified against the installed dist sources.
- */
 declare module 'gifenc' {
   export interface GifEncoderInstance {
     writeFrame(

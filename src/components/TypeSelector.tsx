@@ -53,10 +53,6 @@ import type { QRType } from '@/types';
 import { qrTypeConfigs, QR_CATEGORIES } from '@/lib/qr-helpers';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 
-/* -------------------------------------------------------------------------- */
-/*  Constants                                                                 */
-/* -------------------------------------------------------------------------- */
-
 const ICONS: Record<string, LucideIcon> = {
   Type,
   Globe,
@@ -116,10 +112,6 @@ function TypeIcon({ name, className }: { name?: string; className?: string }) {
   return <Icon className={className ?? 'h-5 w-5'} aria-hidden="true" />;
 }
 
-/* -------------------------------------------------------------------------- */
-/*  TypeCard — defined at module level so it is not remounted on every render */
-/* -------------------------------------------------------------------------- */
-
 interface TypeCardProps {
   config: TypeConfig;
   isSelected: boolean;
@@ -164,10 +156,6 @@ function TypeCard({ config, isSelected, isTabStop, onSelect }: TypeCardProps) {
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/*  TypeGrid — roving tabindex + arrow-key navigation (one ref per grid)       */
-/* -------------------------------------------------------------------------- */
-
 interface TypeGridProps {
   types: QRType[];
   selected: QRType;
@@ -187,7 +175,6 @@ function TypeGrid({ types, selected, onSelect, label }: TypeGridProps) {
     [types]
   );
 
-  // The selected card (or the first one) is the single Tab stop of the grid.
   const selectedIndex = configs.findIndex((c) => c.type === selected);
   const tabStop = focusIndex ?? (selectedIndex >= 0 ? selectedIndex : 0);
 
@@ -205,7 +192,6 @@ function TypeGrid({ types, selected, onSelect, label }: TypeGridProps) {
     const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
     if (current === -1) return;
 
-    // Detect the actual column count from the rendered grid
     const cols = gridRef.current
       ? Math.round(
           gridRef.current.offsetWidth /
@@ -248,10 +234,6 @@ function TypeGrid({ types, selected, onSelect, label }: TypeGridProps) {
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/*  TypeSelector                                                              */
-/* -------------------------------------------------------------------------- */
-
 interface TypeSelectorProps {
   selected: QRType;
   onChange: (type: QRType) => void;
@@ -266,7 +248,6 @@ export function TypeSelector({ selected, onChange }: TypeSelectorProps) {
 
   const selectedConfig = useMemo(() => qrTypeConfigs.find((c) => c.type === selected), [selected]);
 
-  // Search across label, description and category name.
   const filteredTypes = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return [];
@@ -302,7 +283,6 @@ export function TypeSelector({ selected, onChange }: TypeSelectorProps) {
 
   return (
     <section className="space-y-2" aria-label="QR code type">
-      {/* Summary / toggle */}
       <button
         type="button"
         onClick={() => setIsExpanded((v) => !v)}
@@ -337,7 +317,6 @@ export function TypeSelector({ selected, onChange }: TypeSelectorProps) {
             className="overflow-hidden"
           >
             <div className="space-y-3 p-1">
-              {/* Search */}
               <div className="relative">
                 <Search
                   className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground"

@@ -1,7 +1,3 @@
-/**
- * Typed content model for the "Everyday Tools" pages. Each tool page renders
- * a working client-side tool plus a long-form guide built from these blocks.
- */
 export type Block =
   | { t: 'p'; text: string }
   | { t: 'ul'; items: string[] }
@@ -21,21 +17,15 @@ export interface Faq {
 }
 
 export interface ToolContent {
-  /** Route, e.g. "/password-generator". */
   path: string;
   name: string;
-  /** <title> without the site suffix. */
   title: string;
   description: string;
-  /** Short badge text shown above the H1. */
   badge: string;
-  /** Schema.org applicationCategory. */
   appCategory: string;
-  /** One-paragraph summary shown under the H1. */
   lead: string;
   sections: Section[];
   faqs: Faq[];
-  /** Human-readable review date, e.g. "December 2026". */
   reviewed: string;
 }
 

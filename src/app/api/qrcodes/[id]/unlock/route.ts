@@ -10,7 +10,6 @@ const unlockSchema = z.object({
   password: z.string().min(1).max(200),
 });
 
-/** Minimal view of a QR document for the unlock check. */
 interface QrWithPassword {
   publicId: string;
   destinationUrl?: string | null;

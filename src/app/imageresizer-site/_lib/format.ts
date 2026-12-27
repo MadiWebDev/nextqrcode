@@ -1,5 +1,3 @@
-/** Small display formatting helpers shared by the image tools. */
-
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes < 0) return '—';
   if (bytes < 1024) return `${bytes} B`;
@@ -20,7 +18,6 @@ export function formatPercentChange(before: number, after: number): string {
   return `${sign}${change.toFixed(1)}%`;
 }
 
-/** Parse a KB/MB target the user typed ("100", "100KB", "1 MB") into bytes. */
 export function parseTargetSize(input: string): number | null {
   const m = /^\s*([\d.]+)\s*(kb|mb|k|m|b)?\s*$/i.exec(input);
   if (!m) return null;

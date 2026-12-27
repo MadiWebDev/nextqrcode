@@ -9,12 +9,6 @@ import {
   POST_STATUSES,
 } from './types';
 
-/**
- * CSV import (spec §16): full parser, header detection, column mapping,
- * validation preview (dry run), duplicate detection, and an undoable
- * apply step (the caller deletes exactly the created ids to undo).
- */
-
 export function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
@@ -129,7 +123,7 @@ export function buildPostsFromRows(
 
   const dataRows = rows.slice(0, MAX_IMPORT_ROWS);
   dataRows.forEach((row, i) => {
-    const rowNum = i + 2; // 1-based + header
+    const rowNum = i + 2;
     const title = get(row, 'title');
     const caption = get(row, 'caption');
     if (!title && !caption) {
@@ -205,8 +199,6 @@ export function buildPostsFromRows(
 
   return { posts, errors, duplicates, totalRows: dataRows.length };
 }
-
-/* ---------------- Performance CSV import ---------------- */
 
 export interface PerformancePreview {
   entries: PerformanceEntry[];

@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Template gallery (spec §7): filter by profession / category /
- * ATS-safe / photo / columns, live-rendered thumbnails from each
- * template's own fictional sample, and "Use this template" which
- * creates a real resume in the local store and opens the editor.
- */
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';

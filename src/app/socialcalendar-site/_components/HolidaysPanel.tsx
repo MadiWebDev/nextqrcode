@@ -29,7 +29,6 @@ export default function HolidaysPanel({ openEditor }: { openEditor: (seed: Edito
   );
   const anyLunar = upcoming.some((h) => h.lunar);
 
-  /** Spec §11: one click plans a teaser → day-of → follow-up sequence. */
   const planThree = async (h: Holiday) => {
     const calendarId = store.data.calendars[0]?.id ?? '';
     const mk = (title: string, date: string, caption: string): Post => ({

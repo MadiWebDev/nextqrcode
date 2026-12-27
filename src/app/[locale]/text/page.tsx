@@ -1,11 +1,3 @@
-/**
- * Localized Text tool page (Phase 8).
- *
- * There is no standalone English `/text` landing page (text generation lives
- * in the home studio), so this wrapper renders `LandingGenerator` with
- * `type="text"` directly. English/x-default hreflang targets `/`, the English
- * entry point for the text generator.
- */
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { LandingGenerator } from '@/components/LandingGenerator';

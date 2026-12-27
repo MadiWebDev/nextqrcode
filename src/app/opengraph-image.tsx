@@ -4,7 +4,6 @@ export const alt = 'QR Studio — free QR code generator, no sign-up';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-/** Default OG card for the main QR Studio site (pages without their own card). */
 export default function OpengraphImage() {
   return new ImageResponse(
     <div

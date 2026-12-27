@@ -1,21 +1,6 @@
 'use client';
 
-/**
- * Apex importer for the invoice subdomain migration.
- *
- * Rendered on freeqrcode.tools/invoice-generator/app (src/app/invoice-site/
- * page.tsx, directly above <InvoiceApp />) until the migrated flag is set.
- * Clicking opens the bridge page on the old origin as a top-level popup —
- * never a hidden iframe, whose storage would be partitioned and could
- * silently read empty — and the user consents again there before anything
- * is sent. The payload is accepted only from the exact old origin with
- * the one-shot nonce (see _lib/migration-bridge.ts). Existing apex saves
- * are never silently overwritten: the user chooses merge / replace /
- * cancel, and merge/replace back up the current apex entries first.
- * Fallback for popup blockers and in-app webviews: the existing JSON
- * backup export/import in Settings.
- */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import {
   BRIDGE_PATH,
   MIGRATED_FLAG_KEY,
@@ -39,24 +24,31 @@ type State =
   | { kind: 'error'; message: string };
 
 const DISMISS_KEY = 'invoice-migration-banner-dismissed';
+const emptySubscribe = () => () => {};
 
 export function MigrationImportBanner() {
-  const [state, setState] = useState<State>({ kind: 'hidden' });
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const [state, setState] = useState<State>({ kind: 'idle' });
   const nonceRef = useRef<string>('');
   const popupRef = useRef<Window | null>(null);
 
+  const shouldHide =
+    !isClient ||
+    window.location.hostname !== 'freeqrcode.tools' ||
+    Boolean(window.localStorage.getItem(MIGRATED_FLAG_KEY)) ||
+    Boolean(window.sessionStorage.getItem(DISMISS_KEY));
+
   useEffect(() => {
-    // Only the apex can receive the payload (exact-origin check), and
-    // only until the user has migrated once.
-    if (window.location.hostname !== 'freeqrcode.tools') return;
-    if (window.localStorage.getItem(MIGRATED_FLAG_KEY)) return;
-    if (window.sessionStorage.getItem(DISMISS_KEY)) return;
-    setState({ kind: 'idle' });
+    if (shouldHide) return;
 
     const onMessage = (event: MessageEvent) => {
       const payload = validatePayload(event, nonceRef.current);
       if (!payload) return;
-      nonceRef.current = ''; // one-shot: a second payload is ignored
+      nonceRef.current = '';
       popupRef.current?.close();
       const existing = collectEntries(window.localStorage);
       const plan = planApply(payload.entries, existing);
@@ -80,7 +72,9 @@ export function MigrationImportBanner() {
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, []);
+  }, [shouldHide]);
+
+  if (shouldHide || state.kind === 'hidden') return null;
 
   function start() {
     const nonce = makeNonce();
@@ -96,9 +90,6 @@ export function MigrationImportBanner() {
     }
     popupRef.current = popup;
     setState({ kind: 'waiting' });
-    // Also hand the nonce over by postMessage once the bridge has had a
-    // moment to load; the bridge validates the exact apex origin. The
-    // URL fragment already carries it, so this is belt-and-braces.
     window.setTimeout(() => {
       popup.postMessage({ type: MSG_REQUEST, nonce }, OLD_ORIGIN);
     }, 600);
@@ -117,8 +108,6 @@ export function MigrationImportBanner() {
     window.sessionStorage.setItem(DISMISS_KEY, '1');
     setState({ kind: 'hidden' });
   }
-
-  if (state.kind === 'hidden') return null;
 
   return (
     <div className="mb-6 rounded-2xl border border-primary/30 bg-primary/5 p-5">

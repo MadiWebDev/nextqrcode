@@ -232,7 +232,6 @@ export default function QRConsentNoteBuilderPage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-consent-note-builder-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -248,7 +247,6 @@ export default function QRConsentNoteBuilderPage() {
           contact, and the fact that scanning is optional.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-consent-note-builder-in-content" format="in-article" />
 
         <p className="text-base leading-relaxed">
@@ -287,7 +285,6 @@ export default function QRConsentNoteBuilderPage() {
         </p>
       </article>
 
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-consent-note-builder-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -308,7 +305,6 @@ export default function QRConsentNoteBuilderPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-consent-note-builder-bottom" format="horizontal-banner" />
     </div>
   );

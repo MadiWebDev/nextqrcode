@@ -1,12 +1,5 @@
 import { NextResponse } from 'next/server';
 
-/**
- * GET /ads.txt — AdSense authorized-sellers declaration (IAB ads.txt spec).
- *
- * Reads the server-only ADSENSE_PUBLISHER_ID env var (never NEXT_PUBLIC_*,
- * never shipped to the client). Cached for one hour.
- */
-
 export const runtime = 'nodejs';
 export const revalidate = 3600;
 
@@ -17,10 +10,7 @@ export function GET(): NextResponse {
 
   const body = publisherId
     ? `google.com, ${publisherId}, DIRECT, ${ADSENSE_RELATIONSHIP_ID}\n`
-    : // No Disallow line here: that is robots.txt syntax, not ads.txt, and
-      // it confused the live file. When the env var is unset, return only
-      // a comment so AdSense does not see a bogus authorised-sellers line.
-      '# ads.txt pending: set ADSENSE_PUBLISHER_ID in Vercel, then redeploy\n';
+    : '# ads.txt pending: set ADSENSE_PUBLISHER_ID in Vercel, then redeploy\n';
 
   return new NextResponse(body, {
     headers: {

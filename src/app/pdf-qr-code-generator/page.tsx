@@ -289,7 +289,6 @@ export default function Page() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="pdf-qr-code-generator-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -304,7 +303,6 @@ export default function Page() {
           connections will give up, so compress it or split it first.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="pdf-qr-code-generator-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">What to put around the code</h3>
@@ -344,7 +342,6 @@ export default function Page() {
         </p>
       </article>
 
-      {/* Pre-related AdSlot */}
       <AdSlot id="pdf-qr-code-generator-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -365,7 +362,6 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="pdf-qr-code-generator-bottom" format="horizontal-banner" />
     </div>
   );

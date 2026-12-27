@@ -1,7 +1,6 @@
 import type { Repository } from './repository';
 import type { KvEntry } from './db';
 
-/** Small per-workspace settings stored in the kv table (schema v2). */
 export async function getKv<T>(
   repo: Repository,
   workspaceId: string,

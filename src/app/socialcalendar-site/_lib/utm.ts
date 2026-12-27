@@ -1,6 +1,5 @@
 import type { UtmParams } from './types';
 
-/** Slugify a campaign name the way analytics tools expect: lowercase, hyphenated. */
 export function slugifyCampaign(name: string): string {
   return name
     .toLowerCase()
@@ -17,11 +16,6 @@ export interface UtmResult {
   errors: string[];
 }
 
-/**
- * Build a UTM-tagged URL. Validates the base URL (http/https only),
- * replaces existing utm_* parameters rather than duplicating them, and
- * preserves any other query parameters and the fragment.
- */
 export function buildUtmUrl(
   base: string,
   params: UtmParams,
@@ -60,7 +54,6 @@ export function buildUtmUrl(
   return { ok: true, url: url.toString(), errors: [] };
 }
 
-/** Parse hashtags out of free text into a clean, de-duplicated list. */
 export function parseHashtagInput(text: string): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
@@ -75,7 +68,6 @@ export function parseHashtagInput(text: string): string[] {
   return out;
 }
 
-/** Find duplicate hashtags across groups (case-insensitive). */
 export function findDuplicateTags(
   groups: { name: string; tags: string[] }[]
 ): { tag: string; groups: string[] }[] {
@@ -93,7 +85,6 @@ export function findDuplicateTags(
     .map((e) => ({ tag: e.tag, groups: [...e.groups] }));
 }
 
-/** Banned-word check for a caption (whole-word, case-insensitive). */
 export function findBannedWords(text: string, banned: string[]): string[] {
   const hits: string[] = [];
   for (const word of banned) {

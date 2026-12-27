@@ -6,17 +6,11 @@ import { ImagePlus } from 'lucide-react';
 interface FileDropProps {
   onFiles: (files: File[]) => void;
   multiple?: boolean;
-  /** Also accept images pasted from the clipboard (default true). */
   paste?: boolean;
   label?: string;
   hint?: string;
 }
 
-/**
- * Shared upload surface for every tool: drag & drop, browse, and clipboard
- * paste. Validation happens in the caller (the engine's inspectFile), so
- * this component stays dumb about formats.
- */
 export function FileDrop({ onFiles, multiple = false, paste = true, label, hint }: FileDropProps) {
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);

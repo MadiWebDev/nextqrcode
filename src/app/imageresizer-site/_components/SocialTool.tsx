@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Social media image resizer: pick a platform + placement, and the image is
- * produced at exactly that published size — cover-cropped (fills the frame)
- * or contained on a background colour. Sizes reviewed 2026-11-13 against
- * platform documentation (see _lib/social-presets).
- */
 import { useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { renderResize } from '../_lib/engine/resize';

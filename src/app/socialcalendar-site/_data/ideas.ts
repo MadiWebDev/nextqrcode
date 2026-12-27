@@ -1,12 +1,3 @@
-/**
- * Built-in content idea library for the Social Media Calendar.
- *
- * Original, industry-specific post concepts a strategist can hand to a
- * client as-is: a concrete concept, a real opening hook, and a CTA that
- * matches the goal of the post. Ideas are starting points — adapt the
- * hook and CTA to the brand voice before scheduling.
- */
-
 export const INDUSTRIES: string[] = [
   'Ecommerce',
   'Restaurants',
@@ -32,19 +23,16 @@ export interface LibraryIdea {
   industry: string;
   title: string;
   description: string;
-  /** Platform id from the platform registry, e.g. "instagram". */
   platformId: string;
   pillar: string;
   format: string;
   hook: string;
   cta: string;
-  /** Hashtag text without the leading "#". */
   hashtags: string[];
   difficulty: 'easy' | 'medium' | 'advanced';
 }
 
 export const LIBRARY_IDEAS: LibraryIdea[] = [
-  // ── Ecommerce ──────────────────────────────────────────────────────────
   {
     id: 'ecommerce-first-impression-unboxing',
     industry: 'Ecommerce',
@@ -102,7 +90,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'easy',
   },
 
-  // ── Restaurants ────────────────────────────────────────────────────────
   {
     id: 'restaurants-build-the-signature-dish',
     industry: 'Restaurants',
@@ -160,7 +147,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'medium',
   },
 
-  // ── Real Estate ────────────────────────────────────────────────────────
   {
     id: 'real-estate-60-second-neighbourhood-tour',
     industry: 'Real Estate',
@@ -224,7 +210,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'advanced',
   },
 
-  // ── Fitness ────────────────────────────────────────────────────────────
   {
     id: 'fitness-form-fix-friday-squat',
     industry: 'Fitness',
@@ -282,7 +267,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'easy',
   },
 
-  // ── Education ──────────────────────────────────────────────────────────
   {
     id: 'education-study-technique-that-works',
     industry: 'Education',
@@ -340,7 +324,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'medium',
   },
 
-  // ── SaaS ───────────────────────────────────────────────────────────────
   {
     id: 'saas-one-workflow-in-90-seconds',
     industry: 'SaaS',
@@ -398,7 +381,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'medium',
   },
 
-  // ── Freelancers ────────────────────────────────────────────────────────
   {
     id: 'freelancers-how-a-project-is-priced',
     industry: 'Freelancers',
@@ -456,7 +438,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'medium',
   },
 
-  // ── Agencies ───────────────────────────────────────────────────────────
   {
     id: 'agencies-campaign-teardown-numbers',
     industry: 'Agencies',
@@ -526,7 +507,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'medium',
   },
 
-  // ── Fashion ────────────────────────────────────────────────────────────
   {
     id: 'fashion-one-piece-three-ways',
     industry: 'Fashion',
@@ -584,7 +564,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'advanced',
   },
 
-  // ── Beauty ─────────────────────────────────────────────────────────────
   {
     id: 'beauty-ingredient-decoder',
     industry: 'Beauty',
@@ -654,7 +633,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'advanced',
   },
 
-  // ── Travel ─────────────────────────────────────────────────────────────
   {
     id: 'travel-48-hour-itinerary-carousel',
     industry: 'Travel',
@@ -718,7 +696,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'easy',
   },
 
-  // ── Automotive ─────────────────────────────────────────────────────────
   {
     id: 'automotive-warning-lights-decoder',
     industry: 'Automotive',
@@ -776,7 +753,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'advanced',
   },
 
-  // ── Photography ────────────────────────────────────────────────────────
   {
     id: 'photography-same-spot-three-lenses',
     industry: 'Photography',
@@ -840,7 +816,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'easy',
   },
 
-  // ── Healthcare Clinics ─────────────────────────────────────────────────
   {
     id: 'healthcare-what-to-expect-first-visit',
     industry: 'Healthcare Clinics',
@@ -904,7 +879,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'easy',
   },
 
-  // ── Local Businesses ───────────────────────────────────────────────────
   {
     id: 'local-saturday-staff-spotlight',
     industry: 'Local Businesses',
@@ -962,7 +936,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'easy',
   },
 
-  // ── Nonprofits ─────────────────────────────────────────────────────────
   {
     id: 'nonprofits-where-a-donation-goes',
     industry: 'Nonprofits',
@@ -1026,7 +999,6 @@ export const LIBRARY_IDEAS: LibraryIdea[] = [
     difficulty: 'medium',
   },
 
-  // ── Creators ───────────────────────────────────────────────────────────
   {
     id: 'creators-hook-teardown-own-analytics',
     industry: 'Creators',

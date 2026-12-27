@@ -1,9 +1,5 @@
 import type { FilterState, Post } from './types';
 
-/**
- * Search + filtering (spec §13). Matching is diacritic-insensitive and
- * case-insensitive, so "cafe" finds "Café launch".
- */
 export function normalizeText(value: string): string {
   return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 }
@@ -53,7 +49,6 @@ export function filterPosts(
   });
 }
 
-/** Serialize the shareable subset of a filter to URL search params. */
 export function filterToParams(filter: FilterState): URLSearchParams {
   const params = new URLSearchParams();
   if (filter.query) params.set('q', filter.query);

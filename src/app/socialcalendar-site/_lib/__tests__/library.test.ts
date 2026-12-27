@@ -1,6 +1,3 @@
-// Built-in library tests: the idea library covers every industry with
-// usable, specific content, and the template helpers fill placeholders
-// without ever silently dropping copy.
 import { describe, expect, it } from 'vitest';
 import { INDUSTRIES, LIBRARY_IDEAS } from '../../_data/ideas';
 import { BUILTIN_TEMPLATES, applyTemplate, extractPlaceholders } from '../../_data/templates';

@@ -5,12 +5,6 @@ import { rt } from '../../_lib/schema';
 import { formatDateRange } from '../../_lib/dates';
 import { REGIONS } from '../../_lib/regions';
 
-/**
- * Live preview. Phase 3 renders a faithful structured preview of the
- * document; Phase 4 replaces the internals with the template engine's
- * paginated page model (same props contract: doc + photo object URL).
- */
-
 function Rich({ blocks }: { blocks: RichText }) {
   return (
     <>
@@ -189,7 +183,7 @@ export function ResumePreview(props: { doc: ResumeDoc; photoUrl?: string }) {
   const sensitiveShown = Object.entries(doc.sensitive)
     .filter(([, f]) => f?.include && f.value.trim())
     .map(([k, f]) => ({ key: k, value: f!.value }));
-  const pageWidth = doc.theme.pageSize === 'a4' ? 794 : 816; // ~96dpi px
+  const pageWidth = doc.theme.pageSize === 'a4' ? 794 : 816;
   const pageHeight = doc.theme.pageSize === 'a4' ? 1123 : 1056;
   return (
     <div

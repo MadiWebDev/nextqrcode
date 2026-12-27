@@ -37,7 +37,6 @@ export default function CookiePolicyPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
         <ol className="flex items-center gap-1.5">
           <li>
@@ -61,7 +60,6 @@ export default function CookiePolicyPage() {
         </p>
       </header>
 
-      {/* What are cookies */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">What Are Cookies?</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -77,18 +75,16 @@ export default function CookiePolicyPage() {
             essential preferences rather than traditional cookies. localStorage stores data directly
             on your device and is never transmitted to any server during normal browsing. The
             distinction matters: localStorage data stays local unless JavaScript code explicitly
-            sends it elsewhere. Some features do send data to a server — optional accounts,
-            dynamic (editable) QR codes, hosted cards and uploads — and those are explained in
-            the Privacy Policy. Third-party advertising and analytics platforms (Google, and
-            Ahrefs after you accept) may set traditional cookies as described below: analytics
-            and ad personalisation follow your consent choice via the banner at the bottom of
-            the page, while the AdSense script itself loads when an ad client is configured so
-            ads can be served and measured.
+            sends it elsewhere. Some features do send data to a server — optional accounts, dynamic
+            (editable) QR codes, hosted cards and uploads — and those are explained in the Privacy
+            Policy. Third-party advertising and analytics platforms (Google, and Ahrefs after you
+            accept) may set traditional cookies as described below: analytics and ad personalisation
+            follow your consent choice via the banner at the bottom of the page, while the AdSense
+            script itself loads when an ad client is configured so ads can be served and measured.
           </p>
         </div>
       </section>
 
-      {/* Cookie table */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Cookies We Use</h2>
         <div className="overflow-x-auto">
@@ -135,7 +131,8 @@ export default function CookiePolicyPage() {
                 <td className="p-2 border-b border-border/50 font-mono text-xs">_ga</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">Analytics</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">
-                  Google Analytics visitor ID, when analytics is configured; storage follows your consent choice
+                  Google Analytics visitor ID, when analytics is configured; storage follows your
+                  consent choice
                 </td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">2 years</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">Google</td>
@@ -144,7 +141,8 @@ export default function CookiePolicyPage() {
                 <td className="p-2 border-b border-border/50 font-mono text-xs">_ga_*</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">Analytics</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">
-                  Google Analytics session data, when analytics is configured; storage follows your consent choice
+                  Google Analytics session data, when analytics is configured; storage follows your
+                  consent choice
                 </td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">1 year</td>
                 <td className="p-2 border-b border-border/50 text-muted-foreground">Google</td>
@@ -195,7 +193,6 @@ export default function CookiePolicyPage() {
       </section>
 
       <AdSlot id="cookie-policy-in-content" format="in-article" />
-      {/* How to control cookies */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">How to Control Cookies</h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
@@ -273,7 +270,6 @@ export default function CookiePolicyPage() {
         </div>
       </section>
 
-      {/* Opting out */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">
           Opting Out of Advertising Cookies
@@ -321,7 +317,6 @@ export default function CookiePolicyPage() {
       </section>
 
       <AdSlot id="cookie-policy-pre-related" format="horizontal-banner" />
-      {/* Changes */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Changes to This Policy</h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -331,7 +326,6 @@ export default function CookiePolicyPage() {
         </p>
       </section>
 
-      {/* Contact */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Contact</h2>
         <p className="text-muted-foreground leading-relaxed">

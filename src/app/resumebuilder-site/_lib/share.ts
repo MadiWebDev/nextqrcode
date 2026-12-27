@@ -1,11 +1,3 @@
-/**
- * Shareable read-only links (spec §9): the resume is encoded into
- * the URL fragment (#…), which browsers never send to a server, so
- * the link works without any backend or storage. The photo never
- * travels (it lives only in this browser's database); sensitive
- * fields travel only when the user explicitly ticks the box, and the
- * UI says plainly that anyone with the link can read what it carries.
- */
 import type { ResumeDoc } from './schema';
 import { ResumeDocSchema } from './schema';
 
@@ -43,7 +35,6 @@ async function inflate(data: Uint8Array): Promise<Uint8Array> {
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
-/** Strip what must not travel and return the shareable document. */
 export function shareableDoc(doc: ResumeDoc, includeSensitive: boolean): ResumeDoc {
   return {
     ...doc,

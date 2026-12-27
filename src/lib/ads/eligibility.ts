@@ -1,15 +1,3 @@
-/**
- * Ad + indexing eligibility for public QR pages (/q/[publicId]).
- *
- * Policy (mirrors the AdSense rules in docs/ADSENSE.md, Phase 7):
- * - A /q/ page may be indexed ONLY when the QR is public, passed moderation,
- *   and has a unique, owner-written title.
- * - Ads may appear ONLY on indexable pages that are also "substantive":
- *   a real title plus either a description or meaningful usage (10+ scans).
- * - Everything else stays noindex and ad-free. /r/* short links, the dashboard,
- *   login, error pages and thin pages never carry ads (enforced by placement,
- *   not just this helper).
- */
 export interface QrEligibilityInput {
   visibility: string;
   moderationStatus: string;
@@ -19,9 +7,7 @@ export interface QrEligibilityInput {
 }
 
 export interface QrEligibility {
-  /** May appear in sitemap + carry index,follow. */
   indexable: boolean;
-  /** May render AdSlot units. Implies indexable. */
   adsEligible: boolean;
   reasons: string[];
 }

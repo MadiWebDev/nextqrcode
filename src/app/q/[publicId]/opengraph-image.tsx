@@ -9,11 +9,6 @@ export const runtime = 'nodejs';
 export const contentType = 'image/png';
 export const size = { width: 1200, height: 630 };
 
-/**
- * Dynamic OG image for public QR pages: renders the actual QR code
- * (generated server-side with the `qrcode` package) next to the title.
- * Only meaningful for active codes; otherwise falls back to brand art.
- */
 export default async function OgImage({ params }: { params: Promise<{ publicId: string }> }) {
   const { publicId } = await params;
   let encoded = siteConfig.url;
@@ -40,9 +35,7 @@ export default async function OgImage({ params }: { params: Promise<{ publicId: 
         title = qr.title?.trim() || `${meta.label} QR Code`;
       }
     }
-  } catch {
-    /* fall back to brand art */
-  }
+  } catch {}
 
   let qrDataUrl = '';
   try {

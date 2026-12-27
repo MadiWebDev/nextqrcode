@@ -59,7 +59,6 @@ export default async function LabelSheetPage({ params }: Props) {
 
       <AdSlot id={`qr-labels-${sheet.slug}-top`} format="horizontal-banner" />
 
-      {/* Generator */}
       <LandingGenerator
         type="url"
         data={{
@@ -78,17 +77,14 @@ export default async function LabelSheetPage({ params }: Props) {
         }}
       />
 
-      {/* AdSlot */}
       <AdSlot id={`label-${sheet.slug}-mid`} format="horizontal-banner" />
 
-      {/* Technical Specs */}
       <section className="bg-card border border-border/70 rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-3">
           <Ruler className="w-6 h-6 text-blue-500" />
           <h2 className="text-2xl font-bold text-foreground">Print Specifications: {sheet.name}</h2>
         </div>
 
-        {/* Dimension grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs sm:text-sm">
           {[
             {
@@ -110,7 +106,6 @@ export default async function LabelSheetPage({ params }: Props) {
           ))}
         </div>
 
-        {/* Alignment tip */}
         <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-start gap-3 text-xs sm:text-sm text-blue-800 dark:text-blue-300">
           <Printer className="w-5 h-5 flex-shrink-0 text-blue-600 dark:text-blue-400 mt-0.5" />
           <div>
@@ -119,7 +114,6 @@ export default async function LabelSheetPage({ params }: Props) {
           </div>
         </div>
 
-        {/* Common pitfalls */}
         <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-start gap-3 text-xs sm:text-sm text-amber-800 dark:text-amber-300">
           <Tag className="w-5 h-5 flex-shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
           <div>
@@ -128,7 +122,6 @@ export default async function LabelSheetPage({ params }: Props) {
           </div>
         </div>
 
-        {/* Use cases */}
         <div className="pt-4 border-t border-border/50">
           <h3 className="text-sm font-semibold text-foreground mb-2">Typical Use Cases:</h3>
           <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
@@ -138,7 +131,6 @@ export default async function LabelSheetPage({ params }: Props) {
           </ul>
         </div>
 
-        {/* Long-form content */}
         <div className="prose dark:prose-invert max-w-none text-sm sm:text-base text-muted-foreground leading-relaxed whitespace-pre-line pt-4 border-t border-border/50">
           {sheet.content.trim()}
         </div>
@@ -146,7 +138,6 @@ export default async function LabelSheetPage({ params }: Props) {
 
       <AdSlot id={`qr-labels-${sheet.slug}-in-content`} format="in-article" />
 
-      {/* FAQs */}
       {sheet.faqs.length > 0 && (
         <section className="space-y-4">
           <h2 className="text-xl font-bold text-foreground">Frequently Asked Questions</h2>
@@ -163,7 +154,6 @@ export default async function LabelSheetPage({ params }: Props) {
 
       <AdSlot id={`qr-labels-${sheet.slug}-pre-related`} format="horizontal-banner" />
 
-      {/* Other label sheets */}
       <section className="space-y-4">
         <h3 className="text-lg font-bold text-foreground">Explore Other Label Sheet Templates</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">

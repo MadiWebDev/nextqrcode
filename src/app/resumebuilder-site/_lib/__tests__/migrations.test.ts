@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { migrate0to1, migrateToCurrent } from '../migrations';
 import { newResumeDoc } from '../defaults';
 
-/** Fixture: a v0 (pre-release flat draft) document. */
 const V0_FIXTURE = {
   id: 'legacy-1',
   title: 'Old CV',

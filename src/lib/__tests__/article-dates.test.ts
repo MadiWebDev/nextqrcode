@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { isFutureDate, visiblePublishedAt } from '../article-dates';
 
-// Fixed "today" so the boundary cases are deterministic.
 const TODAY = new Date('2026-12-12T12:00:00Z');
 
 describe('visiblePublishedAt (future-Published suppression)', () => {

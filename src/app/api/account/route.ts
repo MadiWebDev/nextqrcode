@@ -1,11 +1,3 @@
-/**
- * DELETE /api/account — permanently delete the caller's account and all of
- * their data (QR codes, scan events, templates, user record).
- *
- * Auth.js issues JWT sessions, which cannot be revoked server-side, so after
- * a successful DELETE the client calls signOut() to clear the session cookie.
- */
-
 import { NextResponse } from 'next/server';
 import { getUserId } from '@/lib/auth';
 import { deleteUserData } from '@/app/dashboard/_lib/queries';

@@ -17,7 +17,6 @@ describe('timezone engine', () => {
   });
 
   it('America/New_York spring forward: post-gap time uses EDT', () => {
-    // 2026-03-08: clocks jump 02:00 → 03:00.
     expect(zonedTimeToUtc('America/New_York', 2026, 3, 8, 1, 30).toISOString()).toBe(
       '2026-03-08T06:30:00.000Z'
     );
@@ -29,8 +28,6 @@ describe('timezone engine', () => {
   it('America/New_York gap time resolves to an instant after the gap', () => {
     const resolved = zonedTimeToUtc('America/New_York', 2026, 3, 8, 2, 30);
     const parts = utcToZonedParts('America/New_York', resolved);
-    // 02:30 does not exist; the engine must not return an instant whose
-    // wall time reads earlier than requested — it lands at/after 03:00.
     expect(parts.hour).toBeGreaterThanOrEqual(3);
     expect(parts.day).toBe(8);
   });
@@ -79,7 +76,7 @@ describe('timezone engine', () => {
 
 describe('civil dates', () => {
   it('monthGrid returns 42 cells aligned to week start', () => {
-    const grid = monthGrid(2026, 2, 1); // Feb 2026, Monday start
+    const grid = monthGrid(2026, 2, 1);
     expect(grid).toHaveLength(42);
     expect(grid[0]).toBe('2026-01-26');
     expect(grid).toContain('2026-02-01');
@@ -103,7 +100,7 @@ describe('civil dates', () => {
 
 describe('recurrence', () => {
   const base = {
-    scheduledAt: '2026-03-02T14:00:00.000Z', // Mon 09:00 in New York (EST)
+    scheduledAt: '2026-03-02T14:00:00.000Z',
     timezone: 'America/New_York',
   };
 
@@ -114,7 +111,6 @@ describe('recurrence', () => {
       new Date('2026-04-01T00:00:00Z')
     );
     expect(occ.map((o) => o.localDate)).toEqual(['2026-03-02', '2026-03-09', '2026-03-16']);
-    // After 2026-03-08 the zone is EDT (UTC-4): 09:00 local = 13:00Z.
     expect(occ[1].scheduledAt).toBe('2026-03-09T13:00:00.000Z');
     expect(occ[2].scheduledAt).toBe('2026-03-16T13:00:00.000Z');
   });

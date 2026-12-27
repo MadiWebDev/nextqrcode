@@ -1,10 +1,5 @@
 'use client';
 
-/**
- * Image maths calculators: aspect ratio, DPI and print size. Pure,
- * instant, and honest about the maths — including the classic gotcha that
- * "300 DPI" only means something together with a physical size.
- */
 import { useState } from 'react';
 
 const inputCls = 'w-full rounded-lg border border-border bg-background px-3 py-2 text-sm';

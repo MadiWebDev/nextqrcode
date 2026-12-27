@@ -1,12 +1,3 @@
-/**
- * Social Media Calendar — shared data model (spec §6).
- *
- * Everything is local-first: these records live in the user's browser
- * (IndexedDB via Dexie, see db.ts). No record is ever transmitted
- * anywhere by this application unless the user explicitly exports it
- * or opts into a future SyncAdapter (see sync.ts — interface only).
- */
-
 export type PostStatus =
   | 'idea'
   | 'draft'
@@ -28,7 +19,6 @@ export const POST_STATUSES: PostStatus[] = [
   'archived',
 ];
 
-/** Default Kanban pipeline (spec §7) — the workflow subset of PostStatus. */
 export const PIPELINE_STATUSES: PostStatus[] = [
   'idea',
   'draft',
@@ -72,7 +62,6 @@ export const PRIORITIES: Priority[] = ['low', 'normal', 'high', 'urgent'];
 
 export interface BrandKit {
   brandName: string;
-  /** data: URL of an uploaded logo, stored locally only. */
   logoDataUrl?: string;
   primaryColor: string;
   secondaryColor: string;
@@ -89,14 +78,10 @@ export interface BrandKit {
 export interface Workspace {
   id: string;
   name: string;
-  /** IANA time-zone identifier, e.g. "Asia/Karachi". */
   timezone: string;
-  /** 0 = Sunday … 6 = Saturday. */
   weekStart: number;
-  /** Enabled platform ids (see platforms.ts registry). */
   platformIds: string[];
   brand: BrandKit;
-  /** Default kanban column order (PostStatus subset, customizable). */
   pipeline: PostStatus[];
   createdAt: string;
   updatedAt: string;
@@ -113,9 +98,7 @@ export interface Calendar {
 export interface RecurrenceRule {
   freq: 'daily' | 'weekly' | 'monthly';
   interval: number;
-  /** For weekly: weekdays 0–6. */
   weekdays?: number[];
-  /** ISO date (yyyy-mm-dd) the series ends, inclusive. */
   until?: string;
   count?: number;
 }
@@ -140,12 +123,9 @@ export interface Post {
   title: string;
   caption: string;
   description: string;
-  /** Per-platform caption overrides; absent key = use master caption. */
   platformCaptions: Record<string, string>;
   platformIds: string[];
-  /** ISO instant (UTC) or null when unscheduled. */
   scheduledAt: string | null;
-  /** IANA zone the scheduledAt wall-time was authored in. */
   timezone: string;
   status: PostStatus;
   contentType: ContentType;
@@ -158,11 +138,9 @@ export interface Post {
   mediaIds: string[];
   checklist: ChecklistItemState[];
   recurrence?: RecurrenceRule;
-  /** Id of the recurrence master post when this is a generated occurrence. */
   recurrenceMasterId?: string;
   seriesId?: string;
   seriesSeq?: number;
-  /** Repurposing: the post this one was derived from. */
   sourcePostId?: string;
   evergreen?: EvergreenMeta;
   utm?: UtmParams;
@@ -200,7 +178,6 @@ export interface Campaign {
   name: string;
   description: string;
   goal: string;
-  /** yyyy-mm-dd */
   startDate: string;
   endDate: string;
   status: CampaignStatus;
@@ -232,13 +209,11 @@ export interface HashtagGroup {
 
 export interface Template {
   id: string;
-  /** null = built-in library template. */
   workspaceId: string | null;
   name: string;
   category: string;
   caption: string;
   contentType: ContentType;
-  /** Placeholder keys found in the caption, e.g. ["product", "offer"]. */
   placeholders: string[];
   notes: string;
 }
@@ -255,7 +230,6 @@ export interface Idea {
   cta?: string;
   hashtags: string[];
   difficulty: 'easy' | 'medium' | 'advanced';
-  /** Built-in library idea this was saved from, when applicable. */
   libraryIdeaId?: string;
   createdAt: string;
 }
@@ -269,7 +243,6 @@ export interface ChecklistTemplate {
 
 export type ApprovalCommentKind = 'comment' | 'approval' | 'change-request' | 'status-change';
 
-/** Local workspace notes — NOT a multi-user system (spec §18 labelling rule). */
 export interface ApprovalComment {
   id: string;
   workspaceId: string;
@@ -304,13 +277,11 @@ export interface PerformanceMetrics {
   custom?: Record<string, number>;
 }
 
-/** Manually entered or CSV-imported results — never invented (spec §16). */
 export interface PerformanceEntry {
   id: string;
   workspaceId: string;
   postId: string;
   platformId: string;
-  /** yyyy-mm-dd the results describe. */
   date: string;
   metrics: PerformanceMetrics;
   createdAt: string;
@@ -336,7 +307,6 @@ export interface NotificationSettings {
 export interface PlatformConfig {
   workspaceId: string;
   platformId: string;
-  /** User-adjusted character limit overriding the registry guidance. */
   customCharLimit?: number;
   notes?: string;
 }
@@ -377,7 +347,6 @@ export interface BestTimeSlot {
   id: string;
   workspaceId: string;
   platformId: string;
-  /** 0 = Sunday … 6 = Saturday. */
   weekday: number;
   hour: number;
   source: 'manual' | 'guidance' | 'computed';
@@ -399,11 +368,9 @@ export interface AutomationRule {
   workspaceId: string;
   name: string;
   trigger: RuleTrigger;
-  /** Status the trigger watches, for status-changed rules. */
   triggerStatus?: PostStatus;
   action: 'flag-missing-alt' | 'suggest-recycle' | 'gap-alert' | 'mark-ready' | 'remind-approval';
   enabled: boolean;
-  /** Suggestion rules never mutate data; action rules do one labelled thing. */
   suggestionOnly: boolean;
   createdAt: string;
 }
@@ -435,7 +402,6 @@ export interface LocalProfile {
   createdAt: string;
 }
 
-/** Full-database backup envelope (spec §6). */
 export interface BackupFile {
   app: 'socialcalendar';
   schemaVersion: number;

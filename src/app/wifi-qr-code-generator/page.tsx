@@ -1,18 +1,5 @@
 'use client';
 
-/**
- * WiFi QR Code Generator Page
- *
- * Client wrapper that combines:
- *  - WifiDetector  → lets the user pre-fill their current network details
- *  - LandingGenerator → the full WiFi QR generator with export / customisation
- *
- * The metadata export lives in the sibling `layout.tsx` or is injected via the
- * parent Server Component root (see Next.js docs on mixed Server/Client trees).
- * Because `generateMetadata` cannot be used in a 'use client' file we keep
- * metadata in the page-level layout instead (or accept static OG from the root).
- */
-
 import { useRef, useState, useMemo, useCallback } from 'react';
 import Link from 'next/link';
 import { WifiDetector } from '@/components/WifiDetector';
@@ -89,7 +76,6 @@ export default function WifiQRPage() {
     if (t !== type) window.location.href = `/?type=${t}`;
   }, []);
 
-  /** Called by WifiDetector when the user clicks "Generate QR for This Network" */
   const handleDetectorFill = useCallback(
     (values: { ssid: string; password: string; encryption: string; hidden: string }) => {
       setQrData((prev) => ({
@@ -105,7 +91,6 @@ export default function WifiQRPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
-      {/* Hero */}
       <section className="text-center space-y-4 max-w-3xl mx-auto">
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
           Free WiFi QR Code Generator — Share Your Network Instantly
@@ -116,12 +101,10 @@ export default function WifiQRPage() {
         </p>
       </section>
 
-      {/* ── Detector banner ───────────────────────────────────────────────── */}
       <section aria-label="Detect current WiFi">
         <WifiDetector onFill={handleDetectorFill} />
       </section>
 
-      {/* ── Generator ─────────────────────────────────────────────────────── */}
       <section
         aria-label="WiFi QR code generator"
         className="grid grid-cols-1 md:grid-cols-[1fr_340px] gap-6"
@@ -150,7 +133,6 @@ export default function WifiQRPage() {
       </section>
       <AdSlot id="wifi-qr-code-generator-after-tool" format="horizontal-banner" />
 
-      {/* ── How-to ─────────────────────────────────────────────────────────── */}
       <section className="space-y-4 max-w-3xl mx-auto">
         <h2 className="text-2xl font-bold">How to create a WiFi QR code</h2>
         <ol className="space-y-3">
@@ -170,8 +152,6 @@ export default function WifiQRPage() {
       </section>
       <AdSlot id="wifi-qr-code-generator-in-content" format="in-article" />
 
-      {/* ── FAQ ──────────────────────────────────────────────────────────────── */}
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {FAQS.length > 0 && (
         <JsonLd
           data={{
@@ -202,7 +182,6 @@ export default function WifiQRPage() {
       </section>
 
       <AdSlot id="wifi-qr-code-generator-pre-related" format="horizontal-banner" />
-      {/* ── Related tools ─────────────────────────────────────────────────── */}
       <section className="space-y-3 max-w-3xl mx-auto">
         <h2 className="text-xl font-bold">Related QR Code Tools</h2>
         <div className="flex flex-wrap gap-2">

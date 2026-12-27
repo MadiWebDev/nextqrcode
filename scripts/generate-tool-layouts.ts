@@ -4,7 +4,6 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const APP_DIR = path.join(ROOT, 'src', 'app');
 
-// Read sitemap to get toolPaths and generatorPaths
 const sitemapContent = fs.readFileSync(path.join(APP_DIR, 'sitemap.ts'), 'utf8');
 
 const toolMatch = sitemapContent.match(/const toolPaths = \[([\s\S]*?)\];/);
@@ -34,7 +33,7 @@ for (const slug of targetSlugs) {
   const pagePath = path.join(dir, 'page.tsx');
 
   if (fs.existsSync(layoutPath)) {
-    continue; // already has layout
+    continue;
   }
 
   let pageContent = '';
@@ -44,11 +43,10 @@ for (const slug of targetSlugs) {
       pageContent.includes('export const metadata') ||
       pageContent.includes('export async function generateMetadata')
     ) {
-      continue; // already exports metadata
+      continue;
     }
   }
 
-  // Extract h1 and description from pageContent
   let title = '';
   let description = '';
 
@@ -60,9 +58,7 @@ for (const slug of targetSlugs) {
       .trim();
   }
 
-  // Clean title
   if (!title || title.includes('{') || title.length < 3) {
-    // Generate from slug
     title = slug
       .split('-')
       .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
@@ -75,7 +71,6 @@ for (const slug of targetSlugs) {
       .replace(/Dpi/g, 'DPI');
   }
 
-  // Extract description
   const pMatch =
     pageContent.match(
       /<p[^>]*class(?:Name)?=["'][^"']*text-muted-foreground[^"']*["'][^>]*>([\s\S]*?)<\/p>/
@@ -97,7 +92,6 @@ for (const slug of targetSlugs) {
     description = `Free online ${title.toLowerCase()} tool. Fast, accurate, and completely client-side in your browser with instant preview and vector export.`;
   }
 
-  // Ensure title has brand suffix if not already present
   const metaTitle = title.toLowerCase().includes('qr')
     ? `${title} — QR Studio`
     : `${title} QR Code Tool — QR Studio`;

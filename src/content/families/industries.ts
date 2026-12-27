@@ -1,20 +1,6 @@
 import type { ContentEntry } from '../schema';
 import { INDUSTRY_USE_CASES, type IndustryUseCasePage } from '../../data/industries';
 
-/**
- * Adapter: src/data/industries.ts → ContentEntry[].
- *
- * Derives the unified content fields from the industry × use-case data:
- * - h1 from the entry's h1
- * - internalLinks: ≥5 real site paths — a relevant generator, two tools,
- *   a content hub, and two sibling industry pages
- * - lastReviewed from the entry's updatedAt
- * - sources: only verified URLs, attached when the entry references the
- *   corresponding standard (ISO/IEC 18004, GS1, HL7 FHIR)
- * - status 'published'
- */
-
-/** Primary generator most relevant to each use-case page. */
 const PRIMARY_GENERATOR: Record<string, string> = {
   'retail-product-authentication': '/url-qr-code-generator',
   'retail-inventory-asset-tagging': '/bulk-generator',
@@ -58,7 +44,6 @@ const PRIMARY_GENERATOR: Record<string, string> = {
   'fitness-personal-trainer-booking': '/vcard-qr-code-generator',
 };
 
-/** Two supporting tools per industry — all are real static routes. */
 const INDUSTRY_TOOLS: Record<string, [string, string]> = {
   Retail: ['/qr-size-calculator', '/printed-qr-tester'],
   Restaurants: ['/qr-size-calculator', '/qr-safety-checker'],
@@ -87,7 +72,6 @@ const FHIR_SOURCE = {
   url: 'https://www.hl7.org/fhir/',
 };
 
-/** Attach a verified source only when the entry references that standard. */
 function sourcesFor(entry: IndustryUseCasePage): ContentEntry['sources'] {
   const sources: ContentEntry['sources'] = [];
   if (/ISO\/IEC 18004|Error Correction Level/.test(entry.content)) sources.push(ISO_SOURCE);
@@ -96,7 +80,6 @@ function sourcesFor(entry: IndustryUseCasePage): ContentEntry['sources'] {
   return sources;
 }
 
-/** Sibling slugs within the same industry (for contextual internal links). */
 function siblingSlugs(entry: IndustryUseCasePage): string[] {
   const peers = INDUSTRY_USE_CASES.filter(
     (p) => p.industry === entry.industry && p.slug !== entry.slug
@@ -109,7 +92,6 @@ function internalLinksFor(entry: IndustryUseCasePage, index: number): string[] {
   const tools = INDUSTRY_TOOLS[entry.industry] ?? ['/qr-size-calculator', '/qr-scanner'];
   const hub = index % 2 === 0 ? '/blog' : '/glossary';
   const siblings = siblingSlugs(entry).map((s) => `/industries/${s}`);
-  // Deduplicate while preserving order; every target is a real site path.
   return Array.from(new Set([generator, ...tools, hub, ...siblings]));
 }
 

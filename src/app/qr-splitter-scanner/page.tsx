@@ -29,7 +29,6 @@ import { JsonLd } from '@/lib/seo/jsonld';
 export default function QRSplitterScannerPage() {
   const [activeTab, setActiveTab] = useState<'split' | 'assemble'>('split');
 
-  // Splitter State
   const [inputText, setInputText] = useState(
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Section two of the technical payload includes cryptographic keys and data frames.'
   );
@@ -38,7 +37,6 @@ export default function QRSplitterScannerPage() {
   const [chunkQRDataUrls, setChunkQRDataUrls] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
 
-  // Assembler State
   const [assembledParts, setAssembledParts] = useState<
     Record<number, { total: number; data: string }>
   >({});
@@ -46,7 +44,6 @@ export default function QRSplitterScannerPage() {
   const [assembledText, setAssembledText] = useState<string>('');
   const assembleFileInputRef = useRef<HTMLInputElement>(null);
 
-  // Split logic: chunks are derived directly from input (pure memo, no state sync)
   const chunks = useMemo(() => {
     if (!inputText) return [];
 
@@ -56,14 +53,12 @@ export default function QRSplitterScannerPage() {
 
     for (let i = 0; i < count; i++) {
       const partData = raw.slice(i * chunkSize, (i + 1) * chunkSize);
-      // Format: [PART:i+1/count]:payload
       pieces.push(`[PART:${i + 1}/${count}]:${partData}`);
     }
 
     return pieces;
   }, [inputText, chunkSize]);
 
-  // Generate QR for all chunks (state updates happen in the async callback)
   useEffect(() => {
     let cancelled = false;
 
@@ -84,7 +79,6 @@ export default function QRSplitterScannerPage() {
     };
   }, [chunks]);
 
-  // Decode uploaded image for assembler
   const handleAssembleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
@@ -125,7 +119,6 @@ export default function QRSplitterScannerPage() {
       const next = { ...prev, [partNum]: { total: totalParts, data: payload } };
       setAssembledTotal(totalParts);
 
-      // Check if complete
       if (Object.keys(next).length === totalParts) {
         let full = '';
         for (let i = 1; i <= totalParts; i++) {
@@ -186,7 +179,6 @@ export default function QRSplitterScannerPage() {
         </p>
       </header>
 
-      {/* Mode Switcher */}
       <div className="flex gap-2 mb-8 border-b border-border pb-3">
         <Button
           variant={activeTab === 'split' ? 'default' : 'ghost'}
@@ -208,7 +200,6 @@ export default function QRSplitterScannerPage() {
 
       {activeTab === 'split' ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Controls (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
             <Card className="p-6 border-border/80 shadow-xs space-y-5">
               <div>
@@ -262,7 +253,6 @@ export default function QRSplitterScannerPage() {
             </Card>
           </div>
 
-          {/* Right Sticky Preview (5 cols) */}
           <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
             <Card className="p-6 border-border/80 shadow-md space-y-5 text-center">
               <div className="flex items-center justify-between border-b border-border/60 pb-3">
@@ -291,7 +281,6 @@ export default function QRSplitterScannerPage() {
                 <div className="py-12 text-sm text-muted-foreground">No data to encode</div>
               )}
 
-              {/* Navigation Controls */}
               {chunks.length > 1 && (
                 <div className="flex items-center justify-center gap-3 pt-2">
                   <Button
@@ -332,7 +321,6 @@ export default function QRSplitterScannerPage() {
           </div>
         </div>
       ) : (
-        /* Assembler Mode */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-6">
             <Card className="p-6 border-border/80 shadow-xs space-y-5">
@@ -363,7 +351,6 @@ export default function QRSplitterScannerPage() {
                 </div>
               </div>
 
-              {/* Progress of Collected Parts */}
               {assembledTotal > 0 && (
                 <div className="space-y-3 pt-3">
                   <div className="flex justify-between items-center text-xs font-semibold">
@@ -431,7 +418,6 @@ export default function QRSplitterScannerPage() {
 
       <AdSlot id="splitter-mid" format="horizontal-banner" />
 
-      {/* 800+ Words Guide */}
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
         <h2 className="text-2xl font-bold text-foreground">
           How Multi-Part QR Code Serialization Overcomes Data Capacity Limits
@@ -470,8 +456,6 @@ export default function QRSplitterScannerPage() {
 
       <AdSlot id="qr-splitter-scanner-pre-related" format="horizontal-banner" />
 
-      {/* Structured FAQ Section */}
-      {/* FAQ structured data — generated from the exact faqs rendered below (SEO program) */}
       {faqs.length > 0 && (
         <JsonLd
           data={{

@@ -1,11 +1,3 @@
-/**
- * Cached Mongoose connection for serverless runtimes.
- *
- * The connection (and its in-flight promise) is cached on `globalThis` so it
- * survives hot reloads in dev and is reused across invocations on the same
- * serverless instance in production. Nothing here throws at import time —
- * missing configuration surfaces only when `dbConnect()` is called.
- */
 import mongoose from 'mongoose';
 
 interface MongooseCache {
@@ -23,15 +15,10 @@ const cache: MongooseCache = globalThis.__mongooseCache ?? {
 };
 globalThis.__mongooseCache = cache;
 
-/** True when a MongoDB connection string is available. */
 export function isDbConfigured(): boolean {
   return Boolean(process.env.MONGODB_URI);
 }
 
-/**
- * Return the shared Mongoose connection, creating it on first use.
- * @throws {Error} when MONGODB_URI is not configured.
- */
 export async function dbConnect(): Promise<typeof mongoose> {
   if (cache.conn) {
     return cache.conn;

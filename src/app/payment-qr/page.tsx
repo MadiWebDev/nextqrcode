@@ -33,10 +33,8 @@ export default function PaymentHubPage() {
         </p>
       </header>
 
-      {/* Top Banner AdSlot */}
       <AdSlot id="payment-hub-top" format="horizontal-banner" />
 
-      {/* Payment Schemes Cards Grid */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mt-8">
         {schemes.map((scheme) => (
           <article
@@ -86,7 +84,6 @@ export default function PaymentHubPage() {
         ))}
       </div>
 
-      {/* Bottom AdSlot */}
       <div className="mt-12">
         <AdSlot id="payment-hub-bottom" format="horizontal-banner" />
       </div>

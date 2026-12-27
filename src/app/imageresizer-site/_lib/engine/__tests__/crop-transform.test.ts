@@ -1,9 +1,4 @@
 // @vitest-environment node
-/**
- * Crop / rotate / flip tests on real canvas fixtures: output dimensions are
- * parsed from the encoded bytes, and a marker pixel proves orientation
- * actually changed (not just the canvas size).
- */
 import { describe, expect, it } from 'vitest';
 import { createCanvas } from '@napi-rs/canvas';
 import { nodeEnv } from './node-env';
@@ -12,7 +7,6 @@ import { headerDimensions } from '../validate';
 import type { CanvasSurface } from '../canvas-env';
 
 function markerImage(): CanvasSurface {
-  // 100x60, black with a white 10x10 square at the top-left corner.
   const canvas = createCanvas(100, 60);
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#000000';
@@ -48,7 +42,7 @@ describe('crop', () => {
   it('crops the requested region', async () => {
     const out = cropImage(nodeEnv, markerImage(), { x: 0, y: 0, width: 10, height: 10 });
     expect(await dimsOf(out)).toEqual({ width: 10, height: 10 });
-    expect(pixelAt(out, 5, 5)).toEqual([255, 255, 255, 255]); // the white marker
+    expect(pixelAt(out, 5, 5)).toEqual([255, 255, 255, 255]);
     const dark = cropImage(nodeEnv, markerImage(), { x: 50, y: 30, width: 20, height: 20 });
     expect(pixelAt(dark, 5, 5)).toEqual([0, 0, 0, 255]);
   });
@@ -58,7 +52,6 @@ describe('rotate + flip', () => {
   it('rotates 90° — dimensions swap and the marker moves corner', async () => {
     const out = rotateImage(nodeEnv, markerImage(), 90);
     expect(await dimsOf(out)).toEqual({ width: 60, height: 100 });
-    // Top-left white square (10x10) rotated 90° CW lands at the top-right.
     expect(pixelAt(out, 55, 5)).toEqual([255, 255, 255, 255]);
     expect(pixelAt(out, 5, 5)).toEqual([0, 0, 0, 255]);
   });

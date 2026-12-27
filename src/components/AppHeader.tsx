@@ -24,18 +24,12 @@ const directLinks = [
   { label: 'Contact', href: '/contact' },
 ];
 
-// Suite tools — linked from every page. Destinations live in
-// `suiteTools` (src/config/site.ts): apex path where migrated,
-// subdomain until that tool's migration lands.
 const toolLinks = suiteTools;
 
 export function AppHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
 
-  // Close the mobile menu on navigation. Adjusted during render (the
-  // React-recommended pattern for resetting state when a value changes)
-  // instead of cascading setState from an effect.
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
@@ -45,7 +39,6 @@ export function AppHeader() {
   return (
     <header className="sticky top-0 z-50 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border-b border-border/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
-        {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5">
           <Image
             src="/logo.png"
@@ -63,7 +56,6 @@ export function AppHeader() {
           </div>
         </Link>
 
-        {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-1">
           <NavigationMenu viewport={false} className="mr-2">
             <NavigationMenuList>
@@ -128,7 +120,6 @@ export function AppHeader() {
           </Button>
         </div>
 
-        {/* Mobile controls */}
         <div className="flex md:hidden items-center gap-1">
           <Button asChild variant="ghost" size="sm">
             <Link href="/login">Sign in</Link>
@@ -145,7 +136,6 @@ export function AppHeader() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {mobileOpen && (
         <div className="md:hidden absolute top-14 left-0 w-full bg-background border-b border-border shadow-lg p-4 space-y-4 max-h-[85vh] overflow-y-auto z-40">
           {primaryNav.map((group) => (

@@ -1,7 +1,3 @@
-// _data/currencies.ts — all active ISO 4217 currencies for the invoice generator.
-// Symbols and localized names come from Intl at runtime, so nothing is hard-coded wrongly.
-// `digits` = minor-unit decimals. Store money as integer minor units (amount * 10^digits).
-
 export interface Currency {
   code: string;
   name: string;
@@ -10,7 +6,6 @@ export interface Currency {
 
 const c = (code: string, name: string, digits = 2): Currency => ({ code, name, digits });
 
-// Shown first in the selector
 export const POPULAR_CURRENCIES: Currency[] = [
   c('USD', 'US Dollar'),
   c('EUR', 'Euro'),
@@ -175,10 +170,8 @@ export const ALL_CURRENCIES: Currency[] = [...POPULAR_CURRENCIES, ...OTHER_CURRE
 
 const BY_CODE = new Map(ALL_CURRENCIES.map((cur) => [cur.code, cur]));
 
-/** Minor-unit decimals for a currency (JPY=0, USD=2, KWD=3). Unknown codes default to 2. */
 export const currencyDigits = (code: string): number => BY_CODE.get(code)?.digits ?? 2;
 
-/** Label for selectors, e.g. "PKR — Pakistani Rupee". */
 export const currencyLabel = (code: string): string => {
   const cur = BY_CODE.get(code);
   return cur ? `${cur.code} — ${cur.name}` : code;

@@ -4,7 +4,6 @@ export const alt = 'Social Media Calendar — free, private content planner';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-/** Generated OG card for the Social Media Calendar site. */
 export default function OpengraphImage() {
   return new ImageResponse(
     <div

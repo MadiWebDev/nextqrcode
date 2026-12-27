@@ -1,13 +1,3 @@
-/**
- * Dashboard data access. Server-only: every function connects via the shared
- * `dbConnect()` and scopes queries to the user's `ownerId`, so users can never
- * read or aggregate another user's codes.
- *
- * NOTE (cross-agent contract): the QrCode model's `ownerId` is an ObjectId
- * (Auth.js user ids are ObjectId hex strings); `qrId` on ScanEvent is the
- * QrCode's ObjectId.
- */
-
 import mongoose from 'mongoose';
 import { dbConnect } from '@/lib/db/mongoose';
 import { QrCode } from '@/models/QrCode';
@@ -26,7 +16,6 @@ import type {
   QrVisibility,
 } from '@/components/dashboard/types';
 
-/** Local view of a QrCode lean document (only fields the dashboard reads). */
 interface QrCodeLean {
   _id: mongoose.Types.ObjectId;
   publicId: string;
@@ -45,7 +34,6 @@ interface QrCodeLean {
   updatedAt: Date;
 }
 
-/** Auth.js user id → ObjectId used by the QrCode.ownerId field. */
 function userObjectId(userId: string): mongoose.Types.ObjectId {
   if (!mongoose.Types.ObjectId.isValid(userId)) {
     throw new Error('Invalid user id');
@@ -91,7 +79,6 @@ interface StatsRow {
   paused: { n: number }[];
 }
 
-/** Header stat cards for the dashboard. */
 export async function getDashboardStats(userId: string): Promise<DashboardStats> {
   await dbConnect();
   const oid = userObjectId(userId);
@@ -115,7 +102,6 @@ export async function getDashboardStats(userId: string): Promise<DashboardStats>
   };
 }
 
-/** Filtered list of the user's codes (ownership-scoped). */
 export async function getQrCodes(
   userId: string,
   filters: DashboardFilters
@@ -139,7 +125,6 @@ export async function getQrCodes(
   return docs.map(toSummary);
 }
 
-/** Single code detail, or null when it doesn't exist / isn't the user's. */
 export async function getQrCodeDetail(
   userId: string,
   publicId: string
@@ -161,7 +146,6 @@ interface LabelBucket {
   count: number;
 }
 
-/** Last 30 days (UTC buckets) of scan counts for one code. */
 async function getDailySeries(qrId: mongoose.Types.ObjectId): Promise<DailyScans[]> {
   const since = new Date();
   since.setUTCHours(0, 0, 0, 0);
@@ -203,7 +187,6 @@ async function topLabels(
   return buckets.filter((b) => b._id).map((b) => ({ label: String(b._id), count: b.count }));
 }
 
-/** Scan analytics for one code (ownership-checked). */
 export async function getQrAnalytics(
   userId: string,
   publicId: string
@@ -232,7 +215,6 @@ export async function getQrAnalytics(
   };
 }
 
-/** Delete every scan event, code, template row and the user document itself. */
 export async function deleteUserData(userId: string): Promise<void> {
   await dbConnect();
   const oid = userObjectId(userId);
@@ -245,10 +227,7 @@ export async function deleteUserData(userId: string): Promise<void> {
 
   const db = mongoose.connection.db;
   if (db) {
-    // Templates live in the data-layer agent's scope; delete by convention
-    // (no-op when the collection doesn't exist yet).
     await db.collection('templates').deleteMany({ ownerId: oid });
-    // Auth.js MongoDBAdapter stores users in the `users` collection.
     await db.collection('users').deleteOne({ _id: oid });
   }
 }

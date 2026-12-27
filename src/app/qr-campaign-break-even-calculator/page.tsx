@@ -198,7 +198,6 @@ export default function QRCampaignBreakEvenCalculatorPage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-campaign-break-even-calculator-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -211,7 +210,6 @@ export default function QRCampaignBreakEvenCalculatorPage() {
           placement, and past campaigns — is the real go / no-go decision.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-campaign-break-even-calculator-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">If the number looks unreachable</h3>
@@ -221,7 +219,6 @@ export default function QRCampaignBreakEvenCalculatorPage() {
           qualified traffic. Spending more to buy scans at a loss only makes the loss bigger.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-campaign-break-even-calculator-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -242,7 +239,6 @@ export default function QRCampaignBreakEvenCalculatorPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-campaign-break-even-calculator-bottom" format="horizontal-banner" />
     </div>
   );

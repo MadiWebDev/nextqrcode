@@ -1,35 +1,12 @@
 #!/usr/bin/env npx tsx
-/**
- * Seed starter QR templates (idempotent — safe to re-run).
- *
- * Seeds the `Template` collection with 3 real QR design templates derived
- * from the template gallery data in `src/data/templates-gallery.ts` (30
- * published design entries with slugs, palettes, dot/eye styles, EC levels,
- * frames, and scanability guidance). The three chosen cover distinct,
- * real-world design styles: minimalist, corporate, luxury.
- *
- * No users are created — user accounts are real sign-ups only.
- *
- * Upsert key: `design.slug` (the Template schema has no dedicated slug
- * field; the gallery slug is stored inside the `design` payload).
- *
- * Usage:  MONGODB_URI="mongodb+srv://..." npx tsx scripts/seed.ts
- * Exit codes: 0 = success, 1 = failure (missing MONGODB_URI, DB error,
- *             or gallery data missing).
- */
 import mongoose from 'mongoose';
 
 import { dbConnect } from '../src/lib/db/mongoose.js';
 import { Template } from '../src/models/Template.js';
 import { TEMPLATE_GALLERY, type TemplateGalleryEntry } from '../src/data/templates-gallery.js';
 
-/** Gallery slugs to seed as starter templates. */
 const SEED_SLUGS = ['minimalist-white-card', 'corporate-navy-trust', 'luxury-gold-foil'] as const;
 
-/**
- * Build the Template `design` payload from a gallery entry, keeping the
- * slug first so it is easy to query (`design.slug`).
- */
 function toTemplateDesign(entry: TemplateGalleryEntry): Record<string, unknown> {
   const { slug, name, ...rest } = entry;
   return { slug, name, ...rest };

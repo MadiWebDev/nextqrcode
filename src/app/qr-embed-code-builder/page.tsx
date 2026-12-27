@@ -195,7 +195,6 @@ export default function QrEmbedCodeBuilderPage() {
           </p>
         </Card>
       </div>
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-embed-code-builder-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -212,7 +211,6 @@ export default function QrEmbedCodeBuilderPage() {
           same destination, so desktop visitors who cannot scan can still click through.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-embed-code-builder-in-content" format="in-article" />
 
         <p className="text-base leading-relaxed">
@@ -252,7 +250,6 @@ export default function QrEmbedCodeBuilderPage() {
           confuses visitors and search engines alike.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-embed-code-builder-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -273,7 +270,6 @@ export default function QrEmbedCodeBuilderPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-embed-code-builder-bottom" format="horizontal-banner" />
     </div>
   );

@@ -1,8 +1,5 @@
 import type { ResumeDate } from './schema';
 
-/** Date helpers: formatting per the resume's chosen format, plus the
- * gap/overlap analysis shared by validation and the ATS check. */
-
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export function formatResumeDate(
@@ -38,7 +35,6 @@ export function formatDateRange(
   return `${s} – ${e}`;
 }
 
-/** Absolute month index for comparisons; year-only dates use January (start) or December (end). */
 export function monthIndex(d: ResumeDate, edge: 'start' | 'end'): number {
   const m = d.m ?? (edge === 'start' ? 1 : 12);
   return d.y * 12 + (m - 1);
@@ -58,11 +54,6 @@ export interface GapFinding {
   months: number;
 }
 
-/**
- * Detect employment gaps (> 3 months) and overlaps between dated
- * entries. Entries are compared in chronological order; a current role
- * ends "now" (the provided `now` month index).
- */
 export function analyseTimeline(entries: DatedEntry[], now: number): GapFinding[] {
   const dated = entries
     .filter((e) => e.start)
@@ -76,7 +67,7 @@ export function analyseTimeline(entries: DatedEntry[], now: number): GapFinding[
   for (let i = 1; i < dated.length; i++) {
     const prev = dated[i - 1];
     const cur = dated[i];
-    const diff = cur.start - prev.end - 1; // whole months strictly between
+    const diff = cur.start - prev.end - 1;
     if (diff > 3) {
       findings.push({ type: 'gap', between: [prev.e.label, cur.e.label], months: diff });
     } else if (diff < 0) {
@@ -86,7 +77,6 @@ export function analyseTimeline(entries: DatedEntry[], now: number): GapFinding[
   return findings;
 }
 
-/** Total months covered by dated entries (union, overlaps counted once). */
 export function totalExperienceMonths(entries: DatedEntry[], now: number): number {
   const spans = entries
     .filter((e) => e.start)

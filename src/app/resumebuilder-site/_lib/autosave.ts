@@ -1,14 +1,3 @@
-/**
- * Autosave + multi-tab coordination (spec §5).
- *
- * - Saves are debounced; the UI shows Saving… / Saved locally at HH:MM /
- *   an error state with a one-click backup download.
- * - Multi-tab: every store write broadcasts the resume id + updatedAt on
- *   a BroadcastChannel. A tab holding an older copy that receives a
- *   newer timestamp for the resume it is editing raises a conflict —
- *   the user chooses merge/keep-both; nothing is silently overwritten.
- */
-
 export type SaveStatus =
   | { state: 'idle' }
   | { state: 'saving' }
@@ -42,7 +31,6 @@ export function createDebouncedSaver<T>(
         state: 'error',
         message: err instanceof Error ? err.message : 'Saving failed.',
       });
-      // Keep the value pending so a later flush can retry.
       pending = value;
       hasPending = true;
     }
@@ -72,7 +60,6 @@ export interface TabMessage {
   tabId: string;
 }
 
-/** Decide whether an incoming tab message conflicts with the local copy. */
 export function isConflict(
   local: { id: string; updatedAt: number } | undefined,
   msg: TabMessage,

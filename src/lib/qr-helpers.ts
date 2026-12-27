@@ -929,7 +929,6 @@ export function generateQRData(type: QRType, data: QRData): string {
     case 'pdf': {
       const raw = (data['url'] ?? '').trim();
       if (!raw) return '';
-      // Accept bare domains like "example.com" — prepend https:// if no protocol given
       return /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
     }
     case 'audio':
@@ -967,7 +966,6 @@ export function generateQRData(type: QRType, data: QRData): string {
           data['hidden'] === 'true'
         );
       } catch {
-        // Invalid input degrades to an empty payload.
         return '';
       }
     }
@@ -984,7 +982,6 @@ export function generateQRData(type: QRType, data: QRData): string {
           org: data['org'],
         });
       } catch {
-        // Invalid input degrades to an empty payload.
         return '';
       }
     }
@@ -1035,7 +1032,6 @@ export function generateQRData(type: QRType, data: QRData): string {
           description: data['description'],
         });
       } catch {
-        // Invalid input degrades to a plain-text fallback.
         return `Event: ${data['title']}`;
       }
     }
@@ -1114,7 +1110,6 @@ export function generateQRData(type: QRType, data: QRData): string {
           note: data['tn'],
         });
       } catch {
-        // Invalid input degrades to an empty payload.
         return '';
       }
     }
@@ -1131,7 +1126,6 @@ export function generateQRData(type: QRType, data: QRData): string {
       try {
         return buildEthereum(data['address'], data['amount'] || undefined);
       } catch {
-        // Invalid input degrades to an empty payload.
         return '';
       }
     }
@@ -1146,7 +1140,6 @@ export function generateQRData(type: QRType, data: QRData): string {
           reason: data['reason'],
         });
       } catch {
-        // Invalid input degrades to an empty payload.
         return '';
       }
     }
@@ -1170,7 +1163,6 @@ export function validateField(
     }
     if (field.type === 'url') {
       try {
-        // Auto-accept bare domains like "example.com" — treat them as https://
         const normalized = /^https?:\/\//i.test(value) ? value : `https://${value}`;
         new URL(normalized);
       } catch {

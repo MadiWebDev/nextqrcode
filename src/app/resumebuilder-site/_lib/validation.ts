@@ -1,19 +1,11 @@
 import type { RichText } from './schema';
 
-/**
- * Input validation + sanitisation (spec §6/§14). Validation guides but
- * never blocks export; sanitisation is structural — rich text is an AST
- * and link targets are restricted to safe protocols, so user content
- * can never become markup.
- */
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function isValidEmail(value: string): boolean {
   return EMAIL_RE.test(value.trim());
 }
 
-/** Normalise a user-typed URL: add https:// when missing, strip spaces. Returns '' for empty input. */
 export function normaliseUrl(value: string): string {
   const v = value.trim().replace(/\s+/g, '');
   if (!v) return '';
@@ -26,7 +18,6 @@ export function isSafeLink(url: string): boolean {
   return /^(https?:\/\/|mailto:|tel:)/i.test(url.trim());
 }
 
-/** Return a copy of the rich text with unsafe link marks removed and text clamped. */
 export function sanitiseRichText(blocks: RichText, maxChars = 20_000): RichText {
   let used = 0;
   const cleanSpan = (span: {
@@ -52,7 +43,6 @@ export function sanitiseRichText(blocks: RichText, maxChars = 20_000): RichText 
   );
 }
 
-/** Filename sanitiser (spec §10): "Firstname-Lastname-Role-Resume", length-limited, Unicode-safe. */
 export function resumeFilename(
   name: string,
   role: string,
@@ -65,7 +55,7 @@ export function resumeFilename(
     .join('-');
   let base = (parts || fallback)
     .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '') // strip diacritics for filesystem safety
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^\p{L}\p{N}]+/gu, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 80);
@@ -73,12 +63,9 @@ export function resumeFilename(
   return `${base}-Resume.${ext.replace(/^\./, '')}`;
 }
 
-/** Phone display formatting: light grouping without a heavy dependency in the core path. */
 export function formatPhoneDisplay(raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return '';
-  // libphonenumber-js is lazy-loaded by the editor for full parsing;
-  // this fallback just groups digits readably.
   const digits = trimmed.replace(/[^\d+]/g, '');
   return digits;
 }

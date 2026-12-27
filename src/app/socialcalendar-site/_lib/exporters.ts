@@ -2,12 +2,6 @@ import { monthGrid } from './dates';
 import { toDateStrInZone, toTimeStrInZone } from './tz';
 import type { BrandKit, Post } from './types';
 
-/**
- * Exporters (spec §16). Everything is generated locally in the browser;
- * nothing is uploaded anywhere.
- */
-
-/** Neutralize spreadsheet formula injection for a single cell value. */
 export function neutralizeFormula(value: string): string {
   if (/^[=+\-@\t\r]/.test(value)) return `'${value}`;
   return value;
@@ -75,7 +69,6 @@ function icsUtc(iso: string): string {
     .replace(/\.\d{3}/, '');
 }
 
-/** iCalendar feed of scheduled posts (importable into Google/Apple/Outlook calendars). */
 export function postsToIcs(posts: Post[], calendarName: string): string {
   const lines = [
     'BEGIN:VCALENDAR',
@@ -116,10 +109,6 @@ function xmlEscape(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/**
- * Minimal valid XLSX (Office Open XML) built with JSZip — one sheet of
- * inline-string cells. Opens in Excel, LibreOffice and Google Sheets.
- */
 export async function postsToXlsxBlob(
   posts: Post[],
   nameOf: { campaign: (id: string) => string; pillar: (id: string) => string }
@@ -165,7 +154,6 @@ export async function postsToXlsxBlob(
   });
 }
 
-/** Parse one CSV line (handles quoted cells). Used to feed the XLSX builder. */
 export function parseCsvLine(line: string): string[] {
   const cells: string[] = [];
   let cur = '';
@@ -189,7 +177,6 @@ export function parseCsvLine(line: string): string[] {
   return cells;
 }
 
-/** Standalone SVG month sheet (brand colours applied) — also rasterized to PNG by the UI. */
 export function monthSheetSvg(
   year: number,
   month: number,

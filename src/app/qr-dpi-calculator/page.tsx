@@ -212,7 +212,6 @@ export default function QRDPICalculatorPage() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-dpi-calculator-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -229,7 +228,6 @@ export default function QRDPICalculatorPage() {
           first, then export pixels to match.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-dpi-calculator-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">
@@ -279,7 +277,6 @@ export default function QRDPICalculatorPage() {
           recover sharpness from a blurry one. Export generously, then let the printer do its job.
         </p>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-dpi-calculator-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -300,7 +297,6 @@ export default function QRDPICalculatorPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-dpi-calculator-bottom" format="horizontal-banner" />
     </div>
   );

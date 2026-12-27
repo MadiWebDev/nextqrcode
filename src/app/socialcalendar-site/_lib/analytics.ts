@@ -3,8 +3,6 @@ import { engagementScore } from './intelligence';
 import { toDateStrInZone } from './tz';
 import type { PerformanceEntry, Post } from './types';
 
-/** Dashboard computations (spec §16) — real local data only. */
-
 export interface Distribution {
   key: string;
   count: number;
@@ -32,11 +30,8 @@ export interface AnalyticsSummary {
   byPlatform: Distribution[];
   byContentType: Distribution[];
   byPillar: Distribution[];
-  /** Share of the last 28 days (incl. today) with at least one scheduled/published post. */
   consistencyPct: number;
-  /** Longest run of empty days inside the next 30 days. */
   longestUpcomingGap: number;
-  /** Posts per week over the last 4 full weeks + current partial week, oldest first. */
   weeklyCadence: { weekStart: string; count: number }[];
 }
 

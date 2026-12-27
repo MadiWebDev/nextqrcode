@@ -1,10 +1,3 @@
-/**
- * Export helpers: single-file download and ZIP packaging.
- *
- * Object URLs are revoked after the click lands (never retained
- * indefinitely); ZIPs use STORE compression because JPEG/PNG/WebP payloads
- * are already compressed — DEFLATE would burn CPU for ~0 gain.
- */
 import JSZip from 'jszip';
 import { ImageToolError } from './types';
 
@@ -27,7 +20,6 @@ export interface ZipEntry {
   blob: Blob;
 }
 
-/** De-duplicate entry names inside a ZIP (photo.jpg, photo-2.jpg, ...). */
 export function dedupeZipNames(entries: ZipEntry[]): ZipEntry[] {
   const seen = new Map<string, number>();
   return entries.map((entry) => {

@@ -62,9 +62,6 @@ describe('rateLimit (in-memory fallback)', () => {
     expect(r.remaining).toBe(59);
   });
   it('fails open to the in-memory limiter when Redis errors', async () => {
-    // The limiter has no retry-after in its result contract — callers infer
-    // the back-off from the configured window instead. This test pins the
-    // documented fail-open behavior: a Redis outage must not block traffic.
     vi.stubEnv('UPSTASH_REDIS_REST_URL', 'https://upstash.test');
     vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', 'token');
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('redis down')));

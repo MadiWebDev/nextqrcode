@@ -1,14 +1,6 @@
 import type { ContentEntry } from '../schema';
 import { TEMPLATE_GALLERY, type TemplateGalleryEntry } from '@/data/templates-gallery';
 
-/**
- * Adapter: src/data/templates-gallery.ts → ContentEntry[].
- *
- * Each gallery template becomes a published /templates/[slug] page.
- * internalLinks always include the relevant generator pages,
- * /qr-safety-checker, and two sibling template pages.
- */
-
 const GENERATOR_LINKS = [
   '/url-qr-code-generator',
   '/wifi-qr-code-generator',
@@ -24,7 +16,6 @@ function pickGenerators(t: TemplateGalleryEntry): string[] {
   if (/wifi|caf[eé]|restaurant|hotel|menu|table/.test(hay)) {
     picks.push('/wifi-qr-code-generator');
   }
-  // Every template gets the URL generator; fill up to 3 unique links.
   picks.push('/url-qr-code-generator');
   for (const g of GENERATOR_LINKS) {
     if (picks.length >= 3) break;
@@ -44,7 +35,6 @@ function toContent(t: TemplateGalleryEntry): string {
   return `${t.useCaseAdvice.trim()}\n\nBest for:\n${best}\n\nAvoid for:\n${avoid}`;
 }
 
-/** Adapter: src/data/templates-gallery.ts → ContentEntry[]. */
 export function loadTemplates(): ContentEntry[] {
   return TEMPLATE_GALLERY.map((t, i): ContentEntry => {
     const internalLinks = [

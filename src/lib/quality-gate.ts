@@ -1,20 +1,3 @@
-/**
- * QR Code Tools — Programmatic Page Quality Gate
- *
- * Automated enforcement layer that blocks publishing for pages failing
- * thin-content, cannibalization, schema, or internal-linking requirements.
- *
- * Hard rules enforced here:
- *  • Minimum unique word count by hub type
- *  • Similarity-score flag (>60% against closest sibling)
- *  • Keyword cannibalization check (exact + near-duplicate intents)
- *  • Author + published/updated dates present
- *  • FAQ schema present
- *  • Minimum 3 outbound + 2 inbound internal links
- *  • Working tool marker present
- *  • Reviewer sign-off required before "published" status
- */
-
 export type Hub =
   | 'tools'
   | 'generators'
@@ -51,22 +34,22 @@ export interface PageRecord {
   wordCount: number;
   hasFaq: boolean;
   hasHowTo?: boolean;
-  hasWorkingTool: boolean; // NEW: working tool/calculator/generator present
-  outboundLinks: string[]; // NEW: slugs this page links to (min 3)
-  inboundLinks: string[]; // NEW: slugs linking to this page (min 2)
-  reviewerSignOff: string | null; // NEW: reviewer name — must be set before "published"
+  hasWorkingTool: boolean;
+  outboundLinks: string[];
+  inboundLinks: string[];
+  reviewerSignOff: string | null;
   status: PageStatus;
-  batchNumber: number; // which release batch
-  similarityScore?: number; // 0-100, populated by similarity checker
-  siblingSlug?: string; // most similar sibling if flagged
+  batchNumber: number;
+  similarityScore?: number;
+  siblingSlug?: string;
 }
 
 export interface QualityGateResult {
   passed: boolean;
-  score: number; // 0–100
+  score: number;
   issues: string[];
   warnings: string[];
-  blockedFromPublishing: boolean; // true if any hard block is present
+  blockedFromPublishing: boolean;
   metrics: {
     wordCount: number;
     keywordDensity: number;
@@ -80,7 +63,6 @@ export interface QualityGateResult {
   };
 }
 
-/** Minimum unique word counts by hub type */
 const MIN_WORD_COUNTS: Record<Hub, number> = {
   guides: 800,
   howto: 700,
@@ -101,14 +83,6 @@ const MIN_WORD_COUNTS: Record<Hub, number> = {
   legal: 300,
 };
 
-/**
- * Core quality gate evaluator.
- *
- * @param record      - Page metadata record
- * @param contentBody - Full text content of the page (without HTML tags)
- * @param existingKeywords - All primary keywords already published (for cannibalization check)
- * @returns QualityGateResult with pass/fail decision and detailed metrics
- */
 export function evaluateQualityGate(
   record: PageRecord,
   contentBody: string,
@@ -118,7 +92,6 @@ export function evaluateQualityGate(
   const warnings: string[] = [];
   let score = 100;
 
-  // ── 1. Word Count Check ──────────────────────────────────────────────────
   const words = contentBody.trim().split(/\s+/).filter(Boolean).length;
   const minWords = MIN_WORD_COUNTS[record.hub] ?? 400;
   if (words < minWords) {
@@ -128,7 +101,6 @@ export function evaluateQualityGate(
     score -= 25;
   }
 
-  // ── 2. Keyword Cannibalization Check ────────────────────────────────────
   const normalizedKeyword = record.primaryKeyword.toLowerCase().trim();
   const duplicate = existingKeywords.find((k) => k.toLowerCase().trim() === normalizedKeyword);
   if (duplicate) {
@@ -138,7 +110,6 @@ export function evaluateQualityGate(
     score -= 30;
   }
 
-  // ── 3. Near-Duplicate Similarity Score ──────────────────────────────────
   const similarity = record.similarityScore ?? 0;
   if (similarity > 60) {
     issues.push(
@@ -154,7 +125,6 @@ export function evaluateQualityGate(
     score -= 5;
   }
 
-  // ── 4. Author & Date Verification ───────────────────────────────────────
   if (!record.author || record.author.trim().length === 0) {
     issues.push(
       'Missing verifiable author entity. Author field is required for all published pages.'
@@ -166,13 +136,11 @@ export function evaluateQualityGate(
     score -= 10;
   }
 
-  // ── 5. FAQ Schema Requirement ────────────────────────────────────────────
   if (!record.hasFaq) {
     issues.push('Missing structured FAQ section with Schema.org FAQ JSON-LD markup.');
     score -= 10;
   }
 
-  // ── 6. Working Tool Requirement ─────────────────────────────────────────
   if (!record.hasWorkingTool) {
     issues.push(
       'No working tool, calculator, generator, or unique dataset detected on this page. ' +
@@ -181,7 +149,6 @@ export function evaluateQualityGate(
     score -= 20;
   }
 
-  // ── 7. Internal Linking Requirements ────────────────────────────────────
   const outCount = record.outboundLinks?.length ?? 0;
   const inCount = record.inboundLinks?.length ?? 0;
 
@@ -198,7 +165,6 @@ export function evaluateQualityGate(
     score -= 10;
   }
 
-  // ── 8. Reviewer Sign-Off Gate ────────────────────────────────────────────
   const hasReviewerSignOff = !!record.reviewerSignOff && record.reviewerSignOff.trim().length > 0;
   if (!hasReviewerSignOff && record.status === 'published') {
     issues.push(
@@ -208,7 +174,6 @@ export function evaluateQualityGate(
     score -= 25;
   }
 
-  // ── 9. Keyword Density Heuristic ────────────────────────────────────────
   const occurrences = (contentBody.toLowerCase().match(new RegExp(normalizedKeyword, 'g')) || [])
     .length;
   const keywordDensity = words > 0 ? (occurrences / words) * 100 : 0;
@@ -221,7 +186,6 @@ export function evaluateQualityGate(
     score -= 5;
   }
 
-  // ── 10. AI-Draft Gate ────────────────────────────────────────────────────
   if (record.status === ('needs_human_review' as PageStatus) && record.status === 'published') {
     issues.push(
       'AI-drafted pages must be reviewed and status changed to "reviewer_approved" before publishing.'
@@ -229,8 +193,6 @@ export function evaluateQualityGate(
     score -= 30;
   }
 
-  // ── Blocked from publishing? ─────────────────────────────────────────────
-  // Any hard issue (score reduction ≥20 from a single check) = blocked
   const blockedFromPublishing =
     !hasReviewerSignOff ||
     !record.hasWorkingTool ||
@@ -260,13 +222,6 @@ export function evaluateQualityGate(
   };
 }
 
-/**
- * Batch gate: Hold entire next batch if previous batch indexation < 70%.
- *
- * @param batchIndexationRate - 0-100 percentage of batch URLs indexed after 28 days
- * @param batchNumber         - The batch that was indexed
- * @returns Whether the next batch is clear to release
- */
 export function checkBatchIndexationGate(
   batchIndexationRate: number,
   batchNumber: number
@@ -286,14 +241,6 @@ export function checkBatchIndexationGate(
   };
 }
 
-/**
- * Quarterly pruning evaluator.
- *
- * @param slug          - Page slug
- * @param impressions180d - Total Search Console impressions over last 180 days
- * @param clicks180d    - Total clicks over last 180 days
- * @returns Pruning recommendation
- */
 export function evaluatePruningCandidate(
   slug: string,
   impressions180d: number,

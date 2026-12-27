@@ -1,32 +1,3 @@
-/**
- * generate-article-meta.ts — regenerate the blog article metadata index
- * and the lazy batch-loader map.
- *
- * Why this exists (Cloudflare Workers startup-CPU fix, 2026-11-24):
- * routes must never import the full ~10 MB article corpus eagerly.
- * This script derives two generated modules from the corpus:
- *
- *   src/lib/articles-meta.generated.ts
- *     ARTICLE_META — every article's metadata (no content/faqs/howTo),
- *     in corpus order, with SERP meta overrides applied.
- *     ARTICLE_BATCH_BY_SLUG — slug → batch number (0 = seed module),
- *     first occurrence wins, matching getArticleBySlug() semantics.
- *
- *   src/lib/pages/loaders.generated.ts
- *     BATCH_LOADERS — batch number → dynamic-import loader returning
- *     that batch's full articles. Each batch stays its own chunk and
- *     is loaded only when one of its articles is actually rendered.
- *
- *   src/lib/articles-sitemap-meta.generated.ts
- *     ARTICLE_SITEMAP_META — slug + publishedAt + updatedAt only,
- *     projected from the same post-override metadata array. The sitemap
- *     route is a nodejs-runtime route handler; importing the full
- *     ARTICLE_META there compiled a second ~0.83 MB copy of the index
- *     into the Worker startup graph for three fields per article.
- *
- * Run after adding/editing any src/lib/pages/Batch*.ts or seed article:
- *   npx tsx scripts/generate-article-meta.ts
- */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -46,7 +17,10 @@ function batchOrder(): number[] {
 }
 
 function toMeta(a: Article): ArticleMeta {
-  const { content: _content, faqs: _faqs, howTo: _howTo, ...meta } = applyMetaOverrides(a);
+  const { content, faqs, howTo, ...meta } = applyMetaOverrides(a);
+  void content;
+  void faqs;
+  void howTo;
   return meta;
 }
 
@@ -55,7 +29,10 @@ async function main() {
   const meta: ArticleMeta[] = [];
   const articlesOutDir = join(ROOT, 'public', '_articles');
   mkdirSync(articlesOutDir, { recursive: true });
-  writeFileSync(join(articlesOutDir, 'batch-0.json'), JSON.stringify(ARTICLES.map((a) => applyMetaOverrides(a))));
+  writeFileSync(
+    join(articlesOutDir, 'batch-0.json'),
+    JSON.stringify(ARTICLES.map((a) => applyMetaOverrides(a)))
+  );
   const batchBySlug: Record<string, number> = {};
 
   for (const a of ARTICLES) {
@@ -69,7 +46,10 @@ async function main() {
     };
     const batch = mod[`batch${n}`];
     if (!Array.isArray(batch)) throw new Error(`Batch${n}.ts does not export batch${n}`);
-    writeFileSync(join(articlesOutDir, `batch-${n}.json`), JSON.stringify(batch.map((a) => applyMetaOverrides(a))));
+    writeFileSync(
+      join(articlesOutDir, `batch-${n}.json`),
+      JSON.stringify(batch.map((a) => applyMetaOverrides(a)))
+    );
     for (const a of batch) {
       meta.push(toMeta(a));
       if (!(a.slug in batchBySlug)) batchBySlug[a.slug] = n;

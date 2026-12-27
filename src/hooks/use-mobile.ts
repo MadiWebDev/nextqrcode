@@ -4,7 +4,6 @@ import { useSyncExternalStore } from 'react';
 const MOBILE_BREAKPOINT = 768;
 
 function subscribe(onChange: () => void) {
-  // Only ever called on the client by useSyncExternalStore.
   const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`);
   mql.addEventListener('change', onChange);
   return () => mql.removeEventListener('change', onChange);
@@ -15,7 +14,7 @@ function getSnapshot() {
 }
 
 function getServerSnapshot() {
-  return false; // safe SSR default
+  return false;
 }
 
 export function useIsMobile() {

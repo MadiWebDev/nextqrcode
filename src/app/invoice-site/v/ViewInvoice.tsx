@@ -1,10 +1,5 @@
 'use client';
 
-// Read-only rendering of an invoice decoded from a view-QR share link.
-// The payload arrives in the URL fragment (#…), which browsers never send
-// to a server: decoding happens entirely here, and the shared invoice is
-// rendered with the app's own preview, totals engine and PDF renderer —
-// the same code paths the editor uses, so the numbers always match.
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { Download, FileWarning, Printer } from 'lucide-react';
@@ -20,11 +15,7 @@ import {
   type Profile,
 } from '../InvoiceApp';
 import { buildInvoicePdf } from '../_lib/pdf';
-import {
-  decodeSharePayload,
-  sharePayloadToInvoice,
-  sharePayloadToProfile,
-} from '../_lib/share';
+import { decodeSharePayload, sharePayloadToInvoice, sharePayloadToProfile } from '../_lib/share';
 import { event as gaEvent } from '@/lib/gtag';
 
 type ViewState =
@@ -44,17 +35,12 @@ function readServerHash(): string {
 }
 
 export function ViewInvoice() {
-  // location.hash is an external store: the server snapshot is empty, so
-  // prerendering and hydration agree on the loading state, then the real
-  // fragment is read on the client.
   const rawHash = useSyncExternalStore(subscribeToHash, readHash, readServerHash);
 
   const state = useMemo<ViewState>(() => {
     if (!rawHash) return { kind: 'loading' };
     const payload = decodeSharePayload(rawHash.replace(/^#/, ''));
     if (!payload) return { kind: 'error' };
-    // Reconstructed objects go through the app's normalizers as a final
-    // safety pass, exactly like invoices loaded from local storage.
     return {
       kind: 'ready',
       invoice: normalizeInvoice(sharePayloadToInvoice(payload)),

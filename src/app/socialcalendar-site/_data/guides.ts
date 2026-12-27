@@ -1,10 +1,3 @@
-/**
- * Starter guide set for the Social Media Calendar (spec §28 + the
- * standing indexing-freeze rule): a small number of genuinely original,
- * differentiated guides — NOT templated programmatic pages. Expansion
- * beyond this set waits until the site's indexing freeze lifts.
- * Every guide passes scripts/check-socialcalendar-seo.mjs.
- */
 export interface GuideSection {
   heading: string;
   paragraphs: string[];

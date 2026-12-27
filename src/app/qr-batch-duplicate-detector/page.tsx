@@ -235,7 +235,6 @@ export default function QRBatchDuplicateDetectorPage() {
           </Card>
         </div>
       </div>
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-batch-duplicate-detector-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -251,7 +250,6 @@ export default function QRBatchDuplicateDetectorPage() {
           the surface still land in one group.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-batch-duplicate-detector-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">Exact vs near-duplicates</h3>
@@ -274,7 +272,6 @@ export default function QRBatchDuplicateDetectorPage() {
           <li>Keep the cleaned list with the job file so the next reprint starts from it.</li>
         </ul>
       </article>
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-batch-duplicate-detector-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -295,7 +292,6 @@ export default function QRBatchDuplicateDetectorPage() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-batch-duplicate-detector-bottom" format="horizontal-banner" />
     </div>
   );

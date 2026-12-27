@@ -1,19 +1,10 @@
-/**
- * Processing queue with controlled concurrency, pause/resume, per-item
- * cancel and retry. Framework-agnostic: the UI subscribes to snapshots.
- *
- * Concurrency defaults to 2 — image encode/decode is heavy, and running
- * many large jobs at once exhausts memory on low-end devices (master
- * prompt Phase 4F: "Do not process hundreds of huge files simultaneously").
- */
-
 export type QueueItemStatus = 'queued' | 'processing' | 'done' | 'error' | 'cancelled';
 
 export interface QueueItem<T> {
   id: string;
   label: string;
   status: QueueItemStatus;
-  progress: number; // 0–1, as reported by the job
+  progress: number;
   result?: T;
   error?: string;
 }

@@ -6,13 +6,6 @@ import { toolJsonLd } from '../_lib/schema';
 import { JsonLd } from './JsonLd';
 import { AdSlot } from '@/components/ads/AdSlot';
 
-/**
- * Registry-driven landing shell for every tool page: breadcrumb, H1, intro,
- * the working tool, how-to steps, FAQs and related tools. Content comes
- * from the registry so a page can never drift from its tool.
- * AdSlots sit below the workspace and above related tools (Phase G) —
- * never inside the tool itself.
- */
 export function ToolShell({ tool, children }: { tool: ToolDef; children: ReactNode }) {
   const related = tool.related
     .map((slug) => toolBySlug(slug))
@@ -30,7 +23,10 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: ReactNo
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden />
-          <Link href={`/image-resizer/categories/${tool.category}`} className="hover:text-foreground">
+          <Link
+            href={`/image-resizer/categories/${tool.category}`}
+            className="hover:text-foreground"
+          >
             {CATEGORY_LABELS[tool.category]}
           </Link>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden />
@@ -52,7 +48,6 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: ReactNo
           {children}
         </section>
 
-        {/* Phase G ad placement: below the workspace, never inside it. */}
         <div className="mt-10 flex justify-center">
           <AdSlot format="leaderboard" />
         </div>

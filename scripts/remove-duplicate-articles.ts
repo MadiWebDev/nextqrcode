@@ -1,19 +1,4 @@
 #!/usr/bin/env npx tsx
-/**
- * Remove shadowed duplicate blog articles.
- *
- * getArticleBySlug() uses Array.find(), so for a slug that appears in two
- * Batch files the FIRST occurrence in NEW_ARTICLES order (Batch1..69
- * numeric, then array order within a file) is the one actually served.
- * Later occurrences are shadowed: invisible to readers, but the content
- * audit fails them closed as "duplicate blog slug".
- *
- * This script deletes every occurrence after the first, using the
- * TypeScript compiler API to locate each art(...) call and removing it
- * via source offsets only. It never touches the kept (first) copy.
- *
- * Usage: npx tsx scripts/remove-duplicate-articles.ts [--dry-run]
- */
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -58,7 +43,6 @@ function findArtCalls(file: string): Occurrence[] {
   return out;
 }
 
-/** Removal span: whole lines from the art( line through its trailing comma + newline. */
 function removalSpan(occ: Occurrence): [number, number] {
   const { text, node, sf } = occ;
   let start = node.getStart(sf);
@@ -88,7 +72,6 @@ function main(): void {
     }
   }
 
-  // Group deletions per file.
   const deletions = new Map<string, Occurrence[]>();
   for (const [slug, list] of dupSlugs) {
     const [keep, ...remove] = list;
@@ -110,12 +93,11 @@ function main(): void {
 
   for (const [file, occs] of deletions) {
     const text = readFileSync(file, 'utf8');
-    const spans = occs.map((o) => removalSpan(o)).sort((a, b) => b[0] - a[0]); // descending: earlier offsets stay valid
+    const spans = occs.map((o) => removalSpan(o)).sort((a, b) => b[0] - a[0]);
     let next = text;
     for (const [start, end] of spans) {
       next = next.slice(0, start) + next.slice(end);
     }
-    // Re-parse to prove the file is still valid TypeScript.
     const reparsed = ts.createSourceFile(file, next, ts.ScriptTarget.Latest, true);
     const diags = (reparsed as unknown as { parseDiagnostics?: unknown[] }).parseDiagnostics ?? [];
     if (diags.length > 0) {

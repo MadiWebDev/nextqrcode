@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { LEGACY_ORIGIN, BRIDGE_PATH } from '../_lib/base-path';
 import {
   BRIDGE_DONE_KEY,
@@ -11,30 +11,33 @@ import {
 import { listAllPresets, writeAllPresets } from '../_lib/presets';
 import { listHistory, writeHistory } from '../_lib/history';
 
-/**
- * Apex side of the preset/history bridge (see _lib/preset-bridge.ts).
- * Shown until the visitor imports or dismisses it; never shown on the
- * legacy origin itself. Clicking "Bring my presets over" is the consent
- * to open the legacy-origin popup, which asks again before sending.
- */
+const emptySubscribe = () => () => {};
+
 export function PresetImportBanner() {
-  const [visible, setVisible] = useState(false);
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const [dismissed, setDismissed] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const stateRef = useRef<string | null>(null);
 
-  useEffect(() => {
-    try {
-      if (window.location.hostname === 'imageresizer.freeqrcode.tools') return;
-      if (window.localStorage.getItem(BRIDGE_DONE_KEY)) return;
-      setVisible(true);
-    } catch {
-      // Storage blocked: nothing to import into either; stay hidden.
-    }
-  }, []);
+  const visible =
+    isClient &&
+    !dismissed &&
+    (() => {
+      try {
+        if (window.location.hostname === 'imageresizer.freeqrcode.tools') return false;
+        if (window.localStorage.getItem(BRIDGE_DONE_KEY)) return false;
+        return true;
+      } catch {
+        return false;
+      }
+    })();
 
   useEffect(() => {
     function onMessage(event: MessageEvent) {
-      // Origin-checked: only the legacy origin, only our nonce.
       if (event.origin !== LEGACY_ORIGIN) return;
       if (!stateRef.current) return;
       const payload = validateBridgePayload(event.data, stateRef.current);
@@ -46,9 +49,7 @@ export function PresetImportBanner() {
       writeHistory(history.merged);
       try {
         window.localStorage.setItem(BRIDGE_DONE_KEY, 'imported');
-      } catch {
-        // ignore
-      }
+      } catch {}
       setStatus(
         presets.added + history.added > 0
           ? `Imported ${presets.added} preset${presets.added === 1 ? '' : 's'} and ${history.added} history entr${history.added === 1 ? 'y' : 'ies'}. Reload the page to see them in the tools.`
@@ -64,10 +65,8 @@ export function PresetImportBanner() {
   function dismiss() {
     try {
       window.localStorage.setItem(BRIDGE_DONE_KEY, 'dismissed');
-    } catch {
-      // ignore
-    }
-    setVisible(false);
+    } catch {}
+    setDismissed(true);
   }
 
   function startImport() {

@@ -6,14 +6,6 @@ export const runtime = 'nodejs';
 export const contentType = 'image/png';
 export const size = { width: 1200, height: 630 };
 
-/**
- * Prerender one OG image per entry at build time (the page segment is SSG
- * with dynamicParams=false; without this the image renders at request
- * time in the Worker — ImageResponse/satori is far over the Workers
- * Free 10 ms CPU budget and returns Error 1102). Params mirror the
- * page's generateStaticParams exactly — same loader, same slugs.
- * Unknown slugs 404 cheaply instead of rendering fallback art.
- */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -23,10 +15,6 @@ export function generateStaticParams() {
 const FAMILY_LABEL = 'QR TEMPLATE';
 const FALLBACK_TITLE = 'QR Code Templates';
 
-/**
- * OG image for industry guide entries: dark gradient, family label,
- * entry title and brand. Falls back to the family name for unknown slugs.
- */
 export default async function OgImage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const title = loadTemplates().find((e) => e.slug === slug)?.title ?? FALLBACK_TITLE;
@@ -61,11 +49,23 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
         >
           Q
         </div>
-        <div style={{ display: 'flex', fontSize: 26, fontWeight: 700, letterSpacing: 6, opacity: 0.85 }}>
+        <div
+          style={{
+            display: 'flex',
+            fontSize: 26,
+            fontWeight: 700,
+            letterSpacing: 6,
+            opacity: 0.85,
+          }}
+        >
           {FAMILY_LABEL}
         </div>
       </div>
-      <div style={{ display: 'flex', fontSize: 62, fontWeight: 800, lineHeight: 1.15, maxWidth: 1020 }}>{title}</div>
+      <div
+        style={{ display: 'flex', fontSize: 62, fontWeight: 800, lineHeight: 1.15, maxWidth: 1020 }}
+      >
+        {title}
+      </div>
       <div style={{ display: 'flex', marginTop: 36, fontSize: 28, opacity: 0.7 }}>
         {siteConfig.name} · {siteConfig.url.replace('https://', '')}
       </div>

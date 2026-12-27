@@ -8,7 +8,7 @@ export type Article = {
   slug: string;
   title: string;
   description: string;
-  date: string; // ISO date, e.g. '2026-11-10'
+  date: string;
   readingMinutes: number;
   category: string;
   excerpt: string;

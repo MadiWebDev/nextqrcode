@@ -5,21 +5,10 @@ export interface RuleEvaluation {
   ruleId: string;
   outcome: 'ok' | 'error';
   detail: string;
-  /** Post patches an ACTION rule wants applied (user runs rules explicitly). */
   patches: { postId: string; patch: Partial<Post> }[];
-  /** Human-readable findings (suggestions and action explanations). */
   findings: string[];
 }
 
-/**
- * Local automation rule engine (spec §10). Rules are evaluated on
- * demand ("Run rules" / "Test rule") — never in the background — and
- * every evaluation is logged by the caller into ruleRuns.
- *
- * Suggestion rules never produce patches. The single action rule
- * (mark-ready) does exactly one labelled thing: an approved post that
- * already has a date becomes "scheduled".
- */
 export function evaluateRule(
   rule: AutomationRule,
   posts: Post[],

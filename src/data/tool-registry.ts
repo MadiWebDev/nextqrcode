@@ -1,12 +1,3 @@
-/**
- * Tool registry — single source of truth for every tool / generator route.
- *
- * Powers the /tools hub page and the RelatedTools internal-linking block.
- * Every `slug` here is a real route under `src/app/`; keep this list in sync
- * when a tool is added or removed. Blurbs are one factual sentence describing
- * what the tool actually does — no marketing claims.
- */
-
 export type ToolCategory =
   | 'Generators'
   | 'Bulk & Print'
@@ -17,10 +8,8 @@ export type ToolCategory =
   | 'Everyday Tools';
 
 export interface ToolEntry {
-  /** Site-relative route, e.g. "/qr-scanner". */
   slug: string;
   name: string;
-  /** One factual sentence about what the tool does. */
   blurb: string;
   category: ToolCategory;
 }
@@ -36,7 +25,6 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
 ];
 
 export const TOOL_REGISTRY: ToolEntry[] = [
-  // ── Generators ────────────────────────────────────────────────────────────
   {
     slug: '/url-qr-code-generator',
     name: 'URL QR Code Generator',
@@ -83,7 +71,6 @@ export const TOOL_REGISTRY: ToolEntry[] = [
     category: 'Generators',
   },
 
-  // ── Bulk & Print ──────────────────────────────────────────────────────────
   {
     slug: '/bulk-generator',
     name: 'Bulk QR Code Generator',
@@ -120,7 +107,6 @@ export const TOOL_REGISTRY: ToolEntry[] = [
     category: 'Bulk & Print',
   },
 
-  // ── Safety & Testing ──────────────────────────────────────────────────────
   {
     slug: '/qr-scanner',
     name: 'QR Code Scanner',
@@ -150,7 +136,6 @@ export const TOOL_REGISTRY: ToolEntry[] = [
     category: 'Safety & Testing',
   },
 
-  // ── Sizing & Placement ────────────────────────────────────────────────────
   {
     slug: '/qr-size-calculator',
     name: 'QR Size Calculator',
@@ -173,7 +158,6 @@ export const TOOL_REGISTRY: ToolEntry[] = [
     category: 'Sizing & Placement',
   },
 
-  // ── Payments ──────────────────────────────────────────────────────────────
   {
     slug: '/payment-qr',
     name: 'Payment QR Schemes',
@@ -195,7 +179,6 @@ export const TOOL_REGISTRY: ToolEntry[] = [
     category: 'Payments',
   },
 
-  // ── Specialty ─────────────────────────────────────────────────────────────
   {
     slug: '/medical-id-qr',
     name: 'Medical ID QR',
@@ -385,7 +368,6 @@ export const TOOL_REGISTRY: ToolEntry[] = [
       'Convert numbers into words for cheques, invoices and contracts in international (million/billion) or South Asian (lakh/crore) numbering, with currency names.',
     category: 'Specialty',
   },
-  // ── Everyday Tools ────────────────────────────────────────────────────────
   {
     slug: '/password-generator',
     name: 'Password Generator',

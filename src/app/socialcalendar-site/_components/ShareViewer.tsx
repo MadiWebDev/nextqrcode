@@ -16,10 +16,6 @@ import { nowIso, uid, type Post } from '../_lib/types';
 const inputCls =
   'w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground';
 
-/**
- * Read-only viewer for fragment share links. The payload never leaves
- * the visitor's browser — the fragment is not sent to any server.
- */
 export default function ShareViewer() {
   const store = useStore();
   const [payload, setPayload] = useState<SharePayload | null>(null);

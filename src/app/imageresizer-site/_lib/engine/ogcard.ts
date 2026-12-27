@@ -1,10 +1,3 @@
-/**
- * Open Graph / social card composer (1200×630 by default): a background
- * (solid colour, or an image cover-fitted under a dark overlay), an accent
- * bar, a wrapped title and subtitle, and a brand line. Text is measured
- * with the real canvas metrics and wrapped honestly — overflow shrinks the
- * title font before it is allowed to clip.
- */
 import type { CanvasEnv, CanvasSurface, Drawable } from './canvas-env';
 
 export interface OgCardOptions {
@@ -12,7 +5,6 @@ export interface OgCardOptions {
   height?: number;
   backgroundColor: string;
   backgroundImage?: Drawable | null;
-  /** 0..0.85 dark overlay over a background image, for text contrast. */
   overlayOpacity?: number;
   accentColor: string;
   title: string;
@@ -42,7 +34,6 @@ function wrapLines(
   }
   if (current && lines.length < maxLines) lines.push(current);
   if (lines.length === maxLines && words.join(' ') !== lines.join(' ')) {
-    // Mark truncation honestly with an ellipsis on the last line.
     lines[maxLines - 1] = `${lines[maxLines - 1].replace(/\s*\S*$/, '')}…`;
   }
   return lines;
@@ -54,7 +45,6 @@ export function composeOgCard(env: CanvasEnv, options: OgCardOptions): CanvasSur
   const canvas = env.createCanvas(width, height);
   const ctx = canvas.getContext('2d');
 
-  // Background
   ctx.fillStyle = options.backgroundColor;
   ctx.fillRect(0, 0, width, height);
   if (options.backgroundImage) {
@@ -72,7 +62,6 @@ export function composeOgCard(env: CanvasEnv, options: OgCardOptions): CanvasSur
     }
   }
 
-  // Accent bar (top)
   ctx.fillStyle = options.accentColor;
   ctx.fillRect(0, 0, width, Math.round(height * 0.018));
 
@@ -82,7 +71,6 @@ export function composeOgCard(env: CanvasEnv, options: OgCardOptions): CanvasSur
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
 
-  // Title: shrink to fit up to 3 lines.
   let titleSize = Math.round(height * 0.115);
   let titleLines: string[] = [];
   for (; titleSize >= 24; titleSize -= 4) {

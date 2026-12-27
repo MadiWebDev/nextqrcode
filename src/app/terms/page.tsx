@@ -37,7 +37,6 @@ export default function TermsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
         <ol className="flex items-center gap-1.5">
           <li>
@@ -60,28 +59,26 @@ export default function TermsPage() {
       </header>
       <AdSlot id="terms-top" format="horizontal-banner" />
 
-      {/* Acceptance */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Agreement to Terms</h2>
         <p className="text-muted-foreground leading-relaxed">
           By accessing or using QR Code Tools (freeqrcode.tools), you agree to be bound by these
           Terms of Service and our{' '}
-          <a href="/privacy" className="text-primary hover:underline">
+          <Link href="/privacy" className="text-primary hover:underline">
             Privacy Policy
-          </a>
+          </Link>
           . If you do not agree to these terms, please do not use the service. These terms apply to
           all visitors and users of the service. QR Code Tools is provided by codexengr, an
           independent developer.
         </p>
       </section>
 
-      {/* Description of Service */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Description of Service</h2>
         <p className="text-muted-foreground leading-relaxed">
           QR Code Tools provides a free QR code generation toolset. Static QR codes are generated
-          entirely in your browser and need no account; what you type into a static generator is
-          not transmitted to our servers, and a static code does not expire. Optional features —
+          entirely in your browser and need no account; what you type into a static generator is not
+          transmitted to our servers, and a static code does not expire. Optional features —
           accounts, saved and dynamic (editable) codes, hosted cards and media uploads — store the
           data they need on our servers, as described in the Privacy Policy. A dynamic link can be
           changed, paused or given an expiry date by its owner, and depends on this service and the
@@ -93,7 +90,6 @@ export default function TermsPage() {
         </p>
       </section>
 
-      {/* Acceptable Use */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Use of the Service</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -135,7 +131,6 @@ export default function TermsPage() {
         </div>
       </section>
 
-      {/* Intellectual Property */}
       <AdSlot id="terms-in-content" format="in-article" />
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Intellectual Property</h2>
@@ -161,7 +156,6 @@ export default function TermsPage() {
         </div>
       </section>
 
-      {/* User Responsibilities */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">User Responsibilities</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -185,7 +179,6 @@ export default function TermsPage() {
         </div>
       </section>
 
-      {/* Disclaimer of Warranties */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Disclaimer of Warranties</h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -198,7 +191,6 @@ export default function TermsPage() {
         </p>
       </section>
 
-      {/* Limitation of Liability */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Limitation of Liability</h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -216,16 +208,15 @@ export default function TermsPage() {
           </p>
           <p>
             See the{' '}
-            <a href="/disclaimer" className="text-primary hover:underline">
+            <Link href="/disclaimer" className="text-primary hover:underline">
               Disclaimer page
-            </a>{' '}
+            </Link>{' '}
             for additional specific limitations relating to Medical ID QR codes and payment QR
             codes.
           </p>
         </div>
       </section>
 
-      {/* Third-Party Services */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Third-Party Services</h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -233,18 +224,17 @@ export default function TermsPage() {
           governed by Google&apos;s own terms and privacy policies. We do not endorse the content of
           third-party advertisements. Google&apos;s use of advertising cookies is subject to your
           cookie consent choice. See the{' '}
-          <a href="/privacy" className="text-primary hover:underline">
+          <Link href="/privacy" className="text-primary hover:underline">
             Privacy Policy
-          </a>{' '}
+          </Link>{' '}
           and{' '}
-          <a href="/cookie-policy" className="text-primary hover:underline">
+          <Link href="/cookie-policy" className="text-primary hover:underline">
             Cookie Policy
-          </a>{' '}
+          </Link>{' '}
           for details.
         </p>
       </section>
 
-      {/* Governing Law */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Governing Law</h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -255,7 +245,6 @@ export default function TermsPage() {
         </p>
       </section>
 
-      {/* Changes */}
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Changes to These Terms</h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -266,7 +255,6 @@ export default function TermsPage() {
         </p>
       </section>
 
-      {/* Contact */}
       <AdSlot id="terms-pre-related" format="horizontal-banner" />
       <section>
         <h2 className="text-2xl font-bold mb-4 text-foreground">Contact</h2>

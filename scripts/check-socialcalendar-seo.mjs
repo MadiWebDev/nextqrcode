@@ -1,18 +1,4 @@
 #!/usr/bin/env node
-/**
- * SEO quality gate for the Social Media Calendar's published pages
- * (spec §28 + the standing indexing-freeze rule).
- *
- * Hard-fails (exit 1) when any published page:
- *  - lacks a unique title, H1 or meta description
- *  - has fewer than 5 FAQs
- *  - lacks a canonical or internal links
- *  - is too similar to another published page (word-shingle Jaccard)
- *  - is missing from, or extra in, sitemap section 10
- * Also verifies the landing page carries its required schema blocks.
- *
- * Run: node scripts/check-socialcalendar-seo.mjs
- */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,9 +11,7 @@ const warnings = [];
 const fail = (msg) => failures.push(msg);
 const warn = (msg) => warnings.push(msg);
 
-/* ---- Load guides by evaluating the data module's literal content ---- */
 const guidesSrc = read('src/app/socialcalendar-site/_data/guides.ts');
-// The data file is plain literals; extract per-guide fields with regexes.
 const guideBlocks = [...guidesSrc.matchAll(/\{\s*slug: '([^']+)'/g)];
 const guides = guideBlocks.map((m, i) => {
   const start = m.index;
@@ -57,7 +41,6 @@ const guides = guideBlocks.map((m, i) => {
 if (guides.length === 0) fail('No guides found in _data/guides.ts');
 if (guides.length > 10) fail(`Starter set exceeds the freeze limit of 10 guides: ${guides.length}`);
 
-/* ---- Uniqueness + completeness ---- */
 const seen = { title: new Map(), h1: new Map(), description: new Map(), slug: new Map() };
 for (const g of guides) {
   for (const key of ['title', 'h1', 'description', 'slug']) {
@@ -74,7 +57,6 @@ for (const g of guides) {
   if (words < 450) fail(`Guide ${g.slug}: only ~${words} words of content (minimum 450)`);
 }
 
-/* ---- Pairwise similarity (3-word shingles, Jaccard) ---- */
 function shingles(text) {
   const words = text.split(/\s+/).filter(Boolean);
   const set = new Set();
@@ -94,7 +76,6 @@ for (let i = 0; i < guides.length; i++) {
   }
 }
 
-/* ---- Guide page template carries canonical + schema + links ---- */
 const guidePage = read('src/app/socialcalendar-site/guides/[slug]/page.tsx');
 if (!guidePage.includes('alternates: { canonical')) fail('Guide template: no canonical');
 if (!guidePage.includes("'FAQPage'") && !guidePage.includes('"FAQPage"') && !guidePage.includes('@type\': \'FAQPage'))
@@ -103,10 +84,7 @@ if (!guidePage.includes('href="/social-media-calendar/app"'))
   fail('Guide template: no internal link to the workspace');
 if (!guidePage.includes('Related guides')) fail('Guide template: no related-guides internal links');
 
-/* ---- Landing page requirements ---- */
 const landing = read('src/app/socialcalendar-site/page.tsx');
-// The WebSite entity is emitted by the tree layout (every page), the
-// other two by the landing page itself.
 const layout = read('src/app/socialcalendar-site/layout.tsx');
 for (const needle of ['SoftwareApplication', 'FAQPage']) {
   if (!landing.includes(needle)) fail(`Landing page: missing ${needle} schema`);
@@ -115,11 +93,8 @@ if (!layout.includes('WebSite')) fail('Layout: missing WebSite schema');
 if (/aggregateRating|ratingValue/.test(landing)) fail('Landing page: fabricated rating schema is forbidden');
 if (!landing.includes('AdSlot')) fail('Landing page: AdSlot missing');
 
-/* ---- Sitemap section 10 matches the guide set exactly ---- */
 const sitemap = read('src/app/sitemap.ts');
 if (!sitemap.includes('{ id: 10 }')) fail('generateSitemaps: id 10 missing');
-// Bound the slice to the section-10 function body: an unbounded slice
-// also matches other sections (e.g. invoice §8 lists ['/app', 1.0]).
 const s10Start = sitemap.indexOf('function socialcalendarSiteEntries');
 const s10End = sitemap.indexOf('// ── SECTION 11', s10Start);
 const section10 = sitemap.slice(s10Start, s10End === -1 ? undefined : s10End);
@@ -133,7 +108,6 @@ const index = read('public/sitemap.xml');
 if (!index.includes('https://freeqrcode.tools/sitemap/10.xml'))
   fail('public/sitemap.xml: section 10 missing from the index');
 
-/* ---- Report ---- */
 for (const w of warnings) console.log(`WARN  ${w}`);
 if (failures.length) {
   for (const f of failures) console.log(`FAIL  ${f}`);

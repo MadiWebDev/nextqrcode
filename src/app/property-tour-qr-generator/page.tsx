@@ -326,7 +326,6 @@ export default function Page() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="property-tour-qr-generator-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -342,7 +341,6 @@ export default function Page() {
           after hours when the moment of interest is strongest.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="property-tour-qr-generator-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">What belongs on the board</h3>
@@ -363,7 +361,6 @@ export default function Page() {
         </p>
       </article>
 
-      {/* Pre-related AdSlot */}
       <AdSlot id="property-tour-qr-generator-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -384,7 +381,6 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="property-tour-qr-generator-bottom" format="horizontal-banner" />
     </div>
   );

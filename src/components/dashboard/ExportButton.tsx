@@ -1,7 +1,5 @@
 'use client';
 
-/** Downloads the user's QR codes as JSON (GET /api/qrcodes?limit=1000). */
-
 import { useState } from 'react';
 import { DownloadIcon } from 'lucide-react';
 import { toast } from 'sonner';

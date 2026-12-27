@@ -1,17 +1,5 @@
 'use client';
 
-/**
- * Passport / visa / ID photo maker: pick a country preset (official size,
- * background guidance, source + verification date shown), position the
- * portrait with scale/offset controls against a guide overlay, export the
- * exact-size photo and/or a printable sheet (A4 or 4×6") with cut guides.
- *
- * Honesty rules baked in: no face recognition or biometric claims — the
- * overlay is an approximate positioning guide; background colour only
- * fills transparency (it cannot repaint a real backdrop); a compliance
- * disclaimer shows with every preset because acceptance is the issuing
- * authority's decision.
- */
 import { useMemo, useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { cropImage } from '../_lib/engine/crop';
@@ -38,7 +26,7 @@ export default function PassportTool() {
   const { loaded, loading, error, load, setError } = useImageLoader();
   const [presetId, setPresetId] = useState('us');
   const [scale, setScale] = useState(1);
-  const [offsetX, setOffsetX] = useState(0); // -50..50 (% of slack)
+  const [offsetX, setOffsetX] = useState(0);
   const [offsetY, setOffsetY] = useState(0);
   const [paper, setPaper] = useState<'a4' | '4x6'>('4x6');
   const [busy, setBusy] = useState(false);
@@ -48,10 +36,6 @@ export default function PassportTool() {
   const preset = PASSPORT_PRESETS.find((p) => p.id === presetId) ?? PASSPORT_PRESETS[0];
   const target = useMemo(() => passportPixels(preset, 300), [preset]);
 
-  /**
-   * Compute the cover-fit source rect for the target aspect under the
-   * user's scale/offset: scale 1 = smallest cover; larger scale zooms in.
-   */
   const sourceRect = useMemo(() => {
     if (!loaded) return null;
     const { width: sw, height: sh } = loaded.decoded;
@@ -81,8 +65,6 @@ export default function PassportTool() {
       targetWidth: target.width,
       targetHeight: target.height,
     });
-    // Background fill helps only transparent sources (logos/scans); honest
-    // no-op for normal opaque photos.
     return setBackground(browserEnv, sized, preset.backgroundHex);
   };
 
@@ -137,7 +119,7 @@ export default function PassportTool() {
           const x = startX + c * (photoWmm + gap);
           const y = startY + r * (photoHmm + gap);
           doc.addImage(dataUrl, 'JPEG', x, y, photoWmm, photoHmm);
-          doc.rect(x, y, photoWmm, photoHmm); // cut guide
+          doc.rect(x, y, photoWmm, photoHmm);
         }
       }
       const blob = doc.output('blob');

@@ -262,7 +262,6 @@ export default function Page() {
         </div>
       </div>
 
-      {/* After-tool AdSlot */}
       <AdSlot id="qr-batch-failure-estimator-after-tool" format="horizontal-banner" />
 
       <article className="mt-12 prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6">
@@ -278,7 +277,6 @@ export default function Page() {
           about sampling uncertainty in your test, not a guarantee about any particular code.
         </p>
 
-        {/* In-content AdSlot */}
         <AdSlot id="qr-batch-failure-estimator-in-content" format="in-article" />
 
         <h3 className="text-xl font-semibold text-foreground">Taking a sample you can trust</h3>
@@ -300,7 +298,6 @@ export default function Page() {
         </p>
       </article>
 
-      {/* Pre-related AdSlot */}
       <AdSlot id="qr-batch-failure-estimator-pre-related" format="horizontal-banner" />
 
       <section className="mt-12 pt-8 border-t border-border/60">
@@ -321,7 +318,6 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Bottom AdSlot */}
       <AdSlot id="qr-batch-failure-estimator-bottom" format="horizontal-banner" />
     </div>
   );

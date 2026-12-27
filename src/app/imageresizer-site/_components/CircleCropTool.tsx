@@ -1,11 +1,5 @@
 'use client';
 
-/**
- * Circle crop: square-crop a photo with zoom/position controls and cut it
- * to a true circle with transparent corners (PNG/WebP out). Used for
- * avatars, profile pictures and round stickers everywhere — and honest
- * about formats: JPG cannot do transparency, so it is not offered.
- */
 import { useMemo, useState } from 'react';
 import { browserEnv } from '../_lib/engine/canvas-env';
 import { cropImage } from '../_lib/engine/crop';

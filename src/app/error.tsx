@@ -4,10 +4,6 @@ import Link from 'next/link';
 import { siteConfig } from '@/config/site';
 import { Button } from '@/components/ui/button';
 
-/**
- * Route-level error boundary. Rendered when a route segment throws.
- * Offers recovery (retry) and navigation — never a dead end.
- */
 export default function Error({
   error,
   reset,

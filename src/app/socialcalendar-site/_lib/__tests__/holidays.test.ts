@@ -53,7 +53,6 @@ describe('HOLIDAYS data integrity', () => {
       expect(holiday.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       const parsed = new Date(`${holiday.date}T00:00:00Z`);
       expect(Number.isNaN(parsed.getTime())).toBe(false);
-      // Round-trip guards against impossible dates such as 2026-02-30.
       expect(parsed.toISOString().slice(0, 10)).toBe(holiday.date);
       const year = Number(holiday.date.slice(0, 4));
       expect(YEARS).toContain(year);
@@ -130,7 +129,6 @@ describe('HOLIDAYS data integrity', () => {
     expect(getHoliday('gb-remembrance-day-2026')?.solemn).toBe(true);
     expect(getHoliday('ca-remembrance-day-2027')?.solemn).toBe(true);
     expect(getHoliday('au-anzac-day-2028')?.solemn).toBe(true);
-    // Eid days are celebrations, not solemn.
     expect(getHoliday('pk-eid-al-fitr-2026')?.solemn).toBe(false);
     expect(getHoliday('pk-eid-al-adha-2026')?.solemn).toBe(false);
   });
@@ -155,11 +153,9 @@ describe('helpers', () => {
     }
     const dates = results.map((h) => h.date);
     expect(dates).toEqual([...dates].sort());
-    // Inclusive boundaries.
     const single = holidaysInRange('2026-12-25', '2026-12-25');
     expect(single.length).toBeGreaterThan(0);
     expect(single.every((h) => h.date === '2026-12-25')).toBe(true);
-    // Empty range.
     expect(holidaysInRange('2027-01-01', '2026-01-01')).toEqual([]);
   });
 

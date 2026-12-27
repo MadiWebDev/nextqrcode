@@ -1,13 +1,3 @@
-/**
- * Internationalization scaffold (spec §14).
- *
- * English is the only complete locale. Urdu, Arabic and Hindi ship as
- * SCAFFOLDS: they translate the workspace chrome keys below as samples
- * and fall back to English for everything else. They are explicitly NOT
- * production-ready translations — the UI labels them "(preview)".
- * Adding a locale = adding a dictionary; adding a string = adding a key
- * to `en` first (other locales fall back until translated).
- */
 export type Locale = 'en' | 'ur' | 'ar' | 'hi';
 
 export const LOCALES: { code: Locale; label: string; complete: boolean }[] = [

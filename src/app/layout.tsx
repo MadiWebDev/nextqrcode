@@ -56,7 +56,6 @@ export const metadata: Metadata = {
     shortcut: '/qrcodelogo.png',
     apple: '/qrcodelogo.png',
   },
-  // AdSense account verification — only emitted when the client ID is set.
   ...(adsenseClient ? { other: { 'google-adsense-account': adsenseClient } } : {}),
 };
 
@@ -75,11 +74,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${inter.variable} ${spaceGrotesk.variable}`}
     >
       <head>
-        {/* Organization only here: the WebSite entity is emitted by
-            <WebSiteSchema /> in <body> — it renders the apex entity on
-            every tree except invoice-site and socialcalendar-site,
-            whose layouts emit their own (see
-            src/components/WebSiteSchema.tsx). */}
         <JsonLd
           data={[
             {
@@ -97,7 +91,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WebSiteSchema />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <TooltipProvider delayDuration={300}>
-            {/* Skip link for accessibility */}
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 z-50 bg-background px-4 py-2 rounded-lg border border-border text-sm font-medium"

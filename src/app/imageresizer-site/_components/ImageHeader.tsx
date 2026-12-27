@@ -4,11 +4,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Expand, Menu, X } from 'lucide-react';
 
-/**
- * Nav grows with the registry: a link is only added here once its route
- * actually exists (no dead links in production navigation — master prompt
- * Phase 15). Phase B added the essential tools; later phases extend this.
- */
 const NAV_LINKS = [
   { href: '/image-resizer/resize-image', label: 'Resize' },
   { href: '/image-resizer/compress-image', label: 'Compress' },

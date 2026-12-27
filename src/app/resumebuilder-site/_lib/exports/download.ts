@@ -1,4 +1,3 @@
-/** Download helpers + the all-formats ZIP bundle. */
 import JSZip from 'jszip';
 import type { ResumeDoc } from '../schema';
 import { toJsonResume } from '../schema';
@@ -22,12 +21,6 @@ export interface ZipAssets extends DocxAssets {
   pageImages?: { name: string; blob: Blob }[];
 }
 
-/**
- * Every export format in one ZIP. The PDF is deliberately not inside:
- * it is produced by the browser's print pipeline for correct
- * complex-script rendering (see PDF_SPIKE.md), and the README in the
- * bundle says exactly that instead of shipping a lesser PDF silently.
- */
 export async function buildAllFormatsZip(
   doc: ResumeDoc,
   template: TemplateDef,

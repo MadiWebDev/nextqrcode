@@ -1,8 +1,3 @@
-/**
- * Unit tests for the spec-correct QR payload builders (`@/lib/qr/payloads`)
- * plus regression coverage that `generateQRData` delegates correctly and
- * leaves untouched types byte-identical.
- */
 import { describe, expect, it } from 'vitest';
 import {
   BitcoinSchema,
@@ -99,7 +94,6 @@ describe('buildVCard', () => {
     const longOrg = 'A'.repeat(100);
     const out = buildVCard({ firstName: 'Jane', org: longOrg });
     expect(out).toContain(`ORG:${'A'.repeat(71)}\r\n ${'A'.repeat(29)}`);
-    // No unfolded line exceeds 75 octets.
     for (const line of out.split('\r\n')) {
       expect(new TextEncoder().encode(line).length).toBeLessThanOrEqual(75);
     }
@@ -270,7 +264,6 @@ describe('buildSepa', () => {
     expect(out).toBe(
       'BCD\n002\n1\nSCT\nCOBADEFFXXX\nMax Mustermann\nDE89370400440532013000\nEUR100.00\n\n\nInvoice 2024-001'
     );
-    // Regression: the old code emitted the literal two-char sequence backslash-n.
     expect(out).not.toContain('\\n');
   });
 
@@ -281,7 +274,6 @@ describe('buildSepa', () => {
 
   it('throws PayloadError on a bad IBAN (format or checksum)', () => {
     expect(() => buildSepa({ name: 'Jane', iban: 'DE00' })).toThrow(PayloadError);
-    // Correct length/format but wrong mod-97 checksum.
     expect(() => buildSepa({ name: 'Jane', iban: 'DE00370400440532013000' })).toThrow(PayloadError);
   });
 

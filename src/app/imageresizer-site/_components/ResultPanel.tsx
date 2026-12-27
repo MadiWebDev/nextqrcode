@@ -4,7 +4,6 @@ import { Download } from 'lucide-react';
 import { formatBytes, formatPercentChange } from '../_lib/format';
 import type { ResultImage } from './use-image-loader';
 
-/** Standard result display: preview, real dimensions, real sizes, download. */
 export function ResultPanel({
   result,
   originalSizeBytes,
@@ -53,7 +52,6 @@ export function ResultPanel({
   );
 }
 
-/** Shared labelled select for output format across single-image tools. */
 export function FormatSelect({
   value,
   onChange,

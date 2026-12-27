@@ -4,16 +4,6 @@ import { filterPosts } from '../search';
 import { summarize } from '../analytics';
 import { EMPTY_FILTER, type Post } from '../types';
 
-/**
- * Stress check (spec §35): 10,000 posts must stay responsive for the
- * operations the calendar performs on every render — placement into a
- * month window, full-text filtering, and analytics summarisation.
- * Budgets are generous (shared CI VMs, often contended) but catch
- * algorithmic blowups: an accidental O(n²) pass over 10k posts would
- * exceed them by an order of magnitude. Standalone timings observed
- * during the build program: placement ~1.0s, filter ~0.4s, summary
- * ~0.7s for 10,000 posts.
- */
 function makePosts(count: number): Post[] {
   const posts: Post[] = [];
   for (let i = 0; i < count; i++) {

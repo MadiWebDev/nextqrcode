@@ -90,7 +90,6 @@ export function CropTool() {
 
   const applyRatio = (next: FracRect, imageAspect: number): FracRect => {
     if (ratio === null) return next;
-    // ratio is width/height in *displayed* terms: convert via image aspect.
     const targetH = next.w / (ratio / imageAspect);
     return { ...next, h: targetH };
   };

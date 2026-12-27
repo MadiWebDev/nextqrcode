@@ -1,27 +1,25 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { APEX_ORIGIN, SITE_URL } from '../_lib/base-path';
 import { BRIDGE_MESSAGE_TYPE, type BridgePayload } from '../_lib/preset-bridge';
 import { listAllPresets } from '../_lib/presets';
 import { listHistory } from '../_lib/history';
 
-/**
- * Legacy-origin side of the preset/history bridge. This page is the ONLY
- * page still served on imageresizer.freeqrcode.tools (the proxy 301s
- * everything else to the apex path) because only this origin can read its
- * own localStorage. It sends nothing until the visitor clicks Allow, and
- * then only to the exact apex origin, echoing the opener's nonce.
- */
-export function PresetBridgeClient() {
-  const [counts, setCounts] = useState<{ presets: number; history: number } | null>(null);
-  const [sent, setSent] = useState(false);
-  const [hasOpener, setHasOpener] = useState(true);
+const emptySubscribe = () => () => {};
 
-  useEffect(() => {
-    setCounts({ presets: listAllPresets().length, history: listHistory().length });
-    setHasOpener(Boolean(window.opener));
-  }, []);
+export function PresetBridgeClient() {
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const [sent, setSent] = useState(false);
+
+  const counts = isClient
+    ? { presets: listAllPresets().length, history: listHistory().length }
+    : null;
+  const hasOpener = isClient ? Boolean(window.opener) : true;
 
   function allow() {
     const state = new URLSearchParams(window.location.search).get('state') ?? '';
@@ -31,7 +29,6 @@ export function PresetBridgeClient() {
       presets: listAllPresets(),
       history: listHistory(),
     };
-    // Exact target origin — never '*'.
     window.opener?.postMessage(payload, APEX_ORIGIN);
     setSent(true);
     window.setTimeout(() => window.close(), 1200);
@@ -51,8 +48,8 @@ export function PresetBridgeClient() {
         <p className="mt-4">
           Found on the old address: <strong>{counts.presets}</strong> preset
           {counts.presets === 1 ? '' : 's'} and <strong>{counts.history}</strong> history entr
-          {counts.history === 1 ? 'y' : 'ies'}. These are settings and text only — no images —
-          and they are copied browser-to-browser, never uploaded.
+          {counts.history === 1 ? 'y' : 'ies'}. These are settings and text only — no images — and
+          they are copied browser-to-browser, never uploaded.
         </p>
       )}
       {!hasOpener && (

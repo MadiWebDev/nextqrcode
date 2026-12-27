@@ -1,14 +1,3 @@
-/**
- * SVG handling: string-level hardening before rasterization, plus intrinsic
- * size extraction.
- *
- * Defence in depth: SVGs are only ever rasterized through an <img> element
- * (SVG-as-image runs in the spec's "secure static mode" — no script, no
- * external loads), and on top of that this sanitizer strips active content
- * and external references so the markup is also safe if it is ever inlined.
- * DOCTYPE entity declarations are rejected outright (entity-expansion
- * attacks); an SVG that needs custom entities is not a plausible user image.
- */
 import { ImageToolError } from './types';
 
 const MAX_SVG_BYTES = 2 * 1024 * 1024;
@@ -27,11 +16,8 @@ export function sanitizeSvgText(input: string): string {
     );
   }
   let out = input;
-  // Remove DOCTYPE entirely (no entities survive the check above).
   out = out.replace(/<!doctype[^>]*>/gi, '');
-  // XML stylesheet processing instructions can pull external resources.
   out = out.replace(/<\?xml-stylesheet[^?]*\?>/gi, '');
-  // Active / embedding elements.
   out = out.replace(
     /<\s*(script|foreignObject|iframe|object|embed|link|meta|base|audio|video)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi,
     ''
@@ -40,16 +26,12 @@ export function sanitizeSvgText(input: string): string {
     /<\s*(script|foreignObject|iframe|object|embed|link|meta|base|audio|video)\b[^>]*\/?>/gi,
     ''
   );
-  // <style> blocks can reference external URLs — drop them.
   out = out.replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, '');
-  // Event-handler attributes (onload, onclick, ...).
   out = out.replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
-  // javascript: URLs anywhere.
   out = out.replace(
     /(href|xlink:href)\s*=\s*("\s*javascript:[^"]*"|'\s*javascript:[^']*')/gi,
     '$1="#"'
   );
-  // External references: href values that are not fragments or data:image.
   out = out.replace(
     /(href|xlink:href)\s*=\s*("([^"]*)"|'([^']*)')/gi,
     (match, attr: string, _q: string, dq?: string, sq?: string) => {
@@ -58,7 +40,6 @@ export function sanitizeSvgText(input: string): string {
       return `${attr}="#"`;
     }
   );
-  // style attributes with url() or expression() content.
   out = out.replace(
     /\sstyle\s*=\s*("[^"]*(url\s*\(|expression\s*\()[^"]*"|'[^']*(url\s*\(|expression\s*\()[^']*')/gi,
     ''
@@ -87,7 +68,7 @@ function parseLength(value: string | undefined): number | null {
     case 'in':
       return n * 96;
     case '%':
-      return null; // relative — fall back to viewBox
+      return null;
     default:
       return n;
   }
@@ -104,10 +85,6 @@ function svgTagAttrs(svgText: string): Record<string, string> {
   return attrs;
 }
 
-/**
- * The SVG's intrinsic pixel size: explicit width/height first, then the
- * viewBox, then a documented 1024×1024 fallback (flagged via `assumed`).
- */
 export function intrinsicSvgSize(svgText: string): {
   width: number;
   height: number;

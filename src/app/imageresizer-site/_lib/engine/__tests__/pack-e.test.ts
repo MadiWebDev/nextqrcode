@@ -1,8 +1,4 @@
 // @vitest-environment node
-/**
- * Phase E engine tests: ICO container round-trip, redaction, palette,
- * colour-vision simulation, OG card composition, PDF planning helpers.
- */
 import { describe, expect, it } from 'vitest';
 import { createCanvas } from '@napi-rs/canvas';
 import { nodeEnv } from './node-env';
@@ -36,16 +32,15 @@ describe('ICO writer', () => {
       { size: 16, png: fakePng },
     ]);
     const dv = new DataView(ico.buffer);
-    expect(dv.getUint16(0, true)).toBe(0); // reserved
-    expect(dv.getUint16(2, true)).toBe(1); // type icon
-    expect(dv.getUint16(4, true)).toBe(2); // count
-    // Entries sorted ascending: first is 16px.
+    expect(dv.getUint16(0, true)).toBe(0);
+    expect(dv.getUint16(2, true)).toBe(1);
+    expect(dv.getUint16(4, true)).toBe(2);
     expect(ico[6]).toBe(16);
     expect(ico[22]).toBe(32);
     expect(dv.getUint32(6 + 8, true)).toBe(fakePng.length);
     const firstOffset = dv.getUint32(6 + 12, true);
     expect(firstOffset).toBe(6 + 2 * 16);
-    expect(ico[firstOffset]).toBe(0x89); // PNG magic at the offset
+    expect(ico[firstOffset]).toBe(0x89);
     expect(FAVICON_SIZES).toContain(512);
   });
 
@@ -82,7 +77,7 @@ describe('redaction', () => {
       { x: 0.25, y: 0, w: 0.5, h: 1, mode: 'blur', strength: 6 },
     ]);
     const edge = pixel(out, 29, 20)[0];
-    expect(edge).toBeGreaterThan(10); // no longer pure black
+    expect(edge).toBeGreaterThan(10);
     expect(edge).toBeLessThan(245);
   });
 });
@@ -115,7 +110,6 @@ describe('colour-vision simulation', () => {
   it('protanopia shifts pure red toward a darker olive', () => {
     const out = simulateColourVision(nodeEnv, solid(255, 0, 0), 'protanopia');
     const [r, g, b] = pixel(out, 10, 10);
-    // Machado 1.0: R' = .567*255 ≈ 145, G' = .558*255 ≈ 142, B' = 0
     expect(r).toBeGreaterThan(135);
     expect(r).toBeLessThan(155);
     expect(g).toBeGreaterThan(135);
@@ -135,8 +129,8 @@ describe('OG card', () => {
     });
     expect(out.width).toBe(1200);
     expect(out.height).toBe(630);
-    expect(pixel(out, 600, 2)).toEqual([0xff, 0x55, 0x00, 255]); // accent bar
-    expect(pixel(out, 600, 400)).toEqual([0x10, 0x18, 0x28, 255]); // background away from text
+    expect(pixel(out, 600, 2)).toEqual([0xff, 0x55, 0x00, 255]);
+    expect(pixel(out, 600, 400)).toEqual([0x10, 0x18, 0x28, 255]);
   });
 });
 
