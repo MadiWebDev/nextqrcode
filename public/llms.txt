@@ -1,0 +1,53 @@
+# FreeQRCode.tools
+
+> Free QR code generator and QR tools that run in the browser. Static QR codes are created on the visitor's device, require no sign-up, and do not expire. Downloads include PNG, SVG and print-ready PDF. Static codes encode their data directly: they cannot be edited after printing and they do not report scan counts. WiFi passwords, contact details and payment data entered into the generators are processed client-side and are not uploaded to create a code.
+
+## Core generators
+
+- [Free QR Code Generator](https://freeqrcode.tools/): Create a static QR code with custom colours and logo, download PNG, SVG or PDF. No account required.
+- [URL QR Code Generator](https://freeqrcode.tools/url-qr-code-generator): QR code linking to a website address.
+- [WiFi QR Code Generator](https://freeqrcode.tools/wifi-qr-code-generator): QR code guests scan to join a WiFi network.
+- [Printable WiFi Signs](https://freeqrcode.tools/wifi-sign-generator): Table tents and wall signs with a WiFi QR code, including RTL Urdu and Arabic layouts.
+- [WhatsApp QR Code Generator](https://freeqrcode.tools/whatsapp-qr-code-generator): QR code that opens a WhatsApp chat.
+- [WhatsApp QR by Country](https://freeqrcode.tools/whatsapp-qr): Country-specific WhatsApp QR generators with calling-code handling.
+- [PDF QR Code Generator](https://freeqrcode.tools/pdf-qr-code-generator): QR code linking to a PDF hosted at a URL the user provides. The site does not upload or host PDF files.
+- [vCard QR Code Generator](https://freeqrcode.tools/vcard-qr-code-generator): QR code that saves contact details to a phone.
+- [Bulk QR Code Generator](https://freeqrcode.tools/bulk-generator): Generate many QR codes from a list or CSV file.
+- [Barcode Generator](https://freeqrcode.tools/barcode-generator): 1D barcodes such as EAN-13, UPC-A, Code 128 and ISBN with checksum validation.
+
+## Print and labels
+
+- [QR Label Sheets](https://freeqrcode.tools/qr-labels): Print-ready QR label sheets for common Avery and Herma formats.
+- [QR Sticker Sheet Printer](https://freeqrcode.tools/qr-sticker-sheet-printer): Batch QR codes on sticker sheets with serial numbering.
+- [QR Size Calculator](https://freeqrcode.tools/qr-size-calculator): Minimum print size for a QR code at a given scanning distance.
+
+## Safety and scanning
+
+- [QR Scanner](https://freeqrcode.tools/qr-scanner): Scan and decode a QR code in the browser.
+- [QR Safety Checker](https://freeqrcode.tools/qr-safety-checker): Inspect a QR code's destination for shorteners and look-alike domains before opening it.
+
+## Payment QR standards
+
+- [Payment QR Schemes](https://freeqrcode.tools/payment-qr): Generators built to published payment QR specifications, including Brazil Pix, Singapore SGQR and Swiss QR-Bill.
+- [Regional Payment QR](https://freeqrcode.tools/regional-payment-qr): UPI (India), Raast (Pakistan) and other regional payment QR formats.
+
+## Guides and reference
+
+- [All QR Tools](https://freeqrcode.tools/tools): Index of the free tools on the site.
+- [Blog and Guides](https://freeqrcode.tools/blog): Articles on QR creation, printing, scanning problems and safety.
+- [How QR Codes Work](https://freeqrcode.tools/blog/how-qr-codes-work): Encoding, error correction and scanning explained.
+- [Static vs Dynamic QR Codes](https://freeqrcode.tools/blog/static-vs-dynamic-qr-codes): When a permanent static code is enough and when a redirect-based dynamic code is needed.
+- [QR Glossary](https://freeqrcode.tools/glossary): Definitions of QR and barcode terms.
+- [HTML Sitemap](https://freeqrcode.tools/sitemap-page): Full list of pages on the site.
+
+## About
+
+- [About](https://freeqrcode.tools/about): Who runs the site and how the tools work.
+- [Contact](https://freeqrcode.tools/contact): Contact details.
+
+## Facts
+
+- Static QR codes made here never expire and cannot be switched off, because there is no redirect server or account behind them.
+- The trade-off: a printed static code cannot be edited, and it provides no scan analytics. If the destination changes, a new code must be printed.
+- Downloads are decoded again in the browser and compared with the entered data before the file is saved.
+- The site is free to use; commercial use of generated codes is allowed.

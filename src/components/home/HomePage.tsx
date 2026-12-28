@@ -674,6 +674,8 @@ export async function HomePageContent() {
           {[
             ...suiteTools,
             { href: '/url-qr-code-generator', label: 'URL QR Code Generator' },
+            { href: '/pdf-qr-code-generator', label: 'PDF QR Code Generator — No Sign-Up' },
+            { href: '/qr-labels', label: 'Printable QR Code Labels' },
             { href: '/wifi-qr-code-generator', label: 'WiFi QR Code Generator' },
             { href: '/vcard-qr-code-generator', label: 'vCard QR Code Generator' },
             { href: '/whatsapp-qr-code-generator', label: 'WhatsApp QR Code Generator' },
