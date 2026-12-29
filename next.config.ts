@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { CONSOLIDATE_REDIRECTS } from './src/lib/seo/prune-policy.generated';
 
 const securityHeaders = [
   {
@@ -75,6 +76,14 @@ const nextConfig: NextConfig = {
         destination: '/',
         permanent: true,
       },
+      // Tranche 1 consolidation (approved 2026-12-29): near-duplicate
+      // pages 308 to their kept target. Deferred pairs are noindexed
+      // instead; see prune-policy.generated.ts.
+      ...CONSOLIDATE_REDIRECTS.map((r) => ({
+        source: r.source,
+        destination: r.destination,
+        permanent: true,
+      })),
     ];
   },
 };

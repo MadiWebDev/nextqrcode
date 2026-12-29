@@ -37,7 +37,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { getAllArticleMeta } from '@/lib/articles';
-import { isRemoved } from '@/lib/seo/indexing-policy';
+import { isPruned, isRemoved } from '@/lib/seo/indexing-policy';
 import { getAllCountries } from '@/data/countries';
 import { getAllPaymentSchemes } from '@/data/payments';
 import { getAllLabelSheets } from '@/data/labels';
@@ -225,7 +225,9 @@ interface FaqItem {
 export async function HomePageContent() {
   const t = await getTranslations('home');
   const heroT = await getTranslations('hero');
-  const visibleArticles = getAllArticleMeta().filter((a) => !isRemoved(`/blog/${a.slug}`));
+  const visibleArticles = getAllArticleMeta().filter(
+    (a) => !isRemoved(`/blog/${a.slug}`) && !isPruned(`/blog/${a.slug}`)
+  );
   const articles = visibleArticles.slice(0, 6);
   const countries = getAllCountries();
   const payments = getAllPaymentSchemes();

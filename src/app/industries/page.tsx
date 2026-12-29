@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { siteConfig } from '@/config/site';
 import { loadIndustries } from '@/content/families/industries';
 import { BreadcrumbJsonLd } from '@/lib/seo/jsonld';
-import { isRemoved } from '@/lib/seo/indexing-policy';
+import { isPruned, isRemoved } from '@/lib/seo/indexing-policy';
 import { AdSlot } from '@/components/AdSlot';
 
 export const metadata: Metadata = {
@@ -32,7 +32,9 @@ function industryOf(slug: string): string {
 }
 
 export default function IndustriesHubPage() {
-  const entries = loadIndustries().filter((e) => !isRemoved(`/industries/${e.slug}`));
+  const entries = loadIndustries().filter(
+    (e) => !isRemoved(`/industries/${e.slug}`) && !isPruned(`/industries/${e.slug}`)
+  );
 
   const ordered: { industry: string; items: typeof entries }[] = [];
   const seen = new Map<string, (typeof entries)[number][]>();

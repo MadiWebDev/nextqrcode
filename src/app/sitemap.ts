@@ -501,11 +501,13 @@ function invoiceSiteEntries(): MetadataRoute.Sitemap {
     ['/privacy', 0.3],
     ['/terms', 0.3],
   ];
-  return paths.map(([path, priority]) => ({
-    url: `${INV}${path}`,
-    changeFrequency: 'monthly',
-    priority,
-  }));
+  return onlyIndexable(
+    paths.map(([path, priority]) => ({
+      url: `${INV}${path}`,
+      changeFrequency: 'monthly' as const,
+      priority,
+    }))
+  );
 }
 
 function imageresizerSiteEntries(): MetadataRoute.Sitemap {
@@ -573,11 +575,13 @@ function imageresizerSiteEntries(): MetadataRoute.Sitemap {
     ['/categories/privacy', 0.6],
     ['/categories/utility', 0.5],
   ];
-  return paths.map(([path, priority]) => ({
-    url: path === '/' ? IMG : `${IMG}${path}`,
-    changeFrequency: 'monthly',
-    priority,
-  }));
+  return onlyIndexable(
+    paths.map(([path, priority]) => ({
+      url: path === '/' ? IMG : `${IMG}${path}`,
+      changeFrequency: 'monthly' as const,
+      priority,
+    }))
+  );
 }
 
 function socialcalendarSiteEntries(): MetadataRoute.Sitemap {
@@ -592,11 +596,13 @@ function socialcalendarSiteEntries(): MetadataRoute.Sitemap {
     ['/guides/social-media-calendar-for-small-business', 0.6],
     ['/guides/content-calendar-vs-spreadsheet', 0.6],
   ];
-  return paths.map(([path, priority]) => ({
-    url: `${SC}${path}`,
-    changeFrequency: 'monthly',
-    priority,
-  }));
+  return onlyIndexable(
+    paths.map(([path, priority]) => ({
+      url: `${SC}${path}`,
+      changeFrequency: 'monthly' as const,
+      priority,
+    }))
+  );
 }
 
 function resumebuilderSiteEntries(): MetadataRoute.Sitemap {
@@ -609,9 +615,11 @@ function resumebuilderSiteEntries(): MetadataRoute.Sitemap {
   for (const page of publishedSeoPages()) {
     paths.push([`/${segment[page.type]}/${page.slug}`, page.type === 'guide' ? 0.7 : 0.8]);
   }
-  return paths.map(([path, priority]) => ({
-    url: `${RB}${path}`,
-    changeFrequency: 'monthly',
-    priority,
-  }));
+  return onlyIndexable(
+    paths.map(([path, priority]) => ({
+      url: `${RB}${path}`,
+      changeFrequency: 'monthly' as const,
+      priority,
+    }))
+  );
 }

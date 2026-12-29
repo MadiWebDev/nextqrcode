@@ -1,3 +1,9 @@
+import {
+  CONSOLIDATE_DEFERRED,
+  CONSOLIDATE_REDIRECTS,
+  PRUNED_PATHS,
+} from './prune-policy.generated';
+
 export const POLICY_CLASSES = [
   'KEEP-INDEX-READY',
   'PROTECT',
@@ -982,6 +988,25 @@ export function isRemoved(input: string): boolean {
   return REMOVED_SET.has(normalizePathname(input));
 }
 
+// Tranche 1 index prune (approved 2026-12-29): bucket C paths plus the
+// deferred consolidation sources are noindexed and excluded from the
+// sitemap; pages stay live. Redirected consolidation sources are also
+// not indexable (they 308 to their kept target).
+const PRUNED_SET: ReadonlySet<string> = new Set([
+  ...PRUNED_PATHS,
+  ...CONSOLIDATE_DEFERRED.map((r) => r.source),
+]);
+
+const CONSOLIDATED_SET: ReadonlySet<string> = new Set(CONSOLIDATE_REDIRECTS.map((r) => r.source));
+
+export function isPruned(input: string): boolean {
+  return PRUNED_SET.has(normalizePathname(input));
+}
+
+export function isConsolidated(input: string): boolean {
+  return CONSOLIDATED_SET.has(normalizePathname(input));
+}
+
 export function isIndexable(input: string): boolean {
-  return !isRemoved(input);
+  return !isRemoved(input) && !isPruned(input) && !isConsolidated(input);
 }

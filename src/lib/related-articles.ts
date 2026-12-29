@@ -1,5 +1,5 @@
 import type { ArticleMeta } from './articles';
-import { isRemoved } from './seo/indexing-policy';
+import { isPruned, isRemoved } from './seo/indexing-policy';
 
 const STOPWORDS = new Set([
   'qr',
@@ -77,7 +77,9 @@ function poolIndex(pool: readonly ArticleMeta[]): PoolIndex {
   index = {
     weights,
     tokenSets,
-    removed: pool.map((article) => isRemoved(`/blog/${article.slug}`)),
+    removed: pool.map(
+      (article) => isRemoved(`/blog/${article.slug}`) || isPruned(`/blog/${article.slug}`)
+    ),
   };
   indexCache.set(pool, index);
   return index;

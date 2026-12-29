@@ -1,11 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isRemoved } from '@/lib/seo/indexing-policy';
+import { isPruned, isRemoved } from '@/lib/seo/indexing-policy';
 
 const GONE_BODY = `<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Page removed | QR Studio</title><meta name="robots" content="noindex"></head>
 <body><main><h1>This page has been removed</h1><p>This page was withdrawn during a content-quality review and is no longer published. Current guides and tools are on the <a href="https://freeqrcode.tools/">QR Studio home page</a>.</p></main></body>
 </html>`;
+
+// Tranche 1 index prune: pruned pages stay live but carry
+// X-Robots-Tag: noindex, follow. Applied to every response that serves
+// page content (rewrites and the final next()), never to assets/APIs.
+function withPruneHeader(response: NextResponse, request: NextRequest): NextResponse {
+  const pathname = request.nextUrl.pathname;
+  const host = (request.headers.get('host') ?? request.nextUrl.hostname)
+    .split(':')[0]
+    .toLowerCase();
+  // Sub-site hosts serve the same pages under their apex prefix; check
+  // that canonical path too so noindex cannot be bypassed via subdomain.
+  const prefixByHost: Record<string, string> = {
+    'invoicegenerator.freeqrcode.tools': '/invoice-generator',
+    'imageresizer.freeqrcode.tools': '/image-resizer',
+    'socialcalendar.freeqrcode.tools': '/social-media-calendar',
+    'resumebuilder.freeqrcode.tools': '/resume-builder',
+  };
+  const prefix = prefixByHost[host];
+  const candidates = prefix ? [pathname, prefix + (pathname === '/' ? '' : pathname)] : [pathname];
+  if (candidates.some((c) => isPruned(c)) && !response.headers.has('X-Robots-Tag')) {
+    response.headers.set('X-Robots-Tag', 'noindex, follow');
+  }
+  return response;
+}
 
 const INVOICE_SITE_HOST = 'invoicegenerator.freeqrcode.tools';
 const INVOICE_PREFIX = '/invoice-generator';
@@ -117,7 +141,7 @@ export function proxy(request: NextRequest) {
           );
           rewriteResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
           rewriteResponse.headers.set('Cache-Control', 'no-store');
-          return rewriteResponse;
+          return withPruneHeader(rewriteResponse, request);
         }
         url.hostname = INVOICE_SITE_HOST;
         url.pathname = INVOICE_BRIDGE_PATH;
@@ -170,7 +194,7 @@ export function proxy(request: NextRequest) {
         });
         rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
         if (head === 'v') rewriteResponse.headers.set('X-Robots-Tag', 'noindex');
-        return rewriteResponse;
+        return withPruneHeader(rewriteResponse, request);
       }
     }
   }
@@ -194,7 +218,7 @@ export function proxy(request: NextRequest) {
         request: { headers: requestHeaders },
       });
       rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
-      return rewriteResponse;
+      return withPruneHeader(rewriteResponse, request);
     }
   }
   {
@@ -217,7 +241,7 @@ export function proxy(request: NextRequest) {
         request: { headers: requestHeaders },
       });
       rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
-      return rewriteResponse;
+      return withPruneHeader(rewriteResponse, request);
     }
   }
   {
@@ -239,7 +263,7 @@ export function proxy(request: NextRequest) {
         request: { headers: requestHeaders },
       });
       rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
-      return rewriteResponse;
+      return withPruneHeader(rewriteResponse, request);
     }
   }
   if (host === RESUMEBUILDER_SITE_HOST && !isStaticAsset) {
@@ -275,7 +299,7 @@ export function proxy(request: NextRequest) {
     } else {
       rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
     }
-    return rewriteResponse;
+    return withPruneHeader(rewriteResponse, request);
   }
   if (host === IMAGE_RESIZER_SITE_HOST && !isStaticAsset) {
     const p = request.nextUrl.pathname;
@@ -287,7 +311,7 @@ export function proxy(request: NextRequest) {
       });
       rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
       rewriteResponse.headers.set('X-Robots-Tag', 'noindex');
-      return rewriteResponse;
+      return withPruneHeader(rewriteResponse, request);
     }
     const url = request.nextUrl.clone();
     url.protocol = 'https:';
@@ -313,7 +337,7 @@ export function proxy(request: NextRequest) {
         request: { headers: requestHeaders },
       });
       rewriteResponse.headers.set('Content-Security-Policy', contentSecurityPolicy);
-      return rewriteResponse;
+      return withPruneHeader(rewriteResponse, request);
     }
     const url = request.nextUrl.clone();
     url.protocol = 'https:';
@@ -343,7 +367,7 @@ export function proxy(request: NextRequest) {
       );
       rewriteResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
       rewriteResponse.headers.set('Cache-Control', 'no-store');
-      return rewriteResponse;
+      return withPruneHeader(rewriteResponse, request);
     }
     const url = request.nextUrl.clone();
     url.protocol = 'https:';
@@ -372,7 +396,7 @@ export function proxy(request: NextRequest) {
 
   response.headers.set('Content-Security-Policy', contentSecurityPolicy);
 
-  return response;
+  return withPruneHeader(response, request);
 }
 
 export const middleware = proxy;

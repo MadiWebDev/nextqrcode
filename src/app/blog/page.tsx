@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllArticleMeta, getArticleMetaBySlug } from '@/lib/articles';
 import { getCategoryHubs } from '@/lib/related-articles';
-import { isRemoved } from '@/lib/seo/indexing-policy';
+import { isPruned, isRemoved } from '@/lib/seo/indexing-policy';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
 import { suiteTools } from '@/config/site';
@@ -23,7 +23,9 @@ export default async function BlogIndexPage({
   searchParams: Promise<{ page?: string }>;
 }) {
   const { page: pageParam } = await searchParams;
-  const allArticles = getAllArticleMeta().filter((a) => !isRemoved(`/blog/${a.slug}`));
+  const allArticles = getAllArticleMeta().filter(
+    (a) => !isRemoved(`/blog/${a.slug}`) && !isPruned(`/blog/${a.slug}`)
+  );
   const totalPages = Math.max(1, Math.ceil(allArticles.length / PAGE_SIZE));
   const requested = Number.parseInt(pageParam ?? '1', 10);
   const page = Math.min(Math.max(Number.isNaN(requested) ? 1 : requested, 1), totalPages);
@@ -49,7 +51,8 @@ export default async function BlogIndexPage({
         ]
           .map((slug) => getArticleMetaBySlug(slug))
           .filter(
-            (a): a is NonNullable<typeof a> => a !== undefined && !isRemoved(`/blog/${a.slug}`)
+            (a): a is NonNullable<typeof a> =>
+              a !== undefined && !isRemoved(`/blog/${a.slug}`) && !isPruned(`/blog/${a.slug}`)
           )
       : [];
 
